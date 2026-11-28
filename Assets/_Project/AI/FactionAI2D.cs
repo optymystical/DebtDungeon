@@ -724,7 +724,8 @@ namespace DebtDungeon.AI
                             gameObject,
                             _agent.Faction,
                             _agent.Stats,
-                            _targetMask);
+                            _targetMask,
+                            _obstacleMask);
                     }
 
                     NoiseEventBus.EmitNoise(transform.position, 6.5f);

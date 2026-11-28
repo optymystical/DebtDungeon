@@ -21,7 +21,7 @@ MonoBehaviour:
   MinKeepDistance: 3.2
   PreferredRange: 6.5
   ProjectilePrefab: {fileID: 513091986193614285, guid: 650cc90219ab2f1479fcad9924f10457, type: 3}
-  ProjectileSpeed: 4.5
+  ProjectileSpeed: 8.5
   AoERadius: 1.35
   ShowTrajectoryTelegraph: 1
   ShowGroundWarningCircle: 1
