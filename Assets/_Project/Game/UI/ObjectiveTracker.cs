@@ -1,0 +1,228 @@
+using DebtDungeon.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DebtDungeon.Game
+{
+    /// <summary>
+    /// A line at the top-centre of the HUD that always says what to do next, plus an arrow on the screen edge
+    /// that points to the exit while it's off screen.
+    /// Before the exit opens: "Destroy a goblin or spider hut to open the exit".
+    /// After: which hut fell and how far away the exit is, in tiles (1 world unit = 1 tile).
+    /// Listens to ExitSpawner.ExitOpened, so it never has to search the scene for the exit.
+    /// Put it on the GameManager's object in the Main scene, next to ExitSpawner, PlayerBootstrap and HudScreen.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public class ObjectiveTracker : MonoBehaviour
+    {
+        private const string FindExitText = "Destroy a goblin or spider hut to open the exit";
+
+        // How far in from each screen edge the arrow sits, as a fraction of the screen (viewport units).
+        // The same margin decides when the exit counts as "on screen" and the arrow hides.
+        private const float EdgeMargin = 0.06f;
+        private const float ArrowSize = 48f;
+        private const int ArrowTexturePixels = 32;
+
+        [Tooltip("Leave empty to use the ExitSpawner on this object.")]
+        [SerializeField] private ExitSpawner _exitSpawner;
+
+        [Tooltip("Leave empty to use the PlayerBootstrap on this object.")]
+        [SerializeField] private PlayerBootstrap _bootstrap;
+
+        private GameObject _root;
+        private TextMeshProUGUI _objectiveText;
+        private RectTransform _arrow;
+        private Camera _camera;
+        private Transform _exit;
+        private string _fallenHutName;
+        private int _lastDistance = -1;
+
+        private void Awake()
+        {
+            if (_exitSpawner == null)
+            {
+                _exitSpawner = GetComponent<ExitSpawner>();
+            }
+
+            if (_bootstrap == null)
+            {
+                _bootstrap = GetComponent<PlayerBootstrap>();
+            }
+
+            Build();
+            _objectiveText.text = FindExitText;
+            _arrow.gameObject.SetActive(false);
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.GameStateChanged += OnGameStateChanged;
+            if (_exitSpawner != null)
+            {
+                _exitSpawner.ExitOpened += OnExitOpened;
+            }
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.GameStateChanged -= OnGameStateChanged;
+            if (_exitSpawner != null)
+            {
+                _exitSpawner.ExitOpened -= OnExitOpened;
+            }
+        }
+
+        private void Start()
+        {
+            if (_exitSpawner == null)
+            {
+                Debug.LogWarning("ObjectiveTracker found no ExitSpawner, so it can't point to the exit.", this);
+            }
+
+            // Cinemachine moves the Main Camera; it exists by Start. Looked up once, not every frame.
+            _camera = Camera.main;
+        }
+
+        // Same rule as the HUD: hidden behind the death and results screens.
+        private void OnGameStateChanged(GameState previous, GameState current)
+        {
+            _root.SetActive(current != GameState.Dead && current != GameState.Won);
+        }
+
+        private void OnExitOpened(Faction faction, LevelExit exit)
+        {
+            _exit = exit.transform;
+            _fallenHutName = faction == Faction.Spider ? "spider" : "goblin";
+            _lastDistance = -1; // forces the text to be written on the next frame
+        }
+
+        // LateUpdate: runs after movement, so the arrow uses this frame's player and camera positions.
+        private void LateUpdate()
+        {
+            if (_exit == null)
+            {
+                return;
+            }
+
+            UpdateObjectiveText();
+            UpdateArrow();
+        }
+
+        private void UpdateObjectiveText()
+        {
+            if (_bootstrap == null || _bootstrap.PlayerObject == null)
+            {
+                return;
+            }
+
+            Vector2 playerPosition = _bootstrap.PlayerObject.transform.position;
+            int distance = Mathf.RoundToInt(Vector2.Distance(playerPosition, _exit.position));
+
+            // Only rebuild the string when the whole-tile distance changes, not every frame.
+            if (distance != _lastDistance)
+            {
+                _lastDistance = distance;
+                _objectiveText.text = $"A {_fallenHutName} hut fell. Reach the exit: {distance} tiles away";
+            }
+        }
+
+        private void UpdateArrow()
+        {
+            if (_camera == null)
+            {
+                return;
+            }
+
+            // Viewport space: (0,0) is the bottom-left of the screen, (1,1) the top-right.
+            Vector3 viewport = _camera.WorldToViewportPoint(_exit.position);
+            bool onScreen = viewport.x >= EdgeMargin && viewport.x <= 1f - EdgeMargin &&
+                            viewport.y >= EdgeMargin && viewport.y <= 1f - EdgeMargin;
+
+            if (_arrow.gameObject.activeSelf == onScreen)
+            {
+                _arrow.gameObject.SetActive(!onScreen);
+            }
+
+            if (onScreen)
+            {
+                return;
+            }
+
+            // Direction from the screen centre to the exit. Dividing by the larger of |x| and |y| (relative to
+            // the space left inside the margin) pushes the point back onto the margin rectangle, so the arrow
+            // slides along the screen edge instead of leaving it.
+            Vector2 fromCentre = new Vector2(viewport.x - 0.5f, viewport.y - 0.5f);
+            float limit = 0.5f - EdgeMargin;
+            float overshoot = Mathf.Max(Mathf.Abs(fromCentre.x), Mathf.Abs(fromCentre.y)) / limit;
+            Vector2 edgePoint = new Vector2(0.5f, 0.5f) + fromCentre / overshoot;
+
+            // Viewport and anchor coordinates are both 0-1 across the screen, so the point can be used as anchors.
+            _arrow.anchorMin = edgePoint;
+            _arrow.anchorMax = edgePoint;
+
+            // The angle is worked out in pixels: on a wide screen one viewport unit across is longer than one up.
+            float angle = Mathf.Atan2(fromCentre.y * Screen.height, fromCentre.x * Screen.width) * Mathf.Rad2Deg;
+            _arrow.localRotation = Quaternion.Euler(0f, 0f, angle);
+        }
+
+        private void Build()
+        {
+            // Sorting order 1: drawn over the HUD (0), under the menus.
+            Canvas canvas = UIKit.CreateCanvas(transform, "Objective Canvas", 1);
+            _root = canvas.gameObject;
+
+            // Top-centre, inside the safe area (5% down from the top edge), clear of the HUD's top-left block.
+            RectTransform banner = UIKit.CreatePanel(canvas.transform, "Objective", new Color(0f, 0f, 0f, 0.6f));
+            banner.anchorMin = new Vector2(0.5f, 0.95f);
+            banner.anchorMax = new Vector2(0.5f, 0.95f);
+            banner.pivot = new Vector2(0.5f, 1f);
+            banner.anchoredPosition = Vector2.zero;
+            banner.sizeDelta = new Vector2(760f, 48f);
+
+            _objectiveText = UIKit.CreateText(banner, string.Empty, 26f, TextAlignmentOptions.Center, UIKit.Accent);
+            UIKit.Stretch(_objectiveText.rectTransform);
+            UIKit.FitText(_objectiveText, 18f);
+
+            // The arrow is an Image whose position is set with anchors in UpdateArrow; its pivot is its centre,
+            // so it rotates in place.
+            GameObject arrowObject = new GameObject("Exit Arrow", typeof(RectTransform), typeof(Image));
+            arrowObject.transform.SetParent(canvas.transform, false);
+            _arrow = (RectTransform)arrowObject.transform;
+            _arrow.pivot = new Vector2(0.5f, 0.5f);
+            _arrow.sizeDelta = new Vector2(ArrowSize, ArrowSize);
+            _arrow.anchoredPosition = Vector2.zero;
+
+            Image arrowImage = arrowObject.GetComponent<Image>();
+            arrowImage.sprite = CreateArrowSprite();
+            arrowImage.color = UIKit.Accent;
+            arrowImage.raycastTarget = false;
+        }
+
+        /// <summary>
+        /// Placeholder art made in code: a white triangle pointing right (+X), so a rotation of 0 points right
+        /// and the Image's color tints it. Swapped for a real sprite in the art pass.
+        /// </summary>
+        private static Sprite CreateArrowSprite()
+        {
+            int size = ArrowTexturePixels;
+            Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            texture.filterMode = FilterMode.Point;
+
+            float middle = (size - 1) * 0.5f;
+            for (int x = 0; x < size; x++)
+            {
+                // The triangle is full height on the left edge and narrows to a point on the right edge.
+                float halfHeight = (size - 1 - x) * 0.5f;
+                for (int y = 0; y < size; y++)
+                {
+                    bool inside = Mathf.Abs(y - middle) <= halfHeight;
+                    texture.SetPixel(x, y, inside ? Color.white : Color.clear);
+                }
+            }
+
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+    }
+}

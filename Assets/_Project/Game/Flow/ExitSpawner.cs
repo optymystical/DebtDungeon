@@ -1,3 +1,4 @@
+using System;
 using DebtDungeon.Core;
 using UnityEngine;
 
@@ -24,6 +25,15 @@ namespace DebtDungeon.Game
 
         /// <summary>True once the exit is on the floor.</summary>
         public bool IsExitOpen => _exit != null;
+
+        /// <summary>The open exit, or null while it's still closed.</summary>
+        public LevelExit Exit => _exit;
+
+        /// <summary>
+        /// Raised once, right after the exit appears. Parameters: the faction whose spawner fell, and the exit.
+        /// The objective tracker listens to it to switch its text and start pointing the arrow.
+        /// </summary>
+        public event Action<Faction, LevelExit> ExitOpened;
 
         private void Awake()
         {
@@ -64,6 +74,7 @@ namespace DebtDungeon.Game
             _exit = Instantiate(_exitPrefab, position, Quaternion.identity);
             _exit.Initialize(_gameManager);
             Debug.Log($"A {faction} spawner fell. The exit is open at {position}.", _exit);
+            ExitOpened?.Invoke(faction, _exit);
         }
 
         // Play-mode test without a real spawner: right-click this component's header > this item.

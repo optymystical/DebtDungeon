@@ -175,7 +175,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6.921875
+  orthographic size: 7.265625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -572,6 +572,7 @@ GameObject:
   - component: {fileID: 1398917786}
   - component: {fileID: 1398917787}
   - component: {fileID: 1398917788}
+  - component: {fileID: 1398917789}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -848,7 +849,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.ShowcaseRoom
   _bootstrap: {fileID: 0}
   _roomCenter: {x: -60, y: 40}
-  _roomSize: {x: 28, y: 18}
   _floorSprite: {fileID: 21300000, guid: 8a2b3c4d5e6f40718293a4b5c6d7e8f9, type: 3}
   _wallSprite: {fileID: 21300000, guid: 9b3c4d5e6f70418293a4b5c6d7e8f9a0, type: 3}
   _goblinGruntPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
@@ -858,6 +858,20 @@ MonoBehaviour:
   _goblinCampPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
   _spiderNestPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
   _stationPrefab: {fileID: 7257112416641590013, guid: 6ecc3dfcc51967e478f54704b8f6ae6d, type: 3}
+--- !u!114 &1398917789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b06c55618b0621c47941ceeb12f4ae45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.ObjectiveTracker
+  _exitSpawner: {fileID: 0}
+  _bootstrap: {fileID: 0}
 --- !u!1 &1890246882
 GameObject:
   m_ObjectHideFlags: 0
@@ -1025,16 +1039,23 @@ MonoBehaviour:
     SpawnerPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
     ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
     GuardPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
+    SpecialistPrefab: {fileID: 0}
     ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
     GuardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
+    SpecialistConfig: {fileID: 0}
   - Faction: 3
     SpawnerPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
     ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     GuardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
+    SpecialistPrefab: {fileID: 0}
     ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     GuardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
+    SpecialistConfig: {fileID: 0}
   _maxResidentsPerFaction: 10
   _maxGuardsPerFaction: 4
+  _generationSpecialistChance: 0.3
+  _extraNeutralEncounters: 6
+  _minNeutralSpacing: 4.5
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 45
