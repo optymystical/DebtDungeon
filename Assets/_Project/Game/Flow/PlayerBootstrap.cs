@@ -7,7 +7,7 @@ namespace DebtDungeon.Game
 {
     /// <summary>
     /// Spawns the player in the Main scene and wires Progression onto it: stats and max HP, armor/Shroud,
-    /// XP from kills, burden move speed and (once Player has an ability runner) the ability granter.
+    /// XP from kills, archetype and burden move speed, and (once Player has an ability runner) the ability granter.
     /// The character comes from RunSession (the creator's choices, rebuilt fresh every run). If the scene was
     /// opened directly, a fallback preset is used so the scene still plays.
     /// Runs before other scripts (execution order -100) so the HUD and skill screen can read Character in Start.
@@ -105,6 +105,13 @@ namespace DebtDungeon.Game
             }
 
             _controller = PlayerObject.GetComponent<PlayerController>();
+            if (_controller != null)
+            {
+                // Matthew's archetype speed (Magic moves a little slower than Martial). The archetype comes from
+                // Progression's character, the controller is Player's, so Game hands one to the other.
+                _controller.SetArchetype(Character.Archetype);
+            }
+
             // Abilities: granted only once Player has a component implementing Core's IAbilityUser.
             IAbilityUser abilityUser = PlayerObject.GetComponent<IAbilityUser>();
 
