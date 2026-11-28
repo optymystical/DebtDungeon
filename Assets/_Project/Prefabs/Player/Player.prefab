@@ -61,6 +61,7 @@ MonoBehaviour:
   _baseMoveSpeed: 4
   _martialMoveSpeed: 1
   _magicMoveSpeed: 0.85
+  _archetypeSpeedMultiplier: 1
   _turnSpeed: 300
 --- !u!212 &4009666917000852287
 SpriteRenderer:
@@ -295,6 +296,10 @@ MonoBehaviour:
   _playerCombatState: {fileID: 6098436760110208286}
   _playerEnergy: {fileID: 7083286062687095106}
   _statusEffects: {fileID: 2317975496077565927}
+  _playerController: {fileID: 410552026794592155}
+  _testAbilities:
+  - {fileID: 11400000, guid: 98aa35d96533459e9922d63321de85c1, type: 2}
+  - {fileID: 11400000, guid: eebd34f4790c29748ae5f1b32edd3d29, type: 2}
 --- !u!114 &7083286062687095106
 MonoBehaviour:
   m_ObjectHideFlags: 0

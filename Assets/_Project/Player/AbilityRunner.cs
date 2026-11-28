@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static DebtDungeon.Player.SprintSkillDefinition;
 
 namespace DebtDungeon.Player
 {
@@ -13,6 +14,7 @@ namespace DebtDungeon.Player
         [SerializeField] private PlayerCombatState _playerCombatState;
         [SerializeField] private PlayerEnergy _playerEnergy;
         [SerializeField] private StatusEffects _statusEffects;
+        [SerializeField] private PlayerController _playerController;
 
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
@@ -36,6 +38,7 @@ namespace DebtDungeon.Player
         private Coroutine _active5Coroutine = null;
         private Coroutine _defensiveCoroutine = null;
         private Coroutine _sprintCoroutine = null;
+        private Coroutine _sprintingTimer = null;
 
         // Wrap-up additions (Chris/Claude): passives and timed barriers
         private Health _health;
@@ -48,15 +51,15 @@ namespace DebtDungeon.Player
         private AudioSource _audioSource;
 
         // For testing
-        //[SerializeField] private List<AbilityDefinition> _testAbilities;
+        [SerializeField] private List<AbilityDefinition> _testAbilities;
 
-        //private void Start()
-        //{
-        //    foreach (AbilityDefinition ability in _testAbilities)
-        //    {
-        //        GrantAbility(ability);
-        //    }
-        //}
+        private void Start()
+        {
+            foreach (AbilityDefinition ability in _testAbilities)
+            {
+                GrantAbility(ability);
+            }
+        }
 
         private void Awake()
         {
@@ -81,6 +84,7 @@ namespace DebtDungeon.Player
             _active5Coroutine = null;
             _defensiveCoroutine = null;
             _sprintCoroutine = null;
+            _sprintingTimer = null;
         }
 
         // ---- Passives (wrap-up additions) ----
@@ -499,6 +503,30 @@ namespace DebtDungeon.Player
             return false;
         }
 
+        public void Sprint(SprintType type, Vector2 direction, float power)
+        {
+            // Block player input, make untargetable, and make invulnerable
+
+
+            if (type == SprintType.Blink)
+            {
+                _playerController.Blink(direction, power);
+            }
+            else
+            {
+                _playerController.Dodge(direction, power);
+            }
+        }
+
+        // Once sprinting is done, player returns to normal 
+        private IEnumerator SprintingTimer(float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            _sprintingTimer = null;
+            // reenable player input, make targetable, and vulnerable
+
+        }
+
         private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction)
         {
             yield return new WaitForSeconds(basicAttack.Windup);
@@ -524,24 +552,28 @@ namespace DebtDungeon.Player
             _active1Coroutine = null;
             AbilityReady?.Invoke(1);
         }
+
         private IEnumerator Active2Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active2Coroutine = null;
             AbilityReady?.Invoke(2);
         }
+
         private IEnumerator Active3Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active3Coroutine = null;
             AbilityReady?.Invoke(3);
         }
+
         private IEnumerator Active4Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active4Coroutine = null;
             AbilityReady?.Invoke(4);
         }
+
         private IEnumerator Active5Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
@@ -556,6 +588,7 @@ namespace DebtDungeon.Player
             AbilityReady?.Invoke(6);
         }
 
+        // Timer for sprint ability CD (to activate)
         private IEnumerator SprintTimer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);

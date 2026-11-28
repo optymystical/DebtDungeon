@@ -1,6 +1,7 @@
 using DebtDungeon.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 namespace DebtDungeon.Player
 {
@@ -18,11 +19,13 @@ namespace DebtDungeon.Player
         [SerializeField] private float _archetypeSpeedMultiplier = 1f;
         [SerializeField] private float _turnSpeed = 1f;
 
+        // Movement and Camera
         private Vector2 _moveInput;
         private Camera _camera;
         private Vector3 _mouseWorldPos; 
         private Vector2 _mouseDirection;
 
+        // Input
         private InputAction _moveAction;
         private InputAction _attackAction;
         private InputAction _ability1Action;
@@ -244,6 +247,18 @@ namespace DebtDungeon.Player
         public void SetStatusSpeedMultiplier(float multiplier)
         {
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        // Teleports the player power units in direction (blocked by walls)
+        public void Blink(Vector2 direction, float power)
+        {
+            _rb.MovePosition(direction * power);
+        }
+
+        // Attempts to move the player power unit in direction (blocked by walls and enemies)
+        public void Dodge(Vector2 direction, float power)
+        {
+
         }
     }
 }
