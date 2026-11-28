@@ -5,7 +5,8 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The pause screen: shown while the game is Paused (Esc, handled by the GameManager), with Resume and Main Menu.
+    /// The pause screen: shown while the game is Paused (Esc, handled by the GameManager), with Resume,
+    /// How to Play (the same window as the main menu's) and Main Menu.
     /// Builds its own UI in Awake. Put it on the GameManager's object in the Main scene.
     /// </summary>
     [DisallowMultipleComponent]
@@ -16,6 +17,8 @@ namespace DebtDungeon.Game
 
         private GameObject _root;
         private UnityEngine.UI.Button _resumeButton;
+        private UnityEngine.UI.Button _howToPlayButton;
+        private HowToPlayPanel _howToPlay;
 
         private void Awake()
         {
@@ -43,9 +46,25 @@ namespace DebtDungeon.Game
             // The station also pauses the game, but shows its own screen instead of this one.
             bool visible = current == GameState.Paused && !_gameManager.IsStationOpen;
             _root.SetActive(visible);
+
+            // Always start a pause on the main window, even if How to Play was open when the game was resumed.
+            _howToPlay.Hide();
             if (visible)
             {
                 UIKit.Select(_resumeButton);
+            }
+        }
+
+        private void ShowHowToPlay(bool visible)
+        {
+            if (visible)
+            {
+                _howToPlay.Show();
+            }
+            else
+            {
+                _howToPlay.Hide();
+                UIKit.Select(_howToPlayButton);
             }
         }
 
@@ -58,13 +77,17 @@ namespace DebtDungeon.Game
             UIKit.Stretch(backdrop);
 
             RectTransform window = UIKit.CreatePanel(backdrop, "Window", UIKit.PanelColor);
-            UIKit.Center(window, new Vector2(560f, 420f));
+            UIKit.Center(window, new Vector2(560f, 500f));
             UIKit.AddVerticalLayout(window, 20f, 40);
 
             UIKit.CreateText(window, "Paused", 64f, TextAlignmentOptions.Center, UIKit.TextColor);
             _resumeButton = UIKit.CreateButton(window, "Resume", _gameManager.TogglePause, 64f);
+            _howToPlayButton = UIKit.CreateButton(window, "How to Play", () => ShowHowToPlay(true), 64f);
             UIKit.CreateButton(window, "Main Menu", _gameManager.QuitToMainMenu, 64f);
             UIKit.CreateText(window, "Esc to resume", 24f, TextAlignmentOptions.Center, UIKit.MutedText);
+
+            // The shared How to Play window, inside this canvas so it hides whenever the pause screen does.
+            _howToPlay = new HowToPlayPanel(canvas.transform, () => ShowHowToPlay(false));
         }
     }
 }
