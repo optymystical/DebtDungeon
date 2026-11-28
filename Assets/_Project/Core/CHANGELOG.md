@@ -3,6 +3,13 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.10 — Nov 28, 2026
+
+- New `WorldHealthBar` component: a small bar above anything with `Health` (found on the same object or a parent).
+  Builds its own sprites at runtime (FX sorting layer), resizes on `Health.HealthChanged`, hides on `Died`.
+  Inspector: width, height, offset, fill/background colour, and "hide until damaged" (on by default; turn it off
+  for bosses). AI adds it to enemy, hut and boss prefabs. Additive: nothing existing changed. *(2)*
+
 ## v1.9 — Nov 19, 2026
 
 - `Health.SetInvulnerable(bool)` and `Health.IsInvulnerable`: while on, `TakeDamage` returns before anything else
