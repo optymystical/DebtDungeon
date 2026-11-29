@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7997746938560221747}
   - component: {fileID: 6288931508417144022}
   - component: {fileID: 3754207795487656111}
+  - component: {fileID: 5199746825899443842}
   m_Layer: 7
   m_Name: GoblinSpawner
   m_TagString: Untagged
@@ -126,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 2
-  _maxHealth: 100
+  _maxHealth: 5000
   _invulnerabilityDuration: 0
 --- !u!95 &7997746938560221747
 Animator:
@@ -255,3 +256,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1720078, y: 1.1640625}
   m_EdgeRadius: 0
+--- !u!114 &5199746825899443842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3260601129962617940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbb6d8fb271ea048bc73c4d7b61477f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
+  _width: 2.5
+  _height: 0.125
+  _offset: {x: 0, y: 1.25}
+  _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
+  _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
+  _hideUntilDamaged: 0

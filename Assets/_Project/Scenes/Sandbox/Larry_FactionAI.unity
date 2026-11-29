@@ -738,7 +738,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 00000000cfe53f2706867e2c8a28e96228684e1f92ef889ba89f7bf7
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1683,7 +1683,7 @@ PrefabInstance:
       objectReference: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
     - target: {fileID: 4364144537603858319, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: _spawnInterval
-      value: 20
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4364144537603858319, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: _fallbackMaxGuards
@@ -1707,7 +1707,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4710787936106058159, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: _maxHealth
-      value: 100
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 7421434317301486737, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1860,7 +1860,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 142783305003954384, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: _maxHealth
-      value: 100
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 1343616601263768819, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.x

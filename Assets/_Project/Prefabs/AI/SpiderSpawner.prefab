@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3588899924476854840}
   - component: {fileID: 4184363257564738494}
   - component: {fileID: 1816350114223370517}
+  - component: {fileID: 1376131169413144971}
   m_Layer: 8
   m_Name: SpiderSpawner
   m_TagString: Untagged
@@ -126,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 3
-  _maxHealth: 100
+  _maxHealth: 5000
   _invulnerabilityDuration: 0
 --- !u!95 &3588899924476854840
 Animator:
@@ -255,3 +256,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1720078, y: 1.1640625}
   m_EdgeRadius: 0
+--- !u!114 &1376131169413144971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4357668866879366134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbb6d8fb271ea048bc73c4d7b61477f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
+  _width: 2.5
+  _height: 0.125
+  _offset: {x: 0, y: 1.25}
+  _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
+  _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
+  _hideUntilDamaged: 0
