@@ -17,10 +17,10 @@ MonoBehaviour:
   _description: 
   _icon: {fileID: 0}
   _kind: 1
-  _cooldown: 15
+  _cooldown: 5
   _energyCost: 15
   _windup: 0
   _type: 0
   _powerStat: 3
-  _distancePerPower: 1
+  _distancePerPower: 8
   _duration: 0.5

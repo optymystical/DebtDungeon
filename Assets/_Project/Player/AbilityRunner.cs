@@ -15,6 +15,15 @@ namespace DebtDungeon.Player
         [SerializeField] private PlayerEnergy _playerEnergy;
         [SerializeField] private StatusEffects _statusEffects;
         [SerializeField] private PlayerController _playerController;
+        [SerializeField] private SpriteRenderer _playerSprite;
+        [SerializeField] private PolygonCollider2D _playerCollider;
+        [SerializeField] private Health _health;
+
+        [Header("Cooldown Settings")]
+        [SerializeField] private int _blinkCDBurdenLight = 5;
+        [SerializeField] private int _blinkCDBurdenHeavy = 10;
+        [SerializeField] private int _dodgeReductionBurdenLight = 2;
+        [SerializeField] private int _dodgeReductionBurdenHeavy = 4;
 
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
@@ -41,7 +50,6 @@ namespace DebtDungeon.Player
         private Coroutine _sprintingTimer = null;
 
         // Wrap-up additions (Chris/Claude): passives and timed barriers
-        private Health _health;
         private int _pendingAccuracyBonus;   // Limber: waiting for the next attack
         private float _pendingBonusUntil;
 
@@ -64,7 +72,6 @@ namespace DebtDungeon.Player
         private void Awake()
         {
             GameObject owner = _player != null ? _player : gameObject;
-            _health = owner.GetComponent<Health>();
             _audioSource = owner.GetComponent<AudioSource>();
         }
 
@@ -462,6 +469,25 @@ namespace DebtDungeon.Player
             if (_playerEnergy.UseEnergy(activeAbility.EnergyCost))
             {
                 _readyTime[activeAbility] = Time.time + activeAbility.Cooldown;
+
+                // Set CD for Blink, taking into account player's burden step
+                int blinkBurdenImpact = 0;
+                if (activeAbility is SprintSkillDefinition sprintSkill && sprintSkill.Type == SprintType.Blink)
+                {
+                    // Lengthens CD based on player's burden step: none (0), light (1), or heavy (2)
+                    switch (_playerController.CurrentBurdenStep) // CurrentBurdenStep only allows 0, 1, or 2
+                    {
+                        case 1:
+                            blinkBurdenImpact = _blinkCDBurdenLight;
+                            break;
+                        case 2:
+                            blinkBurdenImpact = _blinkCDBurdenHeavy;
+                            break;
+                    }
+
+                    _readyTime[activeAbility] += blinkBurdenImpact;
+                }
+
                 if (activeAbility == _ability1)
                 {
                     _active1Coroutine = StartCoroutine(Active1Timer(activeAbility.Cooldown));
@@ -488,7 +514,7 @@ namespace DebtDungeon.Player
                 }
                 else if (activeAbility == _sprintAbility)
                 {
-                    _sprintCoroutine = StartCoroutine(SprintTimer(activeAbility.Cooldown));
+                    _sprintCoroutine = StartCoroutine(SprintTimer(activeAbility.Cooldown + blinkBurdenImpact));
                 }
 
                 // Wrap-up addition: real skills run after their windup. Placeholder assets still do nothing.
@@ -503,28 +529,50 @@ namespace DebtDungeon.Player
             return false;
         }
 
-        public void Sprint(SprintType type, Vector2 direction, float power)
+        public void Sprint(SprintType type, Vector2 direction, float distance, float duration)
         {
-            // Block player input, make untargetable, and make invulnerable
+            // Block player input and make invulnerable
+            _playerController._isSprinting = true;
+            _health.SetInvulnerable(true);
 
+            // Start timer which will revert the player
+            _sprintingTimer = StartCoroutine(SprintingTimer(duration));
 
             if (type == SprintType.Blink)
             {
-                _playerController.Blink(direction, power);
+                _playerSprite.enabled = false;
+                _playerCollider.enabled = false;
+                _playerController.Blink(direction, distance);
             }
             else
             {
-                _playerController.Dodge(direction, power);
+                // Lengthens CD based on player's burden step: none (0), light (1), or heavy (2)
+                int dodgeBurdenImpact = 0;
+                switch (_playerController.CurrentBurdenStep) // CurrentBurdenStep only allows 0, 1, or 2
+                {
+                    case 1:
+                        dodgeBurdenImpact = _dodgeReductionBurdenLight;
+                        break;
+                    case 2:
+                        dodgeBurdenImpact = _dodgeReductionBurdenHeavy;
+                        break;
+                }
+
+                _playerController.Dodge(direction, distance - dodgeBurdenImpact);
             }
         }
 
-        // Once sprinting is done, player returns to normal 
+        // Once sprinting is done, tell player to return to normal 
         private IEnumerator SprintingTimer(float duration)
         {
             yield return new WaitForSeconds(duration);
             _sprintingTimer = null;
-            // reenable player input, make targetable, and vulnerable
 
+            // reenable player sprite, input, make targetable, and vulnerable
+            _playerSprite.enabled = true;
+            _playerController._isSprinting = false;
+            _playerCollider.enabled = true;
+            _health.SetInvulnerable(false);
         }
 
         private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction)

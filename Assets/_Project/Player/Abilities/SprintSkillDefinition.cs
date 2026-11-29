@@ -25,13 +25,15 @@ namespace DebtDungeon.Player
         [Tooltip("Seconds it lasts.")]
         [SerializeField, Min(0.1f)] private float _duration = 0.5f;
 
+        public SprintType Type => _type;
+
         public override void Execute(SkillContext context)
         {
             // Never weaker than the listed value (same rule as armor and Shroud scaling).
             float power = Mathf.Max(1f, context.Runner.GetPower(_powerStat));
 
             // Pass to AbilityRunner to handle the details
-            context.Runner.Sprint(SprintType.Blink, context.Direction, power);
+            context.Runner.Sprint(_type, context.Direction, power * _distancePerPower, _duration);
         }
     }
 }

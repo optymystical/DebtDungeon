@@ -1,7 +1,6 @@
 using DebtDungeon.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 namespace DebtDungeon.Player
 {
@@ -24,6 +23,7 @@ namespace DebtDungeon.Player
         private Camera _camera;
         private Vector3 _mouseWorldPos; 
         private Vector2 _mouseDirection;
+        public bool _isSprinting;
 
         // Input
         private InputAction _moveAction;
@@ -41,8 +41,9 @@ namespace DebtDungeon.Player
         private InputAction _openSkillsAction;
         private InputAction _pauseAction;
 
-        // Tests
+        // Burden
         private int _currentBurdenStep = 0;
+        public int CurrentBurdenStep => _currentBurdenStep;
         private float _burdenMultiplier = 1f;
 
         // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
@@ -99,10 +100,10 @@ namespace DebtDungeon.Player
         }
 
         // Blocked only in the frozen states, so sandbox scenes without a GameManager still accept input.
-        private static bool IsInputBlocked()
+        private bool IsInputBlocked()
         {
             GameState state = GameEvents.CurrentGameState;
-            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won;
+            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting;
         }
 
         // FixedUpdate is called once per frame
@@ -249,16 +250,17 @@ namespace DebtDungeon.Player
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
         }
 
-        // Teleports the player power units in direction (blocked by walls)
-        public void Blink(Vector2 direction, float power)
+        // Teleports the player a distance in direction (blocked by walls)
+        public void Blink(Vector2 direction, float distance)
         {
-            _rb.MovePosition(direction * power);
+            transform.position += (Vector3)direction * distance;
         }
 
-        // Attempts to move the player power unit in direction (blocked by walls and enemies)
-        public void Dodge(Vector2 direction, float power)
+        // Attempts to move the player a distance in direction (blocked by walls and enemies)
+        public void Dodge(Vector2 direction, float distance)
         {
-
+            Vector2 newPosition = (Vector2)transform.position + direction * distance;
+            _rb.MovePosition(newPosition);
         }
     }
 }
