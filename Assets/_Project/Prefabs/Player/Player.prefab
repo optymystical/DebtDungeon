@@ -63,7 +63,10 @@ MonoBehaviour:
   _magicMoveSpeed: 0.85
   _archetypeSpeedMultiplier: 1
   _turnSpeed: 300
+  _dodgeSpeed: 10
   _isSprinting: 0
+  _isDodgeing: 0
+  _dodgeTarget: {x: 0, y: 0}
 --- !u!212 &4009666917000852287
 SpriteRenderer:
   serializedVersion: 2
@@ -301,8 +304,10 @@ MonoBehaviour:
   _playerSprite: {fileID: 4009666917000852287}
   _playerCollider: {fileID: 5148722464881902685}
   _health: {fileID: 8239117192879967569}
-  _CDBurdenLight: 5
-  _CDBurdenHeavy: 10
+  _blinkCDBurdenLight: 5
+  _blinkCDBurdenHeavy: 10
+  _dodgeReductionBurdenLight: 1
+  _dodgeReductionBurdenHeavy: 2
   _testAbilities:
   - {fileID: 11400000, guid: 98aa35d96533459e9922d63321de85c1, type: 2}
   - {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}

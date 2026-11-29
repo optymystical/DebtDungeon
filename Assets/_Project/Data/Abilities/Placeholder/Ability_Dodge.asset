@@ -22,5 +22,5 @@ MonoBehaviour:
   _windup: 0
   _type: 1
   _powerStat: 1
-  _distancePerPower: 6
+  _distancePerPower: 4
   _duration: 0.5

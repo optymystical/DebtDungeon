@@ -558,7 +558,9 @@ namespace DebtDungeon.Player
                         break;
                 }
 
-                _playerController.Dodge(direction, distance - dodgeBurdenImpact);
+                _playerController._isDodgeing = true;
+                _playerController._dodgeTarget = _playerController.transform.position + (Vector3)direction *
+                    (distance - dodgeBurdenImpact);
             }
         }
 
@@ -572,6 +574,7 @@ namespace DebtDungeon.Player
             _playerSprite.enabled = true;
             _playerController._isSprinting = false;
             _playerCollider.enabled = true;
+            _playerController._isDodgeing = false;
             _health.SetInvulnerable(false);
         }
 
