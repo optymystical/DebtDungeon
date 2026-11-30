@@ -10,7 +10,7 @@ namespace DebtDungeon.Game
     /// The in-game HUD: name and level, health, armor or Shroud, XP, gold, status badges (Slowed, Poisoned,
     /// In combat), and a reminder when points are waiting to be spent.
     /// Energy reads Player's PlayerEnergy; the bar hides if the player has none.
-    /// The ability bar (Q, 1–5) along the bottom reads Player's AbilityRunner: name, cooldown and energy.
+    /// The ability bar (Shift, Q, 1–5) along the bottom reads Player's AbilityRunner: name, cooldown and energy.
     /// Reads values every frame but only rewrites text when something changed.
     /// Put it on the GameManager's object in the Main scene, next to PlayerBootstrap and RunStatsTracker.
     /// </summary>
@@ -309,11 +309,12 @@ namespace DebtDungeon.Game
             BuildAbilityBar(canvas.transform);
         }
 
-        // Bottom-center row: Q first, then 1–5. Slots are placed by anchors (not a layout group), so they never shift.
+        // Bottom-center row: Shift (dodge or blink, slot 7), Q, then 1–5. Slots are placed by anchors (not a
+        // layout group), so they never shift.
         private void BuildAbilityBar(Transform canvas)
         {
-            int[] slotNumbers = { 6, 1, 2, 3, 4, 5 };
-            string[] keyLabels = { "Q", "1", "2", "3", "4", "5" };
+            int[] slotNumbers = { 7, 6, 1, 2, 3, 4, 5 };
+            string[] keyLabels = { "Shift", "Q", "1", "2", "3", "4", "5" };
             const float slotWidth = 130f;
             const float gap = 8f;
 

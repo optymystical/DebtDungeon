@@ -1,7 +1,6 @@
 using DebtDungeon.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.GraphicsBuffer;
 
 namespace DebtDungeon.Player
 {
@@ -20,14 +19,23 @@ namespace DebtDungeon.Player
         [SerializeField] private float _turnSpeed = 1f;
         [SerializeField] private float _dodgeSpeed = 1f;
 
+        [Header("Blink")]
+        [Tooltip("Layers that stop a blink. Empty = the Walls layer (set in Awake).")]
+        [SerializeField] private LayerMask _blinkBlockers;
+
+        [Tooltip("Radius of the circle swept along the blink path. Keep it just under the collider's inner radius " +
+                 "(0.29 for the triangle), so a player touching a wall can still blink away from it.")]
+        [SerializeField, Min(0.05f)] private float _blinkClearance = 0.25f;
+
         // Movement and Camera
         private Vector2 _moveInput;
         private Camera _camera;
         private Vector3 _mouseWorldPos; 
         private Vector2 _mouseDirection;
-        [HideInInspector] public bool _isSprinting;
-        [HideInInspector] public bool _isDodgeing;
-        [HideInInspector] public Vector2 _dodgeTarget;
+        // Set through BeginSprint / BeginDodge / EndSprint (called by AbilityRunner), not written directly.
+        private bool _isSprinting;
+        private bool _isDodgeing;
+        private Vector2 _dodgeTarget;
 
         // Input
         private InputAction _moveAction;
@@ -49,6 +57,7 @@ namespace DebtDungeon.Player
         private int _currentBurdenStep = 0;
         public int CurrentBurdenStep => _currentBurdenStep;
         private float _burdenMultiplier = 1f;
+        private Archetype _archetype = Archetype.Martial; // set by Game's PlayerBootstrap through SetArchetype
 
         // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
         private float _terrainMultiplier = 1f;
@@ -57,6 +66,11 @@ namespace DebtDungeon.Player
         private void Awake()
         {
             _camera = Camera.main;
+
+            if (_blinkBlockers.value == 0)
+            {
+                _blinkBlockers = LayerMask.GetMask("Walls");
+            }
             _moveAction = InputSystem.actions.FindAction("Player/Move");
             _attackAction = InputSystem.actions.FindAction("Player/Attack");
             _ability1Action = InputSystem.actions.FindAction("Player/Ability 1");
@@ -100,7 +114,11 @@ namespace DebtDungeon.Player
 
         public void SetArchetype(Archetype archetype)
         {
+            _archetype = archetype;
             _archetypeSpeedMultiplier = archetype == Archetype.Magic ? _magicMoveSpeed : _martialMoveSpeed;
+
+            // Burden's effect on speed depends on the archetype, so recompute it in case burden was set first.
+            ApplyBurdenSpeed();
         }
 
         // Blocked only in the frozen states, so sandbox scenes without a GameManager still accept input.
@@ -127,11 +145,38 @@ namespace DebtDungeon.Player
                 }
                 _rb.angularVelocity = 0;
             }
-            // Dodgeing set by AbilityRunner's Sprint method
-            else if (_isDodgeing)
+            // Dodging (started by AbilityRunner's Sprint method). Moved with the Rigidbody's velocity rather than by
+            // setting the position, so the physics engine stops the roll at walls instead of passing through them.
+            else if (_isDodgeing && _rb != null)
             {
-                transform.position = Vector3.MoveTowards(transform.position, _dodgeTarget, _dodgeSpeed * Time.deltaTime);
+                Vector2 toTarget = _dodgeTarget - _rb.position;
+                float stepThisFrame = _dodgeSpeed * Time.fixedDeltaTime;
+
+                // On the last step, only go as far as the target, so the roll doesn't overshoot it.
+                _rb.linearVelocity = toTarget.magnitude <= stepThisFrame
+                    ? toTarget / Time.fixedDeltaTime
+                    : toTarget.normalized * _dodgeSpeed;
             }
+        }
+
+        /// <summary>Called by AbilityRunner when a dodge or blink starts: movement input is ignored until EndSprint.</summary>
+        public void BeginSprint()
+        {
+            _isSprinting = true;
+        }
+
+        /// <summary>Called by AbilityRunner for a dodge: rolls toward target (in world space) until EndSprint.</summary>
+        public void BeginDodge(Vector2 target)
+        {
+            _isDodgeing = true;
+            _dodgeTarget = target;
+        }
+
+        /// <summary>Called by AbilityRunner when the dodge or blink is over: normal movement resumes.</summary>
+        public void EndSprint()
+        {
+            _isSprinting = false;
+            _isDodgeing = false;
         }
 
         // Reacts to keyboard and mouse input
@@ -231,6 +276,18 @@ namespace DebtDungeon.Player
         public void SetBurdenSteps(int steps)
         {
             _currentBurdenStep = Mathf.Clamp(steps, 0, 2);
+            ApplyBurdenSpeed();
+        }
+
+        // Burden rework: burden slows Martial movement only. A Magic character keeps full speed, and its burden
+        // lengthens the blink cooldown instead (AbilityRunner reads CurrentBurdenStep for that).
+        private void ApplyBurdenSpeed()
+        {
+            if (_archetype == Archetype.Magic)
+            {
+                _burdenMultiplier = 1f;
+                return;
+            }
 
             // Adjust _burdenMultiplier based on current Burden Step
             switch (_currentBurdenStep)
@@ -259,10 +316,26 @@ namespace DebtDungeon.Player
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
         }
 
-        // Teleports the player a distance in direction (blocked by walls)
+        // Teleports the player a distance in direction, stopping short of the first wall in the way.
+        // A CircleCast sweeps a circle the size of the player along the path; if it touches a wall, hit.centroid is
+        // where the circle's center was at that moment, which is the furthest spot that's still clear.
         public void Blink(Vector2 direction, float distance)
         {
-            transform.position += (Vector3)direction * distance;
+            Vector2 start = transform.position;
+            Vector2 landing = start + direction * distance;
+
+            RaycastHit2D hit = Physics2D.CircleCast(start, _blinkClearance, direction, distance, _blinkBlockers);
+            if (hit.collider != null)
+            {
+                landing = hit.centroid;
+            }
+
+            // Move both: the transform for this frame, the Rigidbody so physics agrees on the next step.
+            transform.position = landing;
+            if (_rb != null)
+            {
+                _rb.position = landing;
+            }
         }
     }
 }

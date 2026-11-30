@@ -29,6 +29,13 @@ namespace DebtDungeon.Game
         [Tooltip("The CameraTarget's MouseLean (Player). The Cinemachine camera follows that target; it gets the spawned player here.")]
         [SerializeField] private MouseLean _cameraTarget;
 
+        [Header("Movement ability (Shift)")]
+        [Tooltip("Granted to Martial characters: Data/Abilities/Placeholder/Ability_Dodge.")]
+        [SerializeField] private AbilityDefinition _dodgeAbility;
+
+        [Tooltip("Granted to Magic characters: Data/Abilities/Placeholder/Ability_Blink.")]
+        [SerializeField] private AbilityDefinition _blinkAbility;
+
         private PlayerController _controller;
         private AbilityGranter _abilityGranter;
         private AbilityRunner _abilityRunner;
@@ -124,6 +131,7 @@ namespace DebtDungeon.Game
             if (abilityUser != null)
             {
                 _abilityGranter = new AbilityGranter(Character.Loadout, Character.Skills, abilityUser);
+                GrantMovementAbility(abilityUser);
             }
             else
             {
@@ -135,6 +143,21 @@ namespace DebtDungeon.Game
             ApplyBurden();
             Character.Loadout.LoadoutChanged += ApplyBurden;
             Character.Skills.SkillsChanged += ApplyBurden;
+        }
+
+        // Every character gets its archetype's movement ability on Shift: Martial dodges, Magic blinks.
+        // It isn't on a skill tree or an item, so the AbilityGranter (which only syncs the abilities it granted
+        // from trees and gear) never revokes it.
+        private void GrantMovementAbility(IAbilityUser abilityUser)
+        {
+            AbilityDefinition ability = Character.Archetype == Archetype.Magic ? _blinkAbility : _dodgeAbility;
+            if (ability == null)
+            {
+                Debug.LogWarning($"PlayerBootstrap has no movement ability set for {Character.Archetype}, so Shift does nothing.", this);
+                return;
+            }
+
+            abilityUser.GrantAbility(ability);
         }
 
         // Burden lives on the loadout (Progression); movement lives on the controller (Player). Game connects them.
