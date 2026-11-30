@@ -135,6 +135,9 @@ namespace DebtDungeon.FloorGen
                 cell.Intensity = topHeat >= _config.MajorThreshold ? ChunkIntensity.Major : ChunkIntensity.Minor;
             }
 
+            KeepStartAreaSafe();
+            LimitMajorCells(Faction.Goblin);
+            LimitMajorCells(Faction.Spider);
             LimitMajorCells(Faction.Goblin);
             LimitMajorCells(Faction.Spider);
         }
@@ -167,6 +170,19 @@ namespace DebtDungeon.FloorGen
                 }
 
                 weakest.Intensity = ChunkIntensity.Minor;
+            }
+        }
+
+        // Major cells hold spawner camps, so none may sit inside the safe zone around the start
+        private void KeepStartAreaSafe()
+        {
+            foreach (FloorCell cell in _cells)
+            {
+                bool nearStart = ChebyshevDistance(cell.Coord, StartCell) <= _config.StartSafeRadius;
+                if (nearStart && cell.Intensity == ChunkIntensity.Major)
+                {
+                    cell.Intensity = ChunkIntensity.Minor;
+                }
             }
         }
 

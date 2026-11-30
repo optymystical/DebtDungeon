@@ -16,6 +16,8 @@ namespace DebtDungeon.FloorGen
         [Header("Hotspots")]
         [Tooltip("Minimum distance, in chunk cells, from the start to each hotsppot and between the two hotspots")]
         [SerializeField, Min(1)] private int _minHotspotDistance = 2;
+        [Tooltip("Cells within this many steps of the start (diagonals count) can't be Major, so a run never starts beside an enemy camp.")]
+        [SerializeField, Min(0)] private int _startSafeRadius = 1;
         [Tooltip("Weakest hotspot strength a seed can roll.")]
         [SerializeField, Min(0f)] private float _minHotspotStrength = 0.8f;
         [Tooltip("Strongest hotspot strength a seed can roll.")]
@@ -51,6 +53,7 @@ namespace DebtDungeon.FloorGen
         public int ExtraConnections => _extraConnections;
         public float SingleEnemyChance => _singleEnemyChance;
         public float WaterSpeedMultiplier => _waterSpeedMultiplier;
+        public int StartSafeRadius => _startSafeRadius;
 
         private void OnValidate()
         {
@@ -64,6 +67,10 @@ namespace DebtDungeon.FloorGen
             {
                 _majorThreshold = _minorThreshold;
             }
+
+            // Each faction's hotspot is always Major. Keeping hotspots outside the safe zone means every faction
+            // keeps at least one Major cell, so every floor has a spawner (and therefore an exit) to reach.
+            _minHotspotDistance = Mathf.Max(_minHotspotDistance, _startSafeRadius + 1);
         }
     }
 }
