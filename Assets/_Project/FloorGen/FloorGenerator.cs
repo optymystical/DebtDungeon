@@ -68,7 +68,7 @@ namespace DebtDungeon.FloorGen
             FloorStamper stamper = new FloorStamper(_floorTilemap, _wallTilemap, _plugTile);
             stamper.Stamp(cells, _placedChunks);
 
-            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _floorTilemap, seed);
+            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _floorTilemap, _wallTilemap, seed);
             stamper.PaintWater(markers.WaterTiles, _waterTile);
 
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier);

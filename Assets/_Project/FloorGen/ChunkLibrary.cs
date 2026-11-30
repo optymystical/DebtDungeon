@@ -219,6 +219,11 @@ namespace DebtDungeon.FloorGen
                         problems.Add(where + ": " + kind + " marker isn't on walkable floor.");
                     }
 
+                    if (ChunkRules.DoorEdgeAt(tile) != Direction.None)
+                    {
+                        problems.Add(where + ": " + kind + " marker sits in a door slot, which gets walled off when that door isn't used.");
+                    }
+
                     if (kind == MarkerKind.Station)
                     {
                         stations++;
