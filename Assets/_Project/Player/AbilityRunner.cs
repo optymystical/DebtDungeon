@@ -45,7 +45,7 @@ namespace DebtDungeon.Player
         private AbilityDefinition _defensiveAbility = null;
         private AbilityDefinition _sprintAbility = null;
 
-        // Timer coroutines
+        // Timer Coroutines
         private Coroutine _windingUpCoroutine = null;
         private Coroutine _active1Coroutine = null;
         private Coroutine _active2Coroutine = null;
@@ -69,15 +69,15 @@ namespace DebtDungeon.Player
         public event Action<int> InsufficientEnergy;
 
         // For testing
-        [SerializeField] private List<AbilityDefinition> _testAbilities;
+        //[SerializeField] private List<AbilityDefinition> _testAbilities;
 
-        private void Start()
-        {
-            foreach (AbilityDefinition ability in _testAbilities)
-            {
-                GrantAbility(ability);
-            }
-        }
+        //private void Start()
+        //{
+        //    foreach (AbilityDefinition ability in _testAbilities)
+        //    {
+        //        GrantAbility(ability);
+        //    }
+        //}
 
         private void Awake()
         {

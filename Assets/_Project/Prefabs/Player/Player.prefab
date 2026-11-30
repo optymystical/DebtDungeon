@@ -21,6 +21,8 @@ GameObject:
   - component: {fileID: 7117527635846813071}
   - component: {fileID: 7083286062687095106}
   - component: {fileID: -6794043397519050732}
+  - component: {fileID: 5040143499440127939}
+  - component: {fileID: -4084318085639089182}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -64,9 +66,10 @@ MonoBehaviour:
   _archetypeSpeedMultiplier: 1
   _turnSpeed: 300
   _dodgeSpeed: 10
-  _isSprinting: 0
-  _isDodgeing: 0
-  _dodgeTarget: {x: 0, y: 0}
+  _blinkBlockers:
+    serializedVersion: 2
+    m_Bits: 0
+  _blinkClearance: 0.25
 --- !u!212 &4009666917000852287
 SpriteRenderer:
   serializedVersion: 2
@@ -307,7 +310,6 @@ MonoBehaviour:
   _blinkCooldownPerBurdenStep: 0.2
   _dodgeDistanceLossPerBurdenStep: 0.15
   _dodgeIFrameLossPerBurdenStep: 0.05
-  _testAbilities: []
 --- !u!114 &7083286062687095106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,7 +324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _energyMax: 100
   _energyCurrent: 100
-  _rechargeRate: 1
+  _rechargeRate: 10
 --- !u!82 &-6794043397519050732
 AudioSource:
   m_ObjectHideFlags: 0
@@ -420,3 +422,39 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!95 &5040143499440127939
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707825229474092213}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4f1be065b62ac3d4caaf8eda5ac38f55, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-4084318085639089182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707825229474092213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4935f9b5f03b80447b7fb39585f43bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.PlayerAnimationController
+  _health: {fileID: 8239117192879967569}
+  _abilityRunner: {fileID: 7117527635846813071}
