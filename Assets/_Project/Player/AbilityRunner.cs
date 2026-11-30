@@ -1,4 +1,5 @@
 using DebtDungeon.Core;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -39,16 +40,21 @@ namespace DebtDungeon.Player
         private int _pendingAccuracyBonus;   // Limber: waiting for the next attack
         private float _pendingBonusUntil;
 
-        // For testing
-        //[SerializeField] private List<AbilityDefinition> _testAbilities;
+        // Events
+        public event Action PlayerAttacking;
+        public event Action PlayerBlinking;
+        public event Action PlayerDodging;
 
-        //private void Start()
-        //{
-        //    foreach (AbilityDefinition ability in _testAbilities)
-        //    {
-        //        GrantAbility(ability);
-        //    }
-        //}
+        // For testing
+        [SerializeField] private List<AbilityDefinition> _testAbilities;
+
+        private void Start()
+        {
+            foreach (AbilityDefinition ability in _testAbilities)
+            {
+                GrantAbility(ability);
+            }
+        }
 
         private void Awake()
         {
@@ -394,6 +400,7 @@ namespace DebtDungeon.Player
             }
 
             // Player is able to make a basic attack, so starting attack
+            PlayerAttacking?.Invoke();
             _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction));
             return true;
         }
