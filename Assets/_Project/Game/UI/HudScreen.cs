@@ -10,7 +10,7 @@ namespace DebtDungeon.Game
     /// The in-game HUD: name and level, health, armor or Shroud, XP, gold, status badges (Slowed, Poisoned,
     /// In combat), and a reminder when points are waiting to be spent.
     /// Energy reads Player's PlayerEnergy; the bar hides if the player has none.
-    /// The ability bar (Q, 1–5) along the bottom reads Player's AbilityRunner: name, cooldown and energy.
+    /// The ability bar (Shift, Q, 1–5) along the bottom reads Player's AbilityRunner: name, cooldown and energy.
     /// Reads values every frame but only rewrites text when something changed.
     /// Put it on the GameManager's object in the Main scene, next to PlayerBootstrap and RunStatsTracker.
     /// </summary>
@@ -25,6 +25,8 @@ namespace DebtDungeon.Game
         private static readonly Color SlowedColor = new Color(0.45f, 0.7f, 1f, 1f);
         private static readonly Color PoisonedColor = new Color(0.55f, 0.9f, 0.35f, 1f);
         private static readonly Color CombatColor = new Color(0.95f, 0.55f, 0.4f, 1f);
+        private static readonly Color NoEnergyFlashColor = new Color(0.85f, 0.15f, 0.15f, 0.9f);
+        private static readonly Color ReadyFlashColor = new Color(1f, 1f, 1f, 0.5f);
 
         [Tooltip("Leave empty to use the PlayerBootstrap on this object.")]
         [SerializeField] private PlayerBootstrap _bootstrap;
@@ -82,6 +84,40 @@ namespace DebtDungeon.Game
         private void OnDisable()
         {
             GameEvents.GameStateChanged -= OnGameStateChanged;
+        }
+
+        private void OnDestroy()
+        {
+            // The player can be destroyed first (scene change); a destroyed runner compares equal to null, and
+            // its events go with it, so there's nothing left to unsubscribe from then.
+            if (_abilityRunner != null)
+            {
+                _abilityRunner.AbilityReady -= OnAbilityReady;
+                _abilityRunner.InsufficientEnergy -= OnInsufficientEnergy;
+            }
+        }
+
+        // Matthew's AbilityRunner events (slot 1–5, or 6 for Q). A short flash on that slot of the bar.
+        private void OnAbilityReady(int slotNumber)
+        {
+            FlashSlot(slotNumber, ReadyFlashColor);
+        }
+
+        private void OnInsufficientEnergy(int slotNumber)
+        {
+            FlashSlot(slotNumber, NoEnergyFlashColor);
+        }
+
+        private void FlashSlot(int slotNumber, Color color)
+        {
+            foreach (AbilitySlotView slot in _abilitySlots)
+            {
+                if (slot.SlotNumber == slotNumber)
+                {
+                    slot.Flash(color);
+                    return;
+                }
+            }
         }
 
         // Hidden behind the end screens; stays visible (dimmed by the backdrop) while paused.
@@ -153,6 +189,12 @@ namespace DebtDungeon.Game
                 _combatState = _bootstrap.PlayerObject.GetComponent<ICombatState>();
                 _energy = _bootstrap.PlayerObject.GetComponent<PlayerEnergy>();
                 _abilityRunner = _bootstrap.PlayerObject.GetComponent<AbilityRunner>();
+
+                if (_abilityRunner != null)
+                {
+                    _abilityRunner.AbilityReady += OnAbilityReady;
+                    _abilityRunner.InsufficientEnergy += OnInsufficientEnergy;
+                }
             }
 
             // SetActive only when the value changes; Unity ignores a SetActive to the same value anyway,
@@ -196,6 +238,7 @@ namespace DebtDungeon.Game
             {
                 AbilityDefinition ability = _abilityRunner.GetSlot(slot.SlotNumber);
                 slot.Show(ability, _abilityRunner.GetCooldownRemaining(ability), energy);
+                slot.UpdateFlash();
             }
         }
 
@@ -266,11 +309,12 @@ namespace DebtDungeon.Game
             BuildAbilityBar(canvas.transform);
         }
 
-        // Bottom-center row: Q first, then 1–5. Slots are placed by anchors (not a layout group), so they never shift.
+        // Bottom-center row: Shift (dodge or blink, slot 7), Q, then 1–5. Slots are placed by anchors (not a
+        // layout group), so they never shift.
         private void BuildAbilityBar(Transform canvas)
         {
-            int[] slotNumbers = { 6, 1, 2, 3, 4, 5 };
-            string[] keyLabels = { "Q", "1", "2", "3", "4", "5" };
+            int[] slotNumbers = { 7, 6, 1, 2, 3, 4, 5 };
+            string[] keyLabels = { "Shift", "Q", "1", "2", "3", "4", "5" };
             const float slotWidth = 130f;
             const float gap = 8f;
 
@@ -309,10 +353,18 @@ namespace DebtDungeon.Game
         /// <summary>
         /// One ability slot: key label, ability name, a dark overlay that shrinks as the cooldown runs out,
         /// and the seconds left. The name turns grey when there isn't enough energy. Text only changes when needed.
+        /// Flash(color) tints the slot's background, which fades back to normal over FlashDuration.
         /// </summary>
         private class AbilitySlotView
         {
             private static readonly Color CooldownShade = new Color(0f, 0f, 0f, 0.65f);
+            private const float FlashDuration = 0.35f;
+
+            private readonly UnityEngine.UI.Image _background;
+            private readonly Color _normalColor;
+            private Color _flashColor;
+            private float _flashStartTime;
+            private bool _isFlashing;
 
             private readonly RectTransform _cooldownOverlay;
             private readonly TextMeshProUGUI _nameText;
@@ -325,6 +377,10 @@ namespace DebtDungeon.Game
             public AbilitySlotView(RectTransform slot, int slotNumber, string keyLabel)
             {
                 SlotNumber = slotNumber;
+
+                // Cached once here, when the slot is built (not looked up every frame).
+                _background = slot.GetComponent<UnityEngine.UI.Image>();
+                _normalColor = _background.color;
 
                 _cooldownOverlay = UIKit.CreatePanel(slot, "Cooldown", CooldownShade);
                 UIKit.Stretch(_cooldownOverlay);
@@ -346,6 +402,35 @@ namespace DebtDungeon.Game
             }
 
             public int SlotNumber { get; }
+
+            /// <summary>Starts (or restarts) a flash in this color.</summary>
+            public void Flash(Color color)
+            {
+                _flashColor = color;
+                _flashStartTime = Time.unscaledTime;
+                _isFlashing = true;
+                _background.color = color;
+            }
+
+            /// <summary>Called every frame by the HUD; fades an active flash back to the normal background.</summary>
+            public void UpdateFlash()
+            {
+                if (!_isFlashing)
+                {
+                    return;
+                }
+
+                // Unscaled time, so a flash that starts right before a pause still finishes.
+                float progress = (Time.unscaledTime - _flashStartTime) / FlashDuration;
+                if (progress >= 1f)
+                {
+                    _background.color = _normalColor;
+                    _isFlashing = false;
+                    return;
+                }
+
+                _background.color = Color.Lerp(_flashColor, _normalColor, progress);
+            }
 
             public void Show(AbilityDefinition ability, float cooldownRemaining, int energy)
             {

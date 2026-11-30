@@ -1,5 +1,6 @@
 using UnityEngine;
 using DebtDungeon.Core;
+using Codice.Client.Common.GameUI;
 
 namespace DebtDungeon.AI
 {
@@ -9,6 +10,11 @@ namespace DebtDungeon.AI
     /// </summary>
     public class TelegraphedProjectile2D : MonoBehaviour
     {
+        [Header("Flight & Collision")]
+        [SerializeField] private bool _isDirectLineProjectile = true;
+        [SerializeField] private LayerMask _obstacleMask;
+        [SerializeField] private float _collisionRadius = 0.2f;
+
         [Header("Visuals")]
         [SerializeField] private SpriteRenderer _projectileSprite;
         [SerializeField] private Transform _groundWarningRing;
@@ -16,6 +22,11 @@ namespace DebtDungeon.AI
 
         private Vector2 _startPos;
         private Vector2 _targetPos;
+        private Vector2 _lastGroundPos;
+        private Vector2 _direction;
+        private float _speed;
+        private float _maxFlightDistance;
+        private float _distanceTraveled;
         private float _flightDuration;
         private float _elapsed;
 
@@ -25,7 +36,7 @@ namespace DebtDungeon.AI
         private LayerMask _targetMask;
         private bool _initialized;
 
-        private static readonly Collider2D[] ImpactBuffer = new Collider2D[16];
+        //private static readonly Collider2D[] ImpactBuffer = new Collider2D[16];
 
         public void Initialize(
             Vector2 startPos,
@@ -33,18 +44,53 @@ namespace DebtDungeon.AI
             GameObject owner,
             Faction ownerFaction,
             UnitConfig config,
-            LayerMask targetMask)
+            LayerMask targetMask,
+            LayerMask obstacleMaskOverride = default)
         {
             _startPos = startPos;
-            _targetPos = targetPos;
+            //_targetPos = targetPos;
             _owner = owner;
             _ownerFaction = ownerFaction;
             _config = config;
             _targetMask = targetMask;
 
-            float speed = Mathf.Max(1f, config.ProjectileSpeed);
-            float distance = Vector2.Distance(startPos, targetPos);
-            _flightDuration = Mathf.Max(0.25f, distance / speed);
+            if (obstacleMaskOverride.value != 0)
+            {
+                _obstacleMask = obstacleMaskOverride;
+            }
+            else if (_obstacleMask.value == 0)
+            {
+                int wallsLayer = LayerMask.NameToLayer("Walls");
+                if (wallsLayer >= 0)
+                {
+                    _obstacleMask = 1 << wallsLayer;
+                }
+            }
+
+            Vector2 delta = targetPos - startPos;
+            float rawDistance = delta.magnitude;
+            _direction = rawDistance > 0.001f ? (delta / rawDistance) : Vector2.right;
+
+            // Clamp ground-targeted shots so the landing zone never sits behind a wall
+            if (!_isDirectLineProjectile && _obstacleMask.value != 0 && rawDistance > 0.05f)
+            {
+                RaycastHit2D preWallHit = Physics2D.CircleCast(startPos, _collisionRadius, _direction, rawDistance, _obstacleMask);
+                if (preWallHit.collider != null)
+                {
+                    targetPos = preWallHit.centroid;
+                    delta = targetPos - startPos;
+                    rawDistance = delta.magnitude;
+                }
+            }
+
+            _targetPos = targetPos;
+            _lastGroundPos = startPos;
+
+            _speed = Mathf.Max(1f, config.ProjectileSpeed);
+            _maxFlightDistance = Mathf.Max(config.PreferredRange + 1.5f, rawDistance + 1.5f);
+            _distanceTraveled = 0f;
+
+            _flightDuration = Mathf.Max(0.2f, rawDistance / _speed);
             _elapsed = 0f;
             _initialized = true;
 
@@ -52,13 +98,12 @@ namespace DebtDungeon.AI
 
             if (_groundWarningRing != null)
             {
-                bool showRing = config.ShowGroundWarningCircle && config.AoERadius > 0.05f;
+                bool showRing = !_isDirectLineProjectile && config.ShowGroundWarningCircle && config.AoERadius > 0.05f;
                 _groundWarningRing.gameObject.SetActive(showRing);
                 if (showRing)
                 {
-                    // Detach or position in world space at the exact landing zone
                     _groundWarningRing.SetParent(null);
-                    _groundWarningRing.position = targetPos;
+                    _groundWarningRing.position = _targetPos;
                     float diameter = config.AoERadius * 2f;
                     _groundWarningRing.localScale = new Vector3(diameter, diameter, 1f);
                 }
@@ -72,15 +117,86 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            if (_isDirectLineProjectile)
+            {
+                UpdateDirectProjectile();
+            }
+            else
+            {
+                UpdateGroundTargetedProjectile();
+            }
+        }
+
+        private void UpdateDirectProjectile()
+        {
+            float step = _speed * Time.deltaTime;
+            Vector2 currentPos = transform.position;
+
+            // 1. Stop immediately if hitting a wall along this frame's travel segment
+            RaycastHit2D wallHit = Physics2D.CircleCast(currentPos, _collisionRadius, _direction, step, _obstacleMask);
+            if (wallHit.collider != null)
+            {
+                transform.position = wallHit.centroid;
+                NoiseEventBus.EmitNoise(transform.position, 4.5f);
+                CleanupAndDestroy();
+                return;
+            }
+
+            // 2. Check for first hostile target along travel segment
+            RaycastHit2D targetHit = Physics2D.CircleCast(currentPos, _collisionRadius, _direction, step, _targetMask);
+            if (targetHit.collider != null && targetHit.collider.gameObject != _owner)
+            {
+                Health targetHealth = targetHit.collider.GetComponentInParent<Health>();
+                if (targetHealth != null && targetHealth.IsAlive && targetHealth.Faction != _ownerFaction)
+                {
+                    ApplyEffectsToTarget(targetHealth, currentPos);
+                    NoiseEventBus.EmitNoise(targetHit.point, 6f);
+                    CleanupAndDestroy();
+                    return;
+                }
+            }
+
+            // 3. Advance straight forward until max flight distance
+            transform.position = new Vector3(
+                currentPos.x + _direction.x * step,
+                currentPos.y + _direction.y * step,
+                transform.position.z);
+
+            _distanceTraveled += step;
+            if (_distanceTraveled >= _maxFlightDistance)
+            {
+                CleanupAndDestroy();
+            }
+        }
+
+        private void UpdateGroundTargetedProjectile()
+        {
             _elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(_elapsed / _flightDuration);
 
-            Vector2 flatPos = Vector2.Lerp(_startPos, _targetPos, t);
+            Vector2 nextGroundPos = Vector2.Lerp(_startPos, _targetPos, t);
+            Vector2 frameDelta = nextGroundPos - _lastGroundPos;
+            float frameDist = frameDelta.magnitude;
+
+            // Sweep between _lastGroundPos and nextGroundPos against Walls so lobbed shots cannot tunnel through walls
+            if (_obstacleMask.value != 0 && frameDist > 0.0001f)
+            {
+                RaycastHit2D wallHit = Physics2D.CircleCast(_lastGroundPos, _collisionRadius, frameDelta / frameDist, frameDist, _obstacleMask);
+                if (wallHit.collider != null)
+                {
+                    _targetPos = wallHit.centroid;
+                    DetonateAtTarget();
+                    return;
+                }
+            }
+
+            _lastGroundPos = nextGroundPos;
+
             float heightOffset = (_config.Style == AttackStyle.RangedSpitter)
                 ? Mathf.Sin(t * Mathf.PI) * _arcHeight
                 : 0f;
 
-            transform.position = new Vector3(flatPos.x, flatPos.y + heightOffset, transform.position.z);
+            transform.position = new Vector3(nextGroundPos.x, nextGroundPos.y + heightOffset, transform.position.z);
 
             if (t >= 1f)
             {
@@ -90,8 +206,7 @@ namespace DebtDungeon.AI
 
         private void DetonateAtTarget()
         {
-            float radius = Mathf.Max(0.45f, _config.AoERadius);
-            int hits = Physics2D.OverlapCircleAll(_targetPos, radius, _targetMask).Length;
+            float radius = Mathf.Max(0.45f, _config.AoERadius);            
             Collider2D[] colliders = Physics2D.OverlapCircleAll(_targetPos, radius, _targetMask);
 
             for (int i = 0; i < colliders.Length; i++)
@@ -107,61 +222,67 @@ namespace DebtDungeon.AI
                 {
                     continue;
                 }
+                ApplyEffectsToTarget(targetHealth, _targetPos);
+            }
+            NoiseEventBus.EmitNoise(_targetPos, 6f);
+            CleanupAndDestroy();
+        }
+        private void ApplyEffectsToTarget(Health targetHealth, Vector2 impactOrigin)
+        {
+            // 1. Direct / AoE Impact Damage
+            DamageInfo impact = new DamageInfo(
+                _config.AttackDamage,
+                _config.DamageType,
+                _owner,
+                _ownerFaction,
+                false);
+            targetHealth.TakeDamage(impact);
 
-                // 1. Direct / AoE Impact Damage
-                DamageInfo impact = new DamageInfo(
-                    _config.AttackDamage,
-                    _config.DamageType,
-                    _owner,
-                    _ownerFaction,
-                    false);
-                targetHealth.TakeDamage(impact);
-
-                // 2. Knockback (for Goblin Rocks)
-                if (_config.KnockbackForce > 0f && targetHealth.TryGetComponent(out CombatAgent2D targetAgent))
+            // 2. Knockback (for Goblin Rocks)
+            if (_config.KnockbackForce > 0f && targetHealth.TryGetComponent(out CombatAgent2D targetAgent))
+            {
+                Vector2 pushDir = ((Vector2)targetHealth.transform.position - _targetPos).normalized;
+                if (pushDir == Vector2.zero)
                 {
-                    Vector2 pushDir = ((Vector2)targetHealth.transform.position - _targetPos).normalized;
-                    if (pushDir == Vector2.zero)
-                    {
-                        pushDir = (_targetPos - _startPos).normalized;
-                    }
-                    targetAgent.QueueKnockback(pushDir, _config.KnockbackForce);
+                    pushDir = (_targetPos - _startPos).normalized;
+                }
+                targetAgent.QueueKnockback(pushDir, _config.KnockbackForce);
+            }
+
+            // 3. Control Effects (Web Weaver Slow + Togglable Poison)
+            if (_config.Style == AttackStyle.ControlWeaver)
+            {
+                // Core v1.5: anyone with an IStatusReceiver (the player's StatusEffects, a unit's receiver).
+                IStatusReceiver receiver = targetHealth.GetComponent<IStatusReceiver>();
+
+                // Units get a receiver on demand. Never add one to the player: it already has StatusEffects,
+                // and a second slow system would fight its movement code.
+                if (receiver == null && targetHealth.Faction != Faction.Player)
+                {
+                    receiver = targetHealth.gameObject.AddComponent<StatusEffectReceiver2D>();
                 }
 
-                // 3. Control Effects (Web Weaver Slow + Togglable Poison)
-                if (_config.Style == AttackStyle.ControlWeaver)
+                if (receiver != null)
                 {
-                    // Core v1.5: anyone with an IStatusReceiver (the player's StatusEffects, a unit's receiver).
-                    IStatusReceiver receiver = targetHealth.GetComponent<IStatusReceiver>();
+                    receiver.ApplyStatus(StatusEffectType.Slowed, _config.SlowDurationSeconds, _config.SlowMultiplier, _owner, _ownerFaction, 1);
 
-                    // Units get a receiver on demand. Never add one to the player: it already has StatusEffects,
-                    // and a second slow system would fight its movement code.
-                    if (receiver == null && targetHealth.Faction != Faction.Player)
+                    if (_config.ApplyPoison)
                     {
-                        receiver = targetHealth.gameObject.AddComponent<StatusEffectReceiver2D>();
-                    }
-
-                    if (receiver != null)
-                    {
-                        receiver.ApplyStatus(StatusEffectType.Slowed, _config.SlowDurationSeconds, _config.SlowMultiplier, _owner, _ownerFaction, 1);
-
-                        if (_config.ApplyPoison)
-                        {
-                            // Core ticks poison every 1 s (all current unit configs already use 1 s).
-                            receiver.ApplyStatus(StatusEffectType.Poisoned, _config.PoisonDurationSeconds, _config.PoisonTickDamage, _owner, _ownerFaction, 1);
-                        }
+                        // Core ticks poison every 1 s (all current unit configs already use 1 s).
+                        receiver.ApplyStatus(StatusEffectType.Poisoned, _config.PoisonDurationSeconds, _config.PoisonTickDamage, _owner, _ownerFaction, 1);
                     }
                 }
             }
-
-            NoiseEventBus.EmitNoise(_targetPos, 6f);
-
+        }
+        private void CleanupAndDestroy()
+        {
             if (_groundWarningRing != null)
             {
                 Destroy(_groundWarningRing.gameObject);
             }
 
             Destroy(gameObject);
-        }
+        }       
+        
     }
 }

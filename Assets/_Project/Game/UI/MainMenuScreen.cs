@@ -5,7 +5,8 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The title screen: Start (to character creation), Options (master, music and SFX volume, fullscreen), Credits and Quit.
+    /// The title screen: Start (to character creation), How to Play, Options (master, music and SFX volume,
+    /// fullscreen), Credits and Quit.
     /// Shown while the game is in MainMenu. Put it on the GameManager's object in the MainMenu scene.
     /// </summary>
     [DisallowMultipleComponent]
@@ -17,7 +18,9 @@ namespace DebtDungeon.Game
         private GameObject _root;
         private GameObject _credits;
         private GameObject _options;
+        private HowToPlayPanel _howToPlay;
         private UnityEngine.UI.Button _startButton;
+        private UnityEngine.UI.Button _howToPlayButton;
         private UnityEngine.UI.Button _optionsButton;
         private UnityEngine.UI.Button _creditsBackButton;
         private UnityEngine.UI.Button _optionsBackButton;
@@ -61,7 +64,21 @@ namespace DebtDungeon.Game
             {
                 _credits.SetActive(false);
                 _options.SetActive(false);
+                _howToPlay.Hide();
                 UIKit.Select(_startButton);
+            }
+        }
+
+        private void ShowHowToPlay(bool visible)
+        {
+            if (visible)
+            {
+                _howToPlay.Show();
+            }
+            else
+            {
+                _howToPlay.Hide();
+                UIKit.Select(_howToPlayButton);
             }
         }
 
@@ -139,7 +156,7 @@ namespace DebtDungeon.Game
             RectTransform column = UIKit.CreateGroup(background, "Column");
             // Wide enough for the tagline on one line and tall enough for everything, so the layout never has
             // to squeeze a label below its real height (that's what made the tagline overlap Start).
-            UIKit.Center(column, new Vector2(960f, 760f));
+            UIKit.Center(column, new Vector2(960f, 860f));
             UIKit.AddVerticalLayout(column, 22f, 0);
 
             UIKit.CreateText(column, "Debt Dungeon", 96f, TextAlignmentOptions.Center, UIKit.Accent);
@@ -148,6 +165,7 @@ namespace DebtDungeon.Game
             RectTransform buttons = UIKit.CreateGroup(column, "Buttons");
             UIKit.AddVerticalLayout(buttons, 22f, 0).padding = new RectOffset(200, 200, 0, 0);
             _startButton = UIKit.CreateButton(buttons, "Start", _gameManager.OpenCharacterCreation, 72f);
+            _howToPlayButton = UIKit.CreateButton(buttons, "How to Play", () => ShowHowToPlay(true), 72f);
             _optionsButton = UIKit.CreateButton(buttons, "Options", () => ShowOptions(true), 72f);
             UIKit.CreateButton(buttons, "Credits", () => ShowCredits(true), 72f);
             UIKit.CreateButton(buttons, "Quit", Quit, 72f);
@@ -185,6 +203,9 @@ namespace DebtDungeon.Game
             _fullscreenButton = UIKit.CreateButton(optionsWindow, string.Empty, ToggleFullscreen, 64f);
             UIKit.CreateText(optionsWindow, "More options in Beta.", 22f, TextAlignmentOptions.Center, UIKit.MutedText);
             _optionsBackButton = UIKit.CreateButton(optionsWindow, "Back", () => ShowOptions(false), 64f);
+
+            // How to Play: the shared window (also used by the pause menu), built last so it sits on top.
+            _howToPlay = new HowToPlayPanel(background, () => ShowHowToPlay(false));
         }
 
         // One "-  Music 60%  +" row. changeBy is called with -0.1 or +0.1.

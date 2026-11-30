@@ -90,7 +90,7 @@ namespace DebtDungeon.Game
             }
         }
 
-        // Archetype, preset or name changed. A new preset means a new draft, so watch its loadout instead.
+        // Archetype or preset changed (typing a name doesn't redraw). A new preset means a new draft, so watch its loadout instead.
         private void OnCreatorChanged()
         {
             WatchLoadout(_creator.Draft != null ? _creator.Draft.Loadout : null);

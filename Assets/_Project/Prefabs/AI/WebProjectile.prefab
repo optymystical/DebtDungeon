@@ -46,6 +46,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe47b260df7905442ae453d705d6ca01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.TelegraphedProjectile2D
+  _isDirectLineProjectile: 0
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 512
+  _collisionRadius: 0.2
   _projectileSprite: {fileID: 5809253580985388129}
   _groundWarningRing: {fileID: 0}
   _arcHeight: 0.25

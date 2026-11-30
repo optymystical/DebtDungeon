@@ -38,15 +38,29 @@ namespace DebtDungeon.AI
         [SerializeField, Min(1)] private int _fallbackMaxGuards = 2;
         [SerializeField, Min(0.5f)] private float _spawnInterval = 3.5f;
 
-        [Header("Specialist Roster (Optional Resident Mix-In)")]
-        [SerializeField] private GameObject _specialistPrefab;
-        [SerializeField] private UnitConfig _specialistConfig;
-        [SerializeField, Range(0f, 1f)] private float _specialistSpawnChance = 0.3f;
+        //[Header("Specialist Roster (Optional Resident Mix-In)")]
+        //[SerializeField] private GameObject _specialistPrefab;
+        //[SerializeField] private UnitConfig _specialistConfig;
+        //[SerializeField, Range(0f, 1f)] private float _specialistSpawnChance = 0.3f;
+
+        [Header("Rarity Roster (Common / Rare / Rarest)")]
+        [Tooltip("Rare unit (e.g. Goblin Slinger / Spider Specialist).")]
+        [SerializeField] private GameObject _rarePrefab;
+        [SerializeField] private UnitConfig _rareConfig;
+        [Tooltip("Rarest unit (e.g. Orc Brute / Spider broodguard). Falls back to Rare/Common if unassigned.")]
+        [SerializeField] private GameObject _rarestPrefab;
+        [SerializeField] private UnitConfig _rarestConfig;
+
+        [Header("Fallback Spawn Weights (Used Only If Director Is Absent)")]
+        [SerializeField, Min(0)] private float _fallbackCommonWeight = 80f;
+        [SerializeField, Min(0)] private float _fallbackRareWeight = 20f;
+        [SerializeField, Min(0)] private float _fallbackRarestWeight = 0f;
 
         private Health _health;
         private IFloorQuery _floor;
         private Func<Faction, UnitRole, bool> _canSpawnMapWideQuery;
-        private Action<Faction, FactionAI2D> _onUnitSpawnedCallback;
+        private Action<Faction, FactionAI2D> _onUnitSpawnedCallback;       
+        private Func<Faction, (GameObject prefab, UnitConfig config)> _weightedPickQuery;
         private readonly List<FactionAI2D> _localResidents = new List<FactionAI2D>();
         private readonly List<FactionAI2D> _localGuards = new List<FactionAI2D>();
         private float _spawnTimer;
@@ -64,11 +78,7 @@ namespace DebtDungeon.AI
         public Faction Faction => _health != null ? _health.Faction : Faction.Neutral;
         public bool IsDestroyed => _health == null || !_health.IsAlive;
 
-        //public IReadOnlyList<FactionAI2D> ActiveResidents => _activeResidents;
-        //public IReadOnlyList<FactionAI2D> ActiveGuards => _activeGuards;
-        //public int TotalLivingCount => _activeResidents.Count + _activeGuards.Count;
-        //public bool IsDestroyed => _health == null || !_health.IsAlive;
-
+        
         private void Awake()
         {
             _health = GetComponent<Health>();
@@ -133,11 +143,13 @@ namespace DebtDungeon.AI
             LayerMask obstacleMask,
             Vector3 rivalTerritory,
             Func<Faction, UnitRole, bool> canSpawnMapWideQuery = null,
-            Action<Faction, FactionAI2D> onUnitSpawnedCallback = null)
+            Action<Faction, FactionAI2D> onUnitSpawnedCallback = null,
+            Func<Faction, (GameObject prefab, UnitConfig config)> weightedPickQuery = null)
         {
             _floor = floor;
             _canSpawnMapWideQuery = canSpawnMapWideQuery;
             _onUnitSpawnedCallback = onUnitSpawnedCallback;
+            _weightedPickQuery = weightedPickQuery;
 
             if (factionData != null)
             {
@@ -200,12 +212,20 @@ namespace DebtDungeon.AI
             GameObject selectedPrefab = prefab;
             UnitConfig selectedConfig = config;
 
-            if (role == UnitRole.Resident && _specialistPrefab != null && UnityEngine.Random.value < _specialistSpawnChance)
+            if (role == UnitRole.Resident)
             {
-                selectedPrefab = _specialistPrefab;
-                if (_specialistConfig != null)
+                if (_weightedPickQuery != null)
                 {
-                    selectedConfig = _specialistConfig;
+                    (GameObject rolledPrefab, UnitConfig rolledConfig) = _weightedPickQuery(Faction);
+                    if (rolledPrefab != null)
+                    {
+                        selectedPrefab = rolledPrefab;
+                        selectedConfig = rolledConfig;
+                    }
+                }
+                else
+                {
+                    RollFallbackRarity(ref selectedPrefab, ref selectedConfig);
                 }
             }
 
@@ -215,9 +235,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            Vector2 spawnOffset = UnityEngine.Random.insideUnitCircle * DefaultSpawnRadius;
-            Vector2 spawnPosition = (Vector2)transform.position + spawnOffset;
-
+            Vector2 spawnPosition = FindWalkableSpawnPoint();
             GameObject unitObject = Instantiate(selectedPrefab, spawnPosition, Quaternion.identity);
 
             if (TryGetComponent(out SpawnerAnimator2D spawnerAnim))
@@ -229,7 +247,6 @@ namespace DebtDungeon.AI
             if (combatAgent != null && selectedConfig != null)
             {
                 combatAgent.Initialize(selectedConfig);
-               
             }
 
             FactionAI2D ai = unitObject.GetComponent<FactionAI2D>();
@@ -241,10 +258,68 @@ namespace DebtDungeon.AI
                 }
 
                 Vector2 targetTerritory = _rivalTerritoryTarget != null ? (Vector2)_rivalTerritoryTarget.position : Vector2.zero;
-                ai.ConfigureRole(role, transform.position, _obstacleMask, _factionData, targetTerritory);
+                ai.ConfigureRole(role, spawnPosition, _obstacleMask, _factionData, targetTerritory);
                 localTracker.Add(ai);
-                _onUnitSpawnedCallback?.Invoke(Faction,ai);
+                _onUnitSpawnedCallback?.Invoke(Faction, ai);
             }
+        }
+        private void RollFallbackRarity(ref GameObject selectedPrefab, ref UnitConfig selectedConfig)
+        {
+            float wCommon = Mathf.Max(0f, _fallbackCommonWeight);
+            float wRare = _rarePrefab != null ? Mathf.Max(0f, _fallbackRareWeight) : 0f;
+            float wRarest = _rarestPrefab != null ? Mathf.Max(0f, _fallbackRarestWeight) : 0f;
+            float total = wCommon + wRare + wRarest;
+
+            if (total <= 0f)
+            {
+                return;
+            }
+
+            float roll = UnityEngine.Random.Range(0f, total);
+            if (roll < wRarest && _rarestPrefab != null)
+            {
+                selectedPrefab = _rarestPrefab;
+                selectedConfig = _rarestConfig != null ? _rarestConfig : selectedConfig;
+            }
+            else if (roll < wRarest + wRare && _rarePrefab != null)
+            {
+                selectedPrefab = _rarePrefab;
+                selectedConfig = _rareConfig != null ? _rareConfig : selectedConfig;
+            }
+        }
+
+        private Vector2 FindWalkableSpawnPoint()
+        {
+            for (int attempt = 0; attempt < 10; attempt++)
+            {
+                Vector2 candidate = (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * DefaultSpawnRadius;
+                if (IsPositionWalkable(candidate))
+                {
+                    return candidate;
+                }
+            }
+
+            // Widen search radius to 1.6 units if immediate perimeter is blocked
+            for (int i = 0; i < 12; i++)
+            {
+                float angle = i * Mathf.PI * 2f / 12f;
+                Vector2 candidate = (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 1.6f;
+                if (IsPositionWalkable(candidate))
+                {
+                    return candidate;
+                }
+            }
+
+            return transform.position;
+        }
+        private bool IsPositionWalkable(Vector2 pos)
+        {
+            if (_floor != null)
+            {
+                return _floor.IsWalkable(_floor.WorldToCell(pos));
+            }
+
+            return Physics2D.OverlapCircle(pos, 0.35f, _obstacleMask) == null;
         }
 
         private void HandleSpawnerDied(KillInfo kill)

@@ -738,7 +738,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 00000000cfe53f2706867e2c8a28e96228684e1f92ef889ba89f7bf7
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -1011,21 +1011,61 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
+  _debugFloorDepthOverride: 0
+  _floorWeightTables:
+  - Faction: 2
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 80
+      RareWeight: 20
+      RarestWeight: 0
+    - FloorDepth: 2
+      CommonWeight: 60
+      RareWeight: 30
+      RarestWeight: 10
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 40
+      RarestWeight: 20
+  - Faction: 3
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 80
+      RareWeight: 20
+      RarestWeight: 0
+    - FloorDepth: 2
+      CommonWeight: 60
+      RareWeight: 30
+      RarestWeight: 10
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 40
+      RarestWeight: 20
   _factionSets:
   - Faction: 2
     SpawnerPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
-    ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
     GuardPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
-    ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
     GuardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
+    ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
+    RarePrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
+    RareConfig: {fileID: 11400000, guid: d43e63da6d6252e43b05b343038b5e2a, type: 2}
+    RarestPrefab: {fileID: 0}
+    RarestConfig: {fileID: 0}
   - Faction: 3
     SpawnerPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
-    ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     GuardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
-    ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     GuardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
+    ResidentPrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
+    RarePrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
+    RareConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
+    RarestPrefab: {fileID: 0}
+    RarestConfig: {fileID: 0}
   _maxResidentsPerFaction: 10
   _maxGuardsPerFaction: 4
+  _extraNeutralEncounters: 6
+  _minNeutralSpacing: 4.5
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 15
@@ -1256,7 +1296,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1995273974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1456,7 +1496,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!61 &2052015169
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1676,7 +1716,7 @@ PrefabInstance:
       objectReference: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
     - target: {fileID: 4364144537603858319, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: _spawnInterval
-      value: 20
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4364144537603858319, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: _fallbackMaxGuards
@@ -1700,7 +1740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4710787936106058159, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: _maxHealth
-      value: 100
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 7421434317301486737, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1853,7 +1893,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 142783305003954384, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: _maxHealth
-      value: 100
+      value: 5000
       objectReference: {fileID: 0}
     - target: {fileID: 1343616601263768819, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: m_SpriteTilingProperty.pivot.x
@@ -1886,15 +1926,23 @@ PrefabInstance:
     - target: {fileID: 1666856103449189834, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: _guardConfig
       value: 
-      objectReference: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
+      objectReference: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     - target: {fileID: 1666856103449189834, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: _guardPrefab
       value: 
-      objectReference: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
+      objectReference: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     - target: {fileID: 1666856103449189834, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: _spawnInterval
-      value: 20
+      value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1666856103449189834, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
+      propertyPath: _residentConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
+    - target: {fileID: 1666856103449189834, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
+      propertyPath: _residentPrefab
+      value: 
+      objectReference: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
     - target: {fileID: 1666856103449189834, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
       propertyPath: _fallbackMaxGuards
       value: 6

@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7938495285181322973}
   - component: {fileID: 8964808833559840502}
   - component: {fileID: 3170192365974430974}
+  - component: {fileID: 5122612900300256972}
   m_Layer: 7
   m_Name: GoblinGrunt
   m_TagString: Untagged
@@ -160,7 +161,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.45
+  m_Radius: 0.35
 --- !u!114 &5934769959843523098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,6 +205,11 @@ MonoBehaviour:
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0.2
+  _spiderAmbushBurstSpeedMultiplier: 1.35
+  _spiderAmbushBurstDuration: 1.5
+  _spiderFlankWeight: 0.55
+  _barkOffset: {x: 0, y: 0.85, z: 0}
+  _barkCooldownSeconds: 2.5
   _trajectoryLine: {fileID: 0}
   _windupWarningCirclePrefab: {fileID: 5038285919432990541, guid: a6e8a9ff5e483a74ca4096ffc23133a9, type: 3}
 --- !u!114 &7938495285181322973
@@ -258,3 +264,21 @@ MonoBehaviour:
   _animator: {fileID: 0}
   _spriteRenderer: {fileID: 0}
   _deathAnimDuration: 0.65
+--- !u!114 &5122612900300256972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4645621396471598311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbb6d8fb271ea048bc73c4d7b61477f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
+  _width: 1
+  _height: 0.125
+  _offset: {x: 0, y: 0.75}
+  _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
+  _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
+  _hideUntilDamaged: 1

@@ -31,6 +31,10 @@ namespace DebtDungeon.Game
         private List<SkillTreeDefinition> _trees = new List<SkillTreeDefinition>();
         private bool _isDirty;
 
+        // The in-combat value the open screen was last drawn with. Combat has no event, so Update compares
+        // against this and redraws when it flips (buttons unlock as soon as combat ends, and lock if it starts).
+        private bool _wasInCombat;
+
         private GameObject _root;
         private RectTransform _statsList;
         private RectTransform _treeRow;
@@ -104,6 +108,16 @@ namespace DebtDungeon.Game
                 SetOpen(!_root.activeSelf);
             }
 
+            if (_root.activeSelf)
+            {
+                bool inCombat = IsInCombat();
+                if (inCombat != _wasInCombat)
+                {
+                    _wasInCombat = inCombat;
+                    _isDirty = true;
+                }
+            }
+
             // Several events can fire in one frame (e.g. a level-up changes points and stats); redraw once.
             if (_isDirty && _root.activeSelf)
             {
@@ -125,6 +139,7 @@ namespace DebtDungeon.Game
             _root.SetActive(open);
             if (open)
             {
+                _wasInCombat = IsInCombat();
                 _statusText.text = string.Empty;
                 _detailsText.text = "Hover a stat, node or ability for details.";
                 Redraw();
@@ -134,6 +149,12 @@ namespace DebtDungeon.Game
         private void MarkDirty()
         {
             _isDirty = true;
+        }
+
+        // Same rule Progression uses: no ICombatState means "not in combat".
+        private bool IsInCombat()
+        {
+            return _combatState != null && _combatState.InCombat;
         }
 
         private void OnHoverChanged(string text)

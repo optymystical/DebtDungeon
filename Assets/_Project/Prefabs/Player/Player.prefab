@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 626895256606356072}
   - component: {fileID: 410552026794592155}
   - component: {fileID: 4009666917000852287}
-  - component: {fileID: 7542093718523445423}
   - component: {fileID: 1030241875207564683}
   - component: {fileID: 5148722464881902685}
   - component: {fileID: 8239117192879967569}
@@ -21,7 +20,7 @@ GameObject:
   - component: {fileID: 2317975496077565927}
   - component: {fileID: 7117527635846813071}
   - component: {fileID: 7083286062687095106}
-  - component: {fileID: -3461948124370260925}
+  - component: {fileID: -6794043397519050732}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -60,7 +59,14 @@ MonoBehaviour:
   _hitFeedback: {fileID: 2383624863722295484}
   _abilityRunner: {fileID: 7117527635846813071}
   _baseMoveSpeed: 4
+  _martialMoveSpeed: 1
+  _magicMoveSpeed: 0.85
+  _archetypeSpeedMultiplier: 1
   _turnSpeed: 300
+  _dodgeSpeed: 10
+  _isSprinting: 0
+  _isDodgeing: 0
+  _dodgeTarget: {x: 0, y: 0}
 --- !u!212 &4009666917000852287
 SpriteRenderer:
   serializedVersion: 2
@@ -120,20 +126,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &7542093718523445423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 707825229474092213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4935f9b5f03b80447b7fb39585f43bd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.PlayerAnimationController
-  _health: {fileID: 8239117192879967569}
-  _abilityRunner: {fileID: 7117527635846813071}
 --- !u!50 &1030241875207564683
 Rigidbody2D:
   serializedVersion: 5
@@ -308,8 +300,14 @@ MonoBehaviour:
   _playerCombatState: {fileID: 6098436760110208286}
   _playerEnergy: {fileID: 7083286062687095106}
   _statusEffects: {fileID: 2317975496077565927}
-  _testAbilities:
-  - {fileID: 11400000, guid: b7057d670ca41654dbbf180d6dbf8125, type: 2}
+  _playerController: {fileID: 410552026794592155}
+  _playerSprite: {fileID: 4009666917000852287}
+  _playerCollider: {fileID: 5148722464881902685}
+  _health: {fileID: 8239117192879967569}
+  _blinkCooldownPerBurdenStep: 0.2
+  _dodgeDistanceLossPerBurdenStep: 0.15
+  _dodgeIFrameLossPerBurdenStep: 0.05
+  _testAbilities: []
 --- !u!114 &7083286062687095106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,26 +322,101 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _energyMax: 100
   _energyCurrent: 100
-  _rechargeRate: 10
---- !u!95 &-3461948124370260925
-Animator:
-  serializedVersion: 7
+  _rechargeRate: 1
+--- !u!82 &-6794043397519050732
+AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 707825229474092213}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4f1be065b62ac3d4caaf8eda5ac38f55, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 15073b900d4bf104a9c3fa62f60a7b1d, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

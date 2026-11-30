@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 using DebtDungeon.Core;
 using System.Collections;
 

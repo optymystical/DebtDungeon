@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3588899924476854840}
   - component: {fileID: 4184363257564738494}
   - component: {fileID: 1816350114223370517}
+  - component: {fileID: 1376131169413144971}
   m_Layer: 8
   m_Name: SpiderSpawner
   m_TagString: Untagged
@@ -53,9 +54,9 @@ MonoBehaviour:
   _xpReward: 50
   _goldReward: 25
   _factionData: {fileID: 11400000, guid: d773133b004fb2b4aa3146eb24bfb05d, type: 2}
-  _residentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
+  _residentPrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
   _guardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
-  _residentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
+  _residentConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
   _guardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
   _rivalTerritoryTarget: {fileID: 7421434317301486737, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
   _obstacleMask:
@@ -64,10 +65,9 @@ MonoBehaviour:
   _fallbackMaxResidents: 6
   _fallbackMaxGuards: 2
   _spawnInterval: 20
-  _specialistPrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
-  _specialistConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
+  _specialistPrefab: {fileID: 0}
+  _specialistConfig: {fileID: 0}
   _specialistSpawnChance: 0.3
-  _exitKeyPrefab: {fileID: 1871191044612620439, guid: 74384c25a2040634a9931f2c7a591a00, type: 3}
 --- !u!61 &1343616601263768819
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 3
-  _maxHealth: 100
+  _maxHealth: 5000
   _invulnerabilityDuration: 0
 --- !u!95 &3588899924476854840
 Animator:
@@ -256,3 +256,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.1720078, y: 1.1640625}
   m_EdgeRadius: 0
+--- !u!114 &1376131169413144971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4357668866879366134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbb6d8fb271ea048bc73c4d7b61477f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
+  _width: 2.5
+  _height: 0.125
+  _offset: {x: 0, y: 1.25}
+  _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
+  _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
+  _hideUntilDamaged: 0
