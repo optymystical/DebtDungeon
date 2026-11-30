@@ -10,12 +10,67 @@ namespace DebtDungeon.AI
     {
         public Faction Faction;
         public GameObject SpawnerPrefab;
-        public GameObject ResidentPrefab;
+
+        [Header("Guard Role")]
         public GameObject GuardPrefab;
-        public GameObject SpecialistPrefab;
-        public UnitConfig ResidentConfig;
         public UnitConfig GuardConfig;
-        public UnitConfig SpecialistConfig; 
+
+        [Header("Resident Rarity Tiers (Common / Rare / Rarest)")]
+        [Tooltip("Common Resident (e.g. Goblin Grunt / Spider Web Weaver).")]
+        public GameObject ResidentPrefab;
+        public UnitConfig ResidentConfig;
+
+        [Tooltip("Rare Resident (e.g. Goblin Slinger / Spider Specialist).")]
+        public GameObject RarePrefab;
+        public UnitConfig RareConfig;
+        [Tooltip("Rarest Resident (e.g. Orc Brute / Spider Broodguard). Falls back to Rare/Common if None.")]
+        public GameObject RarestPrefab;
+        public UnitConfig RarestConfig;
+
+    }
+
+    [Serializable]
+    public struct FloorDepthWeight
+    {
+        [Min(1)] public int FloorDepth;
+        [Min(0)] public float CommonWeight;
+        [Min(0)] public float RareWeight;
+        [Min(0)] public float RarestWeight;
+    }
+
+    [Serializable]
+    public class FactionFloorWeightTable
+    {
+        public Faction Faction;
+        public List<FloorDepthWeight> WeightsByFloor = new List<FloorDepthWeight>
+        {
+            new FloorDepthWeight { FloorDepth = 1, CommonWeight = 80f, RareWeight = 20f, RarestWeight = 0f },
+            new FloorDepthWeight { FloorDepth = 2, CommonWeight = 60f, RareWeight = 30f, RarestWeight = 10f },
+            new FloorDepthWeight { FloorDepth = 3, CommonWeight = 40f, RareWeight = 40f, RarestWeight = 20f }
+        };
+
+        public FloorDepthWeight GetWeightsForFloor(int floorDepth)
+        {
+            if (WeightsByFloor == null || WeightsByFloor.Count == 0)
+            {
+                return new FloorDepthWeight { FloorDepth = floorDepth, CommonWeight = 80f, RareWeight = 20f, RarestWeight = 0f };
+            }
+
+            FloorDepthWeight best = WeightsByFloor[0];
+            int bestDepth = int.MinValue;
+
+            for (int i = 0; i < WeightsByFloor.Count; i++)
+            {
+                FloorDepthWeight entry = WeightsByFloor[i];
+                if (entry.FloorDepth <= floorDepth && entry.FloorDepth >= bestDepth)
+                {
+                    best = entry;
+                    bestDepth = entry.FloorDepth;
+                }
+            }
+
+            return best;
+        }
     }
 
     [Serializable]
@@ -45,6 +100,16 @@ namespace DebtDungeon.AI
         [SerializeField] private FactionData _factionData;
         [SerializeField] private LayerMask _obstacleMask;
 
+        [Header("Floor Depth & Per-Faction Spawn Weights")]
+        [Tooltip("0 = auto-increment per generated floor (1, 2, 3...).")]
+        [SerializeField, Min(0)] private int _debugFloorDepthOverride = 0;
+        [SerializeField]
+        private List<FactionFloorWeightTable> _floorWeightTables = new List<FactionFloorWeightTable>
+        {
+            new FactionFloorWeightTable { Faction = Faction.Goblin },
+            new FactionFloorWeightTable { Faction = Faction.Spider }
+        };
+
         [Header("Faction Prefab Sets")]
         [SerializeField] private List<FactionSpawnSet> _factionSets = new List<FactionSpawnSet>();
 
@@ -52,8 +117,7 @@ namespace DebtDungeon.AI
         [SerializeField, Min(1)] private int _maxResidentsPerFaction = 6;
         [SerializeField, Min(1)] private int _maxGuardsPerFaction = 2;
 
-        [Header("Generation Specialists & Neutral Encounters")]
-        [SerializeField, Range(0f, 1f)] private float _generationSpecialistChance = 0.3f;
+        [Header("Neutral Encounters")]        
         [SerializeField, Min(0)] private int _extraNeutralEncounters = 6;
         [SerializeField, Min(1f)] private float _minNeutralSpacing = 4.5f;
 
@@ -69,6 +133,11 @@ namespace DebtDungeon.AI
         private readonly List<FactionSpawner2D> _activeSpawners = new List<FactionSpawner2D>();
 
         private IFloorQuery _currentFloor;
+        private int _generatedFloorCount;
+
+        public int ActiveFloorDepth => _debugFloorDepthOverride > 0
+            ? _debugFloorDepthOverride
+            : Mathf.Max(1, _generatedFloorCount);
 
         private void Awake()
         {
@@ -102,7 +171,8 @@ namespace DebtDungeon.AI
                         _obstacleMask,
                         rivalPos,
                         CanSpawnForFaction,
-                        RegisterSpawnedUnit);
+                        RegisterSpawnedUnit,
+                        PickWeightedResidentForFaction);
                 }
             }
         }
@@ -125,6 +195,60 @@ namespace DebtDungeon.AI
             {
                 UpdateFactionRaid(_raidSettings[i]);
             }
+        }
+
+        /// <summary>Allows external floor/run managers to explicitly set the current floor depth (1, 2, 3...).</summary>
+        public void SetFloorDepth(int floorDepth)
+        {
+            _generatedFloorCount = Mathf.Max(1, floorDepth);
+        }
+
+        public (GameObject prefab, UnitConfig config) PickWeightedResidentForFaction(Faction faction)
+        {
+            FactionSpawnSet set = GetSpawnSet(faction);
+            if (set == null)
+            {
+                return (null, null);
+            }
+
+            FloorDepthWeight weights = GetWeightsForFactionAndFloor(faction, ActiveFloorDepth);
+
+            
+            float wCommon = set.ResidentPrefab != null ? Mathf.Max(0f, weights.CommonWeight) : 0f;
+            float wRare = set.RarePrefab != null ? Mathf.Max(0f, weights.RareWeight) : 0f;
+            float wRarest = set.RarestPrefab != null ? Mathf.Max(0f, weights.RarestWeight) : 0f;
+
+            float totalWeight = wCommon + wRare + wRarest;
+            if (totalWeight <= 0f)
+            {
+                return (set.ResidentPrefab, set.ResidentConfig);
+            }
+
+            float roll = UnityEngine.Random.Range(0f, totalWeight);
+            if (roll < wRarest && set.RarestPrefab != null)
+            {
+                return (set.RarestPrefab, set.RarestConfig != null ? set.RarestConfig : set.ResidentConfig);
+            }
+
+            if (roll < wRarest + wRare && set.RarePrefab != null)
+            {
+                return (set.RarePrefab, set.RareConfig != null ? set.RareConfig : set.ResidentConfig);
+            }
+
+            return (set.ResidentPrefab, set.ResidentConfig);
+        }
+
+        private FloorDepthWeight GetWeightsForFactionAndFloor(Faction faction, int floorDepth)
+        {
+            for (int i = 0; i < _floorWeightTables.Count; i++)
+            {
+                if (_floorWeightTables[i].Faction == faction)
+                {
+                    return _floorWeightTables[i].GetWeightsForFloor(floorDepth);
+                }
+            }
+
+            return new FloorDepthWeight { FloorDepth = floorDepth, CommonWeight = 80f, RareWeight = 20f, RarestWeight = 0f };
         }
 
         private void ResetAllRaidTimers()
@@ -153,6 +277,7 @@ namespace DebtDungeon.AI
         private void HandleFloorGenerated(IFloorQuery floor)
         {
             _currentFloor = floor;
+            _generatedFloorCount++;
             //Reset Exit Floor state
             ResetAllRaidTimers();
 
@@ -207,7 +332,8 @@ namespace DebtDungeon.AI
                         _obstacleMask,
                         rivalPos,
                         CanSpawnForFaction,
-                        RegisterSpawnedUnit);
+                        RegisterSpawnedUnit,
+                        PickWeightedResidentForFaction);
                 }
 
                 // 2. Place standalone enemies on verified walkable tiles (including specialists)
@@ -240,16 +366,17 @@ namespace DebtDungeon.AI
                         continue;
                     }
 
-                    GameObject prefab = role == UnitRole.Guard ? set.GuardPrefab : set.ResidentPrefab;
-                    UnitConfig config = role == UnitRole.Guard ? set.GuardConfig : set.ResidentConfig;
+                    GameObject prefab;
+                    UnitConfig config;
 
-                    if (role == UnitRole.Resident && set.SpecialistPrefab != null && UnityEngine.Random.value < _generationSpecialistChance)
+                    if (role == UnitRole.Guard)
                     {
-                        prefab = set.SpecialistPrefab;
-                        if (set.SpecialistConfig != null)
-                        {
-                            config = set.SpecialistConfig;
-                        }
+                        prefab = set.GuardPrefab;
+                        config = set.GuardConfig;
+                    }
+                    else
+                    {
+                        (prefab, config) = PickWeightedResidentForFaction(sp.Faction);
                     }
 
                     if (prefab == null)
@@ -358,12 +485,11 @@ namespace DebtDungeon.AI
                     continue;
                 }
 
-                GameObject prefab = (chosenSet.SpecialistPrefab != null && UnityEngine.Random.value < _generationSpecialistChance)
-                    ? chosenSet.SpecialistPrefab
-                    : chosenSet.ResidentPrefab;
-                UnitConfig config = (prefab == chosenSet.SpecialistPrefab && chosenSet.SpecialistConfig != null)
-                    ? chosenSet.SpecialistConfig
-                    : chosenSet.ResidentConfig;
+                (GameObject prefab, UnitConfig config) = PickWeightedResidentForFaction(chosenSet.Faction);
+                if (prefab == null)
+                {
+                    continue;
+                }
 
                 GameObject unitObj = Instantiate(prefab, safePos, Quaternion.identity);
                 if (unitObj.TryGetComponent(out CombatAgent2D combat) && config != null)
@@ -374,8 +500,9 @@ namespace DebtDungeon.AI
                 if (unitObj.TryGetComponent(out FactionAI2D ai))
                 {
                     ai.SetFloorQuery(floor);
-                    ai.ConfigureRole(UnitRole.Resident, safePos, _obstacleMask, _factionData, Vector2.zero);
-                    RegisterSpawnedUnit(Faction.Neutral, ai);
+                    Vector2 rivalPos = FindRivalTargetPosition(chosenSet.Faction, safePos);
+                    ai.ConfigureRole(UnitRole.Resident, safePos, _obstacleMask, _factionData, rivalPos);
+                    RegisterSpawnedUnit(chosenSet.Faction, ai);
                 }
 
                 placedPositions.Add(safePos);
