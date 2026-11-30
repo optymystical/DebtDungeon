@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static DebtDungeon.Player.SprintSkillDefinition;
 
 namespace DebtDungeon.Player
 {
@@ -13,6 +14,16 @@ namespace DebtDungeon.Player
         [SerializeField] private PlayerCombatState _playerCombatState;
         [SerializeField] private PlayerEnergy _playerEnergy;
         [SerializeField] private StatusEffects _statusEffects;
+        [SerializeField] private PlayerController _playerController;
+        [SerializeField] private SpriteRenderer _playerSprite;
+        [SerializeField] private PolygonCollider2D _playerCollider;
+        [SerializeField] private Health _health;
+
+        [Header("Cooldown Settings")]
+        [SerializeField] private int _blinkCDBurdenLight = 5;
+        [SerializeField] private int _blinkCDBurdenHeavy = 10;
+        [SerializeField] private int _dodgeReductionBurdenLight = 2;
+        [SerializeField] private int _dodgeReductionBurdenHeavy = 4;
 
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
@@ -25,6 +36,7 @@ namespace DebtDungeon.Player
         private AbilityDefinition _ability4 = null;
         private AbilityDefinition _ability5 = null;
         private AbilityDefinition _defensiveAbility = null;
+        private AbilityDefinition _sprintAbility = null;
 
         // Timer coroutines
         private Coroutine _windingUpCoroutine = null;
@@ -34,9 +46,10 @@ namespace DebtDungeon.Player
         private Coroutine _active4Coroutine = null;
         private Coroutine _active5Coroutine = null;
         private Coroutine _defensiveCoroutine = null;
+        private Coroutine _sprintCoroutine = null;
+        private Coroutine _sprintingTimer = null;
 
         // Wrap-up additions (Chris/Claude): passives and timed barriers
-        private Health _health;
         private int _pendingAccuracyBonus;   // Limber: waiting for the next attack
         private float _pendingBonusUntil;
 
@@ -46,20 +59,19 @@ namespace DebtDungeon.Player
         private AudioSource _audioSource;
 
         // For testing
-        //[SerializeField] private List<AbilityDefinition> _testAbilities;
+        [SerializeField] private List<AbilityDefinition> _testAbilities;
 
-        //private void Start()
-        //{
-        //    foreach (AbilityDefinition ability in _testAbilities)
-        //    {
-        //        GrantAbility(ability);
-        //    }
-        //}
+        private void Start()
+        {
+            foreach (AbilityDefinition ability in _testAbilities)
+            {
+                GrantAbility(ability);
+            }
+        }
 
         private void Awake()
         {
             GameObject owner = _player != null ? _player : gameObject;
-            _health = owner.GetComponent<Health>();
             _audioSource = owner.GetComponent<AudioSource>();
         }
 
@@ -72,7 +84,14 @@ namespace DebtDungeon.Player
         {
             GameEvents.ActorDamaged -= HandleActorDamaged;
             _windingUpCoroutine = null;
+            _active1Coroutine = null;
+            _active2Coroutine = null;
+            _active3Coroutine = null;
+            _active4Coroutine = null;
+            _active5Coroutine = null;
             _defensiveCoroutine = null;
+            _sprintCoroutine = null;
+            _sprintingTimer = null;
         }
 
         // ---- Passives (wrap-up additions) ----
@@ -194,8 +213,7 @@ namespace DebtDungeon.Player
                 }
                 else if (ability.Kind == AbilityKind.Defensive)
                 {
-                    // Wrap-up fix (Chris/Claude): defensives go in the Q slot, so TryUseAbility(6) can find them.
-                    _defensiveAbility = ability;
+                    TryAddDefensiveToSlot(ability);
                 }
             }
         }
@@ -253,6 +271,23 @@ namespace DebtDungeon.Player
             return true;
         }
 
+        private bool TryAddDefensiveToSlot(AbilityDefinition ability)
+        {
+            if (!_defensiveAbility)
+            {
+                _defensiveAbility = ability;
+            }
+            else if (!_sprintAbility)
+            {
+                _sprintAbility = ability;
+            }
+            else
+            {
+                return false;
+            }
+            return true;
+        }
+
         private void RemoveFromSlot(AbilityDefinition ability)
         {
             if (_ability1 == ability)
@@ -278,6 +313,10 @@ namespace DebtDungeon.Player
             else if (_defensiveAbility == ability)
             {
                 _defensiveAbility = null;
+            }
+            else if (_sprintAbility == ability)
+            {
+                _sprintAbility = null;
             }
         }
 
@@ -342,7 +381,7 @@ namespace DebtDungeon.Player
             return Mathf.RoundToInt(basicAttack.BaseDamage * GetModifiedPower(basicAttack.ScalingStat));
         }
 
-        /// <summary>The ability in a key slot: 1–5 for actives, 6 for the defensive (Q). Null if empty.</summary>
+        /// <summary>The ability in a key slot: 1–5 for actives, 6 for the defensive (Q), 7 for sprint. Null if empty.</summary>
         public AbilityDefinition GetSlot(int num)
         {
             switch (num)
@@ -353,6 +392,7 @@ namespace DebtDungeon.Player
                 case 4: return _ability4;
                 case 5: return _ability5;
                 case 6: return _defensiveAbility;
+                case 7: return _sprintAbility;
                 default: return null;
             }
         }
@@ -429,6 +469,25 @@ namespace DebtDungeon.Player
             if (_playerEnergy.UseEnergy(activeAbility.EnergyCost))
             {
                 _readyTime[activeAbility] = Time.time + activeAbility.Cooldown;
+
+                // Set CD for Blink, taking into account player's burden step
+                int blinkBurdenImpact = 0;
+                if (activeAbility is SprintSkillDefinition sprintSkill && sprintSkill.Type == SprintType.Blink)
+                {
+                    // Lengthens CD based on player's burden step: none (0), light (1), or heavy (2)
+                    switch (_playerController.CurrentBurdenStep) // CurrentBurdenStep only allows 0, 1, or 2
+                    {
+                        case 1:
+                            blinkBurdenImpact = _blinkCDBurdenLight;
+                            break;
+                        case 2:
+                            blinkBurdenImpact = _blinkCDBurdenHeavy;
+                            break;
+                    }
+
+                    _readyTime[activeAbility] += blinkBurdenImpact;
+                }
+
                 if (activeAbility == _ability1)
                 {
                     _active1Coroutine = StartCoroutine(Active1Timer(activeAbility.Cooldown));
@@ -453,6 +512,10 @@ namespace DebtDungeon.Player
                 {
                     _defensiveCoroutine = StartCoroutine(DefensiveTimer(activeAbility.Cooldown));
                 }
+                else if (activeAbility == _sprintAbility)
+                {
+                    _sprintCoroutine = StartCoroutine(SprintTimer(activeAbility.Cooldown + blinkBurdenImpact));
+                }
 
                 // Wrap-up addition: real skills run after their windup. Placeholder assets still do nothing.
                 if (activeAbility is SkillDefinition skill)
@@ -464,6 +527,55 @@ namespace DebtDungeon.Player
             InsufficientEnergy?.Invoke(num);
             _audioSource.Play();
             return false;
+        }
+
+        public void Sprint(SprintType type, Vector2 direction, float distance, float duration)
+        {
+            // Block player input and make invulnerable
+            _playerController._isSprinting = true;
+            _health.SetInvulnerable(true);
+
+            // Start timer which will revert the player
+            _sprintingTimer = StartCoroutine(SprintingTimer(duration));
+
+            if (type == SprintType.Blink)
+            {
+                _playerSprite.enabled = false;
+                _playerCollider.enabled = false;
+                _playerController.Blink(direction, distance);
+            }
+            else
+            {
+                // Lengthens CD based on player's burden step: none (0), light (1), or heavy (2)
+                int dodgeBurdenImpact = 0;
+                switch (_playerController.CurrentBurdenStep) // CurrentBurdenStep only allows 0, 1, or 2
+                {
+                    case 1:
+                        dodgeBurdenImpact = _dodgeReductionBurdenLight;
+                        break;
+                    case 2:
+                        dodgeBurdenImpact = _dodgeReductionBurdenHeavy;
+                        break;
+                }
+
+                _playerController._isDodgeing = true;
+                _playerController._dodgeTarget = _playerController.transform.position + (Vector3)direction *
+                    (distance - dodgeBurdenImpact);
+            }
+        }
+
+        // Once sprinting is done, tell player to return to normal 
+        private IEnumerator SprintingTimer(float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            _sprintingTimer = null;
+
+            // reenable player sprite, input, make targetable, and vulnerable
+            _playerSprite.enabled = true;
+            _playerController._isSprinting = false;
+            _playerCollider.enabled = true;
+            _playerController._isDodgeing = false;
+            _health.SetInvulnerable(false);
         }
 
         private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction)
@@ -491,24 +603,28 @@ namespace DebtDungeon.Player
             _active1Coroutine = null;
             AbilityReady?.Invoke(1);
         }
+
         private IEnumerator Active2Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active2Coroutine = null;
             AbilityReady?.Invoke(2);
         }
+
         private IEnumerator Active3Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active3Coroutine = null;
             AbilityReady?.Invoke(3);
         }
+
         private IEnumerator Active4Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active4Coroutine = null;
             AbilityReady?.Invoke(4);
         }
+
         private IEnumerator Active5Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
@@ -521,6 +637,14 @@ namespace DebtDungeon.Player
             yield return new WaitForSeconds(cooldown);
             _defensiveCoroutine = null;
             AbilityReady?.Invoke(6);
+        }
+
+        // Timer for sprint ability CD (to activate)
+        private IEnumerator SprintTimer(float cooldown)
+        {
+            yield return new WaitForSeconds(cooldown);
+            _sprintCoroutine = null;
+            AbilityReady?.Invoke(7);
         }
     }
 }

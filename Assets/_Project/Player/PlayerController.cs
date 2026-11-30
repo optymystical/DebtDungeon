@@ -1,6 +1,7 @@
 using DebtDungeon.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.GraphicsBuffer;
 
 namespace DebtDungeon.Player
 {
@@ -17,12 +18,18 @@ namespace DebtDungeon.Player
         [SerializeField] private float _magicMoveSpeed = 0.85f;
         [SerializeField] private float _archetypeSpeedMultiplier = 1f;
         [SerializeField] private float _turnSpeed = 1f;
+        [SerializeField] private float _dodgeSpeed = 1f;
 
+        // Movement and Camera
         private Vector2 _moveInput;
         private Camera _camera;
         private Vector3 _mouseWorldPos; 
         private Vector2 _mouseDirection;
+        [HideInInspector] public bool _isSprinting;
+        [HideInInspector] public bool _isDodgeing;
+        [HideInInspector] public Vector2 _dodgeTarget;
 
+        // Input
         private InputAction _moveAction;
         private InputAction _attackAction;
         private InputAction _ability1Action;
@@ -31,14 +38,16 @@ namespace DebtDungeon.Player
         private InputAction _ability4Action;
         private InputAction _ability5Action;
         private InputAction _defensiveAction;
+        private InputAction _sprintAction;
         private InputAction _interactAction;
         private InputAction _useItemAction;
         private InputAction _openInventoryAction;
         private InputAction _openSkillsAction;
         private InputAction _pauseAction;
 
-        // Tests
+        // Burden
         private int _currentBurdenStep = 0;
+        public int CurrentBurdenStep => _currentBurdenStep;
         private float _burdenMultiplier = 1f;
 
         // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
@@ -56,6 +65,7 @@ namespace DebtDungeon.Player
             _ability4Action = InputSystem.actions.FindAction("Player/Ability 4");
             _ability5Action = InputSystem.actions.FindAction("Player/Ability 5");
             _defensiveAction = InputSystem.actions.FindAction("Player/Defensive Ability");
+            _sprintAction = InputSystem.actions.FindAction("Player/Sprint");
             _interactAction = InputSystem.actions.FindAction("Player/Interact");
             _useItemAction = InputSystem.actions.FindAction("Player/Use Item");
             _openInventoryAction = InputSystem.actions.FindAction("Player/Open Inventory");
@@ -94,17 +104,17 @@ namespace DebtDungeon.Player
         }
 
         // Blocked only in the frozen states, so sandbox scenes without a GameManager still accept input.
-        private static bool IsInputBlocked()
+        private bool IsInputBlocked()
         {
             GameState state = GameEvents.CurrentGameState;
-            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won;
+            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting;
         }
 
         // FixedUpdate is called once per frame
         private void FixedUpdate()
         {
             bool isKnockingBack = _hitFeedback != null && _hitFeedback.IsKnockingBack;
-            if (_rb != null && !isKnockingBack)
+            if (_rb != null && !isKnockingBack && !_isDodgeing)
             {
                 _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier * _burdenMultiplier * _terrainMultiplier
                     * _statusSpeedMultiplier;
@@ -116,6 +126,11 @@ namespace DebtDungeon.Player
                     transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, _turnSpeed * Time.deltaTime);
                 }
                 _rb.angularVelocity = 0;
+            }
+            // Dodgeing set by AbilityRunner's Sprint method
+            else if (_isDodgeing)
+            {
+                transform.position = Vector3.MoveTowards(transform.position, _dodgeTarget, _dodgeSpeed * Time.deltaTime);
             }
         }
 
@@ -164,6 +179,10 @@ namespace DebtDungeon.Player
             else if (_defensiveAction.WasPressedThisFrame())
             {
                 _abilityRunner.TryUseAbility(6, _mouseDirection);
+            }
+            else if (_sprintAction.WasPressedThisFrame())
+            {
+                _abilityRunner.TryUseAbility(7, _mouseDirection);
             }
             else if (_interactAction.WasPressedThisFrame())
             {
@@ -238,6 +257,12 @@ namespace DebtDungeon.Player
         public void SetStatusSpeedMultiplier(float multiplier)
         {
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        // Teleports the player a distance in direction (blocked by walls)
+        public void Blink(Vector2 direction, float distance)
+        {
+            transform.position += (Vector3)direction * distance;
         }
     }
 }

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a5be58b39d091439416fa75bdfd0da, type: 3}
+  m_Name: Ability_Dodge
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.SprintSkillDefinition
+  _id: dodge
+  _displayName: Dodge
+  _description: 
+  _icon: {fileID: 0}
+  _kind: 1
+  _cooldown: 2
+  _energyCost: 10
+  _windup: 0
+  _type: 1
+  _powerStat: 1
+  _distancePerPower: 4
+  _duration: 0.5
