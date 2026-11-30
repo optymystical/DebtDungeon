@@ -304,13 +304,10 @@ MonoBehaviour:
   _playerSprite: {fileID: 4009666917000852287}
   _playerCollider: {fileID: 5148722464881902685}
   _health: {fileID: 8239117192879967569}
-  _blinkCDBurdenLight: 5
-  _blinkCDBurdenHeavy: 10
-  _dodgeReductionBurdenLight: 1
-  _dodgeReductionBurdenHeavy: 2
-  _testAbilities:
-  - {fileID: 11400000, guid: 98aa35d96533459e9922d63321de85c1, type: 2}
-  - {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
+  _blinkCooldownPerBurdenStep: 0.2
+  _dodgeDistanceLossPerBurdenStep: 0.15
+  _dodgeIFrameLossPerBurdenStep: 0.05
+  _testAbilities: []
 --- !u!114 &7083286062687095106
 MonoBehaviour:
   m_ObjectHideFlags: 0

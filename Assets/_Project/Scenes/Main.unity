@@ -715,6 +715,8 @@ MonoBehaviour:
   _catalog: {fileID: 11400000, guid: f61356037d7a475a91b73169cb955798, type: 2}
   _fallbackPreset: {fileID: 11400000, guid: 484736db625b461faf61b75acd6e6a7b, type: 2}
   _cameraTarget: {fileID: 834524533}
+  _dodgeAbility: {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
+  _blinkAbility: {fileID: 11400000, guid: eebd34f4790c29748ae5f1b32edd3d29, type: 2}
 --- !u!114 &1398917781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1034,26 +1036,59 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
+  _debugFloorDepthOverride: 0
+  _floorWeightTables:
+  - Faction: 2
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 80
+      RareWeight: 20
+      RarestWeight: 0
+    - FloorDepth: 2
+      CommonWeight: 60
+      RareWeight: 30
+      RarestWeight: 10
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 40
+      RarestWeight: 20
+  - Faction: 3
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 80
+      RareWeight: 20
+      RarestWeight: 0
+    - FloorDepth: 2
+      CommonWeight: 60
+      RareWeight: 30
+      RarestWeight: 10
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 40
+      RarestWeight: 20
   _factionSets:
   - Faction: 2
     SpawnerPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
-    ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
     GuardPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
-    SpecialistPrefab: {fileID: 0}
-    ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
     GuardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
-    SpecialistConfig: {fileID: 0}
+    ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
+    RarePrefab: {fileID: 0}
+    RareConfig: {fileID: 0}
+    RarestPrefab: {fileID: 0}
+    RarestConfig: {fileID: 0}
   - Faction: 3
     SpawnerPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
-    ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     GuardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
-    SpecialistPrefab: {fileID: 0}
-    ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     GuardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
-    SpecialistConfig: {fileID: 0}
+    ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
+    RarePrefab: {fileID: 0}
+    RareConfig: {fileID: 0}
+    RarestPrefab: {fileID: 0}
+    RarestConfig: {fileID: 0}
   _maxResidentsPerFaction: 10
   _maxGuardsPerFaction: 4
-  _generationSpecialistChance: 0.3
   _extraNeutralEncounters: 6
   _minNeutralSpacing: 4.5
   _raidSettings:

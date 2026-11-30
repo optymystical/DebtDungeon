@@ -19,11 +19,17 @@ namespace DebtDungeon.Player
         [SerializeField] private PolygonCollider2D _playerCollider;
         [SerializeField] private Health _health;
 
-        [Header("Cooldown Settings")]
-        [SerializeField] private int _blinkCDBurdenLight = 5;
-        [SerializeField] private int _blinkCDBurdenHeavy = 10;
-        [SerializeField] private int _dodgeReductionBurdenLight = 2;
-        [SerializeField] private int _dodgeReductionBurdenHeavy = 4;
+        // Burden rework (Chris's card): Martial burden shortens the dodge and its i-frames; Magic burden makes
+        // blink recharge slower. Values are per burden step (0, 1 or 2), so they scale with any distance or cooldown.
+        [Header("Burden (per step)")]
+        [Tooltip("Blink cooldown added per burden step, as a fraction of its base cooldown (0.2 = +20%).")]
+        [SerializeField, Min(0f)] private float _blinkCooldownPerBurdenStep = 0.2f;
+
+        [Tooltip("Dodge distance lost per burden step, as a fraction (0.15 = 15% shorter).")]
+        [SerializeField, Range(0f, 0.5f)] private float _dodgeDistanceLossPerBurdenStep = 0.15f;
+
+        [Tooltip("Seconds of dodge i-frames lost per burden step.")]
+        [SerializeField, Min(0f)] private float _dodgeIFrameLossPerBurdenStep = 0.05f;
 
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
@@ -48,6 +54,7 @@ namespace DebtDungeon.Player
         private Coroutine _defensiveCoroutine = null;
         private Coroutine _sprintCoroutine = null;
         private Coroutine _sprintingTimer = null;
+        private Coroutine _iFrameCoroutine = null;
 
         // Wrap-up additions (Chris/Claude): passives and timed barriers
         private int _pendingAccuracyBonus;   // Limber: waiting for the next attack
@@ -92,6 +99,7 @@ namespace DebtDungeon.Player
             _defensiveCoroutine = null;
             _sprintCoroutine = null;
             _sprintingTimer = null;
+            _iFrameCoroutine = null;
         }
 
         // ---- Passives (wrap-up additions) ----
@@ -213,7 +221,16 @@ namespace DebtDungeon.Player
                 }
                 else if (ability.Kind == AbilityKind.Defensive)
                 {
-                    TryAddDefensiveToSlot(ability);
+                    // Dodge and blink are Defensive-kind too, but they have their own key (Shift), so they go by
+                    // type, not by which one was granted first. A tree defensive (Shield) always gets Q.
+                    if (ability is SprintSkillDefinition)
+                    {
+                        _sprintAbility = ability;
+                    }
+                    else
+                    {
+                        _defensiveAbility = ability;
+                    }
                 }
             }
         }
@@ -263,23 +280,6 @@ namespace DebtDungeon.Player
             else if (!_ability5)
             {
                 _ability5 = ability;
-            }
-            else
-            {
-                return false;
-            }
-            return true;
-        }
-
-        private bool TryAddDefensiveToSlot(AbilityDefinition ability)
-        {
-            if (!_defensiveAbility)
-            {
-                _defensiveAbility = ability;
-            }
-            else if (!_sprintAbility)
-            {
-                _sprintAbility = ability;
             }
             else
             {
@@ -470,22 +470,12 @@ namespace DebtDungeon.Player
             {
                 _readyTime[activeAbility] = Time.time + activeAbility.Cooldown;
 
-                // Set CD for Blink, taking into account player's burden step
-                int blinkBurdenImpact = 0;
+                // Magic burden: each step adds a share of blink's base cooldown (0.2 per step = +20% / +40%).
+                float burdenCooldown = 0f;
                 if (activeAbility is SprintSkillDefinition sprintSkill && sprintSkill.Type == SprintType.Blink)
                 {
-                    // Lengthens CD based on player's burden step: none (0), light (1), or heavy (2)
-                    switch (_playerController.CurrentBurdenStep) // CurrentBurdenStep only allows 0, 1, or 2
-                    {
-                        case 1:
-                            blinkBurdenImpact = _blinkCDBurdenLight;
-                            break;
-                        case 2:
-                            blinkBurdenImpact = _blinkCDBurdenHeavy;
-                            break;
-                    }
-
-                    _readyTime[activeAbility] += blinkBurdenImpact;
+                    burdenCooldown = activeAbility.Cooldown * _blinkCooldownPerBurdenStep * GetBurdenStep();
+                    _readyTime[activeAbility] += burdenCooldown;
                 }
 
                 if (activeAbility == _ability1)
@@ -514,7 +504,7 @@ namespace DebtDungeon.Player
                 }
                 else if (activeAbility == _sprintAbility)
                 {
-                    _sprintCoroutine = StartCoroutine(SprintTimer(activeAbility.Cooldown + blinkBurdenImpact));
+                    _sprintCoroutine = StartCoroutine(SprintTimer(activeAbility.Cooldown + burdenCooldown));
                 }
 
                 // Wrap-up addition: real skills run after their windup. Placeholder assets still do nothing.
@@ -532,7 +522,7 @@ namespace DebtDungeon.Player
         public void Sprint(SprintType type, Vector2 direction, float distance, float duration)
         {
             // Block player input and make invulnerable
-            _playerController._isSprinting = true;
+            _playerController.BeginSprint();
             _health.SetInvulnerable(true);
 
             // Start timer which will revert the player
@@ -546,22 +536,35 @@ namespace DebtDungeon.Player
             }
             else
             {
-                // Lengthens CD based on player's burden step: none (0), light (1), or heavy (2)
-                int dodgeBurdenImpact = 0;
-                switch (_playerController.CurrentBurdenStep) // CurrentBurdenStep only allows 0, 1, or 2
-                {
-                    case 1:
-                        dodgeBurdenImpact = _dodgeReductionBurdenLight;
-                        break;
-                    case 2:
-                        dodgeBurdenImpact = _dodgeReductionBurdenHeavy;
-                        break;
-                }
+                // Martial burden: each step shortens the roll (15% per step) and its i-frames (0.05 s per step).
+                // As a fraction of the distance it can never go negative, however short the roll is.
+                int burdenStep = GetBurdenStep();
+                float distanceMultiplier = Mathf.Max(0f, 1f - _dodgeDistanceLossPerBurdenStep * burdenStep);
 
-                _playerController._isDodgeing = true;
-                _playerController._dodgeTarget = _playerController.transform.position + (Vector3)direction *
-                    (distance - dodgeBurdenImpact);
+                Vector2 start = _playerController.transform.position;
+                _playerController.BeginDodge(start + direction * (distance * distanceMultiplier));
+
+                float iFrames = Mathf.Max(0f, duration - _dodgeIFrameLossPerBurdenStep * burdenStep);
+                if (iFrames < duration)
+                {
+                    _iFrameCoroutine = StartCoroutine(EndInvulnerabilityAfter(iFrames));
+                }
             }
+        }
+
+        // 0, 1 or 2 (PlayerController clamps it). Burden comes from the loadout through Game's PlayerBootstrap.
+        private int GetBurdenStep()
+        {
+            return _playerController != null ? _playerController.CurrentBurdenStep : 0;
+        }
+
+        // Dodge only: ends the i-frames before the roll itself ends, so a heavier character is exposed for
+        // the last part of the roll. SprintingTimer still ends the roll (and sets vulnerable again) as before.
+        private IEnumerator EndInvulnerabilityAfter(float seconds)
+        {
+            yield return new WaitForSeconds(seconds);
+            _iFrameCoroutine = null;
+            _health.SetInvulnerable(false);
         }
 
         // Once sprinting is done, tell player to return to normal 
@@ -572,9 +575,8 @@ namespace DebtDungeon.Player
 
             // reenable player sprite, input, make targetable, and vulnerable
             _playerSprite.enabled = true;
-            _playerController._isSprinting = false;
             _playerCollider.enabled = true;
-            _playerController._isDodgeing = false;
+            _playerController.EndSprint();
             _health.SetInvulnerable(false);
         }
 
