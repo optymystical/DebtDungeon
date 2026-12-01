@@ -25,8 +25,7 @@ namespace DebtDungeon.AI
 
 
     /// <summary>
-    /// Modular finite-state machine controlling faction AI perception, stateless A* pathing,
-    /// role leashing, raid execution, and Core CombatRules telegraphed attacks.
+    /// State machine that handles faction AI decisions, A* pathing, role leashing, raids, and telegraphed attacks.
     /// </summary>
     [RequireComponent(typeof(CombatAgent2D))]
     public class FactionAI2D : MonoBehaviour
@@ -39,40 +38,51 @@ namespace DebtDungeon.AI
         private float _backstepTimer;
         private Vector2 _backstepVelocity;
 
-        [Header("Diplomacy & Masks")]
+        [Header("Faction & Masks")]
         [SerializeField] private FactionData _factionData;
         [SerializeField] private LayerMask _targetMask;
         [SerializeField] private LayerMask _obstacleMask;
 
-        [Header("Role & Territory Leash")]
+        [Header("Role & Leash")]
         [SerializeField] private UnitRole _role = UnitRole.Resident;
         [SerializeField] private float _residentLeashDistance = 10f;
         [SerializeField] private float _guardLeashDistance = 4.5f;
 
-        [Header("Pathing & Corner Avoidance")]
+        [Header("Pathing")]
         [SerializeField] private float _waypointTolerance = 0.35f;
         [SerializeField] private float _repathThresholdDistance = 2.5f;
         [SerializeField] private float _repathCooldown = 0.4f;
         [SerializeField] private float _cornerAvoidanceRadius = 0.5f;
+        [SerializeField] private Vector2 _pauseRange = new Vector2(1.5f, 3.5f);
+        [SerializeField] private float _scavengeRadius = 5.0f;
 
         [Header("Telegraphed Combat")]
         [SerializeField, Range(0.3f, 1.5f)] private float _attackTelegraphDuration = 0.65f;
         [SerializeField] private float _attackCooldown = 1.2f;
         [SerializeField, Range(0f, 0.5f)] private float _fleeHealthThreshold = 0.2f;
 
-        [Header("Faction Asymmetry Tuning")]
+        [Header("Spider Tuning")]
         [SerializeField] private float _spiderAmbushBurstSpeedMultiplier = 1.35f;
         [SerializeField] private float _spiderAmbushBurstDuration = 1.5f;
         [SerializeField] private float _spiderFlankWeight = 0.55f;
 
-        [Header("Barks & Telegraph Clarity")]
+        [Header("Visuals & Barks")]
         [SerializeField] private Vector3 _barkOffset = new Vector3(0f, 0.85f, 0f);
-        [SerializeField] private float _barkCooldownSeconds = 2.5f;
-        private float _nextBarkAllowedTime;
-
-        [Header("Ranged Telegraph Visual")]
+        [SerializeField] private float _barkCooldownSeconds = 2.5f;       
         [SerializeField] private LineRenderer _trajectoryLine;
         [SerializeField] private GameObject _windupWarningCirclePrefab;
+
+        private float _nextBarkAllowedTime;
+
+        private float _pauseTimer;
+        private bool _pauseLook;
+        private bool _campPause;
+        private GameObject _targetGoldDrop;
+        private int _goldBonus;
+
+        private OrcBruteAbility _orcBruteAbility;        
+
+        public int GoldBonus => _goldBonus;
 
         private Vector2 _lockedAimPosition;
         private GameObject _activeWindupCircle;
@@ -131,6 +141,8 @@ namespace DebtDungeon.AI
                 layerMask = _targetMask,
                 useTriggers = true
             };
+
+            TryGetComponent(out _orcBruteAbility);
         }
 
         private void Start()
@@ -324,6 +336,11 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            if (_orcBruteAbility != null && _orcBruteAbility.IsBusyWithAbility)
+            {
+                return;
+            }
+
             if (_backstepTimer > 0f)
             {
                 _backstepTimer -= Time.fixedDeltaTime;
@@ -476,9 +493,63 @@ namespace DebtDungeon.AI
                         break;
                     }
 
+                    // Goblin gold scavenging
+                    if (_agent.Faction == Faction.Goblin && _role == UnitRole.Resident)
+                    {
+                        if (_targetGoldDrop == null)
+                        {
+                            _targetGoldDrop = FindNearbyGoldDrop();
+                        }
+
+                        if (_targetGoldDrop != null)
+                        {
+                            UpdatePathfinding(_targetGoldDrop.transform.position);
+                            _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.8f);
+
+                            if (Vector2.Distance(transform.position, _targetGoldDrop.transform.position) <= 0.65f)
+                            {
+                                _goldBonus += 5;
+                                Destroy(_targetGoldDrop);
+                                _targetGoldDrop = null;
+                                TryShowBark(AIBarkType.Rally);
+                            }
+                            break;
+                        }
+                    }
+
+                    // Idle pause at destination
+                    if (_pauseTimer > 0f)
+                    {
+                        _pauseTimer -= Time.deltaTime;
+                        _desiredVelocity = Vector2.zero;
+
+                        if (_campPause && _agent.VisualRenderer != null)
+                        {
+                            _agent.VisualRenderer.flipX = (_spawnAnchor.x < transform.position.x);
+                        }
+                        else if (!_pauseLook && _pauseTimer <= 1.0f && _agent.VisualRenderer != null)
+                        {
+                            _pauseLook = true;
+                            _agent.VisualRenderer.flipX = !_agent.VisualRenderer.flipX;
+                        }
+
+                        if (_pauseTimer <= 0f)
+                        {
+                            PickNewWanderDestination();
+                        }
+                        break;
+                    }
+
+                    // Move toward guard post destination
                     if (Vector2.Distance(transform.position, _wanderDestination) <= 0.6f)
                     {
-                        PickNewWanderDestination();
+                        _pauseTimer = UnityEngine.Random.Range(_pauseRange.x, _pauseRange.y);
+                        if (_role == UnitRole.Guard)
+                        {
+                            _pauseTimer += 1.5f;
+                        }
+                        _pauseLook = false;
+                        break;
                     }
 
                     UpdatePathfinding(_wanderDestination);
@@ -547,13 +618,22 @@ namespace DebtDungeon.AI
                             _ambushBurstTimer -= Time.deltaTime;
                         }
 
+                        if (_orcBruteAbility != null && _orcBruteAbility.TryStartBullRush(_currentTarget))
+                        {
+                            break;
+                        }
+
+                        float effectiveMoveSpeed = _orcBruteAbility != null
+                            ? moveSpeed * _orcBruteAbility.SpeedMultiplier
+                            : moveSpeed;
+
                         float dist = Vector2.Distance(transform.position, _currentTarget.transform.position);
                         if (_agent.Stats != null && _agent.Stats.IsRangedKiter && dist < _agent.Stats.MinKeepDistance)
                         {
                             Vector2 retreatDir = ((Vector2)transform.position - (Vector2)_currentTarget.transform.position).normalized;
                             Vector2 kiteTarget = (Vector2)transform.position + retreatDir * 3f;
                             UpdatePathfinding(kiteTarget);
-                            _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                            _desiredVelocity = ComputeSmoothSteering() * effectiveMoveSpeed;
                         }
                         else
                         {
@@ -571,7 +651,7 @@ namespace DebtDungeon.AI
                             }
 
                             float burstMult = _ambushBurstTimer > 0f ? _spiderAmbushBurstSpeedMultiplier : 1f;
-                            _desiredVelocity = heading * (moveSpeed * burstMult);
+                            _desiredVelocity = heading * (effectiveMoveSpeed * burstMult);
                         }
                     }
                     break;
@@ -630,6 +710,10 @@ namespace DebtDungeon.AI
 
             float attackRange = _agent.Stats != null ? _agent.Stats.AttackRange : 1.1f;
             float windupDuration = _agent.Stats != null ? _agent.Stats.AttackWindupSeconds : _attackTelegraphDuration;
+            if (_orcBruteAbility != null)
+            {
+                windupDuration *= _orcBruteAbility.WindupMultiplier;
+            }
             float cooldown = _agent.Stats != null ? _agent.Stats.AttackCooldownSeconds : _attackCooldown;
             bool isRanged = _agent.Stats != null && _agent.Stats.IsRangedKiter && _agent.Stats.ProjectilePrefab != null;
 
@@ -732,7 +816,14 @@ namespace DebtDungeon.AI
                 }
                 else if (dist <= attackRange * 1.35f)
                 {
-                    ExecuteCoreCombatAttack();
+                    if (_orcBruteAbility != null)
+                    {
+                        _orcBruteAbility.ExecuteOverheadCleave(toTarget);
+                    }
+                    else
+                    {
+                        ExecuteCoreCombatAttack();
+                    }
 
                     float backstepDist = _agent.Stats != null ? _agent.Stats.PostAttackBackstepDistance : 0f;
                     float backstepDur = _agent.Stats != null ? _agent.Stats.PostAttackBackstepDuration : 0.25f;
@@ -1099,9 +1190,48 @@ namespace DebtDungeon.AI
 
         private void PickNewWanderDestination()
         {
-            float wanderRadius = _role == UnitRole.Guard ? _guardLeashDistance * 0.7f : _residentLeashDistance * 0.7f;
-            Vector2 randomOffset = UnityEngine.Random.insideUnitCircle * wanderRadius;
-            _wanderDestination = _spawnAnchor + randomOffset;
+            _campPause = false;
+
+            if (_role == UnitRole.Guard)
+            {
+                Vector2 postOffset = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(0.8f, 2.0f);
+                _wanderDestination = _spawnAnchor + postOffset;
+                return;
+            }
+
+            // 35% chance for Residents to gather near their spawner hut/nest and face inward
+            if (UnityEngine.Random.value < 0.35f)
+            {
+                Vector2 campRing = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(1.4f, 2.4f);
+                _wanderDestination = _spawnAnchor + campRing;
+                _campPause = true;
+                return;
+            }
+
+            float wanderRadius = _residentLeashDistance * 0.7f;
+            _wanderDestination = _spawnAnchor + UnityEngine.Random.insideUnitCircle * wanderRadius;
+        }
+
+        private GameObject FindNearbyGoldDrop()
+        {
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _scavengeRadius);
+            GameObject closest = null;
+            float bestDist = float.MaxValue;
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i] != null && hits[i].name.IndexOf("Gold", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    float dist = Vector2.Distance(transform.position, hits[i].transform.position);
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        closest = hits[i].gameObject;
+                    }
+                }
+            }
+
+            return closest;
         }
 
         private bool TryFindNearestAlliedGuardOrBase(out Vector2 backupPos)
