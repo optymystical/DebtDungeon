@@ -11,8 +11,8 @@ namespace DebtDungeon.FloorGen
     public class FloorGenerator : MonoBehaviour
     {
         [Header("Setup")]
-        [SerializeField] private FloorGenConfig _config;
-        [SerializeField] private ChunkLibrary _library;
+        [Tooltip("One entry per floor of the run (depth 1, 2, 3...).")]
+        [SerializeField] private List<FloorDepthSettings> _floors = new List<FloorDepthSettings>();
 
         [Header("Tilemaps")]
         [SerializeField] private Tilemap _floorTilemap;
@@ -27,18 +27,26 @@ namespace DebtDungeon.FloorGen
         [Header("Debug")]
         [Tooltip("Seed used when this component builds the floor itself (sandbox testing). Game passes the run seed instead.")]
         [SerializeField] private int _debugSeed = 12345;
+        [Tooltip("Floor depth the context menus and Generate On Start build (sandbox testing).")]
+        [SerializeField, Min(1)] private int _debugDepth = 1;
         [Tooltip("Build a floor on Start with the debug seed. Turn off in Main, where Game decides when to build.")]
         [SerializeField] private bool _generateOnStart = true;
         [SerializeField] private bool _showCellOverlay = true;
         [SerializeField, Range(0f, 1f)] private float _overlayAlpha = 0.35f;
 
         private FloorLayoutGenerator _layout;
+        private FloorGenConfig _config;
+        private ChunkLibrary _library;
+        private int _currentDepth = 1;
         private int _currentSeed;
         private ChunkDefinition[,] _placedChunks;
         private FloorQuery _floorQuery;
         private const float SpawnGizmoRadius = 0.4f;
 
         public int CurrentSeed => _currentSeed;
+
+        /// <summary>Depth of the floor last built (1 = first floor).</summary>
+        public int CurrentDepth => _currentDepth;
 
         /// <summary>
         /// The last floor built, or null before the first Generate. Most systems get it from GameEvents.FloorGenerated instead.
@@ -49,19 +57,30 @@ namespace DebtDungeon.FloorGen
         {
             if (_generateOnStart)
             {
-                Generate(_debugSeed);
+                Generate(_debugSeed, _debugDepth);
             }
         }
 
-        /// <summary>Builds a floor from a seed. The same seed always builds the same floor.</summary>
+        /// <summary>Builds floor 1 from a seed. Same as Generate(seed, 1).</summary>
         public void Generate(int seed)
         {
-            if (!IsSetUp())
+            Generate(seed, 1);
+        }
+
+        /// <summary>Builds the floor at this depth from a seed, using that depth's settings asset.</summary>
+        public void Generate(int seed, int depth)
+        {
+            FloorDepthSettings settings = GetSettings(depth);
+            if (settings == null || !IsSetUp())
             {
                 return;
             }
 
+            _config = settings.Layout;
+            _library = settings.Chunks;
+            _currentDepth = depth;
             _currentSeed = seed;
+
             _layout = new FloorLayoutGenerator(_config, seed);
             FloorCell[,] cells = _layout.Generate();
             _placedChunks = _library.PickAll(cells, seed);
@@ -73,26 +92,44 @@ namespace DebtDungeon.FloorGen
 
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier);
 
-            // Log before raising, so the seed is in the Console even if a listener throws
-            Debug.Log("Floor generated. Seed: " + seed, this);
+            // Log before raising, so the seed and depth are in the Console even if a listener throws
+            Debug.Log("Floor " + depth + " generated. Seed: " + seed, this);
             GameEvents.RaiseFloorGenerated(_floorQuery);
+        }
+
+        // The settings for this depth, or the deepest one below it, so floor 4 reuses floor 3's settings
+        private FloorDepthSettings GetSettings(int depth)
+        {
+            FloorDepthSettings best = null;
+            foreach (FloorDepthSettings settings in _floors)
+            {
+                if (settings == null || !settings.IsComplete || settings.Depth > depth)
+                {
+                    continue;
+                }
+
+                if (best == null || settings.Depth > best.Depth)
+                {
+                    best = settings;
+                }
+            }
+
+            if (best == null)
+            {
+                Debug.LogError("FloorGenerator has no complete floor settings for depth " + depth + " or below.", this);
+            }
+            else if (best.Depth != depth)
+            {
+                Debug.LogWarning("No settings for floor " + depth + "; using floor " + best.Depth + "'s.", this);
+            }
+
+            return best;
         }
 
         // Logs every missing reference at once, so a broken setup is obvious in the Console
         private bool IsSetUp()
         {
             bool isSetUp = true;
-            if (_config == null)
-            {
-                Debug.LogError("FloorGenerator needs a FloorGenConfig.", this);
-                isSetUp = false;
-            }
-
-            if (_library == null)
-            {
-                Debug.LogError("FloorGenerator needs a ChunkLibrary.", this);
-                isSetUp = false;
-            }
 
             if (_floorTilemap == null || _wallTilemap == null)
             {
@@ -118,14 +155,14 @@ namespace DebtDungeon.FloorGen
         [ContextMenu("Generate With Debug Seed")]
         private void GenerateWithDebugSeed()
         {
-            Generate(_debugSeed);
+            Generate(_debugSeed, _debugDepth);
         }
 
         [ContextMenu("Generate With New Random Seed")]
         private void GenerateWithNewRandomSeed()
         {
             _debugSeed = UnityEngine.Random.Range(0, int.MaxValue);
-            Generate(_debugSeed);
+            Generate(_debugSeed, _debugDepth);
         }
 
         // Run this before saving the scene, so thousands of stamped tiles don't get committed
@@ -168,8 +205,8 @@ namespace DebtDungeon.FloorGen
 
             Gizmos.color = Color.yellow;
             Vector3 markerSize = cellSize * 0.6f;
-            Gizmos.DrawWireCube(CellCenter(_layout.GoblinHotspot), markerSize);
-            Gizmos.DrawWireCube(CellCenter(_layout.SpiderHotspot), markerSize);
+            Gizmos.DrawWireCube(CellCenter(_layout.FirstHotspot), markerSize);
+            Gizmos.DrawWireCube(CellCenter(_layout.SecondHotspot), markerSize);
 
             if (_floorQuery == null)
             {

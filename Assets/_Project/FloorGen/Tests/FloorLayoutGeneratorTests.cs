@@ -36,11 +36,11 @@ namespace DebtDungeon.FloorGen.Tests
                 FloorCell start = cells[layout.StartCell.x, layout.StartCell.y];
 
                 Assert.AreEqual(Faction.Neutral, start.Owner, "Start not neutral on seed " + seed);
-                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.GoblinHotspot),
+                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.FirstHotspot),
                                       _config.MinHotspotDistance, "Goblin hotspot too close on seed " + seed);
-                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.SpiderHotspot),
+                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.SecondHotspot),
                                       _config.MinHotspotDistance, "Spider hotspot too close on seed " + seed);
-                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.GoblinHotspot, layout.SpiderHotspot),
+                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.FirstHotspot, layout.SecondHotspot),
                                       _config.MinHotspotDistance, "Hotspots too close on seed " + seed);
             }
         }

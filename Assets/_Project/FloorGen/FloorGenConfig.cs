@@ -1,4 +1,5 @@
 using UnityEngine;
+using DebtDungeon.Core;
 
 namespace DebtDungeon.FloorGen
 {
@@ -12,6 +13,11 @@ namespace DebtDungeon.FloorGen
         [Header("Grid")]
         [Tooltip("Chunks per side. 5 = a 5x5 floor.")]
         [SerializeField, Min(3)] private int _gridSize = 5;
+
+        [Header("Factions")]
+        [Tooltip("The two factions that claim territory on this floor. Alpha has two slots; Beta turns these into a list.")]
+        [SerializeField] private Faction _firstFaction = Faction.Goblin;
+        [SerializeField] private Faction _secondFaction = Faction.Spider;
 
         [Header("Hotspots")]
         [Tooltip("Minimum distance, in chunk cells, from the start to each hotsppot and between the two hotspots")]
@@ -54,6 +60,8 @@ namespace DebtDungeon.FloorGen
         public float SingleEnemyChance => _singleEnemyChance;
         public float WaterSpeedMultiplier => _waterSpeedMultiplier;
         public int StartSafeRadius => _startSafeRadius;
+        public Faction FirstFaction => _firstFaction;
+        public Faction SecondFaction => _secondFaction;
 
         private void OnValidate()
         {
@@ -67,10 +75,22 @@ namespace DebtDungeon.FloorGen
             {
                 _majorThreshold = _minorThreshold;
             }
+            // Each slot needs a real, different enemy faction; anything else falls back to the Alpha pair
+            if (!IsEnemyFaction(_firstFaction) || !IsEnemyFaction(_secondFaction) || _firstFaction == _secondFaction)
+            {
+                Debug.LogWarning(name + ": faction slots must be two different enemy factions. Reset to Goblin and Spider.", this);
+                _firstFaction = Faction.Goblin;
+                _secondFaction = Faction.Spider;
+            }
 
             // Each faction's hotspot is always Major. Keeping hotspots outside the safe zone means every faction
             // keeps at least one Major cell, so every floor has a spawner (and therefore an exit) to reach.
             _minHotspotDistance = Mathf.Max(_minHotspotDistance, _startSafeRadius + 1);
+        }
+
+        private static bool IsEnemyFaction(Faction faction)
+        {
+            return faction != Faction.Neutral && faction != Faction.Player;
         }
     }
 }
