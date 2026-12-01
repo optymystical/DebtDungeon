@@ -11,6 +11,7 @@ namespace DebtDungeon.FloorGen.Tests
     public class FloorQueryTests
     {
         private const int SeedCount = 20;
+        private const int AcceptanceSeedCount = 50;
         private const int TestSeed = 12345;
 
         private GameObject _gridObject;
@@ -125,7 +126,7 @@ namespace DebtDungeon.FloorGen.Tests
             FloorStamper stamper = new FloorStamper(_floor, _walls, _plugTile);
             stamper.Stamp(cells, chunks);
 
-            _markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, seed);
+            _markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, _walls, seed);
             stamper.PaintWater(_markers.WaterTiles, _plugTile); // Any tile works for water in a test
             return new FloorQuery(cells, layout.StartCell, _floor, _walls, _markers, _config.WaterSpeedMultiplier);
         }
@@ -211,9 +212,9 @@ namespace DebtDungeon.FloorGen.Tests
         }
 
         [Test]
-        public void EverySpawnPoint_IsOnAWalkableTile_Over20Seeds()
+        public void EverySpawnPoint_IsOnAWalkableTile_Over50Seeds()
         {
-            for (int seed = 0; seed < SeedCount; seed++)
+            for (int seed = 0; seed < AcceptanceSeedCount; seed++)
             {
                 FloorQuery floor = Build(new FloorLayoutGenerator(_config, seed), seed);
                 foreach (SpawnPoint point in floor.GetSpawnPoints())
