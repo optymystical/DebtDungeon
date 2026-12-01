@@ -29,8 +29,8 @@ namespace DebtDungeon.FloorGen
 
         public FloorCell[,] Cells => _cells;
         public Vector2Int StartCell { get; private set; }
-        public Vector2Int GoblinHotspot { get; private set; }
-        public Vector2Int SpiderHotspot { get; private set; }
+        public Vector2Int FirstHotspot { get; private set; }
+        public Vector2Int SecondHotspot { get; private set; }
 
         /// <summary>Builds the layout. The same config and seed always give the same layout.</summary>
         public FloorCell[,] Generate()
@@ -83,13 +83,13 @@ namespace DebtDungeon.FloorGen
                 Debug.LogWarning("No valid goblin hotspot; using a corner. Check MinHotspotDistance.");
                 goblinOptions.Add(new Vector2Int(0, 0));
             }
-            GoblinHotspot = goblinOptions[_random.Next(goblinOptions.Count)];
+            FirstHotspot = goblinOptions[_random.Next(goblinOptions.Count)];
 
             // The spider hotspot must be far from the start AND from the goblins
             List<Vector2Int> spiderOptions = new List<Vector2Int>();
             foreach (Vector2Int option in goblinOptions)
             {
-                if (ChebyshevDistance(option, GoblinHotspot) >= _config.MinHotspotDistance)
+                if (ChebyshevDistance(option, FirstHotspot) >= _config.MinHotspotDistance)
                 {
                     spiderOptions.Add(option);
                 }
@@ -100,7 +100,7 @@ namespace DebtDungeon.FloorGen
                 Debug.LogWarning("No valid spider hotspot; using the opposite corner.");
                 spiderOptions.Add(new Vector2Int(_config.GridSize - 1, _config.GridSize - 1));
             }
-            SpiderHotspot = spiderOptions[_random.Next(spiderOptions.Count)];
+            SecondHotspot = spiderOptions[_random.Next(spiderOptions.Count)];
         }
 
         private void BuildHeatMap()
@@ -111,8 +111,8 @@ namespace DebtDungeon.FloorGen
 
             foreach (FloorCell cell in _cells)
             {
-                cell.GoblinHeat = Influence(cell.Coord, GoblinHotspot, goblinStrength);
-                cell.SpiderHeat = Influence(cell.Coord, SpiderHotspot, spiderStrength);
+                cell.FirstHeat = Influence(cell.Coord, FirstHotspot, goblinStrength);
+                cell.SecondHeat = Influence(cell.Coord, SecondHotspot, spiderStrength);
             }
         }
 
@@ -125,19 +125,19 @@ namespace DebtDungeon.FloorGen
                     continue;
                 }
 
-                float topHeat = Mathf.Max(cell.GoblinHeat, cell.SpiderHeat);
+                float topHeat = Mathf.Max(cell.FirstHeat, cell.SecondHeat);
                 if (topHeat < _config.MinorThreshold)
                 {
                     continue;
                 }
 
-                cell.Owner = cell.GoblinHeat >= cell.SpiderHeat ? Faction.Goblin : Faction.Spider;
+                cell.Owner = cell.FirstHeat >= cell.SecondHeat ? _config.FirstFaction : _config.SecondFaction;
                 cell.Intensity = topHeat >= _config.MajorThreshold ? ChunkIntensity.Major : ChunkIntensity.Minor;
             }
 
             KeepStartAreaSafe();
-            LimitMajorCells(Faction.Goblin);
-            LimitMajorCells(Faction.Spider);
+            LimitMajorCells(_config.FirstFaction);
+            LimitMajorCells(_config.SecondFaction);
             LimitMajorCells(Faction.Goblin);
             LimitMajorCells(Faction.Spider);
         }
@@ -300,9 +300,9 @@ namespace DebtDungeon.FloorGen
             return min + (float)_random.NextDouble() * (max - min);
         }
 
-        private static float HeatFor(FloorCell cell, Faction faction)
+        private float HeatFor(FloorCell cell, Faction faction)
         {
-            return faction == Faction.Goblin ? cell.GoblinHeat : cell.SpiderHeat;
+            return faction == _config.FirstFaction ? cell.FirstHeat : cell.SecondHeat;
         }
     }
 }

@@ -187,13 +187,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 037f9b3a4ddd4a449b0d051e140ecddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.FloorGenerator
-  _config: {fileID: 11400000, guid: 81253be6a6eed994b8df61059024b6c7, type: 2}
-  _library: {fileID: 11400000, guid: 4d073309fb708054e8db6f2663b9d2f3, type: 2}
+  _floors:
+  - {fileID: 11400000, guid: 131d7afb1d757ce42bc8a6eb839ec3d3, type: 2}
+  - {fileID: 11400000, guid: d5c56898b477c904e826fb02e7fca5cd, type: 2}
+  - {fileID: 11400000, guid: afbdbac7924e10f439bb587ed8916f80, type: 2}
   _floorTilemap: {fileID: 6769103723481634990}
   _wallTilemap: {fileID: 6634158040777656100}
   _plugTile: {fileID: 11400000, guid: 57331e79df720b8488b8d6128c743413, type: 2}
   _waterTile: {fileID: 11400000, guid: 0242756baa16c594d8a06f731bf3dfd4, type: 2}
   _debugSeed: 12345
+  _debugDepth: 1
   _generateOnStart: 0
   _showCellOverlay: 1
   _overlayAlpha: 0.35
