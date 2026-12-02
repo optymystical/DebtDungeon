@@ -3,6 +3,12 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.11 — Dec 2, 2026
+
+- `IFloorQuery.Depth`: which floor of the run this is (1 = first). FloorGen's `FloorQuery` reports the depth it was
+  built for; Game's `DebugFloorQuery` returns 1. AI reads it in `HandleFloorGenerated` instead of counting events,
+  so spawn weights stay right when a run starts deeper for testing. Every `IFloorQuery` implementer must add it. *(1, 2, UI)*
+
 ## v1.10 — Nov 28, 2026
 
 - New `WorldHealthBar` component: a small bar above anything with `Health` (found on the same object or a parent).

@@ -90,7 +90,7 @@ namespace DebtDungeon.FloorGen
             FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _floorTilemap, _wallTilemap, seed);
             stamper.PaintWater(markers.WaterTiles, _waterTile);
 
-            _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier);
+            _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier, depth);
 
             // Log before raising, so the seed and depth are in the Console even if a listener throws
             Debug.Log("Floor " + depth + " generated. Seed: " + seed, this);

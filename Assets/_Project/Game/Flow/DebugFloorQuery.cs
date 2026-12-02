@@ -25,6 +25,7 @@ namespace DebtDungeon.Game
         public BoundsInt Bounds => new BoundsInt(0, 0, 0, FloorSize, FloorSize, 1);
 
         public Vector3 PlayerStart { get; }
+        public int Depth => 1; // GR
 
         public bool IsWalkable(Vector2Int tileCell)
         {
