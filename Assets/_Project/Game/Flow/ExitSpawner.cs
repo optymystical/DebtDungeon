@@ -56,11 +56,13 @@ namespace DebtDungeon.Game
         private void OnEnable()
         {
             GameEvents.SpawnerDestroyed += OnSpawnerDestroyed;
+            GameEvents.FloorGenerated += OnFloorGenerated; // GR
         }
 
         private void OnDisable()
         {
             GameEvents.SpawnerDestroyed -= OnSpawnerDestroyed;
+            GameEvents.FloorGenerated -= OnFloorGenerated; // GR
         }
 
         private void OnSpawnerDestroyed(Faction faction, Vector3 position)
@@ -75,6 +77,17 @@ namespace DebtDungeon.Game
             _exit.Initialize(_gameManager);
             Debug.Log($"A {faction} spawner fell. The exit is open at {position}.", _exit);
             ExitOpened?.Invoke(faction, _exit);
+        }
+
+        // A new floor closes the old exit; the next floor's first fallen spawner opens a new one - GR
+        private void OnFloorGenerated(IFloorQuery floor)
+        {
+            if (_exit != null)
+            {
+                Destroy(_exit.gameObject);
+            }
+
+            _exit = null;
         }
 
         // Play-mode test without a real spawner: right-click this component's header > this item.
