@@ -536,6 +536,7 @@ namespace DebtDungeon.Player
             {
                 _playerSprite.enabled = false;
                 _playerCollider.enabled = false;
+                PlayerBlinking?.Invoke();
                 _playerController.Blink(direction, distance);
             }
             else
@@ -546,6 +547,7 @@ namespace DebtDungeon.Player
                 float distanceMultiplier = Mathf.Max(0f, 1f - _dodgeDistanceLossPerBurdenStep * burdenStep);
 
                 Vector2 start = _playerController.transform.position;
+                PlayerDodging?.Invoke();
                 _playerController.BeginDodge(start + direction * (distance * distanceMultiplier));
 
                 float iFrames = Mathf.Max(0f, duration - _dodgeIFrameLossPerBurdenStep * burdenStep);
