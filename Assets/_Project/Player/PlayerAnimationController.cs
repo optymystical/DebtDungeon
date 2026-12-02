@@ -80,7 +80,7 @@ namespace DebtDungeon.Player
             _animator.SetTrigger(_blinkingTrigger);
         }
 
-        private void PlayAttacking()
+        private void PlayAttacking(bool isHeavy)
         {
             _animator.SetTrigger(_attackingTrigger);
         }

@@ -62,7 +62,7 @@ namespace DebtDungeon.Player
         private float _pendingBonusUntil;
 
         // Events
-        public event Action PlayerAttacking;
+        public event Action<bool> PlayerAttacking;
         public event Action PlayerBlinking;
         public event Action PlayerDodging;
         public event Action<int> AbilityReady;
@@ -443,8 +443,15 @@ namespace DebtDungeon.Player
                 return false;
             }
 
+            // Determine if basic attack is heavy for screen shake
+            bool isHeavy = false;
+            if (basicAttack.IsHeavy)
+            {
+                isHeavy = true;
+            }
+
             // Player is able to make a basic attack, so starting attack
-            PlayerAttacking?.Invoke();
+            PlayerAttacking?.Invoke(isHeavy);
             _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction));
             return true;
         }
