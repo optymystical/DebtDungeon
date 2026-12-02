@@ -34,6 +34,7 @@ namespace DebtDungeon.Player
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+        private AudioSource _audioSource;
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
@@ -44,7 +45,7 @@ namespace DebtDungeon.Player
         private AbilityDefinition _defensiveAbility = null;
         private AbilityDefinition _sprintAbility = null;
 
-        // Timer coroutines
+        // Timer Coroutines
         private Coroutine _windingUpCoroutine = null;
         private Coroutine _active1Coroutine = null;
         private Coroutine _active2Coroutine = null;
@@ -61,20 +62,22 @@ namespace DebtDungeon.Player
         private float _pendingBonusUntil;
 
         // Events
+        public event Action PlayerAttacking;
+        public event Action PlayerBlinking;
+        public event Action PlayerDodging;
         public event Action<int> AbilityReady;
         public event Action<int> InsufficientEnergy;
-        private AudioSource _audioSource;
 
         // For testing
-        [SerializeField] private List<AbilityDefinition> _testAbilities;
+        //[SerializeField] private List<AbilityDefinition> _testAbilities;
 
-        private void Start()
-        {
-            foreach (AbilityDefinition ability in _testAbilities)
-            {
-                GrantAbility(ability);
-            }
-        }
+        //private void Start()
+        //{
+        //    foreach (AbilityDefinition ability in _testAbilities)
+        //    {
+        //        GrantAbility(ability);
+        //    }
+        //}
 
         private void Awake()
         {
@@ -441,6 +444,7 @@ namespace DebtDungeon.Player
             }
 
             // Player is able to make a basic attack, so starting attack
+            PlayerAttacking?.Invoke();
             _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction));
             return true;
         }
