@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: AOC_SpiderBroodguard
+  m_Controller: {fileID: 9100000, guid: f72ba95cc63c6ab4a9a210d73b00618e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 54ddd76299403e84bbfc4a7ebe04f281, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 64f2bdf77244cfe4c8f7e51e478481c5, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 7c1a342d5cb29834db04582a18c44a1e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3b6f8837cc7e50841b17e1ed90fddb0e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 00ddcb135f5efd942bd19f8ace1d8ae0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 353778bef2109ae418bbb34698fbad37, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1692b03227f4abb488ad54bc3f48b784, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e3a35fc2e9423854a8c1c3bfb0f69478, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 8b68e128630d12741b3f3303eef587ec, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ec2c4e048d300b34bba614a8ed4d97bf, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2dbfe9209ec9dae4a9d02ce91ada22c3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: efe7bf7a59e737647baeb78cd0fa8c06, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c7a6cd650a5c0ad40a72afd949979e29, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9aa18ae54607a474d8ab34cbc412258e, type: 2}

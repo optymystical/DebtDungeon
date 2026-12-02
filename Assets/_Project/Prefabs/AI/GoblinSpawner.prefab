@@ -65,9 +65,13 @@ MonoBehaviour:
   _fallbackMaxResidents: 6
   _fallbackMaxGuards: 2
   _spawnInterval: 20
-  _specialistPrefab: {fileID: 0}
-  _specialistConfig: {fileID: 0}
-  _specialistSpawnChance: 0.3
+  _rarePrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
+  _rareConfig: {fileID: 11400000, guid: d43e63da6d6252e43b05b343038b5e2a, type: 2}
+  _rarestPrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
+  _rarestConfig: {fileID: 11400000, guid: 83b67503f8e199344ac915d1ec977515, type: 2}
+  _fallbackCommonWeight: 80
+  _fallbackRareWeight: 20
+  _fallbackRarestWeight: 0
 --- !u!61 &2875078934921924607
 BoxCollider2D:
   m_ObjectHideFlags: 0

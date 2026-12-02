@@ -1,0 +1,1326 @@
+fileFormatVersion: 2
+guid: 0567e79774240d843bd9124f64fb3ecc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2140930461443777579
+    second: spr_enemy_spiderQueen_0
+  - first:
+      213: -4044537267199209809
+    second: spr_enemy_spiderQueen_1
+  - first:
+      213: 8803195739495043887
+    second: spr_enemy_spiderQueen_2
+  - first:
+      213: 8090640749015335010
+    second: spr_enemy_spiderQueen_3
+  - first:
+      213: 1577375873624527475
+    second: spr_enemy_spiderQueen_4
+  - first:
+      213: -4630003876333726765
+    second: spr_enemy_spiderQueen_5
+  - first:
+      213: 5124143512123044019
+    second: spr_enemy_spiderQueen_6
+  - first:
+      213: 3723607464158269692
+    second: spr_enemy_spiderQueen_7
+  - first:
+      213: 4088526339759068301
+    second: spr_enemy_spiderQueen_8
+  - first:
+      213: -8399676421426581086
+    second: spr_enemy_spiderQueen_9
+  - first:
+      213: 4233851076353804079
+    second: spr_enemy_spiderQueen_10
+  - first:
+      213: -1535942008677890257
+    second: spr_enemy_spiderQueen_11
+  - first:
+      213: 812298711955537656
+    second: spr_enemy_spiderQueen_12
+  - first:
+      213: 1176391090962974835
+    second: spr_enemy_spiderQueen_13
+  - first:
+      213: 1912375481255149547
+    second: spr_enemy_spiderQueen_14
+  - first:
+      213: 60686453760016529
+    second: spr_enemy_spiderQueen_15
+  - first:
+      213: 8674805796411142804
+    second: spr_enemy_spiderQueen_16
+  - first:
+      213: 91473073815034525
+    second: spr_enemy_spiderQueen_17
+  - first:
+      213: -391833145079216974
+    second: spr_enemy_spiderQueen_18
+  - first:
+      213: 3036950134607332904
+    second: spr_enemy_spiderQueen_19
+  - first:
+      213: 6452051358045866490
+    second: spr_enemy_spiderQueen_20
+  - first:
+      213: 2240029454408349148
+    second: spr_enemy_spiderQueen_21
+  - first:
+      213: 2855115770627955362
+    second: spr_enemy_spiderQueen_22
+  - first:
+      213: -5545438316729647017
+    second: spr_enemy_spiderQueen_23
+  - first:
+      213: 4331204793108929712
+    second: spr_enemy_spiderQueen_24
+  - first:
+      213: 57263162895159935
+    second: spr_enemy_spiderQueen_25
+  - first:
+      213: 1267213814456148796
+    second: spr_enemy_spiderQueen_26
+  - first:
+      213: 1252523637503459493
+    second: spr_enemy_spiderQueen_27
+  - first:
+      213: -3738588275620444249
+    second: spr_enemy_spiderQueen_28
+  - first:
+      213: -3981603833370913972
+    second: spr_enemy_spiderQueen_29
+  - first:
+      213: 5979133970957470127
+    second: spr_enemy_spiderQueen_30
+  - first:
+      213: 2284982850552613682
+    second: spr_enemy_spiderQueen_31
+  - first:
+      213: 2474225585459394977
+    second: spr_enemy_spiderQueen_32
+  - first:
+      213: 7364479319636195163
+    second: spr_enemy_spiderQueen_33
+  - first:
+      213: -1950848700016285148
+    second: spr_enemy_spiderQueen_34
+  - first:
+      213: 3050305128130249941
+    second: spr_enemy_spiderQueen_35
+  - first:
+      213: 1950226839430206829
+    second: spr_enemy_spiderQueen_36
+  - first:
+      213: 5730505617280679752
+    second: spr_enemy_spiderQueen_37
+  - first:
+      213: -8981041205877211574
+    second: spr_enemy_spiderQueen_38
+  - first:
+      213: -8403809351301752875
+    second: spr_enemy_spiderQueen_39
+  - first:
+      213: 5191422237077667054
+    second: spr_enemy_spiderQueen_40
+  - first:
+      213: -2023347767788000663
+    second: spr_enemy_spiderQueen_41
+  - first:
+      213: 1048256531844494552
+    second: spr_enemy_spiderQueen_42
+  - first:
+      213: -7341750500132073252
+    second: spr_enemy_spiderQueen_43
+  - first:
+      213: 4138651569764320979
+    second: spr_enemy_spiderQueen_44
+  - first:
+      213: -8364319272854194846
+    second: spr_enemy_spiderQueen_45
+  - first:
+      213: 8864961606573769140
+    second: spr_enemy_spiderQueen_46
+  - first:
+      213: -7750589708240456945
+    second: spr_enemy_spiderQueen_47
+  - first:
+      213: 838125614924025274
+    second: spr_enemy_spiderQueen_48
+  - first:
+      213: 8827507103526497631
+    second: spr_enemy_spiderQueen_49
+  - first:
+      213: -8574159536036896214
+    second: spr_enemy_spiderQueen_50
+  - first:
+      213: -2522137298873032868
+    second: spr_enemy_spiderQueen_51
+  - first:
+      213: -5443720387448983852
+    second: spr_enemy_spiderQueen_52
+  - first:
+      213: -4398495407860964525
+    second: spr_enemy_spiderQueen_53
+  - first:
+      213: 8552186632821973332
+    second: spr_enemy_spiderQueen_54
+  - first:
+      213: 165536147038154650
+    second: spr_enemy_spiderQueen_55
+  - first:
+      213: -3374448949341450502
+    second: spr_enemy_spiderQueen_56
+  - first:
+      213: 1372929149158065942
+    second: spr_enemy_spiderQueen_57
+  - first:
+      213: -3934359498048444508
+    second: spr_enemy_spiderQueen_58
+  - first:
+      213: -7677812994863635075
+    second: spr_enemy_spiderQueen_59
+  - first:
+      213: -3981162098951412502
+    second: spr_enemy_spiderQueen_60
+  - first:
+      213: -7796984805174657244
+    second: spr_enemy_spiderQueen_61
+  - first:
+      213: 9150101340401400714
+    second: spr_enemy_spiderQueen_62
+  - first:
+      213: 6839711503915148332
+    second: spr_enemy_spiderQueen_63
+  - first:
+      213: 5251744472652037776
+    second: spr_enemy_spiderQueen_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5db94d4a613e942e0800000000000000
+      internalID: -2140930461443777579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae03cbc8caeed7c0800000000000000
+      internalID: -4044537267199209809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2395dc32eb3b2a70800000000000000
+      internalID: 8803195739495043887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2600c5a25eab74070800000000000000
+      internalID: 8090640749015335010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37259a0fff6f3e510800000000000000
+      internalID: 1577375873624527475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d3527a510ceebfb0800000000000000
+      internalID: -4630003876333726765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0773a106d9c1740800000000000000
+      internalID: 5124143512123044019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf095289249eca330800000000000000
+      internalID: 3723607464158269692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84da284b0d5db830800000000000000
+      internalID: 4088526339759068301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1f4a05cca5e6b80800000000000000
+      internalID: -8399676421426581086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2749fd3f19a1ca30800000000000000
+      internalID: 4233851076353804079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27872181ec3faae0800000000000000
+      internalID: -1535942008677890257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fefd91ff5dd54b00800000000000000
+      internalID: 812298711955537656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37848c5e671635010800000000000000
+      internalID: 1176391090962974835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef31653e5f1a8a10800000000000000
+      internalID: 1912375481255149547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1904b07120a97d000800000000000000
+      internalID: 60686453760016529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492f59629e9136870800000000000000
+      internalID: 8674805796411142804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9a1247a64af44100800000000000000
+      internalID: 91473073815034525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b44450a4ddef8af0800000000000000
+      internalID: -391833145079216974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82648d59e0a652a20800000000000000
+      internalID: 3036950134607332904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af986e4968a4a8950800000000000000
+      internalID: 6452051358045866490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd5fb6cabee261f10800000000000000
+      internalID: 2240029454408349148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa15e49aa86f9720800000000000000
+      internalID: 2855115770627955362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7504d7f5b35aa03b0800000000000000
+      internalID: -5545438316729647017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc1ab6cfc78b1c30800000000000000
+      internalID: 4331204793108929712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72d4131b807bc000800000000000000
+      internalID: 57263162895159935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c336021104c069110800000000000000
+      internalID: 1267213814456148796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a08c26bc9bd16110800000000000000
+      internalID: 1252523637503459493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a7043e65cddd1cc0800000000000000
+      internalID: -3738588275620444249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43d793b8608eb8c0800000000000000
+      internalID: -3981603833370913972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa90463faa62af250800000000000000
+      internalID: 5979133970957470127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23b4c05dbc3e5bf10800000000000000
+      internalID: 2284982850552613682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a97d7b9f07365220800000000000000
+      internalID: 2474225585459394977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5730aa2ce2e33660800000000000000
+      internalID: 7364479319636195163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a2ff081713de4e0800000000000000
+      internalID: -1950848700016285148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d481c25a5cd45a20800000000000000
+      internalID: 3050305128130249941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d659bab4af8901b10800000000000000
+      internalID: 1950226839430206829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_37
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84f35655f78d68f40800000000000000
+      internalID: 5730505617280679752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_38
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4efa8a5b9eec5380800000000000000
+      internalID: -8981041205877211574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_39
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d79d879bebaf5b80800000000000000
+      internalID: -8403809351301752875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_40
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eecf310f403ab0840800000000000000
+      internalID: 5191422237077667054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_41
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96aaae3ecef9be3e0800000000000000
+      internalID: -2023347767788000663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_42
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4f21603c72c8e00800000000000000
+      internalID: 1048256531844494552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderQueen_43
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0d41281dcdc1a90800000000000000
+      internalID: -7341750500132073252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7a089e4e4681f5b4e99ba8c2018c7b1c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_enemy_spiderQueen_0: -2140930461443777579
+      spr_enemy_spiderQueen_1: -4044537267199209809
+      spr_enemy_spiderQueen_10: 4233851076353804079
+      spr_enemy_spiderQueen_11: -1535942008677890257
+      spr_enemy_spiderQueen_12: 812298711955537656
+      spr_enemy_spiderQueen_13: 1176391090962974835
+      spr_enemy_spiderQueen_14: 1912375481255149547
+      spr_enemy_spiderQueen_15: 60686453760016529
+      spr_enemy_spiderQueen_16: 8674805796411142804
+      spr_enemy_spiderQueen_17: 91473073815034525
+      spr_enemy_spiderQueen_18: -391833145079216974
+      spr_enemy_spiderQueen_19: 3036950134607332904
+      spr_enemy_spiderQueen_2: 8803195739495043887
+      spr_enemy_spiderQueen_20: 6452051358045866490
+      spr_enemy_spiderQueen_21: 2240029454408349148
+      spr_enemy_spiderQueen_22: 2855115770627955362
+      spr_enemy_spiderQueen_23: -5545438316729647017
+      spr_enemy_spiderQueen_24: 4331204793108929712
+      spr_enemy_spiderQueen_25: 57263162895159935
+      spr_enemy_spiderQueen_26: 1267213814456148796
+      spr_enemy_spiderQueen_27: 1252523637503459493
+      spr_enemy_spiderQueen_28: -3738588275620444249
+      spr_enemy_spiderQueen_29: -3981603833370913972
+      spr_enemy_spiderQueen_3: 8090640749015335010
+      spr_enemy_spiderQueen_30: 5979133970957470127
+      spr_enemy_spiderQueen_31: 2284982850552613682
+      spr_enemy_spiderQueen_32: 2474225585459394977
+      spr_enemy_spiderQueen_33: 7364479319636195163
+      spr_enemy_spiderQueen_34: -1950848700016285148
+      spr_enemy_spiderQueen_35: 3050305128130249941
+      spr_enemy_spiderQueen_36: 1950226839430206829
+      spr_enemy_spiderQueen_37: 5730505617280679752
+      spr_enemy_spiderQueen_38: -8981041205877211574
+      spr_enemy_spiderQueen_39: -8403809351301752875
+      spr_enemy_spiderQueen_4: 1577375873624527475
+      spr_enemy_spiderQueen_40: 5191422237077667054
+      spr_enemy_spiderQueen_41: -2023347767788000663
+      spr_enemy_spiderQueen_42: 1048256531844494552
+      spr_enemy_spiderQueen_43: -7341750500132073252
+      spr_enemy_spiderQueen_5: -4630003876333726765
+      spr_enemy_spiderQueen_6: 5124143512123044019
+      spr_enemy_spiderQueen_7: 3723607464158269692
+      spr_enemy_spiderQueen_8: 4088526339759068301
+      spr_enemy_spiderQueen_9: -8399676421426581086
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
