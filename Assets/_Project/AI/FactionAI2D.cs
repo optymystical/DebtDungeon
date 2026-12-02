@@ -1,7 +1,8 @@
-using UnityEngine;
-using System.Collections.Generic;
-using System;
 using DebtDungeon.Core;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 namespace DebtDungeon.AI
 {
@@ -80,7 +81,8 @@ namespace DebtDungeon.AI
         private GameObject _targetGoldDrop;
         private int _goldBonus;
 
-        private OrcBruteAbility _orcBruteAbility;        
+        private OrcBruteAbility _orcBruteAbility;
+        private BroodguardAbility _broodguardAbility;
 
         public int GoldBonus => _goldBonus;
 
@@ -143,6 +145,7 @@ namespace DebtDungeon.AI
             };
 
             TryGetComponent(out _orcBruteAbility);
+            TryGetComponent(out _broodguardAbility);
         }
 
         private void Start()
@@ -336,7 +339,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            if (_orcBruteAbility != null && _orcBruteAbility.IsBusyWithAbility)
+            if ((_orcBruteAbility != null && _orcBruteAbility.IsBusyWithAbility) || (_broodguardAbility != null && _broodguardAbility.IsLunging))
             {
                 return;
             }
@@ -619,6 +622,11 @@ namespace DebtDungeon.AI
                         }
 
                         if (_orcBruteAbility != null && _orcBruteAbility.TryStartBullRush(_currentTarget))
+                        {
+                            break;
+                        }
+
+                        if (_broodguardAbility != null && _broodguardAbility.TryLungeOrAcidSlam(_currentTarget))
                         {
                             break;
                         }
@@ -948,7 +956,7 @@ namespace DebtDungeon.AI
 
             Health bestTarget = null;
             float bestScore = float.MinValue;
-            bool isControlWeaver = _agent.Stats != null && _agent.Stats.IsRangedKiter;
+            bool isControlWeaver = _agent.Stats != null && _agent.Stats.IsRangedKiter;            
 
             for (int i = 0; i < hitCount; i++)
             {
@@ -988,6 +996,12 @@ namespace DebtDungeon.AI
                 if (isControlWeaver && candidate.TryGetComponent(out StatusEffectReceiver2D status) && status.SpeedMultiplier < 0.99f)
                 {
                     score -= 5.0f;
+                }
+
+                if (_agent.Faction == Faction.Spider && !isControlWeaver &&
+                    candidate.TryGetComponent(out StatusEffectReceiver2D preyStatus) && preyStatus.SpeedMultiplier < 0.99f)
+                {
+                    score += 8.0f;
                 }
 
                 if (score > bestScore)

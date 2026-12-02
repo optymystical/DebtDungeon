@@ -314,6 +314,63 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &313938958
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 612922669817023022, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+      propertyPath: m_Name
+      value: SpiderBroodguard
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 08f896f58f08b4948845cee217014bde, type: 3}
 --- !u!1 &337167494
 GameObject:
   m_ObjectHideFlags: 0
@@ -1117,8 +1174,8 @@ MonoBehaviour:
     ResidentConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
     RarePrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     RareConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
-    RarestPrefab: {fileID: 0}
-    RarestConfig: {fileID: 0}
+    RarestPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+    RarestConfig: {fileID: 11400000, guid: f30350970fb0df147b7af425b08617e7, type: 2}
   _maxResidentsPerFaction: 10
   _maxGuardsPerFaction: 4
   _extraNeutralEncounters: 6
@@ -1553,7 +1610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!61 &2052015169
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2194,3 +2251,4 @@ SceneRoots:
   - {fileID: 645208846}
   - {fileID: 1643868493}
   - {fileID: 116576663}
+  - {fileID: 313938958}

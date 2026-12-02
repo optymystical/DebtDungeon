@@ -1,10 +1,208 @@
 fileFormatVersion: 2
-guid: 55044b42fcb28a14386af080397f0961
+guid: 841ec638f17a2c045b731ec2737083f6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3973535311118746941
-    second: spr_enemy_goblinTest2_0
+      213: -815992382092557054
+    second: spr_enemy_undeadKing_0
+  - first:
+      213: 6673198141567099245
+    second: spr_enemy_undeadKing_1
+  - first:
+      213: 3466995382357849922
+    second: spr_enemy_undeadKing_2
+  - first:
+      213: 1209210797980072247
+    second: spr_enemy_undeadKing_3
+  - first:
+      213: -7330027017985073286
+    second: spr_enemy_undeadKing_4
+  - first:
+      213: 957302239931077806
+    second: spr_enemy_undeadKing_5
+  - first:
+      213: -7719267376848651704
+    second: spr_enemy_undeadKing_6
+  - first:
+      213: -6367016610849089419
+    second: spr_enemy_undeadKing_7
+  - first:
+      213: -4615779412669246239
+    second: spr_enemy_undeadKing_8
+  - first:
+      213: -6546969006204845371
+    second: spr_enemy_undeadKing_9
+  - first:
+      213: -8472182781600573658
+    second: spr_enemy_undeadKing_10
+  - first:
+      213: -4999275826740280254
+    second: spr_enemy_undeadKing_11
+  - first:
+      213: 4310301830886834510
+    second: spr_enemy_undeadKing_12
+  - first:
+      213: 7861979496372246389
+    second: spr_enemy_undeadKing_13
+  - first:
+      213: 7851935429603736489
+    second: spr_enemy_undeadKing_14
+  - first:
+      213: -2881018247416890901
+    second: spr_enemy_undeadKing_15
+  - first:
+      213: 1037245590832103556
+    second: spr_enemy_undeadKing_16
+  - first:
+      213: -1317250699539299534
+    second: spr_enemy_undeadKing_17
+  - first:
+      213: 8112166595046761435
+    second: spr_enemy_undeadKing_18
+  - first:
+      213: 3713144896615168943
+    second: spr_enemy_undeadKing_19
+  - first:
+      213: -7450878177582336996
+    second: spr_enemy_undeadKing_20
+  - first:
+      213: -1060842174722053256
+    second: spr_enemy_undeadKing_21
+  - first:
+      213: -2416226515669464339
+    second: spr_enemy_undeadKing_22
+  - first:
+      213: -4020706467781020230
+    second: spr_enemy_undeadKing_23
+  - first:
+      213: -1337035994100377213
+    second: spr_enemy_undeadKing_24
+  - first:
+      213: -5462644559978407517
+    second: spr_enemy_undeadKing_25
+  - first:
+      213: 9190723129974609600
+    second: spr_enemy_undeadKing_26
+  - first:
+      213: -7364494452413872452
+    second: spr_enemy_undeadKing_27
+  - first:
+      213: -5732688143897076283
+    second: spr_enemy_undeadKing_28
+  - first:
+      213: -2615303875129378395
+    second: spr_enemy_undeadKing_29
+  - first:
+      213: -2541525790155186028
+    second: spr_enemy_undeadKing_30
+  - first:
+      213: 9029442323056748698
+    second: spr_enemy_undeadKing_31
+  - first:
+      213: 551788068296915485
+    second: spr_enemy_undeadKing_32
+  - first:
+      213: -2675172944178196404
+    second: spr_enemy_undeadKing_33
+  - first:
+      213: -174152446432427297
+    second: spr_enemy_undeadKing_34
+  - first:
+      213: 4193603261518667316
+    second: spr_enemy_undeadKing_35
+  - first:
+      213: -7626767150240275600
+    second: spr_enemy_undeadKing_36
+  - first:
+      213: 7565858743811485564
+    second: spr_enemy_undeadKing_37
+  - first:
+      213: 8701585836960930897
+    second: spr_enemy_undeadKing_38
+  - first:
+      213: -2052861197741248788
+    second: spr_enemy_undeadKing_39
+  - first:
+      213: -872492300901106233
+    second: spr_enemy_undeadKing_40
+  - first:
+      213: 4310646184209186768
+    second: spr_enemy_undeadKing_41
+  - first:
+      213: -991245690749278233
+    second: spr_enemy_undeadKing_42
+  - first:
+      213: 8478657554540753114
+    second: spr_enemy_undeadKing_43
+  - first:
+      213: -2546986015946889661
+    second: spr_enemy_undeadKing_44
+  - first:
+      213: -5846055406744619015
+    second: spr_enemy_undeadKing_45
+  - first:
+      213: -9148798053555204093
+    second: spr_enemy_undeadKing_46
+  - first:
+      213: -1408351776670056360
+    second: spr_enemy_undeadKing_47
+  - first:
+      213: 6046365443521456203
+    second: spr_enemy_undeadKing_48
+  - first:
+      213: -7880243445548291528
+    second: spr_enemy_undeadKing_49
+  - first:
+      213: -8400094615122949125
+    second: spr_enemy_undeadKing_50
+  - first:
+      213: 7634937232136729136
+    second: spr_enemy_undeadKing_51
+  - first:
+      213: -5592133401488405177
+    second: spr_enemy_undeadKing_52
+  - first:
+      213: -8252622154234247624
+    second: spr_enemy_undeadKing_53
+  - first:
+      213: 4893264737400849459
+    second: spr_enemy_undeadKing_54
+  - first:
+      213: 8832604582325209645
+    second: spr_enemy_undeadKing_55
+  - first:
+      213: 6258175453529464466
+    second: spr_enemy_undeadKing_56
+  - first:
+      213: 2447977489373912181
+    second: spr_enemy_undeadKing_57
+  - first:
+      213: -3204181950538791931
+    second: spr_enemy_undeadKing_58
+  - first:
+      213: -3497497138611475654
+    second: spr_enemy_undeadKing_59
+  - first:
+      213: -3840916844729992054
+    second: spr_enemy_undeadKing_60
+  - first:
+      213: 1318995294564945514
+    second: spr_enemy_undeadKing_61
+  - first:
+      213: -2417824002718526282
+    second: spr_enemy_undeadKing_62
+  - first:
+      213: 7125132120598168852
+    second: spr_enemy_undeadKing_63
+  - first:
+      213: 23290314376229320
+    second: spr_enemy_undeadKing_64
+  - first:
+      213: 4542782900316107051
+    second: spr_enemy_undeadKing_65
+  - first:
+      213: -1505473434229114716
+    second: spr_enemy_undeadKing_66
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +249,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,7 +298,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_0
+      name: spr_enemy_undeadKing_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,14 +313,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3544b11055d42730800000000000000
-      internalID: 3973535311118746941
+      spriteID: 205c2f570430da4f0800000000000000
+      internalID: -815992382092557054
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_1
+      name: spr_enemy_undeadKing_1
       rect:
         serializedVersion: 2
         x: 300
@@ -135,16 +333,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 57da586769b162846a68b05aca0dbcb3
-      internalID: -894349099
+      spriteID: d6167e78a56fb9c50800000000000000
+      internalID: 6673198141567099245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_2
+      name: spr_enemy_undeadKing_2
       rect:
         serializedVersion: 2
         x: 600
@@ -157,16 +355,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 59b609f3efb099b4c9ba413167f11c0a
-      internalID: 2032729797
+      spriteID: 247fb5b6eed3d1030800000000000000
+      internalID: 3466995382357849922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_3
+      name: spr_enemy_undeadKing_3
       rect:
         serializedVersion: 2
         x: 900
@@ -179,16 +377,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 00a8ba7a7760e8440a6645776c130f79
-      internalID: -187468439
+      spriteID: 7393b2860daf7c010800000000000000
+      internalID: 1209210797980072247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_4
+      name: spr_enemy_undeadKing_4
       rect:
         serializedVersion: 2
         x: 1200
@@ -201,16 +399,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: f837f58948e6c2b4282dda7b6ac9eb60
-      internalID: 844303331
+      spriteID: a7fdbf66343864a90800000000000000
+      internalID: -7330027017985073286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_5
+      name: spr_enemy_undeadKing_5
       rect:
         serializedVersion: 2
         x: 1500
@@ -223,16 +421,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 72e7decb56c2cf04f9e6cb3ddb4d0ebb
-      internalID: 408910968
+      spriteID: ea417c1b055094d00800000000000000
+      internalID: 957302239931077806
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_6
+      name: spr_enemy_undeadKing_6
       rect:
         serializedVersion: 2
         x: 1800
@@ -245,16 +443,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 7f412eba0aa929b44ba3bd1b4ea544a3
-      internalID: -1996812613
+      spriteID: 84abcac1837afd490800000000000000
+      internalID: -7719267376848651704
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_7
+      name: spr_enemy_undeadKing_7
       rect:
         serializedVersion: 2
         x: 2100
@@ -267,16 +465,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e5eea8da083ff924abd43e5dfbdce003
-      internalID: 1041196059
+      spriteID: 57814575020d3a7a0800000000000000
+      internalID: -6367016610849089419
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_8
+      name: spr_enemy_undeadKing_8
       rect:
         serializedVersion: 2
         x: 0
@@ -289,16 +487,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 725d9500b246e7543856426e50324b3f
-      internalID: 1002841330
+      spriteID: 1e4d942641571ffb0800000000000000
+      internalID: -4615779412669246239
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_9
+      name: spr_enemy_undeadKing_9
       rect:
         serializedVersion: 2
         x: 300
@@ -311,16 +509,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: ac0a1233dc4f92b4da724da08503893e
-      internalID: 1429080014
+      spriteID: 5c20bad406e7425a0800000000000000
+      internalID: -6546969006204845371
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_10
+      name: spr_enemy_undeadKing_10
       rect:
         serializedVersion: 2
         x: 600
@@ -333,16 +531,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 3d61d66cba847454089aeee979ecabab
-      internalID: 1393021163
+      spriteID: 627548ec5a2cc6a80800000000000000
+      internalID: -8472182781600573658
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_11
+      name: spr_enemy_undeadKing_11
       rect:
         serializedVersion: 2
         x: 900
@@ -355,16 +553,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 73bbf5dee903cc44ea3b8b1e6ae24877
-      internalID: -1387119915
+      spriteID: 244c2f47f110f9ab0800000000000000
+      internalID: -4999275826740280254
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_12
+      name: spr_enemy_undeadKing_12
       rect:
         serializedVersion: 2
         x: 1200
@@ -377,16 +575,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 7c1dc34d4e462e147a9632b61ce44595
-      internalID: 476061829
+      spriteID: e41c9b0ada441db30800000000000000
+      internalID: 4310301830886834510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_13
+      name: spr_enemy_undeadKing_13
       rect:
         serializedVersion: 2
         x: 1500
@@ -399,16 +597,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 239df6e69c1f5a44b80889765152b830
-      internalID: 451467369
+      spriteID: 5771ca882bc5b1d60800000000000000
+      internalID: 7861979496372246389
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_14
+      name: spr_enemy_undeadKing_14
       rect:
         serializedVersion: 2
         x: 1800
@@ -421,16 +619,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 1d4f24bdd86aa874187bb7667a6400ee
-      internalID: -2078295878
+      spriteID: 9abb5d00cada7fc60800000000000000
+      internalID: 7851935429603736489
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_15
+      name: spr_enemy_undeadKing_15
       rect:
         serializedVersion: 2
         x: 2100
@@ -443,16 +641,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 0b6d1e1303153574080140e94d32e070
-      internalID: -1506337644
+      spriteID: be93c431b219408d0800000000000000
+      internalID: -2881018247416890901
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_16
+      name: spr_enemy_undeadKing_16
       rect:
         serializedVersion: 2
         x: 0
@@ -465,16 +663,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 0cbaa85a7ec7d534b9e4e471140e6ac3
-      internalID: 592757025
+      spriteID: 480436a8e59056e00800000000000000
+      internalID: 1037245590832103556
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_17
+      name: spr_enemy_undeadKing_17
       rect:
         serializedVersion: 2
         x: 300
@@ -487,16 +685,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e5f08730bbda10e4cacc4d3c34d1aaf0
-      internalID: -205764046
+      spriteID: 23343d5c77f28bde0800000000000000
+      internalID: -1317250699539299534
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_18
+      name: spr_enemy_undeadKing_18
       rect:
         serializedVersion: 2
         x: 600
@@ -509,16 +707,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 8a6b9cff583c8e649b00caae6ab94672
-      internalID: -1280010250
+      spriteID: bd36d80c984349070800000000000000
+      internalID: 8112166595046761435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_19
+      name: spr_enemy_undeadKing_19
       rect:
         serializedVersion: 2
         x: 900
@@ -531,16 +729,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: bb5542a8f266fae40b861ca30929a00b
-      internalID: -529230544
+      spriteID: fab3d424c9db78330800000000000000
+      internalID: 3713144896615168943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_20
+      name: spr_enemy_undeadKing_20
       rect:
         serializedVersion: 2
         x: 1200
@@ -553,16 +751,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: d50088aea44eef14681153c965c0bc74
-      internalID: 1841730379
+      spriteID: c14be7026c9299890800000000000000
+      internalID: -7450878177582336996
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_21
+      name: spr_enemy_undeadKing_21
       rect:
         serializedVersion: 2
         x: 1500
@@ -575,16 +773,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 22ceb54e5b428374491de5c161ce3a58
-      internalID: 1003709309
+      spriteID: 87b60f4a9a12741f0800000000000000
+      internalID: -1060842174722053256
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_22
+      name: spr_enemy_undeadKing_22
       rect:
         serializedVersion: 2
         x: 1800
@@ -597,16 +795,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 0189eff390b69c544a8188adeb440dba
-      internalID: 1886280339
+      spriteID: dea44a429c6d77ed0800000000000000
+      internalID: -2416226515669464339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_23
+      name: spr_enemy_undeadKing_23
       rect:
         serializedVersion: 2
         x: 2100
@@ -619,16 +817,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 14cc1531e7dfed44e8732f4f7e64fa28
-      internalID: 28978466
+      spriteID: ab5fbc925c49338c0800000000000000
+      internalID: -4020706467781020230
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_24
+      name: spr_enemy_undeadKing_24
       rect:
         serializedVersion: 2
         x: 0
@@ -641,16 +839,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: f294e016d8e9e17428ef6313040bc932
-      internalID: -422768060
+      spriteID: 3895cb7e8d4e17de0800000000000000
+      internalID: -1337035994100377213
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_25
+      name: spr_enemy_undeadKing_25
       rect:
         serializedVersion: 2
         x: 300
@@ -663,16 +861,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 43efd8f8f92c20d4aaf1abbedf7d9873
-      internalID: -1653883476
+      spriteID: 3a9544c07b9c034b0800000000000000
+      internalID: -5462644559978407517
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_26
+      name: spr_enemy_undeadKing_26
       rect:
         serializedVersion: 2
         x: 600
@@ -685,16 +883,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: f4ec98b5af1032b45a833f297301a340
-      internalID: -1615376329
+      spriteID: 0c65a1ffdf10c8f70800000000000000
+      internalID: 9190723129974609600
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_27
+      name: spr_enemy_undeadKing_27
       rect:
         serializedVersion: 2
         x: 900
@@ -707,16 +905,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 8b693b22c70c6934694461dde89666c0
-      internalID: 573577684
+      spriteID: cb64985705f0cc990800000000000000
+      internalID: -7364494452413872452
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_28
+      name: spr_enemy_undeadKing_28
       rect:
         serializedVersion: 2
         x: 1200
@@ -729,16 +927,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 1d332725b108d984586ea9f5e243559a
-      internalID: 1179321569
+      spriteID: 5cddbe691866170b0800000000000000
+      internalID: -5732688143897076283
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_29
+      name: spr_enemy_undeadKing_29
       rect:
         serializedVersion: 2
         x: 1500
@@ -751,16 +949,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 4658e301590dd264bbfb627473b1e264
-      internalID: 1523884553
+      spriteID: 5a9f5376bf294bbd0800000000000000
+      internalID: -2615303875129378395
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_30
+      name: spr_enemy_undeadKing_30
       rect:
         serializedVersion: 2
         x: 1800
@@ -773,16 +971,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 062e751ef0af2a345af64fbc898b9b85
-      internalID: 1079006934
+      spriteID: 4906e4a62cfaabcd0800000000000000
+      internalID: -2541525790155186028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_31
+      name: spr_enemy_undeadKing_31
       rect:
         serializedVersion: 2
         x: 2100
@@ -795,16 +993,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: ccbc0c9392252ca47a0c9cc017394b59
-      internalID: -791155025
+      spriteID: a98eca9e3f50f4d70800000000000000
+      internalID: 9029442323056748698
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_32
+      name: spr_enemy_undeadKing_32
       rect:
         serializedVersion: 2
         x: 0
@@ -817,16 +1015,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e67a4b05c5e2fc045adb5c5434ecd291
-      internalID: -1753605768
+      spriteID: d1af22a135858a700800000000000000
+      internalID: 551788068296915485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_33
+      name: spr_enemy_undeadKing_33
       rect:
         serializedVersion: 2
         x: 300
@@ -839,16 +1037,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 7671dcee4c8ad11459e072b05150d0e8
-      internalID: -1564603589
+      spriteID: c40d5858160efdad0800000000000000
+      internalID: -2675172944178196404
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_34
+      name: spr_enemy_undeadKing_34
       rect:
         serializedVersion: 2
         x: 600
@@ -861,16 +1059,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: b4300d83760ffa14ebe7082c2a545581
-      internalID: -1445260132
+      spriteID: fd241adc549459df0800000000000000
+      internalID: -174152446432427297
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_35
+      name: spr_enemy_undeadKing_35
       rect:
         serializedVersion: 2
         x: 900
@@ -883,16 +1081,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: d45c82f3340534342911d0592f67cf4a
-      internalID: -1775010302
+      spriteID: 43e5dbb92fba23a30800000000000000
+      internalID: 4193603261518667316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_36
+      name: spr_enemy_undeadKing_36
       rect:
         serializedVersion: 2
         x: 1200
@@ -905,16 +1103,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: b6bafe417cfb06947a1bd131de1ffbd0
-      internalID: -323351922
+      spriteID: 0736f496fa7482690800000000000000
+      internalID: -7626767150240275600
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_37
+      name: spr_enemy_undeadKing_37
       rect:
         serializedVersion: 2
         x: 1500
@@ -927,16 +1125,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: fa0fdd01b55cb584da6814ed1bf87c18
-      internalID: 1103586496
+      spriteID: c7faaad11745ff860800000000000000
+      internalID: 7565858743811485564
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_38
+      name: spr_enemy_undeadKing_38
       rect:
         serializedVersion: 2
         x: 1800
@@ -949,38 +1147,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 2545b9dacb6531446a3c5bc4653bfc60
-      internalID: -1061028978
+      spriteID: 15c50aa373e32c870800000000000000
+      internalID: 8701585836960930897
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_39
-      rect:
-        serializedVersion: 2
-        x: 2100
-        y: 302
-        width: 300
-        height: 298
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ef7edd8178c967145a4c2377f669c988
-      internalID: 337112647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_enemy_goblinTest2_40
+      name: spr_enemy_undeadKing_39
       rect:
         serializedVersion: 2
         x: 0
@@ -993,16 +1169,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 69357271fe39db44e93be5340faee5eb
-      internalID: -830898633
+      spriteID: cee237ffd95c283e0800000000000000
+      internalID: -2052861197741248788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_41
+      name: spr_enemy_undeadKing_40
       rect:
         serializedVersion: 2
         x: 300
@@ -1015,16 +1191,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 675ab620548a5c146aff26a0c1cc9698
-      internalID: 1368978713
+      spriteID: 7cdb68fffd844e3f0800000000000000
+      internalID: -872492300901106233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_42
+      name: spr_enemy_undeadKing_41
       rect:
         serializedVersion: 2
         x: 600
@@ -1037,16 +1213,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 275ec11c2e6be4c46a3307129d264f26
-      internalID: 747777295
+      spriteID: 0df7e22addd72db30800000000000000
+      internalID: 4310646184209186768
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_43
+      name: spr_enemy_undeadKing_42
       rect:
         serializedVersion: 2
         x: 900
@@ -1059,16 +1235,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 4e9c38a1d8651e843a06bb52e4edd291
-      internalID: -118148512
+      spriteID: 7e7a0cdcb436e32f0800000000000000
+      internalID: -991245690749278233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_44
+      name: spr_enemy_undeadKing_43
       rect:
         serializedVersion: 2
         x: 1200
@@ -1081,16 +1257,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 4988bd2da3c19614ab3e7c8bee5ae1af
-      internalID: -186519934
+      spriteID: ad0759ebf1e3aa570800000000000000
+      internalID: 8478657554540753114
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_45
+      name: spr_enemy_undeadKing_44
       rect:
         serializedVersion: 2
         x: 1500
@@ -1103,16 +1279,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 13068964dd30f2f4da896a5a8382899b
-      internalID: -932714223
+      spriteID: 346299786b947acd0800000000000000
+      internalID: -2546986015946889661
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_46
+      name: spr_enemy_undeadKing_45
       rect:
         serializedVersion: 2
         x: 1800
@@ -1125,16 +1301,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 0b2121d13224e384884e8f3cf77516df
-      internalID: 806662220
+      spriteID: 9f73cbfc493aedea0800000000000000
+      internalID: -5846055406744619015
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_goblinTest2_47
+      name: spr_enemy_undeadKing_46
       rect:
         serializedVersion: 2
         x: 2100
@@ -1147,10 +1323,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: f64d2f2130584044cb4b399f1957b343
-      internalID: -977814275
+      spriteID: 3009e0884a0f80180800000000000000
+      internalID: -9148798053555204093
       vertices: []
       indices: 
       edges: []
@@ -1159,7 +1335,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f2af75c8acd0c2e4b80a4a39de7903b2
+    spriteID: 21a4d2c270c244f4fb587f9c92f1ad4d
     internalID: 0
     vertices: []
     indices: 
@@ -1171,54 +1347,53 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      spr_enemy_goblinTest2_0: 3973535311118746941
-      spr_enemy_goblinTest2_1: -894349099
-      spr_enemy_goblinTest2_10: 1393021163
-      spr_enemy_goblinTest2_11: -1387119915
-      spr_enemy_goblinTest2_12: 476061829
-      spr_enemy_goblinTest2_13: 451467369
-      spr_enemy_goblinTest2_14: -2078295878
-      spr_enemy_goblinTest2_15: -1506337644
-      spr_enemy_goblinTest2_16: 592757025
-      spr_enemy_goblinTest2_17: -205764046
-      spr_enemy_goblinTest2_18: -1280010250
-      spr_enemy_goblinTest2_19: -529230544
-      spr_enemy_goblinTest2_2: 2032729797
-      spr_enemy_goblinTest2_20: 1841730379
-      spr_enemy_goblinTest2_21: 1003709309
-      spr_enemy_goblinTest2_22: 1886280339
-      spr_enemy_goblinTest2_23: 28978466
-      spr_enemy_goblinTest2_24: -422768060
-      spr_enemy_goblinTest2_25: -1653883476
-      spr_enemy_goblinTest2_26: -1615376329
-      spr_enemy_goblinTest2_27: 573577684
-      spr_enemy_goblinTest2_28: 1179321569
-      spr_enemy_goblinTest2_29: 1523884553
-      spr_enemy_goblinTest2_3: -187468439
-      spr_enemy_goblinTest2_30: 1079006934
-      spr_enemy_goblinTest2_31: -791155025
-      spr_enemy_goblinTest2_32: -1753605768
-      spr_enemy_goblinTest2_33: -1564603589
-      spr_enemy_goblinTest2_34: -1445260132
-      spr_enemy_goblinTest2_35: -1775010302
-      spr_enemy_goblinTest2_36: -323351922
-      spr_enemy_goblinTest2_37: 1103586496
-      spr_enemy_goblinTest2_38: -1061028978
-      spr_enemy_goblinTest2_39: 337112647
-      spr_enemy_goblinTest2_4: 844303331
-      spr_enemy_goblinTest2_40: -830898633
-      spr_enemy_goblinTest2_41: 1368978713
-      spr_enemy_goblinTest2_42: 747777295
-      spr_enemy_goblinTest2_43: -118148512
-      spr_enemy_goblinTest2_44: -186519934
-      spr_enemy_goblinTest2_45: -932714223
-      spr_enemy_goblinTest2_46: 806662220
-      spr_enemy_goblinTest2_47: -977814275
-      spr_enemy_goblinTest2_5: 408910968
-      spr_enemy_goblinTest2_6: -1996812613
-      spr_enemy_goblinTest2_7: 1041196059
-      spr_enemy_goblinTest2_8: 1002841330
-      spr_enemy_goblinTest2_9: 1429080014
+      spr_enemy_undeadKing_0: -815992382092557054
+      spr_enemy_undeadKing_1: 6673198141567099245
+      spr_enemy_undeadKing_10: -8472182781600573658
+      spr_enemy_undeadKing_11: -4999275826740280254
+      spr_enemy_undeadKing_12: 4310301830886834510
+      spr_enemy_undeadKing_13: 7861979496372246389
+      spr_enemy_undeadKing_14: 7851935429603736489
+      spr_enemy_undeadKing_15: -2881018247416890901
+      spr_enemy_undeadKing_16: 1037245590832103556
+      spr_enemy_undeadKing_17: -1317250699539299534
+      spr_enemy_undeadKing_18: 8112166595046761435
+      spr_enemy_undeadKing_19: 3713144896615168943
+      spr_enemy_undeadKing_2: 3466995382357849922
+      spr_enemy_undeadKing_20: -7450878177582336996
+      spr_enemy_undeadKing_21: -1060842174722053256
+      spr_enemy_undeadKing_22: -2416226515669464339
+      spr_enemy_undeadKing_23: -4020706467781020230
+      spr_enemy_undeadKing_24: -1337035994100377213
+      spr_enemy_undeadKing_25: -5462644559978407517
+      spr_enemy_undeadKing_26: 9190723129974609600
+      spr_enemy_undeadKing_27: -7364494452413872452
+      spr_enemy_undeadKing_28: -5732688143897076283
+      spr_enemy_undeadKing_29: -2615303875129378395
+      spr_enemy_undeadKing_3: 1209210797980072247
+      spr_enemy_undeadKing_30: -2541525790155186028
+      spr_enemy_undeadKing_31: 9029442323056748698
+      spr_enemy_undeadKing_32: 551788068296915485
+      spr_enemy_undeadKing_33: -2675172944178196404
+      spr_enemy_undeadKing_34: -174152446432427297
+      spr_enemy_undeadKing_35: 4193603261518667316
+      spr_enemy_undeadKing_36: -7626767150240275600
+      spr_enemy_undeadKing_37: 7565858743811485564
+      spr_enemy_undeadKing_38: 8701585836960930897
+      spr_enemy_undeadKing_39: -2052861197741248788
+      spr_enemy_undeadKing_4: -7330027017985073286
+      spr_enemy_undeadKing_40: -872492300901106233
+      spr_enemy_undeadKing_41: 4310646184209186768
+      spr_enemy_undeadKing_42: -991245690749278233
+      spr_enemy_undeadKing_43: 8478657554540753114
+      spr_enemy_undeadKing_44: -2546986015946889661
+      spr_enemy_undeadKing_45: -5846055406744619015
+      spr_enemy_undeadKing_46: -9148798053555204093
+      spr_enemy_undeadKing_5: 957302239931077806
+      spr_enemy_undeadKing_6: -7719267376848651704
+      spr_enemy_undeadKing_7: -6367016610849089419
+      spr_enemy_undeadKing_8: -4615779412669246239
+      spr_enemy_undeadKing_9: -6546969006204845371
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

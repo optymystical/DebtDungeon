@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: 453429fe1e908eb4b8ac7f23cb195d88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4788437588330479238
+    second: spr_enemy_spiderAcid_0
+  - first:
+      213: -2197778602173200144
+    second: spr_enemy_spiderAcid_1
+  - first:
+      213: -3784892293432967031
+    second: spr_enemy_spiderAcid_2
+  - first:
+      213: -2150967574590549468
+    second: spr_enemy_spiderAcid_3
+  - first:
+      213: -6508684726935438035
+    second: spr_enemy_spiderAcid_4
+  - first:
+      213: -5559775603521124373
+    second: spr_enemy_spiderAcid_5
+  - first:
+      213: -1548097865662679003
+    second: spr_enemy_spiderAcid_6
+  - first:
+      213: -6653110234379619987
+    second: spr_enemy_spiderAcid_7
+  - first:
+      213: -3121725453702630305
+    second: spr_enemy_spiderAcid_8
+  - first:
+      213: -6028313432724900549
+    second: spr_enemy_spiderAcid_9
+  - first:
+      213: 2996771101719913524
+    second: spr_enemy_spiderAcid_10
+  - first:
+      213: -4532414984732335216
+    second: spr_enemy_spiderAcid_11
+  - first:
+      213: 3296438976604290850
+    second: spr_enemy_spiderAcid_12
+  - first:
+      213: 1527806416193324417
+    second: spr_enemy_spiderAcid_13
+  - first:
+      213: 197061009429771195
+    second: spr_enemy_spiderAcid_14
+  - first:
+      213: 3248275501226429814
+    second: spr_enemy_spiderAcid_15
+  - first:
+      213: -1469664201764096115
+    second: spr_enemy_spiderAcid_16
+  - first:
+      213: 3549353309636931974
+    second: spr_enemy_spiderAcid_17
+  - first:
+      213: 5030690551437332180
+    second: spr_enemy_spiderAcid_18
+  - first:
+      213: -3729649508079121566
+    second: spr_enemy_spiderAcid_19
+  - first:
+      213: 6933149645143799761
+    second: spr_enemy_spiderAcid_20
+  - first:
+      213: 4262810821602325313
+    second: spr_enemy_spiderAcid_21
+  - first:
+      213: 4084054315993972852
+    second: spr_enemy_spiderAcid_22
+  - first:
+      213: -7881523933434220769
+    second: spr_enemy_spiderAcid_23
+  - first:
+      213: 635751206747736589
+    second: spr_enemy_spiderAcid_24
+  - first:
+      213: -4123872216120714904
+    second: spr_enemy_spiderAcid_25
+  - first:
+      213: 4235566336219879340
+    second: spr_enemy_spiderAcid_26
+  - first:
+      213: 463958046157430786
+    second: spr_enemy_spiderAcid_27
+  - first:
+      213: -7897543114649413204
+    second: spr_enemy_spiderAcid_28
+  - first:
+      213: 5666962011697783839
+    second: spr_enemy_spiderAcid_29
+  - first:
+      213: 4038081649680950330
+    second: spr_enemy_spiderAcid_30
+  - first:
+      213: 1082462042989566777
+    second: spr_enemy_spiderAcid_31
+  - first:
+      213: -6779518381761761799
+    second: spr_enemy_spiderAcid_32
+  - first:
+      213: -2287748731335105177
+    second: spr_enemy_spiderAcid_33
+  - first:
+      213: 7118862930752895806
+    second: spr_enemy_spiderAcid_34
+  - first:
+      213: 8933214599055554047
+    second: spr_enemy_spiderAcid_35
+  - first:
+      213: 2170668179499539085
+    second: spr_enemy_spiderAcid_36
+  - first:
+      213: 5358026829402993380
+    second: spr_enemy_spiderAcid_37
+  - first:
+      213: -6128628397058080451
+    second: spr_enemy_spiderAcid_38
+  - first:
+      213: 6990603652332027714
+    second: spr_enemy_spiderAcid_39
+  - first:
+      213: -2435312324192560782
+    second: spr_enemy_spiderAcid_40
+  - first:
+      213: -7829900219466346307
+    second: spr_enemy_spiderAcid_41
+  - first:
+      213: 3066740898720561629
+    second: spr_enemy_spiderAcid_42
+  - first:
+      213: 7219831893838326787
+    second: spr_enemy_spiderAcid_43
+  - first:
+      213: 4631447111827021317
+    second: spr_enemy_spiderAcid_44
+  - first:
+      213: 1978781854390544162
+    second: spr_enemy_spiderAcid_45
+  - first:
+      213: 4620068099928899674
+    second: spr_enemy_spiderAcid_46
+  - first:
+      213: 556354510987712300
+    second: spr_enemy_spiderAcid_47
+  - first:
+      213: 273619480058497610
+    second: spr_enemy_spiderAcid_48
+  - first:
+      213: 5228775134525800154
+    second: spr_enemy_spiderAcid_49
+  - first:
+      213: 476733487762031679
+    second: spr_enemy_spiderAcid_50
+  - first:
+      213: 270117735248503229
+    second: spr_enemy_spiderAcid_51
+  - first:
+      213: -3553238747661426304
+    second: spr_enemy_spiderAcid_52
+  - first:
+      213: -7076686604874958560
+    second: spr_enemy_spiderAcid_53
+  - first:
+      213: 1150341899107343227
+    second: spr_enemy_spiderAcid_54
+  - first:
+      213: -4981408245297384109
+    second: spr_enemy_spiderAcid_55
+  - first:
+      213: -643589862984085996
+    second: spr_enemy_spiderAcid_56
+  - first:
+      213: -1126419137058246281
+    second: spr_enemy_spiderAcid_57
+  - first:
+      213: -7105845080483359326
+    second: spr_enemy_spiderAcid_58
+  - first:
+      213: 8613373794008870799
+    second: spr_enemy_spiderAcid_59
+  - first:
+      213: 2520384842423241576
+    second: spr_enemy_spiderAcid_60
+  - first:
+      213: -1922262583574255089
+    second: spr_enemy_spiderAcid_61
+  - first:
+      213: -5740926661989956817
+    second: spr_enemy_spiderAcid_62
+  - first:
+      213: -7263089150153077520
+    second: spr_enemy_spiderAcid_63
+  - first:
+      213: 9107518462542458377
+    second: spr_enemy_spiderAcid_64
+  - first:
+      213: 5010573958338982531
+    second: spr_enemy_spiderAcid_65
+  - first:
+      213: 1947196021639808760
+    second: spr_enemy_spiderAcid_66
+  - first:
+      213: -4288343416768459396
+    second: spr_enemy_spiderAcid_67
+  - first:
+      213: -4215288652035127520
+    second: spr_enemy_spiderAcid_68
+  - first:
+      213: 2893709310089812023
+    second: spr_enemy_spiderAcid_69
+  - first:
+      213: 1242615892226989343
+    second: spr_enemy_spiderAcid_70
+  - first:
+      213: 2625913651667724138
+    second: spr_enemy_spiderAcid_71
+  - first:
+      213: -4477376029101613165
+    second: spr_enemy_spiderAcid_72
+  - first:
+      213: 517283013213578158
+    second: spr_enemy_spiderAcid_73
+  - first:
+      213: 2481872489541673427
+    second: spr_enemy_spiderAcid_74
+  - first:
+      213: 1361420191654802778
+    second: spr_enemy_spiderAcid_75
+  - first:
+      213: -552971817394584267
+    second: spr_enemy_spiderAcid_76
+  - first:
+      213: 1630213889513237616
+    second: spr_enemy_spiderAcid_77
+  - first:
+      213: -5396274616428335318
+    second: spr_enemy_spiderAcid_78
+  - first:
+      213: 6910785993639241301
+    second: spr_enemy_spiderAcid_79
+  - first:
+      213: 1105457713853593188
+    second: spr_enemy_spiderAcid_80
+  - first:
+      213: -2188292369969985434
+    second: spr_enemy_spiderAcid_81
+  - first:
+      213: -6487127235702837485
+    second: spr_enemy_spiderAcid_82
+  - first:
+      213: -4735618847480937704
+    second: spr_enemy_spiderAcid_83
+  - first:
+      213: -667437915111828457
+    second: spr_enemy_spiderAcid_84
+  - first:
+      213: 905600698127900925
+    second: spr_enemy_spiderAcid_85
+  - first:
+      213: 8894695460279762112
+    second: spr_enemy_spiderAcid_86
+  - first:
+      213: -9092146783103169576
+    second: spr_enemy_spiderAcid_87
+  - first:
+      213: 1589279483708818791
+    second: spr_enemy_spiderAcid_88
+  - first:
+      213: -5635259082773069280
+    second: spr_enemy_spiderAcid_89
+  - first:
+      213: -1249438300043135183
+    second: spr_enemy_spiderAcid_90
+  - first:
+      213: -3064631513058056069
+    second: spr_enemy_spiderAcid_91
+  - first:
+      213: -8615444277982629717
+    second: spr_enemy_spiderAcid_92
+  - first:
+      213: 8934079314910162919
+    second: spr_enemy_spiderAcid_93
+  - first:
+      213: 8274085060092964014
+    second: spr_enemy_spiderAcid_94
+  - first:
+      213: 3560782463367466261
+    second: spr_enemy_spiderAcid_95
+  - first:
+      213: 5427445275678854956
+    second: spr_enemy_spiderAcid_96
+  - first:
+      213: 2118533429276995482
+    second: spr_enemy_spiderAcid_97
+  - first:
+      213: 6564689036218288092
+    second: spr_enemy_spiderAcid_98
+  - first:
+      213: 1783620137171234496
+    second: spr_enemy_spiderAcid_99
+  - first:
+      213: -5918733429629565816
+    second: spr_enemy_spiderAcid_100
+  - first:
+      213: -3543398257839311975
+    second: spr_enemy_spiderAcid_101
+  - first:
+      213: -5404268386649579298
+    second: spr_enemy_spiderAcid_102
+  - first:
+      213: 7517972972771250041
+    second: spr_enemy_spiderAcid_103
+  - first:
+      213: -6301123234242726095
+    second: spr_enemy_spiderAcid_104
+  - first:
+      213: -3734453191182519544
+    second: spr_enemy_spiderAcid_105
+  - first:
+      213: -9006556199757923566
+    second: spr_enemy_spiderAcid_106
+  - first:
+      213: 6241396477928068443
+    second: spr_enemy_spiderAcid_107
+  - first:
+      213: 9002450760904951408
+    second: spr_enemy_spiderAcid_108
+  - first:
+      213: -1370654044088250164
+    second: spr_enemy_spiderAcid_109
+  - first:
+      213: -2763501150170289757
+    second: spr_enemy_spiderAcid_110
+  - first:
+      213: -569098167081023715
+    second: spr_enemy_spiderAcid_111
+  - first:
+      213: 3953002082205056094
+    second: spr_enemy_spiderAcid_112
+  - first:
+      213: -1535837168976861074
+    second: spr_enemy_spiderAcid_113
+  - first:
+      213: -2917014422897949740
+    second: spr_enemy_spiderAcid_114
+  - first:
+      213: 2692822611661113080
+    second: spr_enemy_spiderAcid_115
+  - first:
+      213: -8817555098618280133
+    second: spr_enemy_spiderAcid_116
+  - first:
+      213: -8590956686088666616
+    second: spr_enemy_spiderAcid_117
+  - first:
+      213: -324223013967387293
+    second: spr_enemy_spiderAcid_118
+  - first:
+      213: -1572688341468235746
+    second: spr_enemy_spiderAcid_119
+  - first:
+      213: 4661567823929882085
+    second: spr_enemy_spiderAcid_120
+  - first:
+      213: 5156066774218179834
+    second: spr_enemy_spiderAcid_121
+  - first:
+      213: -5378842345157502789
+    second: spr_enemy_spiderAcid_122
+  - first:
+      213: -4688646782316504803
+    second: spr_enemy_spiderAcid_123
+  - first:
+      213: 6937072976849133426
+    second: spr_enemy_spiderAcid_124
+  - first:
+      213: -536957530984713159
+    second: spr_enemy_spiderAcid_125
+  - first:
+      213: 8887552171040882842
+    second: spr_enemy_spiderAcid_126
+  - first:
+      213: -7362560975999587104
+    second: spr_enemy_spiderAcid_127
+  - first:
+      213: 3311120078323407245
+    second: spr_enemy_spiderAcid_128
+  - first:
+      213: 5243164569367628714
+    second: spr_enemy_spiderAcid_129
+  - first:
+      213: 7874679808307236537
+    second: spr_enemy_spiderAcid_130
+  - first:
+      213: 7711114827670137188
+    second: spr_enemy_spiderAcid_131
+  - first:
+      213: -3463559596229014894
+    second: spr_enemy_spiderAcid_132
+  - first:
+      213: -8044487885514875117
+    second: spr_enemy_spiderAcid_133
+  - first:
+      213: -6465972650842155692
+    second: spr_enemy_spiderAcid_134
+  - first:
+      213: -5844345879045600794
+    second: spr_enemy_spiderAcid_135
+  - first:
+      213: -2675171436143544774
+    second: spr_enemy_spiderAcid_136
+  - first:
+      213: 2373399589849501270
+    second: spr_enemy_spiderAcid_137
+  - first:
+      213: 5219694131218602134
+    second: spr_enemy_spiderAcid_138
+  - first:
+      213: -1589016572441625087
+    second: spr_enemy_spiderAcid_139
+  - first:
+      213: 712625619579711882
+    second: spr_enemy_spiderAcid_140
+  - first:
+      213: 6408662893823677975
+    second: spr_enemy_spiderAcid_141
+  - first:
+      213: -7781645807490134818
+    second: spr_enemy_spiderAcid_142
+  - first:
+      213: -8632672444797186497
+    second: spr_enemy_spiderAcid_143
+  - first:
+      213: -6230404723708673206
+    second: spr_enemy_spiderAcid_144
+  - first:
+      213: -6906750348003691015
+    second: spr_enemy_spiderAcid_145
+  - first:
+      213: 6926673277871802022
+    second: spr_enemy_spiderAcid_146
+  - first:
+      213: 8568774574213151784
+    second: spr_enemy_spiderAcid_147
+  - first:
+      213: -8460441351120108268
+    second: spr_enemy_spiderAcid_148
+  - first:
+      213: 2709298835954086688
+    second: spr_enemy_spiderAcid_149
+  - first:
+      213: 2895453212000643296
+    second: spr_enemy_spiderAcid_150
+  - first:
+      213: -8533187018204693411
+    second: spr_enemy_spiderAcid_151
+  - first:
+      213: 4767278941171752025
+    second: spr_enemy_spiderAcid_152
+  - first:
+      213: -2970977815696599095
+    second: spr_enemy_spiderAcid_153
+  - first:
+      213: 4102469293663019780
+    second: spr_enemy_spiderAcid_154
+  - first:
+      213: -528923164615163036
+    second: spr_enemy_spiderAcid_155
+  - first:
+      213: 9142204884501776501
+    second: spr_enemy_spiderAcid_156
+  - first:
+      213: 4266679760875583526
+    second: spr_enemy_spiderAcid_157
+  - first:
+      213: 7749074791607348623
+    second: spr_enemy_spiderAcid_158
+  - first:
+      213: -2447388884767178310
+    second: spr_enemy_spiderAcid_159
+  - first:
+      213: 4178293317161112784
+    second: spr_enemy_spiderAcid_160
+  - first:
+      213: 217944241585571917
+    second: spr_enemy_spiderAcid_161
+  - first:
+      213: -8434354437160292342
+    second: spr_enemy_spiderAcid_162
+  - first:
+      213: -8478173623886241645
+    second: spr_enemy_spiderAcid_163
+  - first:
+      213: -8941477846661653718
+    second: spr_enemy_spiderAcid_164
+  - first:
+      213: -7557556600730773311
+    second: spr_enemy_spiderAcid_165
+  - first:
+      213: 8614013829136069860
+    second: spr_enemy_spiderAcid_166
+  - first:
+      213: 944825847547978873
+    second: spr_enemy_spiderAcid_167
+  - first:
+      213: -6707861967163073238
+    second: spr_enemy_spiderAcid_168
+  - first:
+      213: 3056518030043631532
+    second: spr_enemy_spiderAcid_169
+  - first:
+      213: 3010120003024093731
+    second: spr_enemy_spiderAcid_170
+  - first:
+      213: 6385686126033723036
+    second: spr_enemy_spiderAcid_171
+  - first:
+      213: -6657736793378864405
+    second: spr_enemy_spiderAcid_172
+  - first:
+      213: 5169481244781580466
+    second: spr_enemy_spiderAcid_173
+  - first:
+      213: -3666704797403786021
+    second: spr_enemy_spiderAcid_174
+  - first:
+      213: 2845744935377879767
+    second: spr_enemy_spiderAcid_175
+  - first:
+      213: -2293343308037025397
+    second: spr_enemy_spiderAcid_176
+  - first:
+      213: -8520559476272680008
+    second: spr_enemy_spiderAcid_177
+  - first:
+      213: 2096427028085143523
+    second: spr_enemy_spiderAcid_178
+  - first:
+      213: 4751804951417818470
+    second: spr_enemy_spiderAcid_179
+  - first:
+      213: -4628332699740947702
+    second: spr_enemy_spiderAcid_180
+  - first:
+      213: -2593958172220102000
+    second: spr_enemy_spiderAcid_181
+  - first:
+      213: -8194387410812275561
+    second: spr_enemy_spiderAcid_182
+  - first:
+      213: -3596574919554137330
+    second: spr_enemy_spiderAcid_183
+  - first:
+      213: -3257265716386238169
+    second: spr_enemy_spiderAcid_184
+  - first:
+      213: 3778840085385577932
+    second: spr_enemy_spiderAcid_185
+  - first:
+      213: -6914021002709462440
+    second: spr_enemy_spiderAcid_186
+  - first:
+      213: 5897819984105980098
+    second: spr_enemy_spiderAcid_187
+  - first:
+      213: -8928476836687677454
+    second: spr_enemy_spiderAcid_188
+  - first:
+      213: 5495938002329808406
+    second: spr_enemy_spiderAcid_189
+  - first:
+      213: -8147307999334666343
+    second: spr_enemy_spiderAcid_190
+  - first:
+      213: -2321195021634606550
+    second: spr_enemy_spiderAcid_191
+  - first:
+      213: 8754826186367705644
+    second: spr_enemy_spiderAcid_192
+  - first:
+      213: -7666557337242056467
+    second: spr_enemy_spiderAcid_193
+  - first:
+      213: 7824517935173577042
+    second: spr_enemy_spiderAcid_194
+  - first:
+      213: -2706060659082864339
+    second: spr_enemy_spiderAcid_195
+  - first:
+      213: -8864293932052290433
+    second: spr_enemy_spiderAcid_196
+  - first:
+      213: -5783165405500130147
+    second: spr_enemy_spiderAcid_197
+  - first:
+      213: -4347224442332648661
+    second: spr_enemy_spiderAcid_198
+  - first:
+      213: 2360534051878185822
+    second: spr_enemy_spiderAcid_199
+  - first:
+      213: 5683710829166680669
+    second: spr_enemy_spiderAcid_200
+  - first:
+      213: 3819598875847623183
+    second: spr_enemy_spiderAcid_201
+  - first:
+      213: 8633476088979901892
+    second: spr_enemy_spiderAcid_202
+  - first:
+      213: 7729499054979885595
+    second: spr_enemy_spiderAcid_203
+  - first:
+      213: -7627942319821585550
+    second: spr_enemy_spiderAcid_204
+  - first:
+      213: 1457903400894577012
+    second: spr_enemy_spiderAcid_205
+  - first:
+      213: -5050358591756447839
+    second: spr_enemy_spiderAcid_206
+  - first:
+      213: -352983604879404
+    second: spr_enemy_spiderAcid_207
+  - first:
+      213: -5867401965106182453
+    second: spr_enemy_spiderAcid_208
+  - first:
+      213: 6826136222414025775
+    second: spr_enemy_spiderAcid_209
+  - first:
+      213: -8515950799652785567
+    second: spr_enemy_spiderAcid_210
+  - first:
+      213: -4158945671521434247
+    second: spr_enemy_spiderAcid_211
+  - first:
+      213: 2110511221120771566
+    second: spr_enemy_spiderAcid_212
+  - first:
+      213: -7873437315981154618
+    second: spr_enemy_spiderAcid_213
+  - first:
+      213: -2294053588474072263
+    second: spr_enemy_spiderAcid_214
+  - first:
+      213: 8065650249975513093
+    second: spr_enemy_spiderAcid_215
+  - first:
+      213: 319197004945920349
+    second: spr_enemy_spiderAcid_216
+  - first:
+      213: -911149733819511655
+    second: spr_enemy_spiderAcid_217
+  - first:
+      213: -5033415683030406200
+    second: spr_enemy_spiderAcid_218
+  - first:
+      213: 9125556148968204702
+    second: spr_enemy_spiderAcid_219
+  - first:
+      213: 6546264035298667039
+    second: spr_enemy_spiderAcid_220
+  - first:
+      213: 3432989844627207911
+    second: spr_enemy_spiderAcid_221
+  - first:
+      213: -6319416365461493165
+    second: spr_enemy_spiderAcid_222
+  - first:
+      213: -7642621063577637321
+    second: spr_enemy_spiderAcid_223
+  - first:
+      213: 5868802174693890540
+    second: spr_enemy_spiderAcid_224
+  - first:
+      213: -37874289000393197
+    second: spr_enemy_spiderAcid_225
+  - first:
+      213: -9025103569618315450
+    second: spr_enemy_spiderAcid_226
+  - first:
+      213: -5446062844075590902
+    second: spr_enemy_spiderAcid_227
+  - first:
+      213: 7219029552471678761
+    second: spr_enemy_spiderAcid_228
+  - first:
+      213: 2603096890800372537
+    second: spr_enemy_spiderAcid_229
+  - first:
+      213: -6471693553367323144
+    second: spr_enemy_spiderAcid_230
+  - first:
+      213: 1661574149816146927
+    second: spr_enemy_spiderAcid_231
+  - first:
+      213: -795992922753347673
+    second: spr_enemy_spiderAcid_232
+  - first:
+      213: -7008719159914468841
+    second: spr_enemy_spiderAcid_233
+  - first:
+      213: 6041033985931913638
+    second: spr_enemy_spiderAcid_234
+  - first:
+      213: 6612591063936234700
+    second: spr_enemy_spiderAcid_235
+  - first:
+      213: -566680579292201619
+    second: spr_enemy_spiderAcid_236
+  - first:
+      213: -1521520315605821517
+    second: spr_enemy_spiderAcid_237
+  - first:
+      213: 8019383658954669178
+    second: spr_enemy_spiderAcid_238
+  - first:
+      213: -5387605816847355720
+    second: spr_enemy_spiderAcid_239
+  - first:
+      213: -2085863336547561476
+    second: spr_enemy_spiderAcid_240
+  - first:
+      213: 1356135963989235711
+    second: spr_enemy_spiderAcid_241
+  - first:
+      213: 2875181571032023882
+    second: spr_enemy_spiderAcid_242
+  - first:
+      213: -1665017053465229112
+    second: spr_enemy_spiderAcid_243
+  - first:
+      213: 4739763866450400612
+    second: spr_enemy_spiderAcid_244
+  - first:
+      213: 3135359186083135642
+    second: spr_enemy_spiderAcid_245
+  - first:
+      213: 2505640410130282685
+    second: spr_enemy_spiderAcid_246
+  - first:
+      213: 8228921095726039698
+    second: spr_enemy_spiderAcid_247
+  - first:
+      213: 424872536148762925
+    second: spr_enemy_spiderAcid_248
+  - first:
+      213: 148266469534139522
+    second: spr_enemy_spiderAcid_249
+  - first:
+      213: 5538191788494742058
+    second: spr_enemy_spiderAcid_250
+  - first:
+      213: -8536577147085082612
+    second: spr_enemy_spiderAcid_251
+  - first:
+      213: 9113884562495245126
+    second: spr_enemy_spiderAcid_252
+  - first:
+      213: 1283337438462053127
+    second: spr_enemy_spiderAcid_253
+  - first:
+      213: 5300509720131494944
+    second: spr_enemy_spiderAcid_254
+  - first:
+      213: -8402295853481565632
+    second: spr_enemy_spiderAcid_255
+  - first:
+      213: -5657636691693584209
+    second: spr_enemy_spiderAcid_256
+  - first:
+      213: 1510122524082603466
+    second: spr_enemy_spiderAcid_257
+  - first:
+      213: 8218321879990376726
+    second: spr_enemy_spiderAcid_258
+  - first:
+      213: -2610706970305095145
+    second: spr_enemy_spiderAcid_259
+  - first:
+      213: -1638873690040277437
+    second: spr_enemy_spiderAcid_260
+  - first:
+      213: 2285474052998829579
+    second: spr_enemy_spiderAcid_261
+  - first:
+      213: 7213230679531581954
+    second: spr_enemy_spiderAcid_262
+  - first:
+      213: 8949731421661231494
+    second: spr_enemy_spiderAcid_263
+  - first:
+      213: 2034051446902892274
+    second: spr_enemy_spiderAcid_264
+  - first:
+      213: -303595848126347817
+    second: spr_enemy_spiderAcid_265
+  - first:
+      213: 8578263332167943251
+    second: spr_enemy_spiderAcid_266
+  - first:
+      213: 2792463104756693107
+    second: spr_enemy_spiderAcid_267
+  - first:
+      213: -1075038350540085641
+    second: spr_enemy_spiderAcid_268
+  - first:
+      213: 5090473162258094645
+    second: spr_enemy_spiderAcid_269
+  - first:
+      213: 8779883434972281544
+    second: spr_enemy_spiderAcid_270
+  - first:
+      213: 5108577686255707247
+    second: spr_enemy_spiderAcid_271
+  - first:
+      213: 4507452732251467275
+    second: spr_enemy_spiderAcid_272
+  - first:
+      213: 6130976903493328245
+    second: spr_enemy_spiderAcid_273
+  - first:
+      213: 1041226879889287909
+    second: spr_enemy_spiderAcid_274
+  - first:
+      213: 2133270211515694437
+    second: spr_enemy_spiderAcid_275
+  - first:
+      213: 5000983290506989387
+    second: spr_enemy_spiderAcid_276
+  - first:
+      213: -207347940127547122
+    second: spr_enemy_spiderAcid_277
+  - first:
+      213: -5179266925974291980
+    second: spr_enemy_spiderAcid_278
+  - first:
+      213: -4978936233463941271
+    second: spr_enemy_spiderAcid_279
+  - first:
+      213: -714104035029033439
+    second: spr_enemy_spiderAcid_280
+  - first:
+      213: -7265835582275049920
+    second: spr_enemy_spiderAcid_281
+  - first:
+      213: -3528584042214188604
+    second: spr_enemy_spiderAcid_282
+  - first:
+      213: 2803145833053993926
+    second: spr_enemy_spiderAcid_283
+  - first:
+      213: -4421159093112166169
+    second: spr_enemy_spiderAcid_284
+  - first:
+      213: 2923867802544248765
+    second: spr_enemy_spiderAcid_285
+  - first:
+      213: -4290244487407255636
+    second: spr_enemy_spiderAcid_286
+  - first:
+      213: -781839201715759781
+    second: spr_enemy_spiderAcid_287
+  - first:
+      213: 4921637819519304897
+    second: spr_enemy_spiderAcid_288
+  - first:
+      213: -5991498002218012793
+    second: spr_enemy_spiderAcid_289
+  - first:
+      213: -6830700140963258688
+    second: spr_enemy_spiderAcid_290
+  - first:
+      213: -6423628592436395882
+    second: spr_enemy_spiderAcid_291
+  - first:
+      213: -6109049937449086132
+    second: spr_enemy_spiderAcid_292
+  - first:
+      213: -9017658955175908493
+    second: spr_enemy_spiderAcid_293
+  - first:
+      213: 1793261391743827389
+    second: spr_enemy_spiderAcid_294
+  - first:
+      213: -8037717411560551465
+    second: spr_enemy_spiderAcid_295
+  - first:
+      213: 2644171301835918376
+    second: spr_enemy_spiderAcid_296
+  - first:
+      213: -3948941876377445110
+    second: spr_enemy_spiderAcid_297
+  - first:
+      213: 2422006491277587768
+    second: spr_enemy_spiderAcid_298
+  - first:
+      213: -2719300186412529068
+    second: spr_enemy_spiderAcid_299
+  - first:
+      213: -7554771552341914034
+    second: spr_enemy_spiderAcid_300
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ef099cd92f37240800000000000000
+      internalID: 4788437588330479238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f80382710cef71e0800000000000000
+      internalID: -2197778602173200144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98080d8238c597bc0800000000000000
+      internalID: -3784892293432967031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4229521236a3622e0800000000000000
+      internalID: -2150967574590549468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2db000b9b18ca5a0800000000000000
+      internalID: -6508684726935438035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be78d39ab85b7d2b0800000000000000
+      internalID: -5559775603521124373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528b2af713d048ae0800000000000000
+      internalID: -1548097865662679003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d617944dd776ba3a0800000000000000
+      internalID: -6653110234379619987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5472cd4d376da4d0800000000000000
+      internalID: -3121725453702630305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3577bf4fd0275ca0800000000000000
+      internalID: -6028313432724900549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434eb2f707ba69920800000000000000
+      internalID: 2996771101719913524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0932f5cc590a911c0800000000000000
+      internalID: -4532414984732335216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f3040b8cd4fbd20800000000000000
+      internalID: 3296438976604290850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18504c247dbd33510800000000000000
+      internalID: 1527806416193324417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3342aa1f91cb200800000000000000
+      internalID: 197061009429771195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d8437bb51341d20800000000000000
+      internalID: 3248275501226429814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d873eb2f134ba9be0800000000000000
+      internalID: -1469664201764096115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6813443a706d14130800000000000000
+      internalID: 3549353309636931974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de065d176a90d540800000000000000
+      internalID: 5030690551437332180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26bcb3e688f9d3cc0800000000000000
+      internalID: -3729649508079121566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7fb6d6ede773060800000000000000
+      internalID: 6933149645143799761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1433c4e5bdb882b30800000000000000
+      internalID: 4262810821602325313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 470c83c13c97da830800000000000000
+      internalID: 4084054315993972852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fe9ea9db33f9290800000000000000
+      internalID: -7881523933434220769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a89bbaa54a2d800800000000000000
+      internalID: 635751206747736589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8699503911015c6c0800000000000000
+      internalID: -4123872216120714904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca71dfc4421c7ca30800000000000000
+      internalID: 4235566336219879340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200e5e3826f407600800000000000000
+      internalID: 463958046157430786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca95df4516a466290800000000000000
+      internalID: -7897543114649413204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1421eebce715ae40800000000000000
+      internalID: 5666962011697783839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34a14f9dd52a0830800000000000000
+      internalID: 4038081649680950330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b9c333e7da50f00800000000000000
+      internalID: 1082462042989566777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdebd283ff4ae1a0800000000000000
+      internalID: -6779518381761761799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765ab6d56a84040e0800000000000000
+      internalID: -2287748731335105177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3bf8304e184bc260800000000000000
+      internalID: 7118862930752895806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff53a0ff85729fb70800000000000000
+      internalID: 8933214599055554047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_36
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a50546533cf1e10800000000000000
+      internalID: 2170668179499539085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_37
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2f39763098b5a40800000000000000
+      internalID: 5358026829402993380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d314bf891fcb2faa0800000000000000
+      internalID: -6128628397058080451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_39
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f7cc6ebfc930160800000000000000
+      internalID: 6990603652332027714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_40
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2791f5f0858043ed0800000000000000
+      internalID: -2435312324192560782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_41
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db094f72c3b965390800000000000000
+      internalID: -7829900219466346307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_42
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9b66e59904f8a20800000000000000
+      internalID: 3066740898720561629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_43
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ce44aeadef13460800000000000000
+      internalID: 7219831893838326787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_44
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e55781c94364040800000000000000
+      internalID: 4631447111827021317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderAcid_45
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227efeecc9b067b10800000000000000
+      internalID: 1978781854390544162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2f5c718cb08ca624b95b3440268c5077
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_enemy_spiderAcid_0: 4788437588330479238
+      spr_enemy_spiderAcid_1: -2197778602173200144
+      spr_enemy_spiderAcid_10: 2996771101719913524
+      spr_enemy_spiderAcid_11: -4532414984732335216
+      spr_enemy_spiderAcid_12: 3296438976604290850
+      spr_enemy_spiderAcid_13: 1527806416193324417
+      spr_enemy_spiderAcid_14: 197061009429771195
+      spr_enemy_spiderAcid_15: 3248275501226429814
+      spr_enemy_spiderAcid_16: -1469664201764096115
+      spr_enemy_spiderAcid_17: 3549353309636931974
+      spr_enemy_spiderAcid_18: 5030690551437332180
+      spr_enemy_spiderAcid_19: -3729649508079121566
+      spr_enemy_spiderAcid_2: -3784892293432967031
+      spr_enemy_spiderAcid_20: 6933149645143799761
+      spr_enemy_spiderAcid_21: 4262810821602325313
+      spr_enemy_spiderAcid_22: 4084054315993972852
+      spr_enemy_spiderAcid_23: -7881523933434220769
+      spr_enemy_spiderAcid_24: 635751206747736589
+      spr_enemy_spiderAcid_25: -4123872216120714904
+      spr_enemy_spiderAcid_26: 4235566336219879340
+      spr_enemy_spiderAcid_27: 463958046157430786
+      spr_enemy_spiderAcid_28: -7897543114649413204
+      spr_enemy_spiderAcid_29: 5666962011697783839
+      spr_enemy_spiderAcid_3: -2150967574590549468
+      spr_enemy_spiderAcid_30: 4038081649680950330
+      spr_enemy_spiderAcid_31: 1082462042989566777
+      spr_enemy_spiderAcid_32: -6779518381761761799
+      spr_enemy_spiderAcid_33: -2287748731335105177
+      spr_enemy_spiderAcid_34: 7118862930752895806
+      spr_enemy_spiderAcid_35: 8933214599055554047
+      spr_enemy_spiderAcid_36: 2170668179499539085
+      spr_enemy_spiderAcid_37: 5358026829402993380
+      spr_enemy_spiderAcid_38: -6128628397058080451
+      spr_enemy_spiderAcid_39: 6990603652332027714
+      spr_enemy_spiderAcid_4: -6508684726935438035
+      spr_enemy_spiderAcid_40: -2435312324192560782
+      spr_enemy_spiderAcid_41: -7829900219466346307
+      spr_enemy_spiderAcid_42: 3066740898720561629
+      spr_enemy_spiderAcid_43: 7219831893838326787
+      spr_enemy_spiderAcid_44: 4631447111827021317
+      spr_enemy_spiderAcid_45: 1978781854390544162
+      spr_enemy_spiderAcid_5: -5559775603521124373
+      spr_enemy_spiderAcid_6: -1548097865662679003
+      spr_enemy_spiderAcid_7: -6653110234379619987
+      spr_enemy_spiderAcid_8: -3121725453702630305
+      spr_enemy_spiderAcid_9: -6028313432724900549
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
