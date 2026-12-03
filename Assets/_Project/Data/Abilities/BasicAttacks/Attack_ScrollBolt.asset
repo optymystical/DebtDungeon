@@ -24,6 +24,7 @@ MonoBehaviour:
   _scalingStat: 3
   _accuracy: 100
   _damageType: 2
+  _isHeavy: 1
   _projectilePrefab: {fileID: 3403093708445954116, guid: 4d9de267a39479348ba5e4de45add4af, type: 3}
   _speed: 9
   _lifetime: 5

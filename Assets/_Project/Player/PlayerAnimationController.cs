@@ -51,9 +51,22 @@ namespace DebtDungeon.Player
 
         private void Update()
         {
-            // Update speed parameter based on movement
+            // Update parameters based on movement
+            _animator.SetFloat("MoveX", _rb.linearVelocity.x);
+            _animator.SetFloat("MoveY", _rb.linearVelocity.y);
             float speed = _rb.linearVelocity.magnitude;
             _animator.SetFloat("Speed", speed);
+
+            if (speed > 0)
+            {
+                _animator.SetBool("isWalking", true);
+            }
+            else
+            {
+                _animator.SetBool("isWalking", false);
+                _animator.SetFloat("LastX", _rb.linearVelocity.x);
+                _animator.SetFloat("LastY", _rb.linearVelocity.x);
+            }
         }
 
         // SetTriggers
@@ -67,7 +80,7 @@ namespace DebtDungeon.Player
             _animator.SetTrigger(_blinkingTrigger);
         }
 
-        private void PlayAttacking()
+        private void PlayAttacking(bool isHeavy)
         {
             _animator.SetTrigger(_attackingTrigger);
         }
