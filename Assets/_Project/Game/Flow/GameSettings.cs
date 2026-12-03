@@ -1,4 +1,5 @@
 using System;
+using DebtDungeon.Core;
 using UnityEngine;
 
 namespace DebtDungeon.Game
@@ -23,7 +24,7 @@ namespace DebtDungeon.Game
         /// <summary>Music sources multiply by this. 0 to 1, in steps of 0.1.</summary>
         public static float MusicVolume { get; private set; } = 0.6f;
 
-        /// <summary>Sound effects (menu sounds now, combat sounds later) multiply by this. 0 to 1, in steps of 0.1.</summary>
+        /// <summary>Sound effects multiply by this. 0 to 1, in steps of 0.1. Mirrored into Core's SoundSettings for the other modules.</summary>
         public static float SfxVolume { get; private set; } = 1f;
 
         /// <summary>What we asked for. Screen.fullScreen only changes on the next frame, so the menu reads this instead.</summary>
@@ -44,6 +45,7 @@ namespace DebtDungeon.Game
             MusicVolume = PlayerPrefs.GetFloat(MusicKey, 0.6f);
             SfxVolume = PlayerPrefs.GetFloat(SfxKey, 1f);
             AudioListener.volume = MasterVolume;
+            SoundSettings.SetSfxVolume(SfxVolume); // Core copy, so Player/AI/FloorGen sounds use the saved option
 
             Fullscreen = PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) == 1;
             Screen.fullScreen = Fullscreen;
@@ -68,6 +70,7 @@ namespace DebtDungeon.Game
         public static void SetSfxVolume(float volume)
         {
             SfxVolume = RoundToStep(volume);
+            SoundSettings.SetSfxVolume(SfxVolume); // Core copy for the other modules
             Save(SfxKey, SfxVolume);
         }
 
