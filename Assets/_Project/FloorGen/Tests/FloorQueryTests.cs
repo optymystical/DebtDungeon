@@ -128,7 +128,7 @@ namespace DebtDungeon.FloorGen.Tests
 
             _markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, _walls, seed);
             stamper.PaintWater(_markers.WaterTiles, _plugTile); // Any tile works for water in a test
-            return new FloorQuery(cells, layout.StartCell, _floor, _walls, _markers, _config.WaterSpeedMultiplier);
+            return new FloorQuery(cells, layout.StartCell, _floor, _walls, _markers, _config.WaterSpeedMultiplier, 1);
         }
 
         private Tilemap CreateTilemap(string name)
@@ -256,6 +256,21 @@ namespace DebtDungeon.FloorGen.Tests
                 Assert.AreEqual(first[i].Type, second[i].Type);
                 Assert.AreEqual(first[i].Faction, second[i].Faction);
             }
+        }
+
+        // Next-floor card: the floor tells listeners (AI spawn weights) which depth it is
+        [Test]
+        public void FloorQuery_ReportsTheDepthItWasBuiltFor()
+        {
+            FloorLayoutGenerator layout = new FloorLayoutGenerator(_config, TestSeed);
+            FloorCell[,] cells = layout.Generate();
+            ChunkDefinition[,] chunks = _library.PickAll(cells, TestSeed);
+            new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, _walls, TestSeed);
+
+            FloorQuery floor = new FloorQuery(cells, layout.StartCell, _floor, _walls, markers, _config.WaterSpeedMultiplier, 3);
+
+            Assert.AreEqual(3, floor.Depth);
         }
     }
 }

@@ -36,6 +36,39 @@ namespace DebtDungeon.Game
             Seed = seed;
         }
 
+        /// <summary>Floors in one run. Escaping the last one completes the run.</summary>
+        public const int FloorsPerRun = 3;
+
+        // Mixes the run seed with the depth so every floor differs but the whole run replays from one seed
+        private const int FloorSeedMultiplier = 7919;
+
+        /// <summary>Which floor of the run the player is on, from 1 to FloorsPerRun.</summary>
+        public static int Depth { get; private set; } = 1;
+
+        /// <summary>True on the run's last floor, where the exit completes the run.</summary>
+        public static bool IsFinalFloor => Depth >= FloorsPerRun;
+
+        /// <summary>The seed for the current floor, made from the run seed and the depth.</summary>
+        public static int FloorSeed => unchecked(Seed * FloorSeedMultiplier + Depth);
+
+        /// <summary>Starts the run on this floor (1 normally; deeper for testing), kept inside 1..FloorsPerRun.</summary>
+        public static void StartAtDepth(int depth)
+        {
+            Depth = Mathf.Clamp(depth, 1, FloorsPerRun);
+        }
+
+        /// <summary>Moves to the next floor. Returns false if the run is already on its last floor.</summary>
+        public static bool AdvanceDepth()
+        {
+            if (IsFinalFloor)
+            {
+                return false;
+            }
+
+            Depth++;
+            return true;
+        }
+
         /// <summary>Stores the creator's choices. Called by the creator screen just before GameManager.StartRun.</summary>
         public static void SetBlueprint(CharacterBlueprint blueprint)
         {
@@ -68,6 +101,7 @@ namespace DebtDungeon.Game
         {
             Blueprint = null;
             Seed = 0; // Added - GR
+            Depth = 1;
         }
     }
 }

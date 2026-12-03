@@ -19,6 +19,9 @@ namespace DebtDungeon.Core
         /// <summary>World position where the player spawns (in the Neutral start chunk).</summary>
         Vector3 PlayerStart { get; }
 
+        /// <summary>Which floor of the run this is: 1 = the first floor. Deeper floors use their own settings.</summary>
+        int Depth { get; }
+
         /// <summary>True if a character can stand on this tile (not a wall, not off the floor).</summary>
         bool IsWalkable(Vector2Int tileCell);
 
