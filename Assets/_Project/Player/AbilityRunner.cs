@@ -39,9 +39,7 @@ namespace DebtDungeon.Player
         private AudioSource _audioSource;
         [SerializeField] private AudioClip _errorClip;
         [SerializeField] private AudioClip _boltClip;
-        [SerializeField] private AudioClip _boltHitClip; // health?
         [SerializeField] private AudioClip _swordClip;
-        [SerializeField] private AudioClip _swordHitClip; // health?
         [SerializeField] private AudioClip _blinkClip;
         [SerializeField] private AudioClip _dodgeClip; 
 

@@ -9,10 +9,6 @@ namespace DebtDungeon.Player
         [FormerlySerializedAs("_Health")]
         [SerializeField] private Health _health;
 
-        [Header("Sound Effects")]
-        private AudioSource _audioSource;
-        [SerializeField] private AudioClip _deathClip;
-
         private void Awake()
         {
             if (_health == null)
@@ -23,7 +19,6 @@ namespace DebtDungeon.Player
 
         public void KillPlayer(KillInfo info)
         {
-            SoundSettings.PlaySfx(_audioSource, _deathClip);
             info.Victim.GetComponent<PlayerController>().enabled = false;
             info.Victim.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
             info.Victim.GetComponent<Rigidbody2D>().simulated = false;

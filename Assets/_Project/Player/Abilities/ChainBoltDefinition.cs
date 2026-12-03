@@ -55,6 +55,9 @@ namespace DebtDungeon.Player
 
         private const float StrengthenedMultiplier = 1.5f;
 
+        [Header("Sound Effects")]
+        [SerializeField] private AudioClip _chainBoltClip;
+
         public override void Execute(SkillContext context)
         {
             if (_boltPrefab == null)
@@ -95,7 +98,7 @@ namespace DebtDungeon.Player
             };
 
             bolt.Launch(context.Direction * _boltSpeed, _boltLifetime, context.User, context.UserFaction, hitDamage,
-                context.Accuracy, DamageType.Magic);
+                context.Accuracy, DamageType.Magic, _chainBoltClip);
         }
 
         private IEnumerator ChainRoutine(SkillContext context, Health firstTarget, int hitDamage, int rodDamage)
