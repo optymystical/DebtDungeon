@@ -13,6 +13,7 @@ namespace DebtDungeon.Core
         Neutral = 0,
         Player = 1,
         Goblin = 2,
-        Spider = 3
+        Spider = 3,
+        Undead = 4
     }
 }

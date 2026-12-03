@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71f1ce5ff0e105144abe46e695abfe65, type: 3}
+  m_Name: Unit_UndeadBloater
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.UnitConfig
+  _attackWindupSeconds: 0.4
+  _postAttackBackstepDistance: 0
+  _postAttackBackstepDuration: 0.25
+  _packCohesionWeight: 0.2
+  _packCohesionRadius: 4.5
+  IsRangedKiter: 0
+  MinKeepDistance: 3.2
+  PreferredRange: 6.5
+  ProjectilePrefab: {fileID: 513091986193614285, guid: 650cc90219ab2f1479fcad9924f10457, type: 3}
+  ProjectileSpeed: 8.5
+  AoERadius: 1.35
+  ShowTrajectoryTelegraph: 0
+  ShowGroundWarningCircle: 1
+  SlowMultiplier: 0.45
+  SlowDurationSeconds: 3
+  ApplyPoison: 0
+  PoisonTickDamage: 2
+  PoisonTickInterval: 1
+  PoisonDurationSeconds: 4
+  DisplayName: Undead Bloater
+  Style: 0
+  GoldDropAmount: 5
+  XpReward: 10
+  SightRadius: 7.5
+  HearingRadius: 8.5
+  MoveSpeed: 2.1
+  AttackDamage: 6
+  DamageType: 1
+  AttackRange: 1.2
+  AttackCooldownSeconds: 1.5
+  Accuracy: 90
+  KnockbackForce: 2

@@ -1,298 +1,223 @@
 fileFormatVersion: 2
-guid: ee9a6d62e07a89d48a2f3b61be3fa8e3
+guid: b1400a693a4cfa24990f8b5ab93fd6dc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7958381349735179120
-    second: spr_enemy_undeadExploder_0
+      213: 8318957861482929296
+    second: spr_prop_coin_placeholder_0
   - first:
-      213: -6607351720175951937
-    second: spr_enemy_undeadExploder_1
+      213: 894253963371839532
+    second: spr_prop_coin_placeholder_1
   - first:
-      213: -5824160819628400662
-    second: spr_enemy_undeadExploder_2
+      213: 46687945221608002
+    second: spr_prop_coin_placeholder_2
   - first:
-      213: -5770077211934981804
-    second: spr_enemy_undeadExploder_3
+      213: -1604267086096160504
+    second: spr_prop_coin_placeholder_3
   - first:
-      213: -5519110356504194597
-    second: spr_enemy_undeadExploder_4
+      213: -591898694217224957
+    second: spr_prop_coin_placeholder_4
   - first:
-      213: -5064779882329764986
-    second: spr_enemy_undeadExploder_5
+      213: -1589096580450793028
+    second: spr_prop_coin_placeholder_5
   - first:
-      213: -1597861366438811244
-    second: spr_enemy_undeadExploder_6
+      213: 8873895936996136164
+    second: spr_prop_coin_placeholder_6
   - first:
-      213: -1539231788267437579
-    second: spr_enemy_undeadExploder_7
+      213: 2088273336657245301
+    second: spr_prop_coin_placeholder_7
   - first:
-      213: 5527294543344862594
-    second: spr_enemy_undeadExploder_8
+      213: 3498503025611418969
+    second: spr_prop_coin_placeholder_8
   - first:
-      213: -1191521660914225479
-    second: spr_enemy_undeadExploder_9
+      213: 8162627788869838141
+    second: spr_prop_coin_placeholder_9
   - first:
-      213: 7251090166463073395
-    second: spr_enemy_undeadExploder_10
+      213: -1236449453550102214
+    second: spr_prop_coin_placeholder_10
   - first:
-      213: -7157888260679899598
-    second: spr_enemy_undeadExploder_11
+      213: -189629181790258764
+    second: spr_prop_coin_placeholder_11
   - first:
-      213: 4852197357418535399
-    second: spr_enemy_undeadExploder_12
+      213: 6651949235602435201
+    second: spr_prop_coin_placeholder_12
   - first:
-      213: 6374716373134113107
-    second: spr_enemy_undeadExploder_13
+      213: 5476539480930129429
+    second: spr_prop_coin_placeholder_13
   - first:
-      213: 5752831429505068677
-    second: spr_enemy_undeadExploder_14
+      213: 4342441415626865871
+    second: spr_prop_coin_placeholder_14
   - first:
-      213: 394268091724670006
-    second: spr_enemy_undeadExploder_15
+      213: -7307882430056157445
+    second: spr_prop_coin_placeholder_15
   - first:
-      213: -3355981328716455835
-    second: spr_enemy_undeadExploder_16
+      213: -2002666840912157652
+    second: spr_prop_coin_placeholder_16
   - first:
-      213: -8036732143134658157
-    second: spr_enemy_undeadExploder_17
+      213: 2317399860903671078
+    second: spr_prop_coin_placeholder_17
   - first:
-      213: 7794092299388138950
-    second: spr_enemy_undeadExploder_18
+      213: -4361863408729976715
+    second: spr_prop_coin_placeholder_18
   - first:
-      213: -646307786965010382
-    second: spr_enemy_undeadExploder_19
+      213: -2469310028668696743
+    second: spr_prop_coin_placeholder_19
   - first:
-      213: 5710698082270621920
-    second: spr_enemy_undeadExploder_20
+      213: -8632915675430302665
+    second: spr_prop_coin_placeholder_20
   - first:
-      213: -8301548830983956758
-    second: spr_enemy_undeadExploder_21
+      213: -2752845500878502151
+    second: spr_prop_coin_placeholder_21
   - first:
-      213: 2650090083608371029
-    second: spr_enemy_undeadExploder_22
+      213: 3585980889928894543
+    second: spr_prop_coin_placeholder_22
   - first:
-      213: 3397218080749045751
-    second: spr_enemy_undeadExploder_23
+      213: 8974147029478677402
+    second: spr_prop_coin_placeholder_23
   - first:
-      213: -878604687458099061
-    second: spr_enemy_undeadExploder_24
+      213: -202442537112842664
+    second: spr_prop_coin_placeholder_24
   - first:
-      213: -1491879019198344610
-    second: spr_enemy_undeadExploder_25
+      213: 9188351889944196876
+    second: spr_prop_coin_placeholder_25
   - first:
-      213: -6063534891143769478
-    second: spr_enemy_undeadExploder_26
+      213: -2687594601545343836
+    second: spr_prop_coin_placeholder_26
   - first:
-      213: 6747578978067379748
-    second: spr_enemy_undeadExploder_27
+      213: 1166419024943122482
+    second: spr_prop_coin_placeholder_27
   - first:
-      213: -1116598162547856667
-    second: spr_enemy_undeadExploder_28
+      213: 6814375305990217145
+    second: spr_prop_coin_placeholder_28
   - first:
-      213: 5382489324884329318
-    second: spr_enemy_undeadExploder_29
+      213: -7446687289505063813
+    second: spr_prop_coin_placeholder_29
   - first:
-      213: -7997538153853443655
-    second: spr_enemy_undeadExploder_30
+      213: 6397636348225788711
+    second: spr_prop_coin_placeholder_30
   - first:
-      213: 2322480171672383338
-    second: spr_enemy_undeadExploder_31
+      213: 2089807539457455394
+    second: spr_prop_coin_placeholder_31
   - first:
-      213: -1183706335181689727
-    second: spr_enemy_undeadExploder_32
+      213: 464523586817679269
+    second: spr_prop_coin_placeholder_32
   - first:
-      213: -7306618070333661541
-    second: spr_enemy_undeadExploder_33
+      213: -1520438318385267699
+    second: spr_prop_coin_placeholder_33
   - first:
-      213: -3475088747260339827
-    second: spr_enemy_undeadExploder_34
+      213: 5389016216219160541
+    second: spr_prop_coin_placeholder_34
   - first:
-      213: 5282930857461335516
-    second: spr_enemy_undeadExploder_35
+      213: -2363159139308561760
+    second: spr_prop_coin_placeholder_35
   - first:
-      213: 7554863696220139758
-    second: spr_enemy_undeadExploder_36
+      213: -7375552094982492207
+    second: spr_prop_coin_placeholder_36
   - first:
-      213: -4333516649417197823
-    second: spr_enemy_undeadExploder_37
+      213: 8221238498841738232
+    second: spr_prop_coin_placeholder_37
   - first:
-      213: 8472183827125691818
-    second: spr_enemy_undeadExploder_38
+      213: 1396557349647395960
+    second: spr_prop_coin_placeholder_38
   - first:
-      213: -1334499008472875342
-    second: spr_enemy_undeadExploder_39
+      213: 4037953847265453084
+    second: spr_prop_coin_placeholder_39
   - first:
-      213: -4672501413453858969
-    second: spr_enemy_undeadExploder_40
+      213: 5031191233028452064
+    second: spr_prop_coin_placeholder_40
   - first:
-      213: -3676772242829427598
-    second: spr_enemy_undeadExploder_41
+      213: -780983510533531067
+    second: spr_prop_coin_placeholder_41
   - first:
-      213: -4403932849212517348
-    second: spr_enemy_undeadExploder_42
+      213: -1678246498636346041
+    second: spr_prop_coin_placeholder_42
   - first:
-      213: -5362323609973184045
-    second: spr_enemy_undeadExploder_43
+      213: -770274841077736321
+    second: spr_prop_coin_placeholder_43
   - first:
-      213: 3373342088034770838
-    second: spr_enemy_undeadExploder_44
+      213: 5911085713588191866
+    second: spr_prop_coin_placeholder_44
   - first:
-      213: -4144255198944678071
-    second: spr_enemy_undeadExploder_45
+      213: -1981343574682913620
+    second: spr_prop_coin_placeholder_45
   - first:
-      213: 7384005654313288002
-    second: spr_enemy_undeadExploder_46
+      213: 8223633550600487712
+    second: spr_prop_coin_placeholder_46
   - first:
-      213: -226089554831098311
-    second: spr_enemy_undeadExploder_47
+      213: -8896270012902673509
+    second: spr_prop_coin_placeholder_47
   - first:
-      213: 5443874432612074966
-    second: spr_enemy_undeadExploder_48
+      213: 193735332209187699
+    second: spr_prop_coin_placeholder_48
   - first:
-      213: 2006029547838244398
-    second: spr_enemy_undeadExploder_49
+      213: 6238786334849261497
+    second: spr_prop_coin_placeholder_49
   - first:
-      213: -8124935433905958092
-    second: spr_enemy_undeadExploder_50
+      213: 6337513911410743124
+    second: spr_prop_coin_placeholder_50
   - first:
-      213: 1853969450434814418
-    second: spr_enemy_undeadExploder_51
+      213: 3854158247039608064
+    second: spr_prop_coin_placeholder_51
   - first:
-      213: -7440818529030700474
-    second: spr_enemy_undeadExploder_52
+      213: 4386874313250135450
+    second: spr_prop_coin_placeholder_52
   - first:
-      213: 6713879246311411756
-    second: spr_enemy_undeadExploder_53
+      213: -4391630388268120342
+    second: spr_prop_coin_placeholder_53
   - first:
-      213: -7187619608706356749
-    second: spr_enemy_undeadExploder_54
+      213: -6978370597253474083
+    second: spr_prop_coin_placeholder_54
   - first:
-      213: -7335861405705494229
-    second: spr_enemy_undeadExploder_55
+      213: -4582463801512763997
+    second: spr_prop_coin_placeholder_55
   - first:
-      213: 7527152446448396038
-    second: spr_enemy_undeadExploder_56
+      213: 8253494808608026403
+    second: spr_prop_coin_placeholder_56
   - first:
-      213: -4168245599836477526
-    second: spr_enemy_undeadExploder_57
+      213: 1250400687120513863
+    second: spr_prop_coin_placeholder_57
   - first:
-      213: -744952265799432673
-    second: spr_enemy_undeadExploder_58
+      213: 3695645075437482640
+    second: spr_prop_coin_placeholder_58
   - first:
-      213: 3148054943919583163
-    second: spr_enemy_undeadExploder_59
+      213: -4593379850429993937
+    second: spr_prop_coin_placeholder_59
   - first:
-      213: 4709544797751531241
-    second: spr_enemy_undeadExploder_60
+      213: -1011485364492748027
+    second: spr_prop_coin_placeholder_60
   - first:
-      213: -7417342606541647376
-    second: spr_enemy_undeadExploder_61
+      213: -132291205269827665
+    second: spr_prop_coin_placeholder_61
   - first:
-      213: -6762033962344466549
-    second: spr_enemy_undeadExploder_62
+      213: -4625091084305231758
+    second: spr_prop_coin_placeholder_62
   - first:
-      213: -7612628459689076835
-    second: spr_enemy_undeadExploder_63
+      213: -4708857394780340662
+    second: spr_prop_coin_placeholder_63
   - first:
-      213: -3522376987864344827
-    second: spr_enemy_undeadExploder_64
+      213: 3009180068109508481
+    second: spr_prop_coin_placeholder_64
   - first:
-      213: -7608618631191995319
-    second: spr_enemy_undeadExploder_65
+      213: 8365684380066350088
+    second: spr_prop_coin_placeholder_65
   - first:
-      213: 412523655772712886
-    second: spr_enemy_undeadExploder_66
+      213: -2630600663806853809
+    second: spr_prop_coin_placeholder_66
   - first:
-      213: 6927390003544940971
-    second: spr_enemy_undeadExploder_67
+      213: -8487369765373314985
+    second: spr_prop_coin_placeholder_67
   - first:
-      213: 4089226520116270768
-    second: spr_enemy_undeadExploder_68
+      213: -6037475926591070131
+    second: spr_prop_coin_placeholder_68
   - first:
-      213: -5034123069284855807
-    second: spr_enemy_undeadExploder_69
+      213: -5979944400208802283
+    second: spr_prop_coin_placeholder_69
   - first:
-      213: -3481812665096382762
-    second: spr_enemy_undeadExploder_70
+      213: 6384878307098917291
+    second: spr_prop_coin_placeholder_70
   - first:
-      213: -5280409599416651915
-    second: spr_enemy_undeadExploder_71
-  - first:
-      213: 6091734116798302451
-    second: spr_enemy_undeadExploder_72
-  - first:
-      213: -7531864210438555955
-    second: spr_enemy_undeadExploder_73
-  - first:
-      213: -6540651819625808112
-    second: spr_enemy_undeadExploder_74
-  - first:
-      213: 1912378245114593855
-    second: spr_enemy_undeadExploder_75
-  - first:
-      213: 2859634960423479514
-    second: spr_enemy_undeadExploder_76
-  - first:
-      213: 9105465954230976967
-    second: spr_enemy_undeadExploder_77
-  - first:
-      213: 6752724529054449733
-    second: spr_enemy_undeadExploder_78
-  - first:
-      213: -4000501010622941585
-    second: spr_enemy_undeadExploder_79
-  - first:
-      213: 3678161790990141259
-    second: spr_enemy_undeadExploder_80
-  - first:
-      213: -8532671339982539017
-    second: spr_enemy_undeadExploder_81
-  - first:
-      213: 6640077622348737496
-    second: spr_enemy_undeadExploder_82
-  - first:
-      213: -1588433115776964890
-    second: spr_enemy_undeadExploder_83
-  - first:
-      213: -1692414746942796839
-    second: spr_enemy_undeadExploder_84
-  - first:
-      213: -1693339983749764964
-    second: spr_enemy_undeadExploder_85
-  - first:
-      213: 4949127913208109424
-    second: spr_enemy_undeadExploder_86
-  - first:
-      213: 6077896882349085770
-    second: spr_enemy_undeadExploder_87
-  - first:
-      213: 3363366820627912971
-    second: spr_enemy_undeadExploder_88
-  - first:
-      213: 7406745676511758961
-    second: spr_enemy_undeadExploder_89
-  - first:
-      213: -3627242338233995600
-    second: spr_enemy_undeadExploder_90
-  - first:
-      213: 775237363889987067
-    second: spr_enemy_undeadExploder_91
-  - first:
-      213: 8506307410676422736
-    second: spr_enemy_undeadExploder_92
-  - first:
-      213: -6678852163238579050
-    second: spr_enemy_undeadExploder_93
-  - first:
-      213: -3714910349683793719
-    second: spr_enemy_undeadExploder_94
-  - first:
-      213: 6731363423247360166
-    second: spr_enemy_undeadExploder_95
-  - first:
-      213: -5616029088249413803
-    second: spr_enemy_undeadExploder_96
+      213: -3368501261852956018
+    second: spr_prop_coin_placeholder_71
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -388,7 +313,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_0
+      name: spr_prop_coin_placeholder_0
       rect:
         serializedVersion: 2
         x: 0
@@ -403,14 +328,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 09cd0f5e3562e8190800000000000000
-      internalID: -7958381349735179120
+      spriteID: 09c122b6910e27370800000000000000
+      internalID: 8318957861482929296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_1
+      name: spr_prop_coin_placeholder_1
       rect:
         serializedVersion: 2
         x: 300
@@ -425,14 +350,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fbf98d42e98fd44a0800000000000000
-      internalID: -6607351720175951937
+      spriteID: c2083c1ed37096c00800000000000000
+      internalID: 894253963371839532
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_2
+      name: spr_prop_coin_placeholder_2
       rect:
         serializedVersion: 2
         x: 600
@@ -447,14 +372,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aef1d4f979c6c2fa0800000000000000
-      internalID: -5824160819628400662
+      spriteID: 2421a36507ed5a000800000000000000
+      internalID: 46687945221608002
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_3
+      name: spr_prop_coin_placeholder_3
       rect:
         serializedVersion: 2
         x: 900
@@ -469,14 +394,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4510a00d8519cefa0800000000000000
-      internalID: -5770077211934981804
+      spriteID: 8092360c59f7cb9e0800000000000000
+      internalID: -1604267086096160504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_4
+      name: spr_prop_coin_placeholder_4
       rect:
         serializedVersion: 2
         x: 1200
@@ -491,14 +416,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd1536c4f5e2863b0800000000000000
-      internalID: -5519110356504194597
+      spriteID: 30d2a2c064729c7f0800000000000000
+      internalID: -591898694217224957
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_5
+      name: spr_prop_coin_placeholder_5
       rect:
         serializedVersion: 2
         x: 1500
@@ -513,14 +438,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 68b8038088946b9b0800000000000000
-      internalID: -5064779882329764986
+      spriteID: cb94178541562f9e0800000000000000
+      internalID: -1589096580450793028
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_6
+      name: spr_prop_coin_placeholder_6
       rect:
         serializedVersion: 2
         x: 1800
@@ -535,14 +460,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 49928159d8143d9e0800000000000000
-      internalID: -1597861366438811244
+      spriteID: 4e4df6ab659662b70800000000000000
+      internalID: 8873895936996136164
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_7
+      name: spr_prop_coin_placeholder_7
       rect:
         serializedVersion: 2
         x: 2100
@@ -557,14 +482,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5f1845108dc83aae0800000000000000
-      internalID: -1539231788267437579
+      spriteID: 574ff5919890bfc10800000000000000
+      internalID: 2088273336657245301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_8
+      name: spr_prop_coin_placeholder_8
       rect:
         serializedVersion: 2
         x: 0
@@ -579,14 +504,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 28586013a15e4bc40800000000000000
-      internalID: 5527294543344862594
+      spriteID: 95da23747fd2d8030800000000000000
+      internalID: 3498503025611418969
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_9
+      name: spr_prop_coin_placeholder_9
       rect:
         serializedVersion: 2
         x: 300
@@ -601,14 +526,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9be2603cc5dd67fe0800000000000000
-      internalID: -1191521660914225479
+      spriteID: d35a15df9ba774170800000000000000
+      internalID: 8162627788869838141
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_10
+      name: spr_prop_coin_placeholder_10
       rect:
         serializedVersion: 2
         x: 600
@@ -623,14 +548,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 37c0c56a61c01a460800000000000000
-      internalID: 7251090166463073395
+      spriteID: a399b62e5cf37dee0800000000000000
+      internalID: -1236449453550102214
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_11
+      name: spr_prop_coin_placeholder_11
       rect:
         serializedVersion: 2
         x: 900
@@ -645,14 +570,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2366c301d821aac90800000000000000
-      internalID: -7157888260679899598
+      spriteID: 4b9f75c834d4e5df0800000000000000
+      internalID: -189629181790258764
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_12
+      name: spr_prop_coin_placeholder_12
       rect:
         serializedVersion: 2
         x: 1200
@@ -667,14 +592,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7e9550dd9c7765340800000000000000
-      internalID: 4852197357418535399
+      spriteID: 18ca3041698705c50800000000000000
+      internalID: 6651949235602435201
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_13
+      name: spr_prop_coin_placeholder_13
       rect:
         serializedVersion: 2
         x: 1500
@@ -689,14 +614,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 359768444ca877850800000000000000
-      internalID: 6374716373134113107
+      spriteID: 5161e3754a3900c40800000000000000
+      internalID: 5476539480930129429
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_14
+      name: spr_prop_coin_placeholder_14
       rect:
         serializedVersion: 2
         x: 1800
@@ -711,14 +636,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 58e2a5094b926df40800000000000000
-      internalID: 5752831429505068677
+      spriteID: fcc3264d573734c30800000000000000
+      internalID: 4342441415626865871
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_15
+      name: spr_prop_coin_placeholder_15
       rect:
         serializedVersion: 2
         x: 2100
@@ -733,14 +658,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 63425819db8b87500800000000000000
-      internalID: 394268091724670006
+      spriteID: bfe2f2016af259a90800000000000000
+      internalID: -7307882430056157445
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_16
+      name: spr_prop_coin_placeholder_16
       rect:
         serializedVersion: 2
         x: 0
@@ -755,14 +680,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 560230523c82d61d0800000000000000
-      internalID: -3355981328716455835
+      spriteID: c242af76e191534e0800000000000000
+      internalID: -2002666840912157652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_17
+      name: spr_prop_coin_placeholder_17
       rect:
         serializedVersion: 2
         x: 300
@@ -777,14 +702,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 391be7d32bac77090800000000000000
-      internalID: -8036732143134658157
+      spriteID: 625f3b735ee092020800000000000000
+      internalID: 2317399860903671078
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_18
+      name: spr_prop_coin_placeholder_18
       rect:
         serializedVersion: 2
         x: 600
@@ -799,14 +724,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6c533a3c6ad2a2c60800000000000000
-      internalID: 7794092299388138950
+      spriteID: 57010e3075c8773c0800000000000000
+      internalID: -4361863408729976715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_19
+      name: spr_prop_coin_placeholder_19
       rect:
         serializedVersion: 2
         x: 900
@@ -821,14 +746,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 238b166fd7ad707f0800000000000000
-      internalID: -646307786965010382
+      spriteID: 95784e4ac9f3bbdd0800000000000000
+      internalID: -2469310028668696743
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_20
+      name: spr_prop_coin_placeholder_20
       rect:
         serializedVersion: 2
         x: 1200
@@ -843,14 +768,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0e0be3536a9704f40800000000000000
-      internalID: 5710698082270621920
+      spriteID: 73c431eaee8b13880800000000000000
+      internalID: -8632915675430302665
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_21
+      name: spr_prop_coin_placeholder_21
       rect:
         serializedVersion: 2
         x: 1500
@@ -865,14 +790,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ae654ab5259facc80800000000000000
-      internalID: -8301548830983956758
+      spriteID: 9f6ca962a9debc9d0800000000000000
+      internalID: -2752845500878502151
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_22
+      name: spr_prop_coin_placeholder_22
       rect:
         serializedVersion: 2
         x: 1800
@@ -887,14 +812,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 55f1348e3e207c420800000000000000
-      internalID: 2650090083608371029
+      spriteID: f480d8bbe96f3c130800000000000000
+      internalID: 3585980889928894543
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_23
+      name: spr_prop_coin_placeholder_23
       rect:
         serializedVersion: 2
         x: 2100
@@ -909,14 +834,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7f7c49f58d7552f20800000000000000
-      internalID: 3397218080749045751
+      spriteID: a9b143e1d239a8c70800000000000000
+      internalID: 8974147029478677402
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_24
+      name: spr_prop_coin_placeholder_24
       rect:
         serializedVersion: 2
         x: 0
@@ -931,14 +856,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b80211a11b19ec3f0800000000000000
-      internalID: -878604687458099061
+      spriteID: 85ec5f7c597c03df0800000000000000
+      internalID: -202442537112842664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_25
+      name: spr_prop_coin_placeholder_25
       rect:
         serializedVersion: 2
         x: 300
@@ -953,14 +878,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e5213d4bfe7cb4be0800000000000000
-      internalID: -1491879019198344610
+      spriteID: c07b967ac55938f70800000000000000
+      internalID: 9188351889944196876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_26
+      name: spr_prop_coin_placeholder_26
       rect:
         serializedVersion: 2
         x: 600
@@ -975,14 +900,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a72503a742ff9dba0800000000000000
-      internalID: -6063534891143769478
+      spriteID: 4acd1aa03feb3bad0800000000000000
+      internalID: -2687594601545343836
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_27
+      name: spr_prop_coin_placeholder_27
       rect:
         serializedVersion: 2
         x: 900
@@ -997,14 +922,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4267991945734ad50800000000000000
-      internalID: 6747578978067379748
+      spriteID: 2380ef85ce3ff2010800000000000000
+      internalID: 1166419024943122482
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_28
+      name: spr_prop_coin_placeholder_28
       rect:
         serializedVersion: 2
         x: 1200
@@ -1019,14 +944,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ea2b7c13eb0180f0800000000000000
-      internalID: -1116598162547856667
+      spriteID: 9bd9db79c36819e50800000000000000
+      internalID: 6814375305990217145
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_29
+      name: spr_prop_coin_placeholder_29
       rect:
         serializedVersion: 2
         x: 1500
@@ -1041,14 +966,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6630019f58172ba40800000000000000
-      internalID: 5382489324884329318
+      spriteID: b7c52ab4d5d08a890800000000000000
+      internalID: -7446687289505063813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_30
+      name: spr_prop_coin_placeholder_30
       rect:
         serializedVersion: 2
         x: 1800
@@ -1063,14 +988,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9b1aeedfb69030190800000000000000
-      internalID: -7997538153853443655
+      spriteID: 72b1022dc58f8c850800000000000000
+      internalID: 6397636348225788711
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_31
+      name: spr_prop_coin_placeholder_31
       rect:
         serializedVersion: 2
         x: 2100
@@ -1085,14 +1010,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a6fab6e396b1b3020800000000000000
-      internalID: 2322480171672383338
+      spriteID: 2257b4682ec700d10800000000000000
+      internalID: 2089807539457455394
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_32
+      name: spr_prop_coin_placeholder_32
       rect:
         serializedVersion: 2
         x: 0
@@ -1107,14 +1032,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 18cad151c51a29fe0800000000000000
-      internalID: -1183706335181689727
+      spriteID: 5afde06bdb1527600800000000000000
+      internalID: 464523586817679269
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_33
+      name: spr_prop_coin_placeholder_33
       rect:
         serializedVersion: 2
         x: 300
@@ -1129,14 +1054,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b9edf40c39da99a90800000000000000
-      internalID: -7306618070333661541
+      spriteID: d0cf0c1b76156eae0800000000000000
+      internalID: -1520438318385267699
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_34
+      name: spr_prop_coin_placeholder_34
       rect:
         serializedVersion: 2
         x: 600
@@ -1151,14 +1076,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d891798323106cfc0800000000000000
-      internalID: -3475088747260339827
+      spriteID: ddf009842b1a9ca40800000000000000
+      internalID: 5389016216219160541
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_35
+      name: spr_prop_coin_placeholder_35
       rect:
         serializedVersion: 2
         x: 900
@@ -1173,14 +1098,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cd5ceebef9db05940800000000000000
-      internalID: 5282930857461335516
+      spriteID: 0aa9bc9884f543fd0800000000000000
+      internalID: -2363159139308561760
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_36
+      name: spr_prop_coin_placeholder_36
       rect:
         serializedVersion: 2
         x: 1200
@@ -1195,14 +1120,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ee032bb118448d860800000000000000
-      internalID: 7554863696220139758
+      spriteID: 1df2e2c6276c4a990800000000000000
+      internalID: -7375552094982492207
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_37
+      name: spr_prop_coin_placeholder_37
       rect:
         serializedVersion: 2
         x: 1500
@@ -1217,14 +1142,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1073f3b31914cd3c0800000000000000
-      internalID: -4333516649417197823
+      spriteID: 8fb3a315bd4b71270800000000000000
+      internalID: 8221238498841738232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_38
+      name: spr_prop_coin_placeholder_38
       rect:
         serializedVersion: 2
         x: 1800
@@ -1239,14 +1164,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aa5e2af9d4e339570800000000000000
-      internalID: 8472183827125691818
+      spriteID: 87ca13e9281916310800000000000000
+      internalID: 1396557349647395960
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_39
+      name: spr_prop_coin_placeholder_39
       rect:
         serializedVersion: 2
         x: 2100
@@ -1261,14 +1186,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2befcd6e838ea7de0800000000000000
-      internalID: -1334499008472875342
+      spriteID: c14edad41a1b90830800000000000000
+      internalID: 4037953847265453084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_40
+      name: spr_prop_coin_placeholder_40
       rect:
         serializedVersion: 2
         x: 0
@@ -1283,14 +1208,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 767729e68b0f72fb0800000000000000
-      internalID: -4672501413453858969
+      spriteID: 0ee68b125c162d540800000000000000
+      internalID: 5031191233028452064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_41
+      name: spr_prop_coin_placeholder_41
       rect:
         serializedVersion: 2
         x: 300
@@ -1305,14 +1230,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 27cb222202b79fcc0800000000000000
-      internalID: -3676772242829427598
+      spriteID: 54a163f82a36925f0800000000000000
+      internalID: -780983510533531067
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_42
+      name: spr_prop_coin_placeholder_42
       rect:
         serializedVersion: 2
         x: 600
@@ -1327,14 +1252,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c14930c186612e2c0800000000000000
-      internalID: -4403932849212517348
+      spriteID: 74dcc3383bba5b8e0800000000000000
+      internalID: -1678246498636346041
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_43
+      name: spr_prop_coin_placeholder_43
       rect:
         serializedVersion: 2
         x: 900
@@ -1349,14 +1274,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3d9abd866133595b0800000000000000
-      internalID: -5362323609973184045
+      spriteID: f7c1426fc1f6f45f0800000000000000
+      internalID: -770274841077736321
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_44
+      name: spr_prop_coin_placeholder_44
       rect:
         serializedVersion: 2
         x: 1200
@@ -1371,14 +1296,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 69fdf2f91c480de20800000000000000
-      internalID: 3373342088034770838
+      spriteID: a728f436325680250800000000000000
+      internalID: 5911085713588191866
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_45
+      name: spr_prop_coin_placeholder_45
       rect:
         serializedVersion: 2
         x: 1500
@@ -1393,14 +1318,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 94f26509ad5ac76c0800000000000000
-      internalID: -4144255198944678071
+      spriteID: ca4b505348ad084e0800000000000000
+      internalID: -1981343574682913620
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_46
+      name: spr_prop_coin_placeholder_46
       rect:
         serializedVersion: 2
         x: 1800
@@ -1415,14 +1340,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 241c1dc3502497660800000000000000
-      internalID: 7384005654313288002
+      spriteID: 023c682c427302270800000000000000
+      internalID: 8223633550600487712
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_undeadExploder_47
+      name: spr_prop_coin_placeholder_47
       rect:
         serializedVersion: 2
         x: 2100
@@ -1437,8 +1362,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 93ebddc6fb4ccdcf0800000000000000
-      internalID: -226089554831098311
+      spriteID: b93f9f6ce891a8480800000000000000
+      internalID: -8896270012902673509
       vertices: []
       indices: 
       edges: []
@@ -1447,7 +1372,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: f5cf10496e61eee41b61e43be0ce6b7c
+    spriteID: edeca1975a8223d4aa93541437a414ec
     internalID: 0
     vertices: []
     indices: 
@@ -1459,54 +1384,54 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      spr_enemy_undeadExploder_0: -7958381349735179120
-      spr_enemy_undeadExploder_1: -6607351720175951937
-      spr_enemy_undeadExploder_10: 7251090166463073395
-      spr_enemy_undeadExploder_11: -7157888260679899598
-      spr_enemy_undeadExploder_12: 4852197357418535399
-      spr_enemy_undeadExploder_13: 6374716373134113107
-      spr_enemy_undeadExploder_14: 5752831429505068677
-      spr_enemy_undeadExploder_15: 394268091724670006
-      spr_enemy_undeadExploder_16: -3355981328716455835
-      spr_enemy_undeadExploder_17: -8036732143134658157
-      spr_enemy_undeadExploder_18: 7794092299388138950
-      spr_enemy_undeadExploder_19: -646307786965010382
-      spr_enemy_undeadExploder_2: -5824160819628400662
-      spr_enemy_undeadExploder_20: 5710698082270621920
-      spr_enemy_undeadExploder_21: -8301548830983956758
-      spr_enemy_undeadExploder_22: 2650090083608371029
-      spr_enemy_undeadExploder_23: 3397218080749045751
-      spr_enemy_undeadExploder_24: -878604687458099061
-      spr_enemy_undeadExploder_25: -1491879019198344610
-      spr_enemy_undeadExploder_26: -6063534891143769478
-      spr_enemy_undeadExploder_27: 6747578978067379748
-      spr_enemy_undeadExploder_28: -1116598162547856667
-      spr_enemy_undeadExploder_29: 5382489324884329318
-      spr_enemy_undeadExploder_3: -5770077211934981804
-      spr_enemy_undeadExploder_30: -7997538153853443655
-      spr_enemy_undeadExploder_31: 2322480171672383338
-      spr_enemy_undeadExploder_32: -1183706335181689727
-      spr_enemy_undeadExploder_33: -7306618070333661541
-      spr_enemy_undeadExploder_34: -3475088747260339827
-      spr_enemy_undeadExploder_35: 5282930857461335516
-      spr_enemy_undeadExploder_36: 7554863696220139758
-      spr_enemy_undeadExploder_37: -4333516649417197823
-      spr_enemy_undeadExploder_38: 8472183827125691818
-      spr_enemy_undeadExploder_39: -1334499008472875342
-      spr_enemy_undeadExploder_4: -5519110356504194597
-      spr_enemy_undeadExploder_40: -4672501413453858969
-      spr_enemy_undeadExploder_41: -3676772242829427598
-      spr_enemy_undeadExploder_42: -4403932849212517348
-      spr_enemy_undeadExploder_43: -5362323609973184045
-      spr_enemy_undeadExploder_44: 3373342088034770838
-      spr_enemy_undeadExploder_45: -4144255198944678071
-      spr_enemy_undeadExploder_46: 7384005654313288002
-      spr_enemy_undeadExploder_47: -226089554831098311
-      spr_enemy_undeadExploder_5: -5064779882329764986
-      spr_enemy_undeadExploder_6: -1597861366438811244
-      spr_enemy_undeadExploder_7: -1539231788267437579
-      spr_enemy_undeadExploder_8: 5527294543344862594
-      spr_enemy_undeadExploder_9: -1191521660914225479
+      spr_prop_coin_placeholder_0: 8318957861482929296
+      spr_prop_coin_placeholder_1: 894253963371839532
+      spr_prop_coin_placeholder_10: -1236449453550102214
+      spr_prop_coin_placeholder_11: -189629181790258764
+      spr_prop_coin_placeholder_12: 6651949235602435201
+      spr_prop_coin_placeholder_13: 5476539480930129429
+      spr_prop_coin_placeholder_14: 4342441415626865871
+      spr_prop_coin_placeholder_15: -7307882430056157445
+      spr_prop_coin_placeholder_16: -2002666840912157652
+      spr_prop_coin_placeholder_17: 2317399860903671078
+      spr_prop_coin_placeholder_18: -4361863408729976715
+      spr_prop_coin_placeholder_19: -2469310028668696743
+      spr_prop_coin_placeholder_2: 46687945221608002
+      spr_prop_coin_placeholder_20: -8632915675430302665
+      spr_prop_coin_placeholder_21: -2752845500878502151
+      spr_prop_coin_placeholder_22: 3585980889928894543
+      spr_prop_coin_placeholder_23: 8974147029478677402
+      spr_prop_coin_placeholder_24: -202442537112842664
+      spr_prop_coin_placeholder_25: 9188351889944196876
+      spr_prop_coin_placeholder_26: -2687594601545343836
+      spr_prop_coin_placeholder_27: 1166419024943122482
+      spr_prop_coin_placeholder_28: 6814375305990217145
+      spr_prop_coin_placeholder_29: -7446687289505063813
+      spr_prop_coin_placeholder_3: -1604267086096160504
+      spr_prop_coin_placeholder_30: 6397636348225788711
+      spr_prop_coin_placeholder_31: 2089807539457455394
+      spr_prop_coin_placeholder_32: 464523586817679269
+      spr_prop_coin_placeholder_33: -1520438318385267699
+      spr_prop_coin_placeholder_34: 5389016216219160541
+      spr_prop_coin_placeholder_35: -2363159139308561760
+      spr_prop_coin_placeholder_36: -7375552094982492207
+      spr_prop_coin_placeholder_37: 8221238498841738232
+      spr_prop_coin_placeholder_38: 1396557349647395960
+      spr_prop_coin_placeholder_39: 4037953847265453084
+      spr_prop_coin_placeholder_4: -591898694217224957
+      spr_prop_coin_placeholder_40: 5031191233028452064
+      spr_prop_coin_placeholder_41: -780983510533531067
+      spr_prop_coin_placeholder_42: -1678246498636346041
+      spr_prop_coin_placeholder_43: -770274841077736321
+      spr_prop_coin_placeholder_44: 5911085713588191866
+      spr_prop_coin_placeholder_45: -1981343574682913620
+      spr_prop_coin_placeholder_46: 8223633550600487712
+      spr_prop_coin_placeholder_47: -8896270012902673509
+      spr_prop_coin_placeholder_5: -1589096580450793028
+      spr_prop_coin_placeholder_6: 8873895936996136164
+      spr_prop_coin_placeholder_7: 2088273336657245301
+      spr_prop_coin_placeholder_8: 3498503025611418969
+      spr_prop_coin_placeholder_9: 8162627788869838141
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

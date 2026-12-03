@@ -191,7 +191,7 @@ MonoBehaviour:
   _factionData: {fileID: 11400000, guid: d773133b004fb2b4aa3146eb24bfb05d, type: 2}
   _targetMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 2240
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
@@ -202,6 +202,8 @@ MonoBehaviour:
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
   _cornerAvoidanceRadius: 0.5
+  _pauseRange: {x: 1.5, y: 3.5}
+  _scavengeRadius: 5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0.2
@@ -261,8 +263,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85ddc8439a6cad841a6e021ec50f749e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.UnitAnimator2D
-  _animator: {fileID: 0}
-  _spriteRenderer: {fileID: 0}
+  _animator: {fileID: 6505486765359569911}
+  _spriteRenderer: {fileID: 145351672843802003}
   _deathAnimDuration: 0.65
 --- !u!114 &7714984694896268979
 MonoBehaviour:

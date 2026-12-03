@@ -1,0 +1,1341 @@
+fileFormatVersion: 2
+guid: 81d0377ee18cea041a7db1a12b4204f6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4491321021980337697
+    second: spr_enemy_undeadSpawner_placeholder_0
+  - first:
+      213: 7735484996109244895
+    second: spr_enemy_undeadSpawner_placeholder_1
+  - first:
+      213: -6826712761699615031
+    second: spr_enemy_undeadSpawner_placeholder_2
+  - first:
+      213: -6198292933662152231
+    second: spr_enemy_undeadSpawner_placeholder_3
+  - first:
+      213: -5423268116115460160
+    second: spr_enemy_undeadSpawner_placeholder_4
+  - first:
+      213: 8528589563430007331
+    second: spr_enemy_undeadSpawner_placeholder_5
+  - first:
+      213: -6775581109853092925
+    second: spr_enemy_undeadSpawner_placeholder_6
+  - first:
+      213: 1262306150047076042
+    second: spr_enemy_undeadSpawner_placeholder_7
+  - first:
+      213: -6710756215567937875
+    second: spr_enemy_undeadSpawner_placeholder_8
+  - first:
+      213: -8676035215092489559
+    second: spr_enemy_undeadSpawner_placeholder_9
+  - first:
+      213: -3064163685608995000
+    second: spr_enemy_undeadSpawner_placeholder_10
+  - first:
+      213: -7632515724463649141
+    second: spr_enemy_undeadSpawner_placeholder_11
+  - first:
+      213: 1627528693209572968
+    second: spr_enemy_undeadSpawner_placeholder_12
+  - first:
+      213: 1383007034779689684
+    second: spr_enemy_undeadSpawner_placeholder_13
+  - first:
+      213: 8485612159367069569
+    second: spr_enemy_undeadSpawner_placeholder_14
+  - first:
+      213: 2492540974846198684
+    second: spr_enemy_undeadSpawner_placeholder_15
+  - first:
+      213: 4748796211387907038
+    second: spr_enemy_undeadSpawner_placeholder_16
+  - first:
+      213: -338228602801522901
+    second: spr_enemy_undeadSpawner_placeholder_17
+  - first:
+      213: 8624659862346587199
+    second: spr_enemy_undeadSpawner_placeholder_18
+  - first:
+      213: -4004812347638088095
+    second: spr_enemy_undeadSpawner_placeholder_19
+  - first:
+      213: -367001963447012012
+    second: spr_enemy_undeadSpawner_placeholder_20
+  - first:
+      213: 8587506440159666610
+    second: spr_enemy_undeadSpawner_placeholder_21
+  - first:
+      213: 1997804014203111740
+    second: spr_enemy_undeadSpawner_placeholder_22
+  - first:
+      213: 7878884950935004494
+    second: spr_enemy_undeadSpawner_placeholder_23
+  - first:
+      213: 2277064750113523256
+    second: spr_enemy_undeadSpawner_placeholder_24
+  - first:
+      213: 8500954353131770407
+    second: spr_enemy_undeadSpawner_placeholder_25
+  - first:
+      213: -6551324379683835866
+    second: spr_enemy_undeadSpawner_placeholder_26
+  - first:
+      213: -3406982322429056601
+    second: spr_enemy_undeadSpawner_placeholder_27
+  - first:
+      213: -9148947670245155466
+    second: spr_enemy_undeadSpawner_placeholder_28
+  - first:
+      213: -6950929661446205526
+    second: spr_enemy_undeadSpawner_placeholder_29
+  - first:
+      213: 6567472966544798086
+    second: spr_enemy_undeadSpawner_placeholder_30
+  - first:
+      213: 5435864949162969931
+    second: spr_enemy_undeadSpawner_placeholder_31
+  - first:
+      213: 4482435326287990151
+    second: spr_enemy_undeadSpawner_placeholder_32
+  - first:
+      213: -7732272389391492699
+    second: spr_enemy_undeadSpawner_placeholder_33
+  - first:
+      213: 2410166869703475476
+    second: spr_enemy_undeadSpawner_placeholder_34
+  - first:
+      213: 4176281416467793900
+    second: spr_enemy_undeadSpawner_placeholder_35
+  - first:
+      213: -4765494833723131480
+    second: spr_enemy_undeadSpawner_placeholder_36
+  - first:
+      213: -147008642857220548
+    second: spr_enemy_undeadSpawner_placeholder_37
+  - first:
+      213: -1730721238538278107
+    second: spr_enemy_undeadSpawner_placeholder_38
+  - first:
+      213: -2586476155486748448
+    second: spr_enemy_undeadSpawner_placeholder_39
+  - first:
+      213: -6004748382264688202
+    second: spr_enemy_undeadSpawner_placeholder_40
+  - first:
+      213: -5473670948557715667
+    second: spr_enemy_undeadSpawner_placeholder_41
+  - first:
+      213: 4863333086318987809
+    second: spr_enemy_undeadSpawner_placeholder_42
+  - first:
+      213: -1779080720898359748
+    second: spr_enemy_undeadSpawner_placeholder_43
+  - first:
+      213: 979575486431003800
+    second: spr_enemy_undeadSpawner_placeholder_44
+  - first:
+      213: 3306835870742455855
+    second: spr_enemy_undeadSpawner_placeholder_45
+  - first:
+      213: -8537579627870252463
+    second: spr_enemy_undeadSpawner_placeholder_46
+  - first:
+      213: 7575912315997905517
+    second: spr_enemy_undeadSpawner_placeholder_47
+  - first:
+      213: 249892219663329665
+    second: spr_enemy_undeadSpawner_placeholder_48
+  - first:
+      213: 5057169653814516916
+    second: spr_enemy_undeadSpawner_placeholder_49
+  - first:
+      213: 7900655302947746184
+    second: spr_enemy_undeadSpawner_placeholder_50
+  - first:
+      213: -8500516481256434951
+    second: spr_enemy_undeadSpawner_placeholder_51
+  - first:
+      213: 7364108431994851377
+    second: spr_enemy_undeadSpawner_placeholder_52
+  - first:
+      213: 7824911461637498198
+    second: spr_enemy_undeadSpawner_placeholder_53
+  - first:
+      213: 3851479636800952585
+    second: spr_enemy_undeadSpawner_placeholder_54
+  - first:
+      213: 1353849342782827
+    second: spr_enemy_undeadSpawner_placeholder_55
+  - first:
+      213: 8748195679884079407
+    second: spr_enemy_undeadSpawner_placeholder_56
+  - first:
+      213: 5083919278002318341
+    second: spr_enemy_undeadSpawner_placeholder_57
+  - first:
+      213: -2807618533690080657
+    second: spr_enemy_undeadSpawner_placeholder_58
+  - first:
+      213: 3393951781335874196
+    second: spr_enemy_undeadSpawner_placeholder_59
+  - first:
+      213: -2079146460258224708
+    second: spr_enemy_undeadSpawner_placeholder_60
+  - first:
+      213: -6390957270946783792
+    second: spr_enemy_undeadSpawner_placeholder_61
+  - first:
+      213: -3556391408384830300
+    second: spr_enemy_undeadSpawner_placeholder_62
+  - first:
+      213: 91709755056866209
+    second: spr_enemy_undeadSpawner_placeholder_63
+  - first:
+      213: -1989893500077908368
+    second: spr_enemy_undeadSpawner_placeholder_64
+  - first:
+      213: -6937401053361283895
+    second: spr_enemy_undeadSpawner_placeholder_65
+  - first:
+      213: -2862512010038862885
+    second: spr_enemy_undeadSpawner_placeholder_66
+  - first:
+      213: -5711845110318676936
+    second: spr_enemy_undeadSpawner_placeholder_67
+  - first:
+      213: 8422140182252478255
+    second: spr_enemy_undeadSpawner_placeholder_68
+  - first:
+      213: 8839692986377519154
+    second: spr_enemy_undeadSpawner_placeholder_69
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd91e98935f9ba1c0800000000000000
+      internalID: -4491321021980337697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9947e9e96f95b60800000000000000
+      internalID: 7735484996109244895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ceb447a9e4a241a0800000000000000
+      internalID: -6826712761699615031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9e043ba6d3bf9a0800000000000000
+      internalID: -6198292933662152231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf6c31d16eacb4b0800000000000000
+      internalID: -5423268116115460160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32279538503ab5670800000000000000
+      internalID: 8528589563430007331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c30c5011ec48f1a0800000000000000
+      internalID: -6775581109853092925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acec85761cc948110800000000000000
+      internalID: 1262306150047076042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae04dce6ca9ed2a0800000000000000
+      internalID: -6710756215567937875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2e1a180f7889780800000000000000
+      internalID: -8676035215092489559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847cf91dc57e975d0800000000000000
+      internalID: -3064163685608995000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ec2cc236bd31690800000000000000
+      internalID: -7632515724463649141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866238439b4269610800000000000000
+      internalID: 1627528693209572968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2e8e5129d613310800000000000000
+      internalID: 1383007034779689684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f3fccdc43f2c570800000000000000
+      internalID: 8485612159367069569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9340d18fc8479220800000000000000
+      internalID: 2492540974846198684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb3f7a7efc17e140800000000000000
+      internalID: 4748796211387907038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b277325b0ee5e4bf0800000000000000
+      internalID: -338228602801522901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cdcbb0372f0b770800000000000000
+      internalID: 8624659862346587199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16efee2636c0c68c0800000000000000
+      internalID: -4004812347638088095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455bed0a8a528eaf0800000000000000
+      internalID: -367001963447012012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1a818db93fc2770800000000000000
+      internalID: 8587506440159666610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c390d658a20a9bb10800000000000000
+      internalID: 1997804014203111740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45e6a66e1c675d60800000000000000
+      internalID: 7878884950935004494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83684196352c99f10800000000000000
+      internalID: 2277064750113523256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722da36b1f479f570800000000000000
+      internalID: 8500954353131770407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620b694ef250515a0800000000000000
+      internalID: -6551324379683835866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a9a493f0a7f7b0d0800000000000000
+      internalID: -3406982322429056601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d566e2198680180800000000000000
+      internalID: -9148947670245155466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafc5ceec46598f90800000000000000
+      internalID: -6950929661446205526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68132eafdd9542b50800000000000000
+      internalID: 6567472966544798086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b0bddee52107b40800000000000000
+      internalID: 5435864949162969931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78dce082e2fc43e30800000000000000
+      internalID: 4482435326287990151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a952cbaa3371b490800000000000000
+      internalID: -7732272389391492699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41147169ff1a27120800000000000000
+      internalID: 2410166869703475476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce7c0a642d125f930800000000000000
+      internalID: 4176281416467793900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a939f882bf8dddb0800000000000000
+      internalID: -4765494833723131480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_37
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36459f0b68b5fdf0800000000000000
+      internalID: -147008642857220548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_38
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52ba3bb043e3bf7e0800000000000000
+      internalID: -1730721238538278107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_39
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0c13ce3adfa1cd0800000000000000
+      internalID: -2586476155486748448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_40
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1038d2929daaca0800000000000000
+      internalID: -6004748382264688202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_41
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2787d5e54d9904b0800000000000000
+      internalID: -5473670948557715667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_42
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a827acca70e7340800000000000000
+      internalID: 4863333086318987809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadSpawner_placeholder_43
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e7b14a28f6f47e0800000000000000
+      internalID: -1779080720898359748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e0aab0dae6389b34986f120eea139ff3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_enemy_undeadSpawner_placeholder_0: -4491321021980337697
+      spr_enemy_undeadSpawner_placeholder_1: 7735484996109244895
+      spr_enemy_undeadSpawner_placeholder_10: -3064163685608995000
+      spr_enemy_undeadSpawner_placeholder_11: -7632515724463649141
+      spr_enemy_undeadSpawner_placeholder_12: 1627528693209572968
+      spr_enemy_undeadSpawner_placeholder_13: 1383007034779689684
+      spr_enemy_undeadSpawner_placeholder_14: 8485612159367069569
+      spr_enemy_undeadSpawner_placeholder_15: 2492540974846198684
+      spr_enemy_undeadSpawner_placeholder_16: 4748796211387907038
+      spr_enemy_undeadSpawner_placeholder_17: -338228602801522901
+      spr_enemy_undeadSpawner_placeholder_18: 8624659862346587199
+      spr_enemy_undeadSpawner_placeholder_19: -4004812347638088095
+      spr_enemy_undeadSpawner_placeholder_2: -6826712761699615031
+      spr_enemy_undeadSpawner_placeholder_20: -367001963447012012
+      spr_enemy_undeadSpawner_placeholder_21: 8587506440159666610
+      spr_enemy_undeadSpawner_placeholder_22: 1997804014203111740
+      spr_enemy_undeadSpawner_placeholder_23: 7878884950935004494
+      spr_enemy_undeadSpawner_placeholder_24: 2277064750113523256
+      spr_enemy_undeadSpawner_placeholder_25: 8500954353131770407
+      spr_enemy_undeadSpawner_placeholder_26: -6551324379683835866
+      spr_enemy_undeadSpawner_placeholder_27: -3406982322429056601
+      spr_enemy_undeadSpawner_placeholder_28: -9148947670245155466
+      spr_enemy_undeadSpawner_placeholder_29: -6950929661446205526
+      spr_enemy_undeadSpawner_placeholder_3: -6198292933662152231
+      spr_enemy_undeadSpawner_placeholder_30: 6567472966544798086
+      spr_enemy_undeadSpawner_placeholder_31: 5435864949162969931
+      spr_enemy_undeadSpawner_placeholder_32: 4482435326287990151
+      spr_enemy_undeadSpawner_placeholder_33: -7732272389391492699
+      spr_enemy_undeadSpawner_placeholder_34: 2410166869703475476
+      spr_enemy_undeadSpawner_placeholder_35: 4176281416467793900
+      spr_enemy_undeadSpawner_placeholder_36: -4765494833723131480
+      spr_enemy_undeadSpawner_placeholder_37: -147008642857220548
+      spr_enemy_undeadSpawner_placeholder_38: -1730721238538278107
+      spr_enemy_undeadSpawner_placeholder_39: -2586476155486748448
+      spr_enemy_undeadSpawner_placeholder_4: -5423268116115460160
+      spr_enemy_undeadSpawner_placeholder_40: -6004748382264688202
+      spr_enemy_undeadSpawner_placeholder_41: -5473670948557715667
+      spr_enemy_undeadSpawner_placeholder_42: 4863333086318987809
+      spr_enemy_undeadSpawner_placeholder_43: -1779080720898359748
+      spr_enemy_undeadSpawner_placeholder_5: 8528589563430007331
+      spr_enemy_undeadSpawner_placeholder_6: -6775581109853092925
+      spr_enemy_undeadSpawner_placeholder_7: 1262306150047076042
+      spr_enemy_undeadSpawner_placeholder_8: -6710756215567937875
+      spr_enemy_undeadSpawner_placeholder_9: -8676035215092489559
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
