@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.ChainBoltDefinition
   _id: crackle
   _displayName: Crackle
-  _description: "A bolt toward the mouse (8 x Power Magic damage) that chains from each target hit to the nearest enemy it has not hit yet, each jump at another -20% Accuracy, until a jump misses or no one is left in range."
+  _description: A bolt toward the mouse (8 x Power Magic damage) that chains from
+    each target hit to the nearest enemy it has not hit yet, each jump at another
+    -20% Accuracy, until a jump misses or no one is left in range.
   _icon: {fileID: 0}
   _kind: 2
   _cooldown: 3
@@ -33,3 +35,4 @@ MonoBehaviour:
   _boltLifetime: 1
   _boltColor: {r: 1, g: 0.95, b: 0.45, a: 1}
   _beamSprite: {fileID: 21300000, guid: 29ecf7f8a3b54ee6ab1c3d5f7a9eb0c8, type: 3}
+  _chainBoltClip: {fileID: 8300000, guid: 037a87a9bbff4804d9081aef9f0cba24, type: 3}

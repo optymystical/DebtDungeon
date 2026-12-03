@@ -15,6 +15,9 @@ namespace DebtDungeon.Player
         public float Range => _range;
         public float Radius => _radius;
 
+        [Header("Sound Effects")]
+        [SerializeField] private AudioClip _swordHitClip;
+
         public override void Execute(GameObject user, Faction userFaction, Vector2 direction, int damage, int accuracy)
         {
             // Find all colliders hit
@@ -31,6 +34,11 @@ namespace DebtDungeon.Player
                     HitResult result = CombatRules.RollHit(accuracy);
                     if (result != HitResult.Miss)
                     {
+                        AudioSource audioSource = user.GetComponentInParent<AudioSource>();
+                        if (audioSource != null)
+                        {
+                            SoundSettings.PlaySfx(audioSource, _swordHitClip);
+                        }
                         targetsHealth.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType, user,
                             userFaction, result == HitResult.Critical));
                     }
