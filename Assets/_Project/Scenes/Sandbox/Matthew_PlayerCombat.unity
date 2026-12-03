@@ -995,12 +995,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 887217139}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50ce5e0c155b0c468f67caefb778876, type: 3}
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.ScreenShake
-  _abilityRunner: {fileID: 7117527635846813071, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
-  amplitude: 1
-  duration: 0.5
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &912054230
 GameObject:
   m_ObjectHideFlags: 0
