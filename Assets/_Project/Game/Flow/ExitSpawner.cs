@@ -1,13 +1,16 @@
 using System;
+using System.Collections.Generic;
 using DebtDungeon.Core;
 using UnityEngine;
 
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// Alpha win rule: the first spawner destroyed, by anyone (the player or a rival raid), opens the exit
-    /// where it stood. Listens to Core's GameEvents.SpawnerDestroyed, which Larry's FactionSpawner2D raises,
-    /// so Game needs no reference to the spawners themselves. Put it on the GameManager's object in Main.
+    /// Alpha win rule: the first spawner of each faction destroyed, by anyone (the player or a rival raid), opens
+    /// an exit where it stood. So a floor can have up to one goblin exit and one spider exit; later huts of a
+    /// faction that already has an exit open nothing. Listens to Core's GameEvents.SpawnerDestroyed, which Larry's
+    /// FactionSpawner2D raises, so Game needs no reference to the spawners themselves.
+    /// A new floor (GameEvents.FloorGenerated) removes every exit. Put it on the GameManager's object in Main.
     /// </summary>
     [DisallowMultipleComponent]
     public class ExitSpawner : MonoBehaviour
@@ -15,25 +18,30 @@ namespace DebtDungeon.Game
         [Tooltip("Leave empty to use the GameManager on this object.")]
         [SerializeField] private GameManager _gameManager;
 
-        [Tooltip("Leave empty to use the PlayerBootstrap on this object (only used by the debug menu item).")]
+        [Tooltip("Leave empty to use the PlayerBootstrap on this object (only used by the debug menu items).")]
         [SerializeField] private PlayerBootstrap _bootstrap;
 
         [Tooltip("The exit prefab: a sprite, a trigger collider and a LevelExit component.")]
         [SerializeField] private LevelExit _exitPrefab;
 
-        private LevelExit _exit;
+        // One entry per faction whose first hut has fallen on this floor. The key is how we know a faction
+        // already has its exit, so a second goblin hut is ignored but the first spider hut still counts.
+        private readonly Dictionary<Faction, LevelExit> _exitsByFaction = new Dictionary<Faction, LevelExit>();
 
-        /// <summary>True once the exit is on the floor.</summary>
-        public bool IsExitOpen => _exit != null;
+        /// <summary>True once at least one exit is on the floor.</summary>
+        public bool IsExitOpen => _exitsByFaction.Count > 0;
 
-        /// <summary>The open exit, or null while it's still closed.</summary>
-        public LevelExit Exit => _exit;
+        /// <summary>How many exits are open on this floor (0, 1 or 2 in Alpha).</summary>
+        public int OpenExitCount => _exitsByFaction.Count;
 
         /// <summary>
-        /// Raised once, right after the exit appears. Parameters: the faction whose spawner fell, and the exit.
+        /// Raised right after an exit appears. Parameters: the faction whose hut fell, and its exit.
         /// The objective tracker listens to it to switch its text and start pointing the arrow.
         /// </summary>
         public event Action<Faction, LevelExit> ExitOpened;
+
+        /// <summary>Raised after a new floor removed every exit, so the objective tracker can start over.</summary>
+        public event Action ExitsCleared;
 
         private void Awake()
         {
@@ -65,35 +73,77 @@ namespace DebtDungeon.Game
             GameEvents.FloorGenerated -= OnFloorGenerated; // GR
         }
 
+        /// <summary>The open exit closest to this position, or null while none is open.</summary>
+        public LevelExit GetNearestExit(Vector3 position)
+        {
+            LevelExit nearest = null;
+            float nearestDistance = float.MaxValue;
+
+            foreach (LevelExit exit in _exitsByFaction.Values)
+            {
+                // Unity's == null is also true for a destroyed object, so a removed exit is skipped.
+                if (exit == null)
+                {
+                    continue;
+                }
+
+                // Squared distance: same order as real distance, without a square root per exit.
+                float distance = ((Vector2)(exit.transform.position - position)).sqrMagnitude;
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = exit;
+                }
+            }
+
+            return nearest;
+        }
+
         private void OnSpawnerDestroyed(Faction faction, Vector3 position)
         {
-            // Only the first spawner counts; later ones change nothing.
-            if (IsExitOpen || _exitPrefab == null)
+            // Only the first hut of each faction counts; later ones of that faction change nothing.
+            if (_exitsByFaction.ContainsKey(faction) || _exitPrefab == null)
             {
                 return;
             }
 
-            _exit = Instantiate(_exitPrefab, position, Quaternion.identity);
-            _exit.Initialize(_gameManager);
-            Debug.Log($"A {faction} spawner fell. The exit is open at {position}.", _exit);
-            ExitOpened?.Invoke(faction, _exit);
+            LevelExit exit = Instantiate(_exitPrefab, position, Quaternion.identity);
+            exit.Initialize(_gameManager);
+            _exitsByFaction.Add(faction, exit);
+            Debug.Log($"The first {faction} hut fell. An exit is open at {position}.", exit);
+            ExitOpened?.Invoke(faction, exit);
         }
 
-        // A new floor closes the old exit; the next floor's first fallen spawner opens a new one - GR
+        // A new floor closes the old exits; each faction's first fallen hut on the next floor opens a new one - GR
         private void OnFloorGenerated(IFloorQuery floor)
         {
-            if (_exit != null)
+            foreach (LevelExit exit in _exitsByFaction.Values)
             {
-                Destroy(_exit.gameObject);
+                if (exit != null)
+                {
+                    Destroy(exit.gameObject);
+                }
             }
 
-            _exit = null;
+            _exitsByFaction.Clear();
+            ExitsCleared?.Invoke();
         }
 
-        // Play-mode test without a real spawner: right-click this component's header > this item.
-        // It raises the same Core event a dying spawner does, two units to the player's right.
-        [ContextMenu("Debug: Pretend A Spawner Died Next To The Player")]
-        private void DebugSpawnerDestroyed()
+        // Play-mode tests without a real spawner: right-click this component's header > one of these items.
+        // Each raises the same Core event a dying hut does, a few units from the player.
+        [ContextMenu("Debug: Pretend A Goblin Hut Died Next To The Player")]
+        private void DebugGoblinHutDestroyed()
+        {
+            DebugSpawnerDestroyed(Faction.Goblin, Vector3.right * 2f);
+        }
+
+        [ContextMenu("Debug: Pretend A Spider Hut Died Near The Player")]
+        private void DebugSpiderHutDestroyed()
+        {
+            DebugSpawnerDestroyed(Faction.Spider, Vector3.left * 6f);
+        }
+
+        private void DebugSpawnerDestroyed(Faction faction, Vector3 offset)
         {
             if (!Application.isPlaying || _bootstrap == null || _bootstrap.PlayerObject == null)
             {
@@ -101,8 +151,7 @@ namespace DebtDungeon.Game
                 return;
             }
 
-            Vector3 position = _bootstrap.PlayerObject.transform.position + Vector3.right * 2f;
-            GameEvents.RaiseSpawnerDestroyed(Faction.Goblin, position);
+            GameEvents.RaiseSpawnerDestroyed(faction, _bootstrap.PlayerObject.transform.position + offset);
         }
     }
 }
