@@ -272,5 +272,33 @@ namespace DebtDungeon.FloorGen.Tests
 
             Assert.AreEqual(3, floor.Depth);
         }
+
+        // Chests card: does every floor of the run have at least one chest, over 50 seeds?
+        [Test]
+        public void EveryFloor_HasChests_Over50Seeds()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+                {
+                    FloorCell[,] cells = new FloorLayoutGenerator(depth.Layout, seed).Generate();
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, seed);
+                    new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+                    FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, _floor, _walls, seed);
+
+                    int chests = 0;
+                    foreach (SpawnPoint point in markers.SpawnPoints)
+                    {
+                        if (point.Type == SpawnPointType.Chest)
+                        {
+                            chests++;
+                        }
+                    }
+
+                    Assert.Greater(chests, 0, "No chest on " + depth.name + " seed " + seed);
+                }
+            }
+        }
     }
 }
