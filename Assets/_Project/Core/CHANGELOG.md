@@ -3,6 +3,14 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.12 — Dec 2, 2026
+
+- New static `SoundSettings`: `SfxVolume` (0–1), `SfxVolumeChanged`, and `PlaySfx(source, clip[, volumeScale])`,
+  which plays a one-shot at the SFX volume. Game's `GameSettings` pushes the saved option in on load and whenever
+  the slider moves (`SetSfxVolume`; modules only read). Lets combat, enemy and trap sounds follow the Options
+  slider without referencing Game. Master volume already applies to everything through `AudioListener.volume`.
+  Additive: nothing existing changed. *(1, 2, 3)*
+
 ## v1.10 — Nov 28, 2026
 
 - New `WorldHealthBar` component: a small bar above anything with `Health` (found on the same object or a parent).
