@@ -34,7 +34,10 @@ namespace DebtDungeon.Player
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+
+        // Sound Effects
         private AudioSource _audioSource;
+        [SerializeField] private AudioClip _errorClip;
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
@@ -526,7 +529,7 @@ namespace DebtDungeon.Player
                 return true;
             }
             InsufficientEnergy?.Invoke(num);
-            _audioSource.Play();
+            SoundSettings.PlaySfx(_audioSource, _errorClip);
             return false;
         }
 
