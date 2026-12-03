@@ -35,7 +35,7 @@ namespace DebtDungeon.Player
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
 
-        // Sound Effects
+        [Header("Sound Effects")]
         private AudioSource _audioSource;
         [SerializeField] private AudioClip _errorClip;
         [SerializeField] private AudioClip _boltClip;
@@ -43,9 +43,7 @@ namespace DebtDungeon.Player
         [SerializeField] private AudioClip _swordClip;
         [SerializeField] private AudioClip _swordHitClip; // health?
         [SerializeField] private AudioClip _blinkClip;
-        [SerializeField] private AudioClip _dodgeClip;
-        [SerializeField] private AudioClip _hurtClip;  // health?
-        [SerializeField] private AudioClip _deathClip; // health?
+        [SerializeField] private AudioClip _dodgeClip; 
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
