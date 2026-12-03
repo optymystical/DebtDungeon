@@ -7,16 +7,17 @@ namespace DebtDungeon.Game
 {
     /// <summary>
     /// A line at the top-centre of the HUD that always says what to do next, plus an arrow on the screen edge
-    /// that points to the exit while it's off screen.
-    /// Before the exit opens: "Destroy a goblin or spider hut to open the exit".
-    /// After: which hut fell and how far away the exit is, in tiles (1 world unit = 1 tile).
-    /// Listens to ExitSpawner.ExitOpened, so it never has to search the scene for the exit.
+    /// that points to the nearest open exit while it's off screen.
+    /// Before any exit opens: "Destroy a goblin or spider hut to open an exit".
+    /// After: which hut fell (or how many exits are open) and how far away the nearest exit is, in tiles
+    /// (1 world unit = 1 tile). Listens to ExitSpawner.ExitOpened and ExitsCleared and asks ExitSpawner for the
+    /// nearest exit, so it never has to search the scene. A new floor puts it back to the first message.
     /// Put it on the GameManager's object in the Main scene, next to ExitSpawner, PlayerBootstrap and HudScreen.
     /// </summary>
     [DisallowMultipleComponent]
     public class ObjectiveTracker : MonoBehaviour
     {
-        private const string FindExitText = "Destroy a goblin or spider hut to open the exit";
+        private const string FindExitText = "Destroy a goblin or spider hut to open an exit";
 
         // How far in from each screen edge the arrow sits, as a fraction of the screen (viewport units).
         // The same margin decides when the exit counts as "on screen" and the arrow hides.
@@ -34,9 +35,9 @@ namespace DebtDungeon.Game
         private TextMeshProUGUI _objectiveText;
         private RectTransform _arrow;
         private Camera _camera;
-        private Transform _exit;
-        private string _fallenHutName;
-        private int _lastDistance = -1;
+        private string _fallenHutName;     // the faction of the first hut that fell, for the one-exit message
+        private int _lastDistance = -1;    // the text is only rebuilt when this or the exit count changes
+        private int _lastExitCount = -1;
 
         private void Awake()
         {
@@ -61,6 +62,7 @@ namespace DebtDungeon.Game
             if (_exitSpawner != null)
             {
                 _exitSpawner.ExitOpened += OnExitOpened;
+                _exitSpawner.ExitsCleared += OnExitsCleared;
             }
         }
 
@@ -70,6 +72,7 @@ namespace DebtDungeon.Game
             if (_exitSpawner != null)
             {
                 _exitSpawner.ExitOpened -= OnExitOpened;
+                _exitSpawner.ExitsCleared -= OnExitsCleared;
             }
         }
 
@@ -92,42 +95,74 @@ namespace DebtDungeon.Game
 
         private void OnExitOpened(Faction faction, LevelExit exit)
         {
-            _exit = exit.transform;
-            _fallenHutName = faction == Faction.Spider ? "spider" : "goblin";
+            // Only the first exit's faction is named; once a second opens, the text counts exits instead.
+            if (_exitSpawner.OpenExitCount == 1)
+            {
+                _fallenHutName = faction == Faction.Spider ? "spider" : "goblin";
+            }
+
             _lastDistance = -1; // forces the text to be written on the next frame
+        }
+
+        // A new floor: no exits yet, so back to the first message and no arrow.
+        private void OnExitsCleared()
+        {
+            _objectiveText.text = FindExitText;
+            _arrow.gameObject.SetActive(false);
+            _lastDistance = -1;
+            _lastExitCount = -1;
         }
 
         // LateUpdate: runs after movement, so the arrow uses this frame's player and camera positions.
         private void LateUpdate()
         {
-            if (_exit == null)
+            if (_exitSpawner == null || !_exitSpawner.IsExitOpen)
             {
                 return;
             }
 
-            UpdateObjectiveText();
-            UpdateArrow();
-        }
-
-        private void UpdateObjectiveText()
-        {
             if (_bootstrap == null || _bootstrap.PlayerObject == null)
             {
                 return;
             }
 
-            Vector2 playerPosition = _bootstrap.PlayerObject.transform.position;
-            int distance = Mathf.RoundToInt(Vector2.Distance(playerPosition, _exit.position));
-
-            // Only rebuild the string when the whole-tile distance changes, not every frame.
-            if (distance != _lastDistance)
+            // Asked every frame because the player moves: the nearest of two exits can change as they walk.
+            Vector3 playerPosition = _bootstrap.PlayerObject.transform.position;
+            LevelExit nearest = _exitSpawner.GetNearestExit(playerPosition);
+            if (nearest == null)
             {
-                _lastDistance = distance;
+                return;
+            }
+
+            UpdateObjectiveText(playerPosition, nearest.transform.position);
+            UpdateArrow(nearest.transform.position);
+        }
+
+        private void UpdateObjectiveText(Vector2 playerPosition, Vector2 exitPosition)
+        {
+            int distance = Mathf.RoundToInt(Vector2.Distance(playerPosition, exitPosition));
+            int exitCount = _exitSpawner.OpenExitCount;
+
+            // Only rebuild the string when the whole-tile distance or the number of exits changes, not every frame.
+            if (distance == _lastDistance && exitCount == _lastExitCount)
+            {
+                return;
+            }
+
+            _lastDistance = distance;
+            _lastExitCount = exitCount;
+
+            if (exitCount == 1)
+            {
                 _objectiveText.text = $"A {_fallenHutName} hut fell. Reach the exit: {distance} tiles away";
+            }
+            else
+            {
+                _objectiveText.text = $"{exitCount} exits open. Nearest: {distance} tiles away";
             }
         }
 
-        private void UpdateArrow()
+        private void UpdateArrow(Vector3 exitPosition)
         {
             if (_camera == null)
             {
@@ -135,7 +170,7 @@ namespace DebtDungeon.Game
             }
 
             // Viewport space: (0,0) is the bottom-left of the screen, (1,1) the top-right.
-            Vector3 viewport = _camera.WorldToViewportPoint(_exit.position);
+            Vector3 viewport = _camera.WorldToViewportPoint(exitPosition);
             bool onScreen = viewport.x >= EdgeMargin && viewport.x <= 1f - EdgeMargin &&
                             viewport.y >= EdgeMargin && viewport.y <= 1f - EdgeMargin;
 

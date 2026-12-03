@@ -175,7 +175,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5.625
+  orthographic size: 7.265625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -382,6 +382,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 037f9b3a4ddd4a449b0d051e140ecddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.FloorGenerator
+--- !u!114 &260033914 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3428146044213646400, guid: 6b9f2f3e26fbdc343bc5b8ad5509c310, type: 3}
+  m_PrefabInstance: {fileID: 260033912}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8a2bf16519822f4ba4e368cdfd71e2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.FloorBootstrap
 --- !u!1 &541089412
 GameObject:
   m_ObjectHideFlags: 0
@@ -611,6 +622,7 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+  _floorRun: {fileID: 260033914}
 --- !u!4 &1398917775
 Transform:
   m_ObjectHideFlags: 0
@@ -821,6 +833,7 @@ MonoBehaviour:
   _floorGenerator: {fileID: 260033913}
   _useSeedOverride: 0
   _seedOverride: 0
+  _startDepth: 1
 --- !u!114 &1398917787
 MonoBehaviour:
   m_ObjectHideFlags: 0
