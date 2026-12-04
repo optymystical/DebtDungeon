@@ -300,5 +300,30 @@ namespace DebtDungeon.FloorGen.Tests
                 }
             }
         }
+
+        // Tutorial signs card: does every floor's spawn chunk carry its signs, over 50 seeds?
+        [Test]
+        public void EveryFloor_HasTutorialSignsInItsStartChunk_Over50Seeds()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout = new FloorLayoutGenerator(depth.Layout, seed);
+                    FloorCell[,] cells = layout.Generate();
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, seed);
+                    new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+                    FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, _floor, _walls, seed);
+
+                    Assert.GreaterOrEqual(markers.SignPositions.Count, 3, "Too few signs on " + depth.name + " seed " + seed);
+                    foreach (Vector3 position in markers.SignPositions)
+                    {
+                        Vector2Int chunkCell = new Vector2Int(Mathf.FloorToInt(position.x / ChunkRules.Size), Mathf.FloorToInt(position.y / ChunkRules.Size));
+                        Assert.AreEqual(layout.StartCell, chunkCell, "Sign outside the start chunk on " + depth.name + " seed " + seed);
+                    }
+                }
+            }
+        }
     }
 }

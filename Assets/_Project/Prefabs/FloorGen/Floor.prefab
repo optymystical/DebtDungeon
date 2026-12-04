@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: 2469256595798791893}
   - component: {fileID: 3428146044213646400}
   - component: {fileID: 6404553495663735336}
+  - component: {fileID: 4685578997928492331}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -234,6 +235,36 @@ MonoBehaviour:
   _goldPerDepth: 10
   _goldVariance: 5
   _potionChance: 0.25
+--- !u!114 &4685578997928492331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3515099957080583995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b251d17fafc1cd3449864a8e15f6a2fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.SignPlacer
+  _floorGenerator: {fileID: 2469256595798791893}
+  _signPrefab: {fileID: 4863526639355922741, guid: 6dd56ab3477fd654f9c1c46aae4b6bf5, type: 3}
+  _firstFloorOnly: 1
+  _messages:
+  - 'Move with {Player/Move}.
+
+    Aim with the mouse.'
+  - 'Attack with {Player/Attack}.
+
+    Abilities {Player/Ability 1} - {Player/Ability
+    5}, defend with {Player/Defensive Ability}.'
+  - 'Dodge or blink with {Player/Sprint}.
+
+    Open chests with {Player/Interact}.'
+  - 'Destroy a faction''s hut and an exit opens where it fell.
+
+    Reach it to go
+    deeper.'
 --- !u!1 &5144241545101038788
 GameObject:
   m_ObjectHideFlags: 0

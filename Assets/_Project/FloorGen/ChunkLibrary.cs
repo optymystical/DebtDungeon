@@ -20,6 +20,8 @@ namespace DebtDungeon.FloorGen
         [SerializeField] private TileBase _chestMarker;
         [SerializeField] private TileBase _enemyMarker;
         [SerializeField] private TileBase _waterMarker;
+        [SerializeField] private TileBase _signMarker;
+        private const int MinSignsPerSpawnChunk = 3;
 
         /// <summary>Picks a chunk for a cell. Falls back to a neutral 4-way; returns null only if there is none.</summary>
         public ChunkDefinition Pick(FloorCell cell, System.Random random)
@@ -114,6 +116,12 @@ namespace DebtDungeon.FloorGen
                 return true;
             }
 
+            if (tile == _signMarker)
+            {
+                kind = MarkerKind.Sign;
+                return true;
+            }
+
             return false;
         }
 
@@ -136,9 +144,9 @@ namespace DebtDungeon.FloorGen
             CheckFourWay(problems, Faction.Spider, ChunkIntensity.Minor, false, "Spider Minor");
             CheckFourWay(problems, Faction.Spider, ChunkIntensity.Major, false, "Spider Major");
 
-            if (_spawnerMarker == null || _stationMarker == null || _chestMarker == null || _enemyMarker == null || _waterMarker == null)
+            if (_spawnerMarker == null || _stationMarker == null || _chestMarker == null || _enemyMarker == null || _waterMarker == null || _signMarker == null)
             {
-                problems.Add("All five marker tiles need to be assigned.");
+                problems.Add("All six marker tiles need to be assigned.");
             }
 
             foreach (ChunkDefinition chunk in _chunks)
@@ -192,6 +200,7 @@ namespace DebtDungeon.FloorGen
 
             int stations = 0;
             int spawners = 0;
+            int signs = 0;
             Tilemap markers = chunk.Layout.Markers;
             if (markers != null)
             {
@@ -240,6 +249,14 @@ namespace DebtDungeon.FloorGen
                     {
                         problems.Add(where + ": Enemies only go in faction chunks.");
                     }
+                    else if (kind == MarkerKind.Sign)
+                    {
+                        signs++;
+                        if (!chunk.IsSpawnChunk)
+                        {
+                            problems.Add(where + ": Sign markers only go in spawn chunks.");
+                        }
+                    }
                 }
             }
 
@@ -256,6 +273,10 @@ namespace DebtDungeon.FloorGen
             if (chunk.Intensity == ChunkIntensity.Major && spawners == 0)
             {
                 problems.Add(chunk.name + ": Major chunks need at least one Spawner marker.");
+            }
+            if (chunk.IsSpawnChunk && signs < MinSignsPerSpawnChunk)
+            {
+                problems.Add(chunk.name + ": spawn chunks need at least " + MinSignsPerSpawnChunk + " Sign markers (found " + signs + ").");
             }
         }
 

@@ -91,6 +91,9 @@ namespace DebtDungeon.FloorGen
                 case MarkerKind.Water:
                     result.WaterTiles.Add(new Vector2Int(tile.x, tile.y));
                     break;
+                case MarkerKind.Sign:
+                    result.SignPositions.Add(position);
+                    break;
             }
         }
     }
