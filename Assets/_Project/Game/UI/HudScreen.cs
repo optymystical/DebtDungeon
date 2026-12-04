@@ -7,8 +7,8 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The in-game HUD: name and level, health, armor or Shroud, XP, gold, status badges (Slowed, Poisoned,
-    /// In combat), and a reminder when points are waiting to be spent.
+    /// The in-game HUD: name and level, health, armor or Shroud, XP, gold, the debt (from DebtLedger), status
+    /// badges (Slowed, Poisoned, In combat), and a reminder when points are waiting to be spent.
     /// Energy reads Player's PlayerEnergy; the bar hides if the player has none.
     /// The ability bar (Shift, Q, 1–5) along the bottom reads Player's AbilityRunner: name, cooldown and energy.
     /// Reads values every frame but only rewrites text when something changed.
@@ -41,6 +41,7 @@ namespace DebtDungeon.Game
         private HudBar _defenseBar;
         private HudBar _xpBar;
         private TextMeshProUGUI _goldText;
+        private TextMeshProUGUI _debtText;
         private TextMeshProUGUI _pointsText;
         private GameObject _slowedBadge;
         private GameObject _poisonedBadge;
@@ -58,6 +59,7 @@ namespace DebtDungeon.Game
         private string _lastName;
         private int _lastLevel = -1;
         private int _lastGold = -1;
+        private int _lastDebt = -1;
         private int _lastStatPoints = -1;
         private int _lastSkillPoints = -1;
 
@@ -168,6 +170,14 @@ namespace DebtDungeon.Game
             {
                 _lastGold = gold;
                 _goldText.text = $"Gold  {gold}";
+            }
+
+            // Read every frame like gold (text only rewritten on a change); simpler than subscribing to DebtChanged.
+            int debt = DebtLedger.Debt;
+            if (debt != _lastDebt)
+            {
+                _lastDebt = debt;
+                _debtText.text = DebtLedger.HasSave ? $"Debt  {DebtLedger.Format(debt)}" : string.Empty;
             }
 
             if (progress.UnspentStatPoints != _lastStatPoints || progress.UnspentSkillPoints != _lastSkillPoints)
@@ -288,7 +298,7 @@ namespace DebtDungeon.Game
             block.anchorMax = new Vector2(0.05f, 0.95f);
             block.pivot = new Vector2(0f, 1f);
             block.anchoredPosition = Vector2.zero;
-            block.sizeDelta = new Vector2(480f, 340f);
+            block.sizeDelta = new Vector2(480f, 370f);
             UIKit.AddVerticalLayout(block, 8f, 0).childAlignment = TextAnchor.UpperLeft;
 
             _nameText = UIKit.CreateText(block, string.Empty, 30f, TextAlignmentOptions.Left, UIKit.TextColor);
@@ -297,6 +307,7 @@ namespace DebtDungeon.Game
             _defenseBar = new HudBar(block, "Defense", ArmorColor);
             _xpBar = new HudBar(block, "XP", XpColor);
             _goldText = UIKit.CreateText(block, string.Empty, 26f, TextAlignmentOptions.Left, XpColor);
+            _debtText = UIKit.CreateText(block, string.Empty, 22f, TextAlignmentOptions.Left, UIKit.WarningText);
             _pointsText = UIKit.CreateText(block, string.Empty, 22f, TextAlignmentOptions.Left, UIKit.Accent);
 
             RectTransform badges = UIKit.CreateGroup(block, "Status Badges");

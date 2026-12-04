@@ -438,11 +438,7 @@ MonoBehaviour:
   _swordClip: {fileID: 8300000, guid: 7691bc100f503b24a851fc500b8f898f, type: 3}
   _blinkClip: {fileID: 8300000, guid: 3773b80e119855a4ebf28ad5f4a08273, type: 3}
   _dodgeClip: {fileID: 8300000, guid: 74a3f8087e2462844aea12609f8897d0, type: 3}
-  _testAbilities:
-  - {fileID: 11400000, guid: b7057d670ca41654dbbf180d6dbf8125, type: 2}
-  - {fileID: 11400000, guid: 98aa35d96533459e9922d63321de85c1, type: 2}
-  - {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
-  - {fileID: 11400000, guid: c861534537004c238ab8ee8051199017, type: 2}
+  _testAbilities: []
 --- !u!114 &7083286062687095106
 MonoBehaviour:
   m_ObjectHideFlags: 0

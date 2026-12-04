@@ -584,6 +584,7 @@ GameObject:
   - component: {fileID: 1398917787}
   - component: {fileID: 1398917788}
   - component: {fileID: 1398917789}
+  - component: {fileID: 1398917790}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -623,6 +624,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   _floorRun: {fileID: 260033914}
+  _runDebt: {fileID: 0}
 --- !u!4 &1398917775
 Transform:
   m_ObjectHideFlags: 0
@@ -887,6 +889,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.ObjectiveTracker
   _exitSpawner: {fileID: 0}
   _bootstrap: {fileID: 0}
+--- !u!114 &1398917790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80ab59705d4d79f46a5f56738bdabc2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.RunDebt
+  _settings: {fileID: 11400000, guid: 6e17714d0aa54a56b640f0be55052419, type: 2}
+  _stats: {fileID: 0}
 --- !u!1 &1890246882
 GameObject:
   m_ObjectHideFlags: 0
