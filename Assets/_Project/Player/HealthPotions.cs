@@ -6,10 +6,21 @@ namespace DebtDungeon.Player
 {
     public class HealthPotions : MonoBehaviour
     {
-        [SerializeField] private int _potionCap;
+        [Header("References")]
         [SerializeField] private HealthPotionDefinition _healthPotion;
         [SerializeField] private Health _health;
+
+        [Header("Settings")]
+        [SerializeField] private int _potionCap = 3;
+        [SerializeField] private int _cooldown = 5;
+
         private int _quantity = 0;
+        private bool _onCooldown = false;
+        private float _timer = 0;
+
+        public int Quantity => _quantity;
+        public int Cooldown => _cooldown;
+        public bool OnCooldown => _onCooldown;
 
         private void OnEnable()
         {
@@ -19,6 +30,20 @@ namespace DebtDungeon.Player
         private void OnDisable()
         {
             //GameEvents.PotionFound -= Add;
+        }
+
+        // Simple timer for the potion cooldown
+        private void Update()
+        {
+            if (_onCooldown)
+            {
+                _timer += Time.deltaTime;
+            }
+            if (_timer >= _cooldown)
+            {
+                _onCooldown = false;
+                _timer = 0;
+            }
         }
 
         // Adds health potions up to the cap. Returns false if player is already at cap.
@@ -35,7 +60,7 @@ namespace DebtDungeon.Player
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.CompareTag("HealthPotion"))
+            if (collision.TryGetComponent(out HealthPotionPickup pickup))
             {
                 if (Add(1))
                 {
@@ -44,20 +69,20 @@ namespace DebtDungeon.Player
             }
         }
 
+        // Player attempts to drink a health potion
         public bool TryDrinkPotion()
         {
-            if (_health.CurrentHealth == _health.MaxHealth)
+            // Ignore if the player has none, is at full health, or it is on CD
+            if (_quantity == 0 || _health.CurrentHealth == _health.MaxHealth || _onCooldown)
             {
-                Debug.Log("Already at full health");
-                return false;
-            }
-            if (_quantity == 0)
-            {
-                Debug.Log("No health potions");
+                Debug.Log("Can't drink");
                 return false;
             }
 
+            Debug.Log("Drinking");
             _healthPotion.Use(gameObject);
+            _quantity--;
+            _onCooldown = true;
             return true;
         }
     }

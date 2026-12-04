@@ -551,7 +551,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb64076db5235f545a4a6c95d66cc8f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  _potionCap: 3
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.HealthPotions
   _healthPotion: {fileID: 11400000, guid: 8bc06d6e8249c2c4f86cdfa9662b018f, type: 2}
   _health: {fileID: 8239117192879967569}
+  _potionCap: 3
+  _cooldown: 5
