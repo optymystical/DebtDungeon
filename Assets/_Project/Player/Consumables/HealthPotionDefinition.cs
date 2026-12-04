@@ -9,9 +9,7 @@ namespace DebtDungeon.Player
         public override void Use(GameObject user)
         {
             Health health = user.GetComponent<Health>();
-            Debug.Log("Before: " + health.CurrentHealth);
             health.Heal(Magnitude);
-            Debug.Log("After: " + health.CurrentHealth);
         }
     }
 }

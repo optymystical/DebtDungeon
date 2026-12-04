@@ -9,6 +9,9 @@ namespace DebtDungeon.Player
         [Header("References")]
         [SerializeField] private HealthPotionDefinition _healthPotion;
         [SerializeField] private Health _health;
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _pickupClip;
+        [SerializeField] private AudioClip _drinkClip;
 
         [Header("Settings")]
         [SerializeField] private int _potionCap = 3;
@@ -64,6 +67,7 @@ namespace DebtDungeon.Player
             {
                 if (Add(1))
                 {
+                    SoundSettings.PlaySfx(_audioSource, _pickupClip);
                     Destroy(collision.gameObject);
                 }
             }
@@ -75,11 +79,10 @@ namespace DebtDungeon.Player
             // Ignore if the player has none, is at full health, or it is on CD
             if (_quantity == 0 || _health.CurrentHealth == _health.MaxHealth || _onCooldown)
             {
-                Debug.Log("Can't drink");
                 return false;
             }
 
-            Debug.Log("Drinking");
+            SoundSettings.PlaySfx(_audioSource, _drinkClip);
             _healthPotion.Use(gameObject);
             _quantity--;
             _onCooldown = true;
