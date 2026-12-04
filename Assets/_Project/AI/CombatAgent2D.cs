@@ -46,6 +46,8 @@ namespace DebtDungeon.AI
         public int XpReward => _stats != null ? _stats.XpReward : 10;
         public int GoldReward => _stats != null ? _stats.GoldDropAmount : 5;
 
+        private bool _statsCloned;
+
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody2D>();
@@ -56,6 +58,12 @@ namespace DebtDungeon.AI
             if (_visualRenderer == null)
             {
                 _visualRenderer = GetComponentInChildren<SpriteRenderer>();
+            }
+
+            if (_stats != null && !_statsCloned)
+            {
+                _stats = Instantiate(_stats);
+                _statsCloned = true;
             }
         }
 
@@ -79,7 +87,8 @@ namespace DebtDungeon.AI
 
         public void Initialize(UnitConfig stats)
         {
-            _stats = stats;
+            _stats = stats != null ? Instantiate(stats) : null;
+            _statsCloned = true;
 
             if (_visualRenderer == null)
             {
@@ -131,6 +140,11 @@ namespace DebtDungeon.AI
                 ? unitAnim.DeathAnimDuration
                 : 0f;
 
+            UndeadKingBossAbility undeadKing = FindFirstObjectByType<UndeadKingBossAbility>();
+            if (undeadKing != null)
+            {
+                undeadKing.NotifyUnitDiedNearby(transform.position);
+            }
             Destroy(gameObject, destroyDelay);
         }
 
@@ -161,6 +175,7 @@ namespace DebtDungeon.AI
 
             _flashCoroutine = StartCoroutine(HitFlashRoutine());
         }
+
 
         private IEnumerator HitFlashRoutine()
         {
