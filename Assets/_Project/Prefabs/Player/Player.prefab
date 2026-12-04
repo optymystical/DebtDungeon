@@ -552,3 +552,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _potionCap: 3
+  _healthPotion: {fileID: 11400000, guid: 8bc06d6e8249c2c4f86cdfa9662b018f, type: 2}

@@ -1,17 +1,20 @@
 using DebtDungeon.Core;
 using System;
 using UnityEngine;
+using DebtDungeon.Progression;
 
 namespace DebtDungeon.Player
 {
     public class HealthPotions : MonoBehaviour
     {
         [SerializeField] private int _potionCap;
+        public HealthPotionDefinition _healthPotion;
         private int _quantity = 0;
 
         private void OnEnable()
         {
             //GameEvents.PotionFound += Add;
+            _healthPotion._magnitude;
         }
 
         private void OnDisable()
