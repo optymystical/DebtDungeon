@@ -551,3 +551,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb64076db5235f545a4a6c95d66cc8f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _potionCap: 3

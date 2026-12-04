@@ -7,7 +7,7 @@ namespace DebtDungeon.Player
     public class HealthPotions : MonoBehaviour
     {
         [SerializeField] private int _potionCap;
-        private int _quantity;
+        private int _quantity = 0;
 
         private void OnEnable()
         {
@@ -19,13 +19,26 @@ namespace DebtDungeon.Player
             //GameEvents.PotionFound -= Add;
         }
 
-        // Adds health potions up to the cap
-        private void Add(int quantity)
+        // Adds health potions up to the cap. Returns false if player is already at cap.
+        private bool Add(int quantity)
         {
             _quantity += quantity;
             if (_quantity > _potionCap)
             {
                 _quantity = _potionCap;
+                return false;
+            }
+            return true;
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if (collision.CompareTag("HealthPotion"))
+            {
+                if (Add(1))
+                {
+                    Destroy(collision.gameObject);
+                }
             }
         }
     }
