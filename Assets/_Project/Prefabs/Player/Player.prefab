@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: -4084318085639089182}
   - component: {fileID: 3223392285724038427}
   - component: {fileID: 2018102600356526299}
+  - component: {fileID: 5376546670510365110}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -355,7 +356,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _health: {fileID: 8239117192879967569}
-  _deathClip: {fileID: 8300000, guid: 39637f361226d7941a3f4913c2b67c2e, type: 3}
 --- !u!114 &2383624863722295484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,3 +539,15 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: -1, y: -1, z: 0}
+--- !u!114 &5376546670510365110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707825229474092213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb64076db5235f545a4a6c95d66cc8f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
