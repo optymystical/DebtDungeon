@@ -72,6 +72,9 @@ MonoBehaviour:
   _fallbackCommonWeight: 80
   _fallbackRareWeight: 20
   _fallbackRarestWeight: 0
+  _bossPrefab: {fileID: 4645621396471598311, guid: 566366a09a6e01d419688551df7a3517, type: 3}
+  _bossConfig: {fileID: 11400000, guid: 1a503bafa0826e34991ba3a1b5e0359a, type: 2}
+  _bossSpawnOffset: 1.4
 --- !u!61 &2875078934921924607
 BoxCollider2D:
   m_ObjectHideFlags: 0

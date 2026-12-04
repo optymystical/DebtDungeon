@@ -56,6 +56,13 @@ namespace DebtDungeon.AI
         [SerializeField, Min(0)] private float _fallbackRareWeight = 20f;
         [SerializeField, Min(0)] private float _fallbackRarestWeight = 0f;
 
+        [Header("Hut Boss")]
+        [SerializeField] private GameObject _bossPrefab;
+        [SerializeField] private UnitConfig _bossConfig;
+        [SerializeField] private float _bossSpawnOffset = 1.4f;
+
+        private bool _bossSpawned;
+
         private Health _health;
         private IFloorQuery _floor;
         private Func<Faction, UnitRole, bool> _canSpawnMapWideQuery;
@@ -110,6 +117,13 @@ namespace DebtDungeon.AI
 
         private void HandleSpawnerDamaged(DamageInfo info, int damageTaken)
         {
+            if (!_bossSpawned && !IsDestroyed && _bossPrefab != null &&
+                _health != null && _health.CurrentHealth <= _health.MaxHealth * 0.5f)
+            {
+                _bossSpawned = true;
+                SpawnBoss();
+            }
+
             if (_spriteRenderer == null)
             {
                 return;
@@ -121,6 +135,60 @@ namespace DebtDungeon.AI
             }
 
             _flashCoroutine = StartCoroutine(HitFlashRoutine());
+        }
+
+        private void SpawnBoss()
+        {
+            Vector2 spawnPos = FindWalkableBossSpawnPoint();
+            GameObject bossObj = Instantiate(_bossPrefab, spawnPos, Quaternion.identity);
+
+            if (TryGetComponent(out SpawnerAnimator2D spawnerAnim))
+            {
+                spawnerAnim.TriggerSpawnAnimation();
+            }
+
+            if (bossObj.TryGetComponent(out CombatAgent2D combat) && _bossConfig != null)
+            {
+                combat.Initialize(_bossConfig);
+            }
+
+            if (bossObj.TryGetComponent(out FactionAI2D ai))
+            {
+                if (_floor != null)
+                {
+                    ai.SetFloorQuery(_floor);
+                }
+
+                Vector2 targetTerritory = _rivalTerritoryTarget != null
+                    ? (Vector2)_rivalTerritoryTarget.position
+                    : Vector2.zero;
+
+                ai.ConfigureRole(UnitRole.Guard, transform.position, _obstacleMask, _factionData, targetTerritory);
+                _onUnitSpawnedCallback?.Invoke(Faction, ai);
+            }
+
+            AIBarkPopup.Spawn(transform.position + Vector3.up * 1.2f, AIBarkType.Alert);
+            NoiseEventBus.EmitNoise(transform.position, 12.0f);
+        }
+
+        private Vector2 FindWalkableBossSpawnPoint()
+        {
+            for (int attempt = 0; attempt < 12; attempt++)
+            {
+                Vector2 dir = UnityEngine.Random.insideUnitCircle.normalized;
+                if (dir == Vector2.zero)
+                {
+                    dir = Vector2.down;
+                }
+
+                Vector2 candidate = (Vector2)transform.position + dir * _bossSpawnOffset;
+                if (IsPositionWalkable(candidate))
+                {
+                    return candidate;
+                }
+            }
+
+            return FindWalkableSpawnPoint();
         }
 
         private IEnumerator HitFlashRoutine()

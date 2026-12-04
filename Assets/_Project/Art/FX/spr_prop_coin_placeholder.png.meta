@@ -1,0 +1,1439 @@
+fileFormatVersion: 2
+guid: b1400a693a4cfa24990f8b5ab93fd6dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8318957861482929296
+    second: spr_prop_coin_placeholder_0
+  - first:
+      213: 894253963371839532
+    second: spr_prop_coin_placeholder_1
+  - first:
+      213: 46687945221608002
+    second: spr_prop_coin_placeholder_2
+  - first:
+      213: -1604267086096160504
+    second: spr_prop_coin_placeholder_3
+  - first:
+      213: -591898694217224957
+    second: spr_prop_coin_placeholder_4
+  - first:
+      213: -1589096580450793028
+    second: spr_prop_coin_placeholder_5
+  - first:
+      213: 8873895936996136164
+    second: spr_prop_coin_placeholder_6
+  - first:
+      213: 2088273336657245301
+    second: spr_prop_coin_placeholder_7
+  - first:
+      213: 3498503025611418969
+    second: spr_prop_coin_placeholder_8
+  - first:
+      213: 8162627788869838141
+    second: spr_prop_coin_placeholder_9
+  - first:
+      213: -1236449453550102214
+    second: spr_prop_coin_placeholder_10
+  - first:
+      213: -189629181790258764
+    second: spr_prop_coin_placeholder_11
+  - first:
+      213: 6651949235602435201
+    second: spr_prop_coin_placeholder_12
+  - first:
+      213: 5476539480930129429
+    second: spr_prop_coin_placeholder_13
+  - first:
+      213: 4342441415626865871
+    second: spr_prop_coin_placeholder_14
+  - first:
+      213: -7307882430056157445
+    second: spr_prop_coin_placeholder_15
+  - first:
+      213: -2002666840912157652
+    second: spr_prop_coin_placeholder_16
+  - first:
+      213: 2317399860903671078
+    second: spr_prop_coin_placeholder_17
+  - first:
+      213: -4361863408729976715
+    second: spr_prop_coin_placeholder_18
+  - first:
+      213: -2469310028668696743
+    second: spr_prop_coin_placeholder_19
+  - first:
+      213: -8632915675430302665
+    second: spr_prop_coin_placeholder_20
+  - first:
+      213: -2752845500878502151
+    second: spr_prop_coin_placeholder_21
+  - first:
+      213: 3585980889928894543
+    second: spr_prop_coin_placeholder_22
+  - first:
+      213: 8974147029478677402
+    second: spr_prop_coin_placeholder_23
+  - first:
+      213: -202442537112842664
+    second: spr_prop_coin_placeholder_24
+  - first:
+      213: 9188351889944196876
+    second: spr_prop_coin_placeholder_25
+  - first:
+      213: -2687594601545343836
+    second: spr_prop_coin_placeholder_26
+  - first:
+      213: 1166419024943122482
+    second: spr_prop_coin_placeholder_27
+  - first:
+      213: 6814375305990217145
+    second: spr_prop_coin_placeholder_28
+  - first:
+      213: -7446687289505063813
+    second: spr_prop_coin_placeholder_29
+  - first:
+      213: 6397636348225788711
+    second: spr_prop_coin_placeholder_30
+  - first:
+      213: 2089807539457455394
+    second: spr_prop_coin_placeholder_31
+  - first:
+      213: 464523586817679269
+    second: spr_prop_coin_placeholder_32
+  - first:
+      213: -1520438318385267699
+    second: spr_prop_coin_placeholder_33
+  - first:
+      213: 5389016216219160541
+    second: spr_prop_coin_placeholder_34
+  - first:
+      213: -2363159139308561760
+    second: spr_prop_coin_placeholder_35
+  - first:
+      213: -7375552094982492207
+    second: spr_prop_coin_placeholder_36
+  - first:
+      213: 8221238498841738232
+    second: spr_prop_coin_placeholder_37
+  - first:
+      213: 1396557349647395960
+    second: spr_prop_coin_placeholder_38
+  - first:
+      213: 4037953847265453084
+    second: spr_prop_coin_placeholder_39
+  - first:
+      213: 5031191233028452064
+    second: spr_prop_coin_placeholder_40
+  - first:
+      213: -780983510533531067
+    second: spr_prop_coin_placeholder_41
+  - first:
+      213: -1678246498636346041
+    second: spr_prop_coin_placeholder_42
+  - first:
+      213: -770274841077736321
+    second: spr_prop_coin_placeholder_43
+  - first:
+      213: 5911085713588191866
+    second: spr_prop_coin_placeholder_44
+  - first:
+      213: -1981343574682913620
+    second: spr_prop_coin_placeholder_45
+  - first:
+      213: 8223633550600487712
+    second: spr_prop_coin_placeholder_46
+  - first:
+      213: -8896270012902673509
+    second: spr_prop_coin_placeholder_47
+  - first:
+      213: 193735332209187699
+    second: spr_prop_coin_placeholder_48
+  - first:
+      213: 6238786334849261497
+    second: spr_prop_coin_placeholder_49
+  - first:
+      213: 6337513911410743124
+    second: spr_prop_coin_placeholder_50
+  - first:
+      213: 3854158247039608064
+    second: spr_prop_coin_placeholder_51
+  - first:
+      213: 4386874313250135450
+    second: spr_prop_coin_placeholder_52
+  - first:
+      213: -4391630388268120342
+    second: spr_prop_coin_placeholder_53
+  - first:
+      213: -6978370597253474083
+    second: spr_prop_coin_placeholder_54
+  - first:
+      213: -4582463801512763997
+    second: spr_prop_coin_placeholder_55
+  - first:
+      213: 8253494808608026403
+    second: spr_prop_coin_placeholder_56
+  - first:
+      213: 1250400687120513863
+    second: spr_prop_coin_placeholder_57
+  - first:
+      213: 3695645075437482640
+    second: spr_prop_coin_placeholder_58
+  - first:
+      213: -4593379850429993937
+    second: spr_prop_coin_placeholder_59
+  - first:
+      213: -1011485364492748027
+    second: spr_prop_coin_placeholder_60
+  - first:
+      213: -132291205269827665
+    second: spr_prop_coin_placeholder_61
+  - first:
+      213: -4625091084305231758
+    second: spr_prop_coin_placeholder_62
+  - first:
+      213: -4708857394780340662
+    second: spr_prop_coin_placeholder_63
+  - first:
+      213: 3009180068109508481
+    second: spr_prop_coin_placeholder_64
+  - first:
+      213: 8365684380066350088
+    second: spr_prop_coin_placeholder_65
+  - first:
+      213: -2630600663806853809
+    second: spr_prop_coin_placeholder_66
+  - first:
+      213: -8487369765373314985
+    second: spr_prop_coin_placeholder_67
+  - first:
+      213: -6037475926591070131
+    second: spr_prop_coin_placeholder_68
+  - first:
+      213: -5979944400208802283
+    second: spr_prop_coin_placeholder_69
+  - first:
+      213: 6384878307098917291
+    second: spr_prop_coin_placeholder_70
+  - first:
+      213: -3368501261852956018
+    second: spr_prop_coin_placeholder_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c122b6910e27370800000000000000
+      internalID: 8318957861482929296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2083c1ed37096c00800000000000000
+      internalID: 894253963371839532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2421a36507ed5a000800000000000000
+      internalID: 46687945221608002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8092360c59f7cb9e0800000000000000
+      internalID: -1604267086096160504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d2a2c064729c7f0800000000000000
+      internalID: -591898694217224957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb94178541562f9e0800000000000000
+      internalID: -1589096580450793028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4df6ab659662b70800000000000000
+      internalID: 8873895936996136164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 574ff5919890bfc10800000000000000
+      internalID: 2088273336657245301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95da23747fd2d8030800000000000000
+      internalID: 3498503025611418969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35a15df9ba774170800000000000000
+      internalID: 8162627788869838141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a399b62e5cf37dee0800000000000000
+      internalID: -1236449453550102214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9f75c834d4e5df0800000000000000
+      internalID: -189629181790258764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ca3041698705c50800000000000000
+      internalID: 6651949235602435201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5161e3754a3900c40800000000000000
+      internalID: 5476539480930129429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc3264d573734c30800000000000000
+      internalID: 4342441415626865871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe2f2016af259a90800000000000000
+      internalID: -7307882430056157445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c242af76e191534e0800000000000000
+      internalID: -2002666840912157652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625f3b735ee092020800000000000000
+      internalID: 2317399860903671078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57010e3075c8773c0800000000000000
+      internalID: -4361863408729976715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95784e4ac9f3bbdd0800000000000000
+      internalID: -2469310028668696743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73c431eaee8b13880800000000000000
+      internalID: -8632915675430302665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6ca962a9debc9d0800000000000000
+      internalID: -2752845500878502151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f480d8bbe96f3c130800000000000000
+      internalID: 3585980889928894543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b143e1d239a8c70800000000000000
+      internalID: 8974147029478677402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ec5f7c597c03df0800000000000000
+      internalID: -202442537112842664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07b967ac55938f70800000000000000
+      internalID: 9188351889944196876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acd1aa03feb3bad0800000000000000
+      internalID: -2687594601545343836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2380ef85ce3ff2010800000000000000
+      internalID: 1166419024943122482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bd9db79c36819e50800000000000000
+      internalID: 6814375305990217145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c52ab4d5d08a890800000000000000
+      internalID: -7446687289505063813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b1022dc58f8c850800000000000000
+      internalID: 6397636348225788711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2257b4682ec700d10800000000000000
+      internalID: 2089807539457455394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afde06bdb1527600800000000000000
+      internalID: 464523586817679269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0cf0c1b76156eae0800000000000000
+      internalID: -1520438318385267699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf009842b1a9ca40800000000000000
+      internalID: 5389016216219160541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa9bc9884f543fd0800000000000000
+      internalID: -2363159139308561760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_36
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df2e2c6276c4a990800000000000000
+      internalID: -7375552094982492207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_37
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb3a315bd4b71270800000000000000
+      internalID: 8221238498841738232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_38
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ca13e9281916310800000000000000
+      internalID: 1396557349647395960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_39
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c14edad41a1b90830800000000000000
+      internalID: 4037953847265453084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee68b125c162d540800000000000000
+      internalID: 5031191233028452064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_41
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a163f82a36925f0800000000000000
+      internalID: -780983510533531067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_42
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74dcc3383bba5b8e0800000000000000
+      internalID: -1678246498636346041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_43
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c1426fc1f6f45f0800000000000000
+      internalID: -770274841077736321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_44
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a728f436325680250800000000000000
+      internalID: 5911085713588191866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_45
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4b505348ad084e0800000000000000
+      internalID: -1981343574682913620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_46
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 023c682c427302270800000000000000
+      internalID: 8223633550600487712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_prop_coin_placeholder_47
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93f9f6ce891a8480800000000000000
+      internalID: -8896270012902673509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: edeca1975a8223d4aa93541437a414ec
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_prop_coin_placeholder_0: 8318957861482929296
+      spr_prop_coin_placeholder_1: 894253963371839532
+      spr_prop_coin_placeholder_10: -1236449453550102214
+      spr_prop_coin_placeholder_11: -189629181790258764
+      spr_prop_coin_placeholder_12: 6651949235602435201
+      spr_prop_coin_placeholder_13: 5476539480930129429
+      spr_prop_coin_placeholder_14: 4342441415626865871
+      spr_prop_coin_placeholder_15: -7307882430056157445
+      spr_prop_coin_placeholder_16: -2002666840912157652
+      spr_prop_coin_placeholder_17: 2317399860903671078
+      spr_prop_coin_placeholder_18: -4361863408729976715
+      spr_prop_coin_placeholder_19: -2469310028668696743
+      spr_prop_coin_placeholder_2: 46687945221608002
+      spr_prop_coin_placeholder_20: -8632915675430302665
+      spr_prop_coin_placeholder_21: -2752845500878502151
+      spr_prop_coin_placeholder_22: 3585980889928894543
+      spr_prop_coin_placeholder_23: 8974147029478677402
+      spr_prop_coin_placeholder_24: -202442537112842664
+      spr_prop_coin_placeholder_25: 9188351889944196876
+      spr_prop_coin_placeholder_26: -2687594601545343836
+      spr_prop_coin_placeholder_27: 1166419024943122482
+      spr_prop_coin_placeholder_28: 6814375305990217145
+      spr_prop_coin_placeholder_29: -7446687289505063813
+      spr_prop_coin_placeholder_3: -1604267086096160504
+      spr_prop_coin_placeholder_30: 6397636348225788711
+      spr_prop_coin_placeholder_31: 2089807539457455394
+      spr_prop_coin_placeholder_32: 464523586817679269
+      spr_prop_coin_placeholder_33: -1520438318385267699
+      spr_prop_coin_placeholder_34: 5389016216219160541
+      spr_prop_coin_placeholder_35: -2363159139308561760
+      spr_prop_coin_placeholder_36: -7375552094982492207
+      spr_prop_coin_placeholder_37: 8221238498841738232
+      spr_prop_coin_placeholder_38: 1396557349647395960
+      spr_prop_coin_placeholder_39: 4037953847265453084
+      spr_prop_coin_placeholder_4: -591898694217224957
+      spr_prop_coin_placeholder_40: 5031191233028452064
+      spr_prop_coin_placeholder_41: -780983510533531067
+      spr_prop_coin_placeholder_42: -1678246498636346041
+      spr_prop_coin_placeholder_43: -770274841077736321
+      spr_prop_coin_placeholder_44: 5911085713588191866
+      spr_prop_coin_placeholder_45: -1981343574682913620
+      spr_prop_coin_placeholder_46: 8223633550600487712
+      spr_prop_coin_placeholder_47: -8896270012902673509
+      spr_prop_coin_placeholder_5: -1589096580450793028
+      spr_prop_coin_placeholder_6: 8873895936996136164
+      spr_prop_coin_placeholder_7: 2088273336657245301
+      spr_prop_coin_placeholder_8: 3498503025611418969
+      spr_prop_coin_placeholder_9: 8162627788869838141
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

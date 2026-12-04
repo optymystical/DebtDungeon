@@ -276,11 +276,11 @@ namespace DebtDungeon.AI
 
         private void HandleFloorGenerated(IFloorQuery floor)
         {
-            _currentFloor = floor;
-            _generatedFloorCount++;
+            _currentFloor = floor;            
             //Reset Exit Floor state
             ResetAllRaidTimers();
 
+            CleanupPreviousFloorEntities();
             _unitsByFaction.Clear();
             _activeSpawners.Clear();
             EnsureFactionBuckets();
@@ -290,7 +290,37 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            _generatedFloorCount++;
+            //_generatedFloorCount = Mathf.Max(1, floor.Depth);
+
             ProcessFloorSpawnPoints(_currentFloor);
+        }
+        private void CleanupPreviousFloorEntities()
+        {
+            foreach (KeyValuePair<Faction, List<FactionAI2D>> pair in _unitsByFaction)
+            {
+                List<FactionAI2D> roster = pair.Value;
+                if (roster == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < roster.Count; i++)
+                {
+                    if (roster[i] != null)
+                    {
+                        Destroy(roster[i].gameObject);
+                    }
+                }
+            }
+
+            for (int i = 0; i < _activeSpawners.Count; i++)
+            {
+                if (_activeSpawners[i] != null)
+                {
+                    Destroy(_activeSpawners[i].gameObject);
+                }
+            }
         }
 
         private void ProcessFloorSpawnPoints(IFloorQuery floor)
