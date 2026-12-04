@@ -289,9 +289,8 @@ namespace DebtDungeon.AI
             {
                 return;
             }
-
-            _generatedFloorCount++;
-            //_generatedFloorCount = Mathf.Max(1, floor.Depth);
+            
+            _generatedFloorCount = Mathf.Max(1, floor.Depth);
 
             ProcessFloorSpawnPoints(_currentFloor);
         }
