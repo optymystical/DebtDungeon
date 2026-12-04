@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DebtDungeon.Progression
+namespace DebtDungeon.Player
 {
     public abstract class ConsumableDefinition : ScriptableObject
     {
@@ -36,6 +36,6 @@ namespace DebtDungeon.Progression
         public int Cost => _cost;
         public int Magnitude => _magnitude;
 
-        public abstract void Use(GameObject user, int magnitude);
+        public abstract void Use(GameObject user);
     }
 }

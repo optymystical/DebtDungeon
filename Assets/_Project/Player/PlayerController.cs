@@ -10,6 +10,7 @@ namespace DebtDungeon.Player
         [SerializeField] private Rigidbody2D _rb;
         [SerializeField] private HitFeedback _hitFeedback;
         [SerializeField] private AbilityRunner _abilityRunner;
+        [SerializeField] private HealthPotions _healthPotions;
 
         [Header("Settings")]
         [SerializeField] private float _baseMoveSpeed = 1f;
@@ -235,7 +236,7 @@ namespace DebtDungeon.Player
             }
             else if (_useItemAction.WasPressedThisFrame())
             {
-                // Not used for now
+                _healthPotions.TryDrinkPotion();
             }
             // Menu keys
             else if (_openInventoryAction.WasPressedThisFrame())

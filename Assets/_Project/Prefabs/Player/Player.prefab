@@ -318,6 +318,7 @@ MonoBehaviour:
   _rb: {fileID: 1030241875207564683}
   _hitFeedback: {fileID: 2383624863722295484}
   _abilityRunner: {fileID: 7117527635846813071}
+  _healthPotions: {fileID: 5376546670510365110}
   _baseMoveSpeed: 4
   _martialMoveSpeed: 1
   _magicMoveSpeed: 0.85
@@ -553,3 +554,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _potionCap: 3
   _healthPotion: {fileID: 11400000, guid: 8bc06d6e8249c2c4f86cdfa9662b018f, type: 2}
+  _health: {fileID: 8239117192879967569}

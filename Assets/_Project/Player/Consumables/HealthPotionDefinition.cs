@@ -1,15 +1,18 @@
 using DebtDungeon.Core;
 using UnityEngine;
 
-namespace DebtDungeon.Progression
+namespace DebtDungeon.Player
 {
     [CreateAssetMenu(fileName = "Health_Potion_New", menuName = "Debt Dungeon/Consumables/Health Potion")]
     public class HealthPotionDefinition : ConsumableDefinition
     {
-        public override void Use(GameObject user, int magnitude)
+        public override void Use(GameObject user)
         {
             Health health = user.GetComponent<Health>();
-            health.Heal(magnitude);
+            Debug.Log("HP: " + health.CurrentHealth);
+            Debug.Log("Drinking health potion");
+            health.Heal(Magnitude);
+            Debug.Log("HP: " + health.CurrentHealth);
         }
     }
 }

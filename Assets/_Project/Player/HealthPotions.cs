@@ -1,20 +1,19 @@
 using DebtDungeon.Core;
 using System;
 using UnityEngine;
-using DebtDungeon.Progression;
 
 namespace DebtDungeon.Player
 {
     public class HealthPotions : MonoBehaviour
     {
         [SerializeField] private int _potionCap;
-        public HealthPotionDefinition _healthPotion;
+        [SerializeField] private HealthPotionDefinition _healthPotion;
+        [SerializeField] private Health _health;
         private int _quantity = 0;
 
         private void OnEnable()
         {
             //GameEvents.PotionFound += Add;
-            _healthPotion._magnitude;
         }
 
         private void OnDisable()
@@ -43,6 +42,23 @@ namespace DebtDungeon.Player
                     Destroy(collision.gameObject);
                 }
             }
+        }
+
+        public bool TryDrinkPotion()
+        {
+            if (_health.CurrentHealth == _health.MaxHealth)
+            {
+                Debug.Log("Already at full health");
+                return false;
+            }
+            if (_quantity == 0)
+            {
+                Debug.Log("No health potions");
+                return false;
+            }
+
+            _healthPotion.Use(gameObject);
+            return true;
         }
     }
 }
