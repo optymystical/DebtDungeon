@@ -1,4 +1,3 @@
-using System;
 using DebtDungeon.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,12 +13,6 @@ namespace DebtDungeon.Game
     public class Chest : MonoBehaviour
     {
         private const string InteractActionName = "Player/Interact";
-
-        /// <summary>
-        /// Raised when an opened chest held a health potion (the parameter is how many). Player's potion system
-        /// listens once the Health potion card lands.
-        /// </summary>
-        public static event Action<int> PotionFound;
 
         [Tooltip("The chest's sprite, on a child object so the pulse never resizes the trigger.")]
         [SerializeField] private SpriteRenderer _sprite;
@@ -46,11 +39,7 @@ namespace DebtDungeon.Game
 
         // Domain reload is off (Enter Play Mode Options), so static events must be cleared each time Play starts
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            PotionFound = null;
-        }
-
+     
         /// <summary>Sets what this chest holds. ChestPlacer calls it right after placing the chest.</summary>
         public void Initialize(ChestReward reward)
         {
@@ -107,7 +96,7 @@ namespace DebtDungeon.Game
             GameEvents.RaiseGoldCollected(_reward.Gold);
             if (_reward.HasPotion)
             {
-                PotionFound?.Invoke(1);
+                GameEvents.RaisePotionFound(1);
             }
 
             Debug.Log("Chest opened: " + _reward.Gold + " gold" + (_reward.HasPotion ? " and a health potion." : "."), this);
