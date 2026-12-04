@@ -8,6 +8,7 @@ namespace DebtDungeon.Player
     {
         [FormerlySerializedAs("_Health")]
         [SerializeField] private Health _health;
+
         private void Awake()
         {
             if (_health == null)

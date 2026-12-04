@@ -1,0 +1,1537 @@
+fileFormatVersion: 2
+guid: f106c293164fb4741b53ef57ed190c2a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9077502751571027108
+    second: spr_enemy_undeadProjectile_placeholder_0
+  - first:
+      213: 2197864990706499865
+    second: spr_enemy_undeadProjectile_placeholder_1
+  - first:
+      213: -4223686187327351364
+    second: spr_enemy_undeadProjectile_placeholder_2
+  - first:
+      213: -658257767857333824
+    second: spr_enemy_undeadProjectile_placeholder_3
+  - first:
+      213: -5319343351006994956
+    second: spr_enemy_undeadProjectile_placeholder_4
+  - first:
+      213: 5120598342949256511
+    second: spr_enemy_undeadProjectile_placeholder_5
+  - first:
+      213: 3579019960068663754
+    second: spr_enemy_undeadProjectile_placeholder_6
+  - first:
+      213: 1992845523595038211
+    second: spr_enemy_undeadProjectile_placeholder_7
+  - first:
+      213: 139863350593986813
+    second: spr_enemy_undeadProjectile_placeholder_8
+  - first:
+      213: -3444696034073287639
+    second: spr_enemy_undeadProjectile_placeholder_9
+  - first:
+      213: -8025595433171280146
+    second: spr_enemy_undeadProjectile_placeholder_10
+  - first:
+      213: 1450111496139116757
+    second: spr_enemy_undeadProjectile_placeholder_11
+  - first:
+      213: -1769303180330747020
+    second: spr_enemy_undeadProjectile_placeholder_12
+  - first:
+      213: 6219281106537620391
+    second: spr_enemy_undeadProjectile_placeholder_13
+  - first:
+      213: -9142762818974077786
+    second: spr_enemy_undeadProjectile_placeholder_14
+  - first:
+      213: -1844288202911849320
+    second: spr_enemy_undeadProjectile_placeholder_15
+  - first:
+      213: 3115573818384453626
+    second: spr_enemy_undeadProjectile_placeholder_16
+  - first:
+      213: 1820988951309110829
+    second: spr_enemy_undeadProjectile_placeholder_17
+  - first:
+      213: -2765903596160230988
+    second: spr_enemy_undeadProjectile_placeholder_18
+  - first:
+      213: 9124683078204951380
+    second: spr_enemy_undeadProjectile_placeholder_19
+  - first:
+      213: 6856545866496217635
+    second: spr_enemy_undeadProjectile_placeholder_20
+  - first:
+      213: -2145993750890992522
+    second: spr_enemy_undeadProjectile_placeholder_21
+  - first:
+      213: -509110790790697473
+    second: spr_enemy_undeadProjectile_placeholder_22
+  - first:
+      213: -1914839812419834272
+    second: spr_enemy_undeadProjectile_placeholder_23
+  - first:
+      213: -8876727807738914891
+    second: spr_enemy_undeadProjectile_placeholder_24
+  - first:
+      213: 325017033520011084
+    second: spr_enemy_undeadProjectile_placeholder_25
+  - first:
+      213: -3778216585326124467
+    second: spr_enemy_undeadProjectile_placeholder_26
+  - first:
+      213: -2740319980735214643
+    second: spr_enemy_undeadProjectile_placeholder_27
+  - first:
+      213: 6563888493624566670
+    second: spr_enemy_undeadProjectile_placeholder_28
+  - first:
+      213: 7786371779443304051
+    second: spr_enemy_undeadProjectile_placeholder_29
+  - first:
+      213: 2358841449944485289
+    second: spr_enemy_undeadProjectile_placeholder_30
+  - first:
+      213: -7759026041996487372
+    second: spr_enemy_undeadProjectile_placeholder_31
+  - first:
+      213: -6376310567396229021
+    second: spr_enemy_undeadProjectile_placeholder_32
+  - first:
+      213: 8165251936054011304
+    second: spr_enemy_undeadProjectile_placeholder_33
+  - first:
+      213: -5084479772852188300
+    second: spr_enemy_undeadProjectile_placeholder_34
+  - first:
+      213: -1269603031941642899
+    second: spr_enemy_undeadProjectile_placeholder_35
+  - first:
+      213: 83343986435665032
+    second: spr_enemy_undeadProjectile_placeholder_36
+  - first:
+      213: 2802308566142957706
+    second: spr_enemy_undeadProjectile_placeholder_37
+  - first:
+      213: 5434758171122225917
+    second: spr_enemy_undeadProjectile_placeholder_38
+  - first:
+      213: -7650174492099202205
+    second: spr_enemy_undeadProjectile_placeholder_39
+  - first:
+      213: -441643487391423090
+    second: spr_enemy_undeadProjectile_placeholder_40
+  - first:
+      213: 7342004113539314669
+    second: spr_enemy_undeadProjectile_placeholder_41
+  - first:
+      213: -7442335499180834317
+    second: spr_enemy_undeadProjectile_placeholder_42
+  - first:
+      213: 7267194845048244308
+    second: spr_enemy_undeadProjectile_placeholder_43
+  - first:
+      213: -3509296246328999176
+    second: spr_enemy_undeadProjectile_placeholder_44
+  - first:
+      213: 463626930686229362
+    second: spr_enemy_undeadProjectile_placeholder_45
+  - first:
+      213: -9095204639255329601
+    second: spr_enemy_undeadProjectile_placeholder_46
+  - first:
+      213: -6525859877238957425
+    second: spr_enemy_undeadProjectile_placeholder_47
+  - first:
+      213: 8487494571306613756
+    second: spr_enemy_undeadProjectile_placeholder_48
+  - first:
+      213: 5423262776332249491
+    second: spr_enemy_undeadProjectile_placeholder_49
+  - first:
+      213: 2141898682644119475
+    second: spr_enemy_undeadProjectile_placeholder_50
+  - first:
+      213: 7450248663274065133
+    second: spr_enemy_undeadProjectile_placeholder_51
+  - first:
+      213: -8967016301757673254
+    second: spr_enemy_undeadProjectile_placeholder_52
+  - first:
+      213: -2367207097755242484
+    second: spr_enemy_undeadProjectile_placeholder_53
+  - first:
+      213: -1176426984359309933
+    second: spr_enemy_undeadProjectile_placeholder_54
+  - first:
+      213: -3227198889550315255
+    second: spr_enemy_undeadProjectile_placeholder_55
+  - first:
+      213: 6156029912546645329
+    second: spr_enemy_undeadProjectile_placeholder_56
+  - first:
+      213: -3413529947456624349
+    second: spr_enemy_undeadProjectile_placeholder_57
+  - first:
+      213: -7857381523584667728
+    second: spr_enemy_undeadProjectile_placeholder_58
+  - first:
+      213: 690934888839395387
+    second: spr_enemy_undeadProjectile_placeholder_59
+  - first:
+      213: 5892863590183797015
+    second: spr_enemy_undeadProjectile_placeholder_60
+  - first:
+      213: -2552312309220621106
+    second: spr_enemy_undeadProjectile_placeholder_61
+  - first:
+      213: -4770961249193107854
+    second: spr_enemy_undeadProjectile_placeholder_62
+  - first:
+      213: -8855145298812948169
+    second: spr_enemy_undeadProjectile_placeholder_63
+  - first:
+      213: -7192244245498413208
+    second: spr_enemy_undeadProjectile_placeholder_64
+  - first:
+      213: -7729284292440234632
+    second: spr_enemy_undeadProjectile_placeholder_65
+  - first:
+      213: 6065096519278904276
+    second: spr_enemy_undeadProjectile_placeholder_66
+  - first:
+      213: -2088517937004609726
+    second: spr_enemy_undeadProjectile_placeholder_67
+  - first:
+      213: -9003268669759340836
+    second: spr_enemy_undeadProjectile_placeholder_68
+  - first:
+      213: -1294448752416537169
+    second: spr_enemy_undeadProjectile_placeholder_69
+  - first:
+      213: 658502549961764253
+    second: spr_enemy_undeadProjectile_placeholder_70
+  - first:
+      213: 5924656088705729622
+    second: spr_enemy_undeadProjectile_placeholder_71
+  - first:
+      213: -8580182458004617270
+    second: spr_enemy_undeadProjectile_placeholder_72
+  - first:
+      213: 261392945067237476
+    second: spr_enemy_undeadProjectile_placeholder_73
+  - first:
+      213: -4821200166482289366
+    second: spr_enemy_undeadProjectile_placeholder_74
+  - first:
+      213: 3226277686353321772
+    second: spr_enemy_undeadProjectile_placeholder_75
+  - first:
+      213: -5495019999475000354
+    second: spr_enemy_undeadProjectile_placeholder_76
+  - first:
+      213: 2237998130443073027
+    second: spr_enemy_undeadProjectile_placeholder_77
+  - first:
+      213: -4541801907067922883
+    second: spr_enemy_undeadProjectile_placeholder_78
+  - first:
+      213: 2600629487898285400
+    second: spr_enemy_undeadProjectile_placeholder_79
+  - first:
+      213: 4524332760262699794
+    second: spr_enemy_undeadProjectile_placeholder_80
+  - first:
+      213: -8487834015485912518
+    second: spr_enemy_undeadProjectile_placeholder_81
+  - first:
+      213: 1880428388349706673
+    second: spr_enemy_undeadProjectile_placeholder_82
+  - first:
+      213: -8589478011846076799
+    second: spr_enemy_undeadProjectile_placeholder_83
+  - first:
+      213: -8674154914843091722
+    second: spr_enemy_undeadProjectile_placeholder_84
+  - first:
+      213: -8579748299351378185
+    second: spr_enemy_undeadProjectile_placeholder_85
+  - first:
+      213: -8191564797207143507
+    second: spr_enemy_undeadProjectile_placeholder_86
+  - first:
+      213: 6682060875648981810
+    second: spr_enemy_undeadProjectile_placeholder_87
+  - first:
+      213: -1628868131571215069
+    second: spr_enemy_undeadProjectile_placeholder_88
+  - first:
+      213: -8785636682286468548
+    second: spr_enemy_undeadProjectile_placeholder_89
+  - first:
+      213: -8861262428601093125
+    second: spr_enemy_undeadProjectile_placeholder_90
+  - first:
+      213: -1615328157817187157
+    second: spr_enemy_undeadProjectile_placeholder_91
+  - first:
+      213: -480914468259095574
+    second: spr_enemy_undeadProjectile_placeholder_92
+  - first:
+      213: -62197301280199613
+    second: spr_enemy_undeadProjectile_placeholder_93
+  - first:
+      213: -8794968330852747321
+    second: spr_enemy_undeadProjectile_placeholder_94
+  - first:
+      213: 2908584583997850962
+    second: spr_enemy_undeadProjectile_placeholder_95
+  - first:
+      213: -5629200583735286154
+    second: spr_enemy_undeadProjectile_placeholder_96
+  - first:
+      213: -3953055131771178916
+    second: spr_enemy_undeadProjectile_placeholder_97
+  - first:
+      213: 1260066375268044833
+    second: spr_enemy_undeadProjectile_placeholder_98
+  - first:
+      213: -8874007028089065058
+    second: spr_enemy_undeadProjectile_placeholder_99
+  - first:
+      213: 2462087735753397550
+    second: spr_enemy_undeadProjectile_placeholder_100
+  - first:
+      213: -6748230064307989795
+    second: spr_enemy_undeadProjectile_placeholder_101
+  - first:
+      213: 5326240083881661252
+    second: spr_enemy_undeadProjectile_placeholder_102
+  - first:
+      213: 7703033123434509961
+    second: spr_enemy_undeadProjectile_placeholder_103
+  - first:
+      213: -845658548909633088
+    second: spr_enemy_undeadProjectile_placeholder_104
+  - first:
+      213: 4330645218323589571
+    second: spr_enemy_undeadProjectile_placeholder_105
+  - first:
+      213: -889195987301690346
+    second: spr_enemy_undeadProjectile_placeholder_106
+  - first:
+      213: -6126633062317317555
+    second: spr_enemy_undeadProjectile_placeholder_107
+  - first:
+      213: -4993626079403593568
+    second: spr_enemy_undeadProjectile_placeholder_108
+  - first:
+      213: 7300413590311705870
+    second: spr_enemy_undeadProjectile_placeholder_109
+  - first:
+      213: -5140533314543874026
+    second: spr_enemy_undeadProjectile_placeholder_110
+  - first:
+      213: 2425916318122026898
+    second: spr_enemy_undeadProjectile_placeholder_111
+  - first:
+      213: -6791577155576566442
+    second: spr_enemy_undeadProjectile_placeholder_112
+  - first:
+      213: -5583599115772083695
+    second: spr_enemy_undeadProjectile_placeholder_113
+  - first:
+      213: -2155037915306485933
+    second: spr_enemy_undeadProjectile_placeholder_114
+  - first:
+      213: -1978781184490569069
+    second: spr_enemy_undeadProjectile_placeholder_115
+  - first:
+      213: 4048423067240946362
+    second: spr_enemy_undeadProjectile_placeholder_116
+  - first:
+      213: -7167766206993587263
+    second: spr_enemy_undeadProjectile_placeholder_117
+  - first:
+      213: -3100605865471622259
+    second: spr_enemy_undeadProjectile_placeholder_118
+  - first:
+      213: 3582385372927703542
+    second: spr_enemy_undeadProjectile_placeholder_119
+  - first:
+      213: -1327018457457518499
+    second: spr_enemy_undeadProjectile_placeholder_120
+  - first:
+      213: -8958321660961049714
+    second: spr_enemy_undeadProjectile_placeholder_121
+  - first:
+      213: 2203218951158685031
+    second: spr_enemy_undeadProjectile_placeholder_122
+  - first:
+      213: 3597907248632342291
+    second: spr_enemy_undeadProjectile_placeholder_123
+  - first:
+      213: 6843029669449201127
+    second: spr_enemy_undeadProjectile_placeholder_124
+  - first:
+      213: 2732459633754254892
+    second: spr_enemy_undeadProjectile_placeholder_125
+  - first:
+      213: -3445402549926893436
+    second: spr_enemy_undeadProjectile_placeholder_126
+  - first:
+      213: -698498146856864565
+    second: spr_enemy_undeadProjectile_placeholder_127
+  - first:
+      213: 8436630652272606130
+    second: spr_enemy_undeadProjectile_placeholder_128
+  - first:
+      213: 5036055619814001435
+    second: spr_enemy_undeadProjectile_placeholder_129
+  - first:
+      213: 94075482949166092
+    second: spr_enemy_undeadProjectile_placeholder_130
+  - first:
+      213: -3628249242003355382
+    second: spr_enemy_undeadProjectile_placeholder_131
+  - first:
+      213: -3230839425162370131
+    second: spr_enemy_undeadProjectile_placeholder_132
+  - first:
+      213: -4186082647443473476
+    second: spr_enemy_undeadProjectile_placeholder_133
+  - first:
+      213: 4844493087927648310
+    second: spr_enemy_undeadProjectile_placeholder_134
+  - first:
+      213: -1979212920132271900
+    second: spr_enemy_undeadProjectile_placeholder_135
+  - first:
+      213: 3497176953047250586
+    second: spr_enemy_undeadProjectile_placeholder_136
+  - first:
+      213: -2633977072022358123
+    second: spr_enemy_undeadProjectile_placeholder_137
+  - first:
+      213: 3585366701365626291
+    second: spr_enemy_undeadProjectile_placeholder_138
+  - first:
+      213: 2413183092606680656
+    second: spr_enemy_undeadProjectile_placeholder_139
+  - first:
+      213: -4806088751211187951
+    second: spr_enemy_undeadProjectile_placeholder_140
+  - first:
+      213: -1821664697697276007
+    second: spr_enemy_undeadProjectile_placeholder_141
+  - first:
+      213: 3855328326642805235
+    second: spr_enemy_undeadProjectile_placeholder_142
+  - first:
+      213: -540093518094151755
+    second: spr_enemy_undeadProjectile_placeholder_143
+  - first:
+      213: 5830253230964653896
+    second: spr_enemy_undeadProjectile_placeholder_144
+  - first:
+      213: -431407227748392805
+    second: spr_enemy_undeadProjectile_placeholder_145
+  - first:
+      213: -6518353979536443394
+    second: spr_enemy_undeadProjectile_placeholder_146
+  - first:
+      213: 4812296527638477284
+    second: spr_enemy_undeadProjectile_placeholder_147
+  - first:
+      213: 6259991536149915508
+    second: spr_enemy_undeadProjectile_placeholder_148
+  - first:
+      213: 8218126118205573628
+    second: spr_enemy_undeadProjectile_placeholder_149
+  - first:
+      213: 3694743528197243387
+    second: spr_enemy_undeadProjectile_placeholder_150
+  - first:
+      213: -3573309841790421931
+    second: spr_enemy_undeadProjectile_placeholder_151
+  - first:
+      213: 1013698236402600940
+    second: spr_enemy_undeadProjectile_placeholder_152
+  - first:
+      213: -6283331123828380043
+    second: spr_enemy_undeadProjectile_placeholder_153
+  - first:
+      213: 6327098734617131159
+    second: spr_enemy_undeadProjectile_placeholder_154
+  - first:
+      213: 3278167717420553028
+    second: spr_enemy_undeadProjectile_placeholder_155
+  - first:
+      213: 5340559871839798817
+    second: spr_enemy_undeadProjectile_placeholder_156
+  - first:
+      213: -9031640568556498738
+    second: spr_enemy_undeadProjectile_placeholder_157
+  - first:
+      213: -4877496129149409639
+    second: spr_enemy_undeadProjectile_placeholder_158
+  - first:
+      213: -7452643438630755278
+    second: spr_enemy_undeadProjectile_placeholder_159
+  - first:
+      213: -3970177007313620321
+    second: spr_enemy_undeadProjectile_placeholder_160
+  - first:
+      213: -5564131151454785279
+    second: spr_enemy_undeadProjectile_placeholder_161
+  - first:
+      213: -1830491954624167550
+    second: spr_enemy_undeadProjectile_placeholder_162
+  - first:
+      213: -7009603817179634997
+    second: spr_enemy_undeadProjectile_placeholder_163
+  - first:
+      213: 569855773317782078
+    second: spr_enemy_undeadProjectile_placeholder_164
+  - first:
+      213: 8010856000127855382
+    second: spr_enemy_undeadProjectile_placeholder_165
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 288
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a4a50b68a4c9fd70800000000000000
+      internalID: 9077502751571027108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91104537092608e10800000000000000
+      internalID: 2197864990706499865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb511a96ac37265c0800000000000000
+      internalID: -4223686187327351364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9d8383c066dd6f0800000000000000
+      internalID: -658257767857333824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fd54e4c765ed26b0800000000000000
+      internalID: -5319343351006994956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3db1f41015001740800000000000000
+      internalID: 5120598342949256511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9ece3f0bb3ba130800000000000000
+      internalID: 3579019960068663754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e0c16f17208ab10800000000000000
+      internalID: 1992845523595038211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df02041f9f4e0f100800000000000000
+      internalID: 139863350593986813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9246dd1353bf130d0800000000000000
+      internalID: -3444696034073287639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee14d6997b5f9090800000000000000
+      internalID: -8025595433171280146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0151409b4df1410800000000000000
+      internalID: 1450111496139116757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47bba64b12c2277e0800000000000000
+      internalID: -1769303180330747020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3297917335f4650800000000000000
+      internalID: 6219281106537620391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aca66518a16e1180800000000000000
+      internalID: -9142762818974077786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894eef1a6a5c766e0800000000000000
+      internalID: -1844288202911849320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff005c71edbc3b20800000000000000
+      internalID: 3115573818384453626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2ec0be9dc3754910800000000000000
+      internalID: 1820988951309110829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9d4eb65598d99d0800000000000000
+      internalID: -2765903596160230988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b8c6c3ae261ae70800000000000000
+      internalID: 9124683078204951380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3221ea65328572f50800000000000000
+      internalID: 6856545866496217635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c2fe3bd06e732e0800000000000000
+      internalID: -2145993750890992522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd2a93ee664fe8f0800000000000000
+      internalID: -509110790790697473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ea0faf55f1d65e0800000000000000
+      internalID: -1914839812419834272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7d3ebf6178fc480800000000000000
+      internalID: -8876727807738914891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4759ec1541b28400800000000000000
+      internalID: 325017033520011084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d42a5239804119bc0800000000000000
+      internalID: -3778216585326124467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb4f511f7d68f9d0800000000000000
+      internalID: -2740319980735214643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8324c7decd971b50800000000000000
+      internalID: 6563888493624566670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37628d221efbe0c60800000000000000
+      internalID: 7786371779443304051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad88611dc94cb020800000000000000
+      internalID: 2358841449944485289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4355bc38ce6625490800000000000000
+      internalID: -7759026041996487372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36047c4725bc287a0800000000000000
+      internalID: -6376310567396229021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5e11edf5dc05170800000000000000
+      internalID: 8165251936054011304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b8c77d59c4079b0800000000000000
+      internalID: -5084479772852188300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d650c53e4c6716ee0800000000000000
+      internalID: -1269603031941642899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_36
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ca9a10ae8182100800000000000000
+      internalID: 83343986435665032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_37
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a883cfb2bccc3e620800000000000000
+      internalID: 2802308566142957706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_38
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df254e513c32c6b40800000000000000
+      internalID: 5434758171122225917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadProjectile_placeholder_39
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3633ca0f4de15d590800000000000000
+      internalID: -7650174492099202205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2255e56f2783775439e52bfe12c12f76
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_enemy_undeadProjectile_placeholder_0: 9077502751571027108
+      spr_enemy_undeadProjectile_placeholder_1: 2197864990706499865
+      spr_enemy_undeadProjectile_placeholder_10: -8025595433171280146
+      spr_enemy_undeadProjectile_placeholder_11: 1450111496139116757
+      spr_enemy_undeadProjectile_placeholder_12: -1769303180330747020
+      spr_enemy_undeadProjectile_placeholder_13: 6219281106537620391
+      spr_enemy_undeadProjectile_placeholder_14: -9142762818974077786
+      spr_enemy_undeadProjectile_placeholder_15: -1844288202911849320
+      spr_enemy_undeadProjectile_placeholder_16: 3115573818384453626
+      spr_enemy_undeadProjectile_placeholder_17: 1820988951309110829
+      spr_enemy_undeadProjectile_placeholder_18: -2765903596160230988
+      spr_enemy_undeadProjectile_placeholder_19: 9124683078204951380
+      spr_enemy_undeadProjectile_placeholder_2: -4223686187327351364
+      spr_enemy_undeadProjectile_placeholder_20: 6856545866496217635
+      spr_enemy_undeadProjectile_placeholder_21: -2145993750890992522
+      spr_enemy_undeadProjectile_placeholder_22: -509110790790697473
+      spr_enemy_undeadProjectile_placeholder_23: -1914839812419834272
+      spr_enemy_undeadProjectile_placeholder_24: -8876727807738914891
+      spr_enemy_undeadProjectile_placeholder_25: 325017033520011084
+      spr_enemy_undeadProjectile_placeholder_26: -3778216585326124467
+      spr_enemy_undeadProjectile_placeholder_27: -2740319980735214643
+      spr_enemy_undeadProjectile_placeholder_28: 6563888493624566670
+      spr_enemy_undeadProjectile_placeholder_29: 7786371779443304051
+      spr_enemy_undeadProjectile_placeholder_3: -658257767857333824
+      spr_enemy_undeadProjectile_placeholder_30: 2358841449944485289
+      spr_enemy_undeadProjectile_placeholder_31: -7759026041996487372
+      spr_enemy_undeadProjectile_placeholder_32: -6376310567396229021
+      spr_enemy_undeadProjectile_placeholder_33: 8165251936054011304
+      spr_enemy_undeadProjectile_placeholder_34: -5084479772852188300
+      spr_enemy_undeadProjectile_placeholder_35: -1269603031941642899
+      spr_enemy_undeadProjectile_placeholder_36: 83343986435665032
+      spr_enemy_undeadProjectile_placeholder_37: 2802308566142957706
+      spr_enemy_undeadProjectile_placeholder_38: 5434758171122225917
+      spr_enemy_undeadProjectile_placeholder_39: -7650174492099202205
+      spr_enemy_undeadProjectile_placeholder_4: -5319343351006994956
+      spr_enemy_undeadProjectile_placeholder_5: 5120598342949256511
+      spr_enemy_undeadProjectile_placeholder_6: 3579019960068663754
+      spr_enemy_undeadProjectile_placeholder_7: 1992845523595038211
+      spr_enemy_undeadProjectile_placeholder_8: 139863350593986813
+      spr_enemy_undeadProjectile_placeholder_9: -3444696034073287639
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

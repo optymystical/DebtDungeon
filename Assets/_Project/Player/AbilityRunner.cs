@@ -34,7 +34,14 @@ namespace DebtDungeon.Player
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+
+        [Header("Sound Effects")]
         private AudioSource _audioSource;
+        [SerializeField] private AudioClip _errorClip;
+        [SerializeField] private AudioClip _boltClip;
+        [SerializeField] private AudioClip _swordClip;
+        [SerializeField] private AudioClip _blinkClip;
+        [SerializeField] private AudioClip _dodgeClip; 
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
@@ -526,7 +533,7 @@ namespace DebtDungeon.Player
                 return true;
             }
             InsufficientEnergy?.Invoke(num);
-            _audioSource.Play();
+            SoundSettings.PlaySfx(_audioSource, _errorClip);
             return false;
         }
 
@@ -544,6 +551,7 @@ namespace DebtDungeon.Player
                 _playerSprite.enabled = false;
                 _playerCollider.enabled = false;
                 PlayerBlinking?.Invoke();
+                SoundSettings.PlaySfx(_audioSource, _blinkClip);
                 _playerController.Blink(direction, distance);
             }
             else
@@ -555,6 +563,7 @@ namespace DebtDungeon.Player
 
                 Vector2 start = _playerController.transform.position;
                 PlayerDodging?.Invoke();
+                SoundSettings.PlaySfx(_audioSource, _dodgeClip);
                 _playerController.BeginDodge(start + direction * (distance * distanceMultiplier));
 
                 float iFrames = Mathf.Max(0f, duration - _dodgeIFrameLossPerBurdenStep * burdenStep);
@@ -599,6 +608,16 @@ namespace DebtDungeon.Player
             _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
             // Power after Strengthened / Weakened (moved into GetModifiedPower so skills share it)
             float power = GetModifiedPower(basicAttack.ScalingStat);
+
+            // Play appropriate attack sound
+            if (basicAttack.Id == "wand_bolt" || basicAttack.Id == "scroll_bolt")
+            {
+                SoundSettings.PlaySfx(_audioSource, _boltClip);
+            }
+            else // Assumes only other basicAttacks are the two swords
+            {
+                SoundSettings.PlaySfx(_audioSource, _swordClip);
+            }
 
             basicAttack.Execute(_player, Faction.Player, direction, Mathf.RoundToInt(basicAttack.BaseDamage * power),
                 ConsumeAttackAccuracy());

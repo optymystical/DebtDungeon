@@ -14,6 +14,7 @@ namespace DebtDungeon.Player
         private int _damage;
         private int _accuracy;
         private DamageType _damageType;
+        private AudioClip _hitClip;
 
         /// <summary>
         /// Wrap-up addition (Chris/Claude): raised when the projectile reaches a living enemy, with the roll result
@@ -27,7 +28,7 @@ namespace DebtDungeon.Player
         }
 
         public void Launch(Vector2 direction, float lifetime, GameObject user, Faction faction, int damage,
-            int accuracy, DamageType damageType)
+            int accuracy, DamageType damageType, AudioClip hitClip)
         {
             // Store data
             _direction = direction;
@@ -37,6 +38,7 @@ namespace DebtDungeon.Player
             _damage = damage;
             _accuracy = accuracy;
             _damageType = damageType;
+            _hitClip = hitClip;
 
             // Move projectile
             _rb.linearVelocity = direction;
@@ -69,6 +71,11 @@ namespace DebtDungeon.Player
                 HitResult result = CombatRules.RollHit(_accuracy);
                 if (result != HitResult.Miss)
                 {
+                    AudioSource audioSource = _user.GetComponent<AudioSource>();
+                    if (audioSource != null)
+                    {
+                        SoundSettings.PlaySfx(audioSource, _hitClip);
+                    }
                     targetsHealth.TakeDamage(new DamageInfo(CombatRules.GetDamage(_damage, result), _damageType, _user,
                         _faction, result == HitResult.Critical));
                 }

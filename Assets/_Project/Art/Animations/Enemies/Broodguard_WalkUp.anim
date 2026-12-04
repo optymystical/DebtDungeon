@@ -22,26 +22,26 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -3152186098327387144, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
-    - time: 0.28333333
-      value: {fileID: -7962145872504760361, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
-    - time: 0.56666666
-      value: {fileID: 201438505610177319, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
-    - time: 0.85
-      value: {fileID: -4377227806670558944, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
-    - time: 1.1333333
-      value: {fileID: -9159033650577917262, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
     - time: 1.4166666
+      value: {fileID: -7962145872504760361, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
+    - time: 2.8333333
+      value: {fileID: 201438505610177319, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
+    - time: 4.25
+      value: {fileID: -4377227806670558944, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
+    - time: 5.6666665
+      value: {fileID: -9159033650577917262, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
+    - time: 7.0833335
       value: {fileID: -6031205314915202356, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
-    - time: 1.7
+    - time: 8.5
       value: {fileID: -9093811824899949889, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
-    - time: 1.9833333
+    - time: 9.916667
       value: {fileID: 3570266472868000498, guid: 63e624df498b2c94f84eb538ea9cee8a, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 60
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -71,7 +71,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 2
+    m_StopTime: 10
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

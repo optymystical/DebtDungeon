@@ -1,145 +1,244 @@
 fileFormatVersion: 2
-guid: 17c271b43ac8cd547a62707a63ca3f16
+guid: 991b60508a6db7d408df72a942261e7c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6148372588975086219
-    second: spr_enemy_Undead_0
+      213: -3197010082104611398
+    second: spr_enemy_undeadBonehead_placeholder_0
   - first:
-      213: 6674316239149256480
-    second: spr_enemy_Undead_1
+      213: -5554296842902447218
+    second: spr_enemy_undeadBonehead_placeholder_1
   - first:
-      213: -4098161893047158167
-    second: spr_enemy_Undead_2
+      213: -7153465035254934369
+    second: spr_enemy_undeadBonehead_placeholder_2
   - first:
-      213: -6230360794841335646
-    second: spr_enemy_Undead_3
+      213: -6800142660091011294
+    second: spr_enemy_undeadBonehead_placeholder_3
   - first:
-      213: 3956545605503656735
-    second: spr_enemy_Undead_4
+      213: 5247433497067475437
+    second: spr_enemy_undeadBonehead_placeholder_4
   - first:
-      213: -503388964916229075
-    second: spr_enemy_Undead_5
+      213: -5868315383658554075
+    second: spr_enemy_undeadBonehead_placeholder_5
   - first:
-      213: 8916110590239640159
-    second: spr_enemy_Undead_6
+      213: -2734410321327381947
+    second: spr_enemy_undeadBonehead_placeholder_6
   - first:
-      213: 5584576081013848048
-    second: spr_enemy_Undead_7
+      213: -4958951321812003232
+    second: spr_enemy_undeadBonehead_placeholder_7
   - first:
-      213: 672222644995447845
-    second: spr_enemy_Undead_8
+      213: 5869500176892480068
+    second: spr_enemy_undeadBonehead_placeholder_8
   - first:
-      213: 7087916229200037615
-    second: spr_enemy_Undead_9
+      213: -591998986359401523
+    second: spr_enemy_undeadBonehead_placeholder_9
   - first:
-      213: 519961858409855215
-    second: spr_enemy_Undead_10
+      213: -2498132549932699282
+    second: spr_enemy_undeadBonehead_placeholder_10
   - first:
-      213: 5164272736249394943
-    second: spr_enemy_Undead_11
+      213: -9114696912085021855
+    second: spr_enemy_undeadBonehead_placeholder_11
   - first:
-      213: -6604168025958389504
-    second: spr_enemy_Undead_12
+      213: 5294901833002078703
+    second: spr_enemy_undeadBonehead_placeholder_12
   - first:
-      213: -5503653735393665471
-    second: spr_enemy_Undead_13
+      213: 441611301476208710
+    second: spr_enemy_undeadBonehead_placeholder_13
   - first:
-      213: -4704752417995466200
-    second: spr_enemy_Undead_14
+      213: 7994037936933809870
+    second: spr_enemy_undeadBonehead_placeholder_14
   - first:
-      213: 2363761609222033117
-    second: spr_enemy_Undead_15
+      213: 4402407254256805247
+    second: spr_enemy_undeadBonehead_placeholder_15
   - first:
-      213: 6339908659708229008
-    second: spr_enemy_Undead_16
+      213: -1713067211410416617
+    second: spr_enemy_undeadBonehead_placeholder_16
   - first:
-      213: -6874125007196762899
-    second: spr_enemy_Undead_17
+      213: -5847751384591503557
+    second: spr_enemy_undeadBonehead_placeholder_17
   - first:
-      213: 5453638182343077252
-    second: spr_enemy_Undead_18
+      213: 8027734386543879582
+    second: spr_enemy_undeadBonehead_placeholder_18
   - first:
-      213: 4622167834252809105
-    second: spr_enemy_Undead_19
+      213: 4847100057149500296
+    second: spr_enemy_undeadBonehead_placeholder_19
   - first:
-      213: 783760973639983092
-    second: spr_enemy_Undead_20
+      213: 4441787246454660537
+    second: spr_enemy_undeadBonehead_placeholder_20
   - first:
-      213: 8480588617316159041
-    second: spr_enemy_Undead_21
+      213: 6681150216433429297
+    second: spr_enemy_undeadBonehead_placeholder_21
   - first:
-      213: -7855488912944234110
-    second: spr_enemy_Undead_22
+      213: 1790784641959686060
+    second: spr_enemy_undeadBonehead_placeholder_22
   - first:
-      213: -89593004055504347
-    second: spr_enemy_Undead_23
+      213: 5758637553645905249
+    second: spr_enemy_undeadBonehead_placeholder_23
   - first:
-      213: -32626649796140010
-    second: spr_enemy_Undead_24
+      213: 9218322754528707245
+    second: spr_enemy_undeadBonehead_placeholder_24
   - first:
-      213: -3607758729737543783
-    second: spr_enemy_Undead_25
+      213: -1819481154217570921
+    second: spr_enemy_undeadBonehead_placeholder_25
   - first:
-      213: 2832271868245852955
-    second: spr_enemy_Undead_26
+      213: -7161336933529827134
+    second: spr_enemy_undeadBonehead_placeholder_26
   - first:
-      213: -5934931258419354303
-    second: spr_enemy_Undead_27
+      213: 2735118479768947669
+    second: spr_enemy_undeadBonehead_placeholder_27
   - first:
-      213: -6131780055818183809
-    second: spr_enemy_Undead_28
+      213: -6602021961444555311
+    second: spr_enemy_undeadBonehead_placeholder_28
   - first:
-      213: 611650685996241417
-    second: spr_enemy_Undead_29
+      213: -3023797090936757814
+    second: spr_enemy_undeadBonehead_placeholder_29
   - first:
-      213: -4157728899176226053
-    second: spr_enemy_Undead_30
+      213: -200561904828202757
+    second: spr_enemy_undeadBonehead_placeholder_30
   - first:
-      213: 2561206090776355286
-    second: spr_enemy_Undead_31
+      213: 2141482473813258391
+    second: spr_enemy_undeadBonehead_placeholder_31
   - first:
-      213: -2201547980095058962
-    second: spr_enemy_Undead_32
+      213: 8593805876787350834
+    second: spr_enemy_undeadBonehead_placeholder_32
   - first:
-      213: -5480051876431656525
-    second: spr_enemy_Undead_33
+      213: -8153698615053605943
+    second: spr_enemy_undeadBonehead_placeholder_33
   - first:
-      213: -4171590207413284251
-    second: spr_enemy_Undead_34
+      213: -3113969551863874838
+    second: spr_enemy_undeadBonehead_placeholder_34
   - first:
-      213: -9040120363152643261
-    second: spr_enemy_Undead_35
+      213: 4081370907589415588
+    second: spr_enemy_undeadBonehead_placeholder_35
   - first:
-      213: -1332840004273410465
-    second: spr_enemy_Undead_36
+      213: -3446410687630725613
+    second: spr_enemy_undeadBonehead_placeholder_36
   - first:
-      213: -5044219088117538014
-    second: spr_enemy_Undead_37
+      213: -3240799371514900857
+    second: spr_enemy_undeadBonehead_placeholder_37
   - first:
-      213: 592743140044998185
-    second: spr_enemy_Undead_38
+      213: -2987326887901962821
+    second: spr_enemy_undeadBonehead_placeholder_38
   - first:
-      213: 3679516141225152909
-    second: spr_enemy_Undead_39
+      213: -8912408468853193055
+    second: spr_enemy_undeadBonehead_placeholder_39
   - first:
-      213: -6526775665338474239
-    second: spr_enemy_Undead_40
+      213: 6720676778968649161
+    second: spr_enemy_undeadBonehead_placeholder_40
   - first:
-      213: -7505132248790457402
-    second: spr_enemy_Undead_41
+      213: -4026375168645829458
+    second: spr_enemy_undeadBonehead_placeholder_41
   - first:
-      213: 167010761694737031
-    second: spr_enemy_Undead_42
+      213: 6133585342187572610
+    second: spr_enemy_undeadBonehead_placeholder_42
   - first:
-      213: 2848334491786468673
-    second: spr_enemy_Undead_43
+      213: -627429774912712177
+    second: spr_enemy_undeadBonehead_placeholder_43
   - first:
-      213: 1442346606955532773
-    second: spr_enemy_Undead_44
+      213: 7262856384548163247
+    second: spr_enemy_undeadBonehead_placeholder_44
   - first:
-      213: 8647337817426123525
-    second: spr_enemy_Undead_45
+      213: -6870292960753037920
+    second: spr_enemy_undeadBonehead_placeholder_45
+  - first:
+      213: 7023166210479144552
+    second: spr_enemy_undeadBonehead_placeholder_46
+  - first:
+      213: 5208762583030227494
+    second: spr_enemy_undeadBonehead_placeholder_47
+  - first:
+      213: 2745989156115630474
+    second: spr_enemy_undeadBonehead_placeholder_48
+  - first:
+      213: -5683900610141258936
+    second: spr_enemy_undeadBonehead_placeholder_49
+  - first:
+      213: -5348443683241378232
+    second: spr_enemy_undeadBonehead_placeholder_50
+  - first:
+      213: -1123072876616512874
+    second: spr_enemy_undeadBonehead_placeholder_51
+  - first:
+      213: -4413123508198451120
+    second: spr_enemy_undeadBonehead_placeholder_52
+  - first:
+      213: 4435877235186973992
+    second: spr_enemy_undeadBonehead_placeholder_53
+  - first:
+      213: 1382466902371576116
+    second: spr_enemy_undeadBonehead_placeholder_54
+  - first:
+      213: -4945371145138568390
+    second: spr_enemy_undeadBonehead_placeholder_55
+  - first:
+      213: -3492197610594492582
+    second: spr_enemy_undeadBonehead_placeholder_56
+  - first:
+      213: -3056163701568708690
+    second: spr_enemy_undeadBonehead_placeholder_57
+  - first:
+      213: -1784172451091702331
+    second: spr_enemy_undeadBonehead_placeholder_58
+  - first:
+      213: -868263311873216234
+    second: spr_enemy_undeadBonehead_placeholder_59
+  - first:
+      213: -7913756994827079125
+    second: spr_enemy_undeadBonehead_placeholder_60
+  - first:
+      213: -2461551994312617850
+    second: spr_enemy_undeadBonehead_placeholder_61
+  - first:
+      213: -395075784499614708
+    second: spr_enemy_undeadBonehead_placeholder_62
+  - first:
+      213: 7789497993148432617
+    second: spr_enemy_undeadBonehead_placeholder_63
+  - first:
+      213: -4210495332578215205
+    second: spr_enemy_undeadBonehead_placeholder_64
+  - first:
+      213: 5079300838397538499
+    second: spr_enemy_undeadBonehead_placeholder_65
+  - first:
+      213: -8330514138266716034
+    second: spr_enemy_undeadBonehead_placeholder_66
+  - first:
+      213: 4164807776223589952
+    second: spr_enemy_undeadBonehead_placeholder_67
+  - first:
+      213: -7883748089870931605
+    second: spr_enemy_undeadBonehead_placeholder_68
+  - first:
+      213: 8030801717510877739
+    second: spr_enemy_undeadBonehead_placeholder_69
+  - first:
+      213: -8606152911955359015
+    second: spr_enemy_undeadBonehead_placeholder_70
+  - first:
+      213: 1752290042045043309
+    second: spr_enemy_undeadBonehead_placeholder_71
+  - first:
+      213: 1378270328118810953
+    second: spr_enemy_undeadBonehead_placeholder_72
+  - first:
+      213: -1954416710107548475
+    second: spr_enemy_undeadBonehead_placeholder_73
+  - first:
+      213: 4270561203069446353
+    second: spr_enemy_undeadBonehead_placeholder_74
+  - first:
+      213: -1503801489835837446
+    second: spr_enemy_undeadBonehead_placeholder_75
+  - first:
+      213: 661652484111763300
+    second: spr_enemy_undeadBonehead_placeholder_76
+  - first:
+      213: -7633996978186620830
+    second: spr_enemy_undeadBonehead_placeholder_77
+  - first:
+      213: -7841928580702332566
+    second: spr_enemy_undeadBonehead_placeholder_78
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -186,7 +285,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 256
+  spritePixelsToUnits: 188
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -235,7 +334,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spr_enemy_Undead_0
+      name: spr_enemy_undeadBonehead_placeholder_0
       rect:
         serializedVersion: 2
         x: 0
@@ -250,14 +349,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b8adb905b48635550800000000000000
-      internalID: 6148372588975086219
+      spriteID: abdefc0d440f1a3d0800000000000000
+      internalID: -3197010082104611398
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_1
+      name: spr_enemy_undeadBonehead_placeholder_1
       rect:
         serializedVersion: 2
         x: 300
@@ -272,14 +371,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 02fcc19e14fef9c50800000000000000
-      internalID: 6674316239149256480
+      spriteID: e8bd9b5037c2be2b0800000000000000
+      internalID: -5554296842902447218
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_2
+      name: spr_enemy_undeadBonehead_placeholder_2
       rect:
         serializedVersion: 2
         x: 600
@@ -294,14 +393,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 96ab1e4a8776027c0800000000000000
-      internalID: -4098161893047158167
+      spriteID: f94d37c7379c9bc90800000000000000
+      internalID: -7153465035254934369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_3
+      name: spr_enemy_undeadBonehead_placeholder_3
       rect:
         serializedVersion: 2
         x: 900
@@ -316,14 +415,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2a836f0fddf4989a0800000000000000
-      internalID: -6230360794841335646
+      spriteID: 22f9b43874a01a1a0800000000000000
+      internalID: -6800142660091011294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_4
+      name: spr_enemy_undeadBonehead_placeholder_4
       rect:
         serializedVersion: 2
         x: 1200
@@ -338,14 +437,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f13ada9f34978e630800000000000000
-      internalID: 3956545605503656735
+      spriteID: de15137a6f0a2d840800000000000000
+      internalID: 5247433497067475437
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_5
+      name: spr_enemy_undeadBonehead_placeholder_5
       rect:
         serializedVersion: 2
         x: 1500
@@ -360,14 +459,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d2c015a476a9309f0800000000000000
-      internalID: -503388964916229075
+      spriteID: 52d521f004e8f8ea0800000000000000
+      internalID: -5868315383658554075
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_6
+      name: spr_enemy_undeadBonehead_placeholder_6
       rect:
         serializedVersion: 2
         x: 1800
@@ -382,14 +481,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f5a055d97536cbb70800000000000000
-      internalID: 8916110590239640159
+      spriteID: 542ae1fdc4c6d0ad0800000000000000
+      internalID: -2734410321327381947
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_7
+      name: spr_enemy_undeadBonehead_placeholder_7
       rect:
         serializedVersion: 2
         x: 2100
@@ -404,14 +503,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0f739f97b56608d40800000000000000
-      internalID: 5584576081013848048
+      spriteID: 06611f4eb044e2bb0800000000000000
+      internalID: -4958951321812003232
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_8
+      name: spr_enemy_undeadBonehead_placeholder_8
       rect:
         serializedVersion: 2
         x: 0
@@ -426,14 +525,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 52c5dec1fe6345900800000000000000
-      internalID: 672222644995447845
+      spriteID: 44ac4cc1057a47150800000000000000
+      internalID: 5869500176892480068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_9
+      name: spr_enemy_undeadBonehead_placeholder_9
       rect:
         serializedVersion: 2
         x: 300
@@ -448,14 +547,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fe6c13fc1465d5260800000000000000
-      internalID: 7087916229200037615
+      spriteID: dc318a6fe0cc8c7f0800000000000000
+      internalID: -591998986359401523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_10
+      name: spr_enemy_undeadBonehead_placeholder_10
       rect:
         serializedVersion: 2
         x: 600
@@ -470,14 +569,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fe8754b2e86473700800000000000000
-      internalID: 519961858409855215
+      spriteID: e61bb677ea9d45dd0800000000000000
+      internalID: -2498132549932699282
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_11
+      name: spr_enemy_undeadBonehead_placeholder_11
       rect:
         serializedVersion: 2
         x: 900
@@ -492,14 +591,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ff6316f21be2ba740800000000000000
-      internalID: 5164272736249394943
+      spriteID: 16b82df3377128180800000000000000
+      internalID: -9114696912085021855
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_12
+      name: spr_enemy_undeadBonehead_placeholder_12
       rect:
         serializedVersion: 2
         x: 1200
@@ -514,14 +613,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 009e1c7bb284954a0800000000000000
-      internalID: -6604168025958389504
+      spriteID: fe157acd9254b7940800000000000000
+      internalID: 5294901833002078703
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_13
+      name: spr_enemy_undeadBonehead_placeholder_13
       rect:
         serializedVersion: 2
         x: 1500
@@ -536,14 +635,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14edb1756181f93b0800000000000000
-      internalID: -5503653735393665471
+      spriteID: 6409941932be02600800000000000000
+      internalID: 441611301476208710
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_14
+      name: spr_enemy_undeadBonehead_placeholder_14
       rect:
         serializedVersion: 2
         x: 1800
@@ -558,14 +657,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 82a58394a9c55beb0800000000000000
-      internalID: -4704752417995466200
+      spriteID: eceafef362780fe60800000000000000
+      internalID: 7994037936933809870
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_15
+      name: spr_enemy_undeadBonehead_placeholder_15
       rect:
         serializedVersion: 2
         x: 2100
@@ -580,14 +679,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dde826be8a4cdc020800000000000000
-      internalID: 2363761609222033117
+      spriteID: f756492a21e781d30800000000000000
+      internalID: 4402407254256805247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_16
+      name: spr_enemy_undeadBonehead_placeholder_16
       rect:
         serializedVersion: 2
         x: 0
@@ -602,14 +701,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 095f452f551ebf750800000000000000
-      internalID: 6339908659708229008
+      spriteID: 71c538b8276f938e0800000000000000
+      internalID: -1713067211410416617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_17
+      name: spr_enemy_undeadBonehead_placeholder_17
       rect:
         serializedVersion: 2
         x: 300
@@ -624,14 +723,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dec48640ab33a90a0800000000000000
-      internalID: -6874125007196762899
+      spriteID: b3fef92391d98dea0800000000000000
+      internalID: -5847751384591503557
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_18
+      name: spr_enemy_undeadBonehead_placeholder_18
       rect:
         serializedVersion: 2
         x: 600
@@ -646,14 +745,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 48de01048073fab40800000000000000
-      internalID: 5453638182343077252
+      spriteID: e95e22d44ed386f60800000000000000
+      internalID: 8027734386543879582
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_19
+      name: spr_enemy_undeadBonehead_placeholder_19
       rect:
         serializedVersion: 2
         x: 900
@@ -668,14 +767,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 19310ece72d352040800000000000000
-      internalID: 4622167834252809105
+      spriteID: 88beb2922db544340800000000000000
+      internalID: 4847100057149500296
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_20
+      name: spr_enemy_undeadBonehead_placeholder_20
       rect:
         serializedVersion: 2
         x: 1200
@@ -690,14 +789,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4ff10a6f37a70ea00800000000000000
-      internalID: 783760973639983092
+      spriteID: 9bd5ac097f564ad30800000000000000
+      internalID: 4441787246454660537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_21
+      name: spr_enemy_undeadBonehead_placeholder_21
       rect:
         serializedVersion: 2
         x: 1500
@@ -712,14 +811,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14ec9555a6a11b570800000000000000
-      internalID: 8480588617316159041
+      spriteID: 13be98d39b638bc50800000000000000
+      internalID: 6681150216433429297
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_22
+      name: spr_enemy_undeadBonehead_placeholder_22
       rect:
         serializedVersion: 2
         x: 1800
@@ -734,14 +833,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 28180fe2472bbf290800000000000000
-      internalID: -7855488912944234110
+      spriteID: caf6b35d4252ad810800000000000000
+      internalID: 1790784641959686060
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_23
+      name: spr_enemy_undeadBonehead_placeholder_23
       rect:
         serializedVersion: 2
         x: 2100
@@ -756,14 +855,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 52a59e233a3b1cef0800000000000000
-      internalID: -89593004055504347
+      spriteID: 165e94f285acaef40800000000000000
+      internalID: 5758637553645905249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_24
+      name: spr_enemy_undeadBonehead_placeholder_24
       rect:
         serializedVersion: 2
         x: 0
@@ -778,14 +877,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 614a0b02c361c8ff0800000000000000
-      internalID: -32626649796140010
+      spriteID: da2859854bf0eef70800000000000000
+      internalID: 9218322754528707245
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_25
+      name: spr_enemy_undeadBonehead_placeholder_25
       rect:
         serializedVersion: 2
         x: 300
@@ -800,14 +899,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 99fddaecc8aaeedc0800000000000000
-      internalID: -3607758729737543783
+      spriteID: 79d085fb787efb6e0800000000000000
+      internalID: -1819481154217570921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_26
+      name: spr_enemy_undeadBonehead_placeholder_26
       rect:
         serializedVersion: 2
         x: 600
@@ -822,14 +921,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b13402612404e4720800000000000000
-      internalID: 2832271868245852955
+      spriteID: 2c8c1185002dd9c90800000000000000
+      internalID: -7161336933529827134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_27
+      name: spr_enemy_undeadBonehead_placeholder_27
       rect:
         serializedVersion: 2
         x: 900
@@ -844,14 +943,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1456d8f0773e2ada0800000000000000
-      internalID: -5934931258419354303
+      spriteID: 5db0c3d14c715f520800000000000000
+      internalID: 2735118479768947669
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_28
+      name: spr_enemy_undeadBonehead_placeholder_28
       rect:
         serializedVersion: 2
         x: 1200
@@ -866,14 +965,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f7bd12cd68a87eaa0800000000000000
-      internalID: -6131780055818183809
+      spriteID: 1d505cc4108e064a0800000000000000
+      internalID: -6602021961444555311
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_29
+      name: spr_enemy_undeadBonehead_placeholder_29
       rect:
         serializedVersion: 2
         x: 1500
@@ -888,14 +987,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9021e69ee050d7800800000000000000
-      internalID: 611650685996241417
+      spriteID: ac1ead901905906d0800000000000000
+      internalID: -3023797090936757814
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_30
+      name: spr_enemy_undeadBonehead_placeholder_30
       rect:
         serializedVersion: 2
         x: 1800
@@ -910,14 +1009,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bf2a9344897cc46c0800000000000000
-      internalID: -4157728899176226053
+      spriteID: bf04d3b9206773df0800000000000000
+      internalID: -200561904828202757
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_31
+      name: spr_enemy_undeadBonehead_placeholder_31
       rect:
         serializedVersion: 2
         x: 2100
@@ -932,14 +1031,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6d1aa45ae5b3b8320800000000000000
-      internalID: 2561206090776355286
+      spriteID: 7903d50c6f218bd10800000000000000
+      internalID: 2141482473813258391
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_32
+      name: spr_enemy_undeadBonehead_placeholder_32
       rect:
         serializedVersion: 2
         x: 0
@@ -954,14 +1053,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eeb8472c6c78271e0800000000000000
-      internalID: -2201547980095058962
+      spriteID: 23d039ab9e4534770800000000000000
+      internalID: 8593805876787350834
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_33
+      name: spr_enemy_undeadBonehead_placeholder_33
       rect:
         serializedVersion: 2
         x: 300
@@ -976,14 +1075,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3b9049a5ad1f2f3b0800000000000000
-      internalID: -5480051876431656525
+      spriteID: 9c3a22c4f4e38de80800000000000000
+      internalID: -8153698615053605943
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_34
+      name: spr_enemy_undeadBonehead_placeholder_34
       rect:
         serializedVersion: 2
         x: 600
@@ -998,14 +1097,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 56212a2fec88b16c0800000000000000
-      internalID: -4171590207413284251
+      spriteID: aea75cbe035f8c4d0800000000000000
+      internalID: -3113969551863874838
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_35
+      name: spr_enemy_undeadBonehead_placeholder_35
       rect:
         serializedVersion: 2
         x: 900
@@ -1020,14 +1119,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 34be2832d6a0b8280800000000000000
-      internalID: -9040120363152643261
+      spriteID: 4a21b776731f3a830800000000000000
+      internalID: 4081370907589415588
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_36
+      name: spr_enemy_undeadBonehead_placeholder_36
       rect:
         serializedVersion: 2
         x: 1200
@@ -1042,14 +1141,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f5e6adae31dc08de0800000000000000
-      internalID: -1332840004273410465
+      spriteID: 31e29ad4db3eb20d0800000000000000
+      internalID: -3446410687630725613
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_37
+      name: spr_enemy_undeadBonehead_placeholder_37
       rect:
         serializedVersion: 2
         x: 1500
@@ -1064,14 +1163,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 223628bf6755ff9b0800000000000000
-      internalID: -5044219088117538014
+      spriteID: 78e8b80642e5603d0800000000000000
+      internalID: -3240799371514900857
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_38
+      name: spr_enemy_undeadBonehead_placeholder_38
       rect:
         serializedVersion: 2
         x: 1800
@@ -1086,14 +1185,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9268e61deb8d93800800000000000000
-      internalID: 592743140044998185
+      spriteID: bbd51a2e502ea86d0800000000000000
+      internalID: -2987326887901962821
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_39
+      name: spr_enemy_undeadBonehead_placeholder_39
       rect:
         serializedVersion: 2
         x: 2100
@@ -1108,14 +1207,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d819a0f7f64401330800000000000000
-      internalID: 3679516141225152909
+      spriteID: 1a682d0b7b3c05480800000000000000
+      internalID: -8912408468853193055
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_40
+      name: spr_enemy_undeadBonehead_placeholder_40
       rect:
         serializedVersion: 2
         x: 0
@@ -1130,14 +1229,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 10126dadc1c3c65a0800000000000000
-      internalID: -6526775665338474239
+      spriteID: 9cd84ac3ce3a44d50800000000000000
+      internalID: 6720676778968649161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_41
+      name: spr_enemy_undeadBonehead_placeholder_41
       rect:
         serializedVersion: 2
         x: 300
@@ -1152,14 +1251,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6c3248ecbf968d790800000000000000
-      internalID: -7505132248790457402
+      spriteID: eac6964ed117f18c0800000000000000
+      internalID: -4026375168645829458
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_42
+      name: spr_enemy_undeadBonehead_placeholder_42
       rect:
         serializedVersion: 2
         x: 600
@@ -1174,14 +1273,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7827b742767515200800000000000000
-      internalID: 167010761694737031
+      spriteID: 28d02a02f5fde1550800000000000000
+      internalID: 6133585342187572610
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_43
+      name: spr_enemy_undeadBonehead_placeholder_43
       rect:
         serializedVersion: 2
         x: 900
@@ -1196,14 +1295,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 14ddc601121578720800000000000000
-      internalID: 2848334491786468673
+      spriteID: f0213d8a1fbea47f0800000000000000
+      internalID: -627429774912712177
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_44
+      name: spr_enemy_undeadBonehead_placeholder_44
       rect:
         serializedVersion: 2
         x: 1200
@@ -1218,14 +1317,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5e1139ed89e340410800000000000000
-      internalID: 1442346606955532773
+      spriteID: faecba7c669dac460800000000000000
+      internalID: 7262856384548163247
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_45
+      name: spr_enemy_undeadBonehead_placeholder_45
       rect:
         serializedVersion: 2
         x: 1500
@@ -1240,14 +1339,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 50b5c7cede3810870800000000000000
-      internalID: 8647337817426123525
+      spriteID: 0adc27bd3f0d7a0a0800000000000000
+      internalID: -6870292960753037920
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_46
+      name: spr_enemy_undeadBonehead_placeholder_46
       rect:
         serializedVersion: 2
         x: 1800
@@ -1260,16 +1359,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 06204432100599646b9228aecbeca481
-      internalID: -1868057949
+      spriteID: 86eb226457c477160800000000000000
+      internalID: 7023166210479144552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_enemy_Undead_47
+      name: spr_enemy_undeadBonehead_placeholder_47
       rect:
         serializedVersion: 2
         x: 2100
@@ -1282,10 +1381,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 20cac12133361df4f9a8668d3ef34849
-      internalID: -425802911
+      spriteID: 622ecd8d8fd394840800000000000000
+      internalID: 5208762583030227494
       vertices: []
       indices: 
       edges: []
@@ -1294,7 +1393,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: b2400e6b5279b9f408618560b42a4aff
+    spriteID: a60074ddfc014394d8e55bc30b667d0b
     internalID: 0
     vertices: []
     indices: 
@@ -1306,54 +1405,54 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      spr_enemy_Undead_0: 6148372588975086219
-      spr_enemy_Undead_1: 6674316239149256480
-      spr_enemy_Undead_10: 519961858409855215
-      spr_enemy_Undead_11: 5164272736249394943
-      spr_enemy_Undead_12: -6604168025958389504
-      spr_enemy_Undead_13: -5503653735393665471
-      spr_enemy_Undead_14: -4704752417995466200
-      spr_enemy_Undead_15: 2363761609222033117
-      spr_enemy_Undead_16: 6339908659708229008
-      spr_enemy_Undead_17: -6874125007196762899
-      spr_enemy_Undead_18: 5453638182343077252
-      spr_enemy_Undead_19: 4622167834252809105
-      spr_enemy_Undead_2: -4098161893047158167
-      spr_enemy_Undead_20: 783760973639983092
-      spr_enemy_Undead_21: 8480588617316159041
-      spr_enemy_Undead_22: -7855488912944234110
-      spr_enemy_Undead_23: -89593004055504347
-      spr_enemy_Undead_24: -32626649796140010
-      spr_enemy_Undead_25: -3607758729737543783
-      spr_enemy_Undead_26: 2832271868245852955
-      spr_enemy_Undead_27: -5934931258419354303
-      spr_enemy_Undead_28: -6131780055818183809
-      spr_enemy_Undead_29: 611650685996241417
-      spr_enemy_Undead_3: -6230360794841335646
-      spr_enemy_Undead_30: -4157728899176226053
-      spr_enemy_Undead_31: 2561206090776355286
-      spr_enemy_Undead_32: -2201547980095058962
-      spr_enemy_Undead_33: -5480051876431656525
-      spr_enemy_Undead_34: -4171590207413284251
-      spr_enemy_Undead_35: -9040120363152643261
-      spr_enemy_Undead_36: -1332840004273410465
-      spr_enemy_Undead_37: -5044219088117538014
-      spr_enemy_Undead_38: 592743140044998185
-      spr_enemy_Undead_39: 3679516141225152909
-      spr_enemy_Undead_4: 3956545605503656735
-      spr_enemy_Undead_40: -6526775665338474239
-      spr_enemy_Undead_41: -7505132248790457402
-      spr_enemy_Undead_42: 167010761694737031
-      spr_enemy_Undead_43: 2848334491786468673
-      spr_enemy_Undead_44: 1442346606955532773
-      spr_enemy_Undead_45: 8647337817426123525
-      spr_enemy_Undead_46: -1868057949
-      spr_enemy_Undead_47: -425802911
-      spr_enemy_Undead_5: -503388964916229075
-      spr_enemy_Undead_6: 8916110590239640159
-      spr_enemy_Undead_7: 5584576081013848048
-      spr_enemy_Undead_8: 672222644995447845
-      spr_enemy_Undead_9: 7087916229200037615
+      spr_enemy_undeadBonehead_placeholder_0: -3197010082104611398
+      spr_enemy_undeadBonehead_placeholder_1: -5554296842902447218
+      spr_enemy_undeadBonehead_placeholder_10: -2498132549932699282
+      spr_enemy_undeadBonehead_placeholder_11: -9114696912085021855
+      spr_enemy_undeadBonehead_placeholder_12: 5294901833002078703
+      spr_enemy_undeadBonehead_placeholder_13: 441611301476208710
+      spr_enemy_undeadBonehead_placeholder_14: 7994037936933809870
+      spr_enemy_undeadBonehead_placeholder_15: 4402407254256805247
+      spr_enemy_undeadBonehead_placeholder_16: -1713067211410416617
+      spr_enemy_undeadBonehead_placeholder_17: -5847751384591503557
+      spr_enemy_undeadBonehead_placeholder_18: 8027734386543879582
+      spr_enemy_undeadBonehead_placeholder_19: 4847100057149500296
+      spr_enemy_undeadBonehead_placeholder_2: -7153465035254934369
+      spr_enemy_undeadBonehead_placeholder_20: 4441787246454660537
+      spr_enemy_undeadBonehead_placeholder_21: 6681150216433429297
+      spr_enemy_undeadBonehead_placeholder_22: 1790784641959686060
+      spr_enemy_undeadBonehead_placeholder_23: 5758637553645905249
+      spr_enemy_undeadBonehead_placeholder_24: 9218322754528707245
+      spr_enemy_undeadBonehead_placeholder_25: -1819481154217570921
+      spr_enemy_undeadBonehead_placeholder_26: -7161336933529827134
+      spr_enemy_undeadBonehead_placeholder_27: 2735118479768947669
+      spr_enemy_undeadBonehead_placeholder_28: -6602021961444555311
+      spr_enemy_undeadBonehead_placeholder_29: -3023797090936757814
+      spr_enemy_undeadBonehead_placeholder_3: -6800142660091011294
+      spr_enemy_undeadBonehead_placeholder_30: -200561904828202757
+      spr_enemy_undeadBonehead_placeholder_31: 2141482473813258391
+      spr_enemy_undeadBonehead_placeholder_32: 8593805876787350834
+      spr_enemy_undeadBonehead_placeholder_33: -8153698615053605943
+      spr_enemy_undeadBonehead_placeholder_34: -3113969551863874838
+      spr_enemy_undeadBonehead_placeholder_35: 4081370907589415588
+      spr_enemy_undeadBonehead_placeholder_36: -3446410687630725613
+      spr_enemy_undeadBonehead_placeholder_37: -3240799371514900857
+      spr_enemy_undeadBonehead_placeholder_38: -2987326887901962821
+      spr_enemy_undeadBonehead_placeholder_39: -8912408468853193055
+      spr_enemy_undeadBonehead_placeholder_4: 5247433497067475437
+      spr_enemy_undeadBonehead_placeholder_40: 6720676778968649161
+      spr_enemy_undeadBonehead_placeholder_41: -4026375168645829458
+      spr_enemy_undeadBonehead_placeholder_42: 6133585342187572610
+      spr_enemy_undeadBonehead_placeholder_43: -627429774912712177
+      spr_enemy_undeadBonehead_placeholder_44: 7262856384548163247
+      spr_enemy_undeadBonehead_placeholder_45: -6870292960753037920
+      spr_enemy_undeadBonehead_placeholder_46: 7023166210479144552
+      spr_enemy_undeadBonehead_placeholder_47: 5208762583030227494
+      spr_enemy_undeadBonehead_placeholder_5: -5868315383658554075
+      spr_enemy_undeadBonehead_placeholder_6: -2734410321327381947
+      spr_enemy_undeadBonehead_placeholder_7: -4958951321812003232
+      spr_enemy_undeadBonehead_placeholder_8: 5869500176892480068
+      spr_enemy_undeadBonehead_placeholder_9: -591998986359401523
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
