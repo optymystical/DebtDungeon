@@ -12,6 +12,7 @@ namespace DebtDungeon.AI
     /// - Brood Sacs - lays 2 destructible Egg Sacs that hatch
     /// - Ceiling Drop - attack from above with AoE damage
     /// - Venom Fang - rapid lifesteal bite
+    /// AI-Assisted: Gemini used for ability script; tested and verified in Unity 6.3 LTS.
     /// </summary>
     [RequireComponent(typeof(CombatAgent2D), typeof(FactionAI2D))]
     public class SpiderQueenBossAbility : MonoBehaviour

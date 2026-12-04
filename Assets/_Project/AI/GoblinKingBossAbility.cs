@@ -12,6 +12,7 @@ namespace DebtDungeon.AI
     /// - Warhorn Rally: summons Grunts and Slinger and buffs active Goblins' move speed (+25% for 5s)
     /// - Coin-Shot - fires a 5-coin cone that leaves floor coins for 3s and punishes the greedy
     /// - Bodyguard Swap: one-time position swap with the farthest healthy Goblin when cornered
+    /// AI-Assisted: Gemini used for ability script; tested and verified in Unity 6.3 LTS.
     /// </summary>
     [RequireComponent(typeof(CombatAgent2D), typeof(FactionAI2D))]
     public class GoblinKingBossAbility : MonoBehaviour

@@ -111,3 +111,7 @@ First version committed to the repo. Everything below is new compared with the v
 Faction and ChunkIntensity enums; `DamageType`, `DamageInfo`, `IDamageable`; `Archetype`, placeholder `StatType`,
 `StatRules`, `StatModifier`, `IStatProvider`; `AbilityDefinition`, `IAbilityUser`; `SpawnPoint`, `IFloorQuery`;
 `GameEvents` (`FloorGenerated`, `ActorKilled`, `PlayerDied`).
+
+## Core
+### Added
+- `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.

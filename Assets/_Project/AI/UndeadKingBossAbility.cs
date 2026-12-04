@@ -12,6 +12,7 @@ namespace DebtDungeon.AI
     /// - Raise the Fallen - revives nearby undead
     /// - Eruption - dark fire
     /// - Soul leech (Phase 2): HP drain on player, heals Undead King
+    /// AI-Assisted: Gemini used for ability script; tested and verified in Unity 6.3 LTS.
     /// </summary>
     [RequireComponent(typeof(CombatAgent2D), typeof(FactionAI2D))]
     public class UndeadKingBossAbility : MonoBehaviour
