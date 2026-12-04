@@ -36,9 +36,6 @@ namespace DebtDungeon.Game
 
         /// <summary>True once the player has opened this chest.</summary>
         public bool IsOpened => _isOpened;
-
-        // Domain reload is off (Enter Play Mode Options), so static events must be cleared each time Play starts
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
      
         /// <summary>Sets what this chest holds. ChestPlacer calls it right after placing the chest.</summary>
         public void Initialize(ChestReward reward)
