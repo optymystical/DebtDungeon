@@ -355,6 +355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _health: {fileID: 8239117192879967569}
+  _deathClip: {fileID: 8300000, guid: 39637f361226d7941a3f4913c2b67c2e, type: 3}
 --- !u!114 &2383624863722295484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -373,6 +374,7 @@ MonoBehaviour:
   _knockbackForce: 5
   _knockbackDelay: 0.2
   _playerCombatState: {fileID: 6098436760110208286}
+  _hurtClip: {fileID: 8300000, guid: 06ef3005ee2bc0b4999eb34217acf22e, type: 3}
 --- !u!114 &6098436760110208286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -431,6 +433,11 @@ MonoBehaviour:
   _blinkCooldownPerBurdenStep: 0.2
   _dodgeDistanceLossPerBurdenStep: 0.15
   _dodgeIFrameLossPerBurdenStep: 0.05
+  _errorClip: {fileID: 8300000, guid: 15073b900d4bf104a9c3fa62f60a7b1d, type: 3}
+  _boltClip: {fileID: 8300000, guid: 554a1e329fea11e4ea92b55144649a0f, type: 3}
+  _swordClip: {fileID: 8300000, guid: 7691bc100f503b24a851fc500b8f898f, type: 3}
+  _blinkClip: {fileID: 8300000, guid: 3773b80e119855a4ebf28ad5f4a08273, type: 3}
+  _dodgeClip: {fileID: 8300000, guid: 74a3f8087e2462844aea12609f8897d0, type: 3}
   _testAbilities: []
 --- !u!114 &7083286062687095106
 MonoBehaviour:
