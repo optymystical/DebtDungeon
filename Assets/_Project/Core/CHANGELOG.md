@@ -3,13 +3,21 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.14 — Dec 4, 2026
+
+- `GameEvents.RaidStarted(Faction raider, Vector3 targetPosition)` and `RaiseRaidStarted`: a raid party set off.
+  Raised by AI's `FactionFloorDirector` when the party leaves (next to the war horn); Game's objective tracker shows
+  a raid alert ("A goblin raid is on the march!", plus a warning when it's heading toward the player). Cleared on
+  Play start like the other events. Additive. *(2, UI)*
+- Follows v1.13 (Larry's `Faction.Undead` and Greg's `PotionFound`).
+
 ## v1.13 — Dec 4, 2026
 
-- `GameEvents.PotionFound(int count)` and `RaisePotionFound`: health potions the player found. Raised by Game's
-  chests; Player's potion system listens and adds them (Player can't reference Game, so the event lives here, next
-  to `GoldCollected`). Cleared on Play start like the other events. Additive. *(3, UI)*
-- `Faction.Undead = 4` Units only for Alpha; FloorGen's faction slots can
-  give Undead territory in Beta once Undead chunks exist. Additive: existing values unchanged. *(1, 2)*
+- `Faction.Undead = 4` (Larry, Dec 2): supports the Undead faction roster, spawners, and floor territory chunks.
+  Additive: existing values unchanged. *(1, 2)*
+- `GameEvents.PotionFound(int count)` and `RaisePotionFound` (Greg): health potions the player found. Raised by
+  Game's chests; Player's potion system listens and adds them (Player can't reference Game, so the event lives here,
+  next to `GoldCollected`). Cleared on Play start like the other events. Additive. *(3, UI)*
 
 ## v1.12 — Dec 2, 2026
 
@@ -134,6 +142,3 @@ Faction and ChunkIntensity enums; `DamageType`, `DamageInfo`, `IDamageable`; `Ar
 `StatRules`, `StatModifier`, `IStatProvider`; `AbilityDefinition`, `IAbilityUser`; `SpawnPoint`, `IFloorQuery`;
 `GameEvents` (`FloorGenerated`, `ActorKilled`, `PlayerDied`).
 
-## Core
-### Added
-- `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.

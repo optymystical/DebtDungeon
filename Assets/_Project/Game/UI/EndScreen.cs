@@ -5,9 +5,11 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The death screen and the results screen (same layout): what happened, the run's stats, Retry and Main Menu.
+    /// The death screen and the results screen (same layout): what happened, the run's stats, what the run did to
+    /// the debt, Retry and Main Menu. When an escape pays the debt off, the results screen becomes the ending
+    /// ("Debt Paid!", totals for the whole save, Main Menu only).
     /// Shown when the game enters Dead or Won. Put it on the GameManager's object in the Main scene, next to a
-    /// RunStatsTracker.
+    /// RunStatsTracker. The debt comes from DebtLedger, which RunDebt updates just before Won or Dead is announced.
     /// </summary>
     [DisallowMultipleComponent]
     public class EndScreen : MonoBehaviour
@@ -24,7 +26,9 @@ namespace DebtDungeon.Game
         private TextMeshProUGUI _title;
         private TextMeshProUGUI _subtitle;
         private TextMeshProUGUI _statsText;
+        private TextMeshProUGUI _debtText;
         private UnityEngine.UI.Button _retryButton;
+        private UnityEngine.UI.Button _menuButton;
 
         private void Awake()
         {
@@ -61,7 +65,9 @@ namespace DebtDungeon.Game
             if (isEnd)
             {
                 Refresh(current);
-                UIKit.Select(_retryButton);
+
+                // The ending hides Retry (the debt is gone), so Main Menu is the first button there.
+                UIKit.Select(_retryButton.gameObject.activeSelf ? _retryButton : _menuButton);
             }
         }
 
@@ -77,6 +83,16 @@ namespace DebtDungeon.Game
         private void Refresh(GameState state)
         {
             bool died = state == GameState.Dead;
+            bool paidOff = !died && DebtLedger.HasLastResult && DebtLedger.LastResult.PaidOff;
+            _retryButton.gameObject.SetActive(!paidOff);
+
+            if (paidOff)
+            {
+                ShowEnding(DebtLedger.LastResult);
+                return;
+            }
+
+            _debtText.text = DescribeDebt(died);
             _title.text = died ? "You Died" : "You Escaped!";
             _title.color = died ? UIKit.WarningText : UIKit.Accent;
             _subtitle.text = died ? DescribeDeath() : "A camp fell, the way out opened, and you reached it. The collectors will want their cut.";
@@ -88,8 +104,43 @@ namespace DebtDungeon.Game
             }
 
             _statsText.text =
-                $"Time  {RunStatsTracker.FormatTime(_stats.ElapsedSeconds)}     Level  {_stats.Level}     Gold  {_stats.Gold}\n" +
+                $"Floor  {RunSession.Depth}/{RunSession.FloorsPerRun}     Time  {RunStatsTracker.FormatTime(_stats.ElapsedSeconds)}     Level  {_stats.Level}     Gold  {_stats.Gold}\n" +
                 $"Goblins slain  {_stats.GetKills(Faction.Goblin)}     Spiders slain  {_stats.GetKills(Faction.Spider)}";
+        }
+
+        // One line about the debt. Empty until RunDebt has settled this run (PlayerDied can arrive just before that).
+        private static string DescribeDebt(bool died)
+        {
+            if (!DebtLedger.HasLastResult)
+            {
+                return string.Empty;
+            }
+
+            RunResult result = DebtLedger.LastResult;
+            string debtLeft = DebtLedger.Format(result.DebtAfter);
+
+            if (died)
+            {
+                return result.RunGold > 0
+                    ? $"Your {DebtLedger.Format(result.RunGold)} gold is lost. Debt still {debtLeft}"
+                    : $"Debt still {debtLeft}";
+            }
+
+            return result.GoldPaid > 0
+                ? $"Paid {DebtLedger.Format(result.GoldPaid)} gold to the collectors. Debt left: {debtLeft}"
+                : $"You brought back no gold. Debt still {debtLeft}";
+        }
+
+        // The ending: this escape paid the last of the debt. Totals cover every run of the save.
+        private void ShowEnding(RunResult result)
+        {
+            _title.text = "Debt Paid!";
+            _title.color = UIKit.Accent;
+            _subtitle.text = "The collectors take their last coin. You climb out of the dungeon owing nothing.";
+            _statsText.text =
+                $"Runs escaped  {result.RunsEscaped}     Deaths  {result.Deaths}     Gold paid  {DebtLedger.Format(result.TotalPaid)}\n" +
+                (_stats != null ? $"Last run  {RunStatsTracker.FormatTime(_stats.ElapsedSeconds)}     Level  {_stats.Level}     Gold  {_stats.Gold}" : string.Empty);
+            _debtText.text = "Your debt is cleared. New Game starts a fresh one.";
         }
 
         private string DescribeDeath()
@@ -117,14 +168,15 @@ namespace DebtDungeon.Game
             UIKit.Stretch(backdrop);
 
             RectTransform window = UIKit.CreatePanel(backdrop, "Window", UIKit.PanelColor);
-            UIKit.Center(window, new Vector2(820f, 560f));
+            UIKit.Center(window, new Vector2(860f, 620f));
             UIKit.AddVerticalLayout(window, 18f, 40);
 
             _title = UIKit.CreateText(window, string.Empty, 72f, TextAlignmentOptions.Center, UIKit.TextColor);
             _subtitle = UIKit.CreateText(window, string.Empty, 32f, TextAlignmentOptions.Center, UIKit.MutedText);
             _statsText = UIKit.CreateText(window, string.Empty, 28f, TextAlignmentOptions.Center, UIKit.TextColor);
+            _debtText = UIKit.CreateText(window, string.Empty, 28f, TextAlignmentOptions.Center, UIKit.WarningText);
             _retryButton = UIKit.CreateButton(window, "Retry", _gameManager.Retry, 64f);
-            UIKit.CreateButton(window, "Main Menu", _gameManager.QuitToMainMenu, 64f);
+            _menuButton = UIKit.CreateButton(window, "Main Menu", _gameManager.QuitToMainMenu, 64f);
         }
     }
 }

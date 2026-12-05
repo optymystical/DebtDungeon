@@ -391,6 +391,8 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+  _floorRun: {fileID: 0}
+  _runDebt: {fileID: 0}
 --- !u!4 &651274967
 Transform:
   m_ObjectHideFlags: 0
@@ -433,6 +435,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.MainMenuScreen
   _gameManager: {fileID: 0}
+  _debtSettings: {fileID: 11400000, guid: 6e17714d0aa54a56b640f0be55052419, type: 2}
 --- !u!114 &651274970
 MonoBehaviour:
   m_ObjectHideFlags: 0

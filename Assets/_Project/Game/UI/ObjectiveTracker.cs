@@ -12,6 +12,8 @@ namespace DebtDungeon.Game
     /// After: which hut fell (or how many exits are open) and how far away the nearest exit is, in tiles
     /// (1 world unit = 1 tile). Listens to ExitSpawner.ExitOpened and ExitsCleared and asks ExitSpawner for the
     /// nearest exit, so it never has to search the scene. A new floor puts it back to the first message.
+    /// Below it, a raid alert appears for a few seconds when Core's GameEvents.RaidStarted fires (Larry's director
+    /// raises it as a raid party sets off), in the raiding faction's colour, with a warning if it's heading your way.
     /// Put it on the GameManager's object in the Main scene, next to ExitSpawner, PlayerBootstrap and HudScreen.
     /// </summary>
     [DisallowMultipleComponent]
@@ -24,6 +26,16 @@ namespace DebtDungeon.Game
         private const float EdgeMargin = 0.06f;
         private const float ArrowSize = 48f;
         private const int ArrowTexturePixels = 32;
+
+        // Raid alert: how long it stays up, and how close (in tiles) the raid's target must be to the player
+        // for the "heading your way" warning.
+        private const float RaidAlertSeconds = 5f;
+        private const float NearbyRaidTiles = 20f;
+
+        // Faction colours from the art direction: goblins green, spiders purple, undead bone white.
+        private static readonly Color GoblinColor = new Color(0.55f, 0.85f, 0.3f, 1f);
+        private static readonly Color SpiderColor = new Color(0.78f, 0.55f, 0.98f, 1f);
+        private static readonly Color UndeadColor = new Color(0.88f, 0.85f, 0.72f, 1f);
 
         [Tooltip("Leave empty to use the ExitSpawner on this object.")]
         [SerializeField] private ExitSpawner _exitSpawner;
@@ -38,6 +50,10 @@ namespace DebtDungeon.Game
         private string _fallenHutName;     // the faction of the first hut that fell, for the one-exit message
         private int _lastDistance = -1;    // the text is only rebuilt when this or the exit count changes
         private int _lastExitCount = -1;
+
+        private GameObject _raidBanner;
+        private TextMeshProUGUI _raidText;
+        private float _raidHideTime;       // Time.time when the raid alert hides (game time, so pausing holds it)
 
         private void Awake()
         {
@@ -54,11 +70,13 @@ namespace DebtDungeon.Game
             Build();
             _objectiveText.text = FindExitText;
             _arrow.gameObject.SetActive(false);
+            _raidBanner.SetActive(false);
         }
 
         private void OnEnable()
         {
             GameEvents.GameStateChanged += OnGameStateChanged;
+            GameEvents.RaidStarted += OnRaidStarted;
             if (_exitSpawner != null)
             {
                 _exitSpawner.ExitOpened += OnExitOpened;
@@ -69,6 +87,7 @@ namespace DebtDungeon.Game
         private void OnDisable()
         {
             GameEvents.GameStateChanged -= OnGameStateChanged;
+            GameEvents.RaidStarted -= OnRaidStarted;
             if (_exitSpawner != null)
             {
                 _exitSpawner.ExitOpened -= OnExitOpened;
@@ -111,11 +130,81 @@ namespace DebtDungeon.Game
             _arrow.gameObject.SetActive(false);
             _lastDistance = -1;
             _lastExitCount = -1;
+            _raidBanner.SetActive(false); // the old floor's raids are gone with it
+        }
+
+        // A raid party set off. Shows the alert, or restarts its timer if another raid starts while it's up.
+        private void OnRaidStarted(Faction raider, Vector3 targetPosition)
+        {
+            bool headingForPlayer = false;
+            if (_bootstrap != null && _bootstrap.PlayerObject != null)
+            {
+                Vector2 playerPosition = _bootstrap.PlayerObject.transform.position;
+                headingForPlayer = Vector2.Distance(playerPosition, targetPosition) <= NearbyRaidTiles;
+            }
+
+            string raiderName = GetRaiderName(raider);
+            _raidText.text = headingForPlayer
+                ? $"A {raiderName} raid is heading your way!"
+                : $"A {raiderName} raid is on the march!";
+            _raidText.color = GetFactionColor(raider);
+
+            _raidBanner.SetActive(true);
+            _raidHideTime = Time.time + RaidAlertSeconds;
+        }
+
+        // Hides the raid alert once its time is up. Runs before the exit checks so it works with no exit open.
+        private void UpdateRaidAlert()
+        {
+            if (_raidBanner.activeSelf && Time.time >= _raidHideTime)
+            {
+                _raidBanner.SetActive(false);
+            }
+        }
+
+        // Play-mode tests before Larry's director raises the event: right-click this component's header.
+        [ContextMenu("Debug: Pretend A Goblin Raid Started Far Away")]
+        private void DebugRaidFar()
+        {
+            GameEvents.RaiseRaidStarted(Faction.Goblin, new Vector3(9999f, 9999f, 0f));
+        }
+
+        [ContextMenu("Debug: Pretend A Spider Raid Is Heading For The Player")]
+        private void DebugRaidNear()
+        {
+            Vector3 target = _bootstrap != null && _bootstrap.PlayerObject != null
+                ? _bootstrap.PlayerObject.transform.position
+                : Vector3.zero;
+            GameEvents.RaiseRaidStarted(Faction.Spider, target);
+        }
+
+        private static string GetRaiderName(Faction faction)
+        {
+            switch (faction)
+            {
+                case Faction.Goblin: return "goblin";
+                case Faction.Spider: return "spider";
+                case Faction.Undead: return "undead";
+                default: return "enemy";
+            }
+        }
+
+        private static Color GetFactionColor(Faction faction)
+        {
+            switch (faction)
+            {
+                case Faction.Goblin: return GoblinColor;
+                case Faction.Spider: return SpiderColor;
+                case Faction.Undead: return UndeadColor;
+                default: return UIKit.WarningText;
+            }
         }
 
         // LateUpdate: runs after movement, so the arrow uses this frame's player and camera positions.
         private void LateUpdate()
         {
+            UpdateRaidAlert();
+
             if (_exitSpawner == null || !_exitSpawner.IsExitOpen)
             {
                 return;
@@ -218,6 +307,19 @@ namespace DebtDungeon.Game
             _objectiveText = UIKit.CreateText(banner, string.Empty, 26f, TextAlignmentOptions.Center, UIKit.Accent);
             UIKit.Stretch(_objectiveText.rectTransform);
             UIKit.FitText(_objectiveText, 18f);
+
+            // Raid alert: a second, reddish strip just under the objective banner.
+            RectTransform raidBanner = UIKit.CreatePanel(canvas.transform, "Raid Alert", new Color(0.3f, 0.05f, 0.05f, 0.75f));
+            raidBanner.anchorMin = new Vector2(0.5f, 0.95f);
+            raidBanner.anchorMax = new Vector2(0.5f, 0.95f);
+            raidBanner.pivot = new Vector2(0.5f, 1f);
+            raidBanner.anchoredPosition = new Vector2(0f, -56f);
+            raidBanner.sizeDelta = new Vector2(760f, 44f);
+            _raidBanner = raidBanner.gameObject;
+
+            _raidText = UIKit.CreateText(raidBanner, string.Empty, 24f, TextAlignmentOptions.Center, UIKit.WarningText);
+            UIKit.Stretch(_raidText.rectTransform);
+            UIKit.FitText(_raidText, 16f);
 
             // The arrow is an Image whose position is set with anchors in UpdateArrow; its pivot is its centre,
             // so it rotates in place.
