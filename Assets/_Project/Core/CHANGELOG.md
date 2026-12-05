@@ -9,7 +9,11 @@ Every Core change gets a version bump and an entry here. "Affects" lists module 
   Raised by AI's `FactionFloorDirector` when the party leaves (next to the war horn); Game's objective tracker shows
   a raid alert ("A goblin raid is on the march!", plus a warning when it's heading toward the player). Cleared on
   Play start like the other events. Additive. *(2, UI)*
-- Follows Gregory's v1.13 (`PotionFound`, `Faction.Undead`), which is on `feature/greg-chests`.
+- Follows v1.13 (Larry's `Faction.Undead`). Greg's `PotionFound` (`feature/greg-chests`) should join that v1.13 entry when it merges.
+
+## v1.13 - Dec 2, 2026
+
+- `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.
 
 ## v1.12 — Dec 2, 2026
 
@@ -134,6 +138,3 @@ Faction and ChunkIntensity enums; `DamageType`, `DamageInfo`, `IDamageable`; `Ar
 `StatRules`, `StatModifier`, `IStatProvider`; `AbilityDefinition`, `IAbilityUser`; `SpawnPoint`, `IFloorQuery`;
 `GameEvents` (`FloorGenerated`, `ActorKilled`, `PlayerDied`).
 
-## Core
-### Added
-- `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.
