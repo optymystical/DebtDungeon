@@ -114,5 +114,79 @@ namespace DebtDungeon.FloorGen.Tests
 
             return reached.Count;
         }
+
+        // Acceptance test: is each floor larger and more dangerous than the one above it?
+        [Test]
+        public void DeeperFloors_AreLargerAndMoreDangerous()
+        {
+            FloorDepthSettings previous = null;
+            for (int depth = 1; depth <= RunLength; depth++)
+            {
+                FloorDepthSettings floor = FindFloor(depth);
+                Assert.IsNotNull(floor, "No settings for floor " + depth + ".");
+
+                if (previous != null)
+                {
+                    string pair = previous.name + " -> " + floor.name;
+                    Assert.Greater(floor.Layout.GridSize, previous.Layout.GridSize, "Not larger: " + pair);
+                    Assert.Greater(AverageMajorCells(floor), AverageMajorCells(previous), "No more spawner camps: " + pair);
+                    Assert.GreaterOrEqual(AverageTerritoryShare(floor), AverageTerritoryShare(previous), "Less enemy territory: " + pair);
+                    Assert.GreaterOrEqual(floor.Layout.SingleEnemyChance, previous.Layout.SingleEnemyChance, "Fewer lone enemies: " + pair);
+                }
+
+                previous = floor;
+            }
+        }
+
+        private FloorDepthSettings FindFloor(int depth)
+        {
+            foreach (FloorDepthSettings floor in _floors)
+            {
+                if (floor.Depth == depth)
+                {
+                    return floor;
+                }
+            }
+
+            return null;
+        }
+
+        private static float AverageMajorCells(FloorDepthSettings floor)
+        {
+            int total = 0;
+            for (int seed = 0; seed < SeedCount; seed++)
+            {
+                foreach (FloorCell cell in new FloorLayoutGenerator(floor.Layout, seed).Generate())
+                {
+                    if (cell.Intensity == DebtDungeon.Core.ChunkIntensity.Major)
+                    {
+                        total++;
+                    }
+                }
+            }
+
+            return (float)total / SeedCount;
+        }
+
+        // Share of the floor's cells a faction owns (Minor or Major), averaged over the seeds
+        private static float AverageTerritoryShare(FloorDepthSettings floor)
+        {
+            int owned = 0;
+            int cellCount = 0;
+            for (int seed = 0; seed < SeedCount; seed++)
+            {
+                FloorCell[,] cells = new FloorLayoutGenerator(floor.Layout, seed).Generate();
+                cellCount += cells.Length;
+                foreach (FloorCell cell in cells)
+                {
+                    if (cell.Owner != DebtDungeon.Core.Faction.Neutral)
+                    {
+                        owned++;
+                    }
+                }
+            }
+
+            return (float)owned / cellCount;
+        }
     }
 }
