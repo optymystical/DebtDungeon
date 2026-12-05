@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 3428146044213646400}
   - component: {fileID: 6404553495663735336}
   - component: {fileID: 4685578997928492331}
+  - component: {fileID: 114860592385015764}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -265,6 +266,21 @@ MonoBehaviour:
 
     Reach it to go
     deeper.'
+--- !u!114 &114860592385015764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3515099957080583995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 032174412dfdd2b4cb9b5b0d297fe64f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.TrapPlacer
+  _floorGenerator: {fileID: 2469256595798791893}
+  _spikePrefab: {fileID: 4996884600442228798, guid: 3f2e0f6c49803b541abbbcf2f1c753a6, type: 3}
+  _webPrefab: {fileID: 2290047772409120191, guid: cf35485a627b15541a52fa46ce34aa56, type: 3}
 --- !u!1 &5144241545101038788
 GameObject:
   m_ObjectHideFlags: 0
