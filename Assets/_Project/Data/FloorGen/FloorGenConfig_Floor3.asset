@@ -25,4 +25,5 @@ MonoBehaviour:
   _maxMajorPerFaction: 3
   _extraConnections: 11
   _singleEnemyChance: 0.8
+  _trapChance: 0.7
   _waterSpeedMultiplier: 0.5
