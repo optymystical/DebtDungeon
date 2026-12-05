@@ -320,6 +320,41 @@ namespace DebtDungeon.AI
                     Destroy(_activeSpawners[i].gameObject);
                 }
             }
+            SlowWebTile2D[] webs = FindObjectsByType<SlowWebTile2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < webs.Length; i++)
+            {
+                if (webs[i] != null)
+                {
+                    Destroy(webs[i].gameObject);
+                }
+            }
+
+            BroodSac2D[] sacs = FindObjectsByType<BroodSac2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < sacs.Length; i++)
+            {
+                if (sacs[i] != null)
+                {
+                    Destroy(sacs[i].gameObject);
+                }
+            }
+
+            BonePile2D[] piles = FindObjectsByType<BonePile2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < piles.Length; i++)
+            {
+                if (piles[i] != null)
+                {
+                    Destroy(piles[i].gameObject);
+                }
+            }
+
+            FloorCoinBait2D[] coins = FindObjectsByType<FloorCoinBait2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < coins.Length; i++)
+            {
+                if (coins[i] != null)
+                {
+                    Destroy(coins[i].gameObject);
+                }
+            }
         }
 
         private void ProcessFloorSpawnPoints(IFloorQuery floor)
@@ -681,6 +716,7 @@ namespace DebtDungeon.AI
                     if (finalTarget != Vector3.zero)
                     {
                         PlayRaidCueSound(cfg, origin);
+                        GameEvents.RaiseRaidStarted(cfg.Faction, finalTarget);
 
                         for (int i = 0; i < assembledUnits.Count; i++)
                         {
@@ -723,7 +759,7 @@ namespace DebtDungeon.AI
         {
             if (cfg.RaidHornCue != null)
             {
-                AudioSource.PlayClipAtPoint(cfg.RaidHornCue, origin);
+                AudioSource.PlayClipAtPoint(cfg.RaidHornCue, origin, SoundSettings.SfxVolume);
             }
             else
             {

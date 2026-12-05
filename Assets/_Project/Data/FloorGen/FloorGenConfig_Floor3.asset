@@ -15,15 +15,14 @@ MonoBehaviour:
   _gridSize: 7
   _firstFaction: 2
   _secondFaction: 3
-  _minHotspotDistance: 2
+  _minHotspotDistance: 3
   _startSafeRadius: 1
-  _minHotspotStrength: 0.8
-  _maxHotspotStrength: 1.2
-  _heatRadius: 3
-  _minorThreshold: 0.35
+  _minHotspotStrength: 1
+  _maxHotspotStrength: 1.4
+  _heatRadius: 4
+  _minorThreshold: 0.3
   _majorThreshold: 0.75
-  _maxMajorPerFaction: 2
-  _extraConnections: 6
-  _singleEnemyChance: 0.6
-  _trapChance: 0.7
+  _maxMajorPerFaction: 3
+  _extraConnections: 11
+  _singleEnemyChance: 0.8
   _waterSpeedMultiplier: 0.5
