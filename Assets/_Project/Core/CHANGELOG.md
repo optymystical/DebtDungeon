@@ -3,6 +3,10 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.13 - Dec 2, 2026
+
+- `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.
+
 ## v1.12 — Dec 2, 2026
 
 - New static `SoundSettings`: `SfxVolume` (0–1), `SfxVolumeChanged`, and `PlaySfx(source, clip[, volumeScale])`,
@@ -126,6 +130,3 @@ Faction and ChunkIntensity enums; `DamageType`, `DamageInfo`, `IDamageable`; `Ar
 `StatRules`, `StatModifier`, `IStatProvider`; `AbilityDefinition`, `IAbilityUser`; `SpawnPoint`, `IFloorQuery`;
 `GameEvents` (`FloorGenerated`, `ActorKilled`, `PlayerDied`).
 
-## Core
-### Added
-- `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.
