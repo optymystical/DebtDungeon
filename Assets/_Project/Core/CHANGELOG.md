@@ -3,6 +3,14 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.14 — Dec 4, 2026
+
+- `GameEvents.RaidStarted(Faction raider, Vector3 targetPosition)` and `RaiseRaidStarted`: a raid party set off.
+  Raised by AI's `FactionFloorDirector` when the party leaves (next to the war horn); Game's objective tracker shows
+  a raid alert ("A goblin raid is on the march!", plus a warning when it's heading toward the player). Cleared on
+  Play start like the other events. Additive. *(2, UI)*
+- Follows v1.13 (Larry's `Faction.Undead`). Greg's `PotionFound` (`feature/greg-chests`) should join that v1.13 entry when it merges.
+
 ## v1.13 - Dec 2, 2026
 
 - `Faction.Undead = 4` added to `DebtDungeon.Core.Faction` enum to support the Undead faction roster, spawners, and floor territory chunks.

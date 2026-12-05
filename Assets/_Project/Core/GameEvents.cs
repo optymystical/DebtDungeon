@@ -30,6 +30,12 @@ namespace DebtDungeon.Core
         /// <summary>A faction spawner was destroyed at a position. Raised by AI. Game spawns the exit on the first one.</summary>
         public static event Action<Faction, Vector3> SpawnerDestroyed;
 
+        /// <summary>
+        /// Core v1.14. A faction sent a raid party: (the raiding faction, where the raid is heading). Raised by AI's
+        /// FactionFloorDirector when the party sets off. Game shows a raid alert on the HUD.
+        /// </summary>
+        public static event Action<Faction, Vector3> RaidStarted;
+
         /// <summary>The player picked up gold (the amount). Raised by Game's gold pickups and chests. The HUD adds it to the score.</summary>
         public static event Action<int> GoldCollected;
 
@@ -81,6 +87,12 @@ namespace DebtDungeon.Core
             SpawnerDestroyed?.Invoke(faction, position);
         }
 
+        /// <summary>Announces that a raid party set off toward a position. Only AI's director should call this.</summary>
+        public static void RaiseRaidStarted(Faction raider, Vector3 targetPosition)
+        {
+            RaidStarted?.Invoke(raider, targetPosition);
+        }
+
         /// <summary>Announces collected gold.</summary>
         public static void RaiseGoldCollected(int amount)
         {
@@ -107,6 +119,7 @@ namespace DebtDungeon.Core
             PlayerDied = null;
             PlayerLeveledUp = null;
             SpawnerDestroyed = null;
+            RaidStarted = null;
             GoldCollected = null;
             GameStateChanged = null;
             CurrentGameState = GameState.MainMenu;
