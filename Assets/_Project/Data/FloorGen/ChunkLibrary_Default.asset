@@ -36,3 +36,6 @@ MonoBehaviour:
   _chestMarker: {fileID: 11400000, guid: 3df9271c1f2937a409f1f455a6db34e0, type: 2}
   _enemyMarker: {fileID: 11400000, guid: c5f36bf337ec04c419799d5ece667eda, type: 2}
   _waterMarker: {fileID: 11400000, guid: 430322f25a57ccb449d6ebff449c5464, type: 2}
+  _signMarker: {fileID: 11400000, guid: d475a255eb244af418d209f89224addc, type: 2}
+  _spikeTrapMarker: {fileID: 11400000, guid: 7cabe4cf648a6eb4e96a4df91ed45f31, type: 2}
+  _webTrapMarker: {fileID: 11400000, guid: f890b115122d55a428f0c01966439126, type: 2}

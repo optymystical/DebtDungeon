@@ -151,7 +151,14 @@ namespace DebtDungeon.Game
                 bool selected = _creator.Preset == choice;
                 string label = Marked($"{choice.DisplayName}  ({choice.Role})", selected);
                 UIKit.CreateButton(_presetList, label, () => SelectPreset(choice), 60f);
-                UIKit.CreateText(_presetList, DescribePreset(choice), 22f, TextAlignmentOptions.Left, UIKit.MutedText);
+
+                // Split for readability: the flavour text, then the numbers on their own line in the accent colour.
+                if (!string.IsNullOrEmpty(choice.Description))
+                {
+                    UIKit.CreateText(_presetList, choice.Description, 22f, TextAlignmentOptions.Left, UIKit.MutedText);
+                }
+
+                UIKit.CreateText(_presetList, DescribePresetStats(choice), 22f, TextAlignmentOptions.Left, UIKit.Accent);
             }
         }
 
@@ -197,7 +204,8 @@ namespace DebtDungeon.Game
 
         // ----- Helpers -----
 
-        private string DescribePreset(PresetDefinition preset)
+        // The preset's starting stats and max HP on one line, e.g. "Strength 20   Dexterity 14   Constitution 16   HP 120".
+        private string DescribePresetStats(PresetDefinition preset)
         {
             CharacterStats stats = preset.CreateStats();
             List<string> parts = new List<string>();
@@ -207,8 +215,7 @@ namespace DebtDungeon.Game
             }
 
             int maxHealth = PlayerStats.CalculateMaxHealth(stats, PreviewBaseHealth, PreviewHealthPerPoint);
-            string description = string.IsNullOrEmpty(preset.Description) ? string.Empty : preset.Description + "\n";
-            return description + string.Join("   ", parts) + $"   HP {maxHealth}";
+            return string.Join("   ", parts) + $"   HP {maxHealth}";
         }
 
         private static string Marked(string label, bool selected)
@@ -245,7 +252,7 @@ namespace DebtDungeon.Game
             RectTransform middle = CreateColumn(columns, "3. Loadout");
             _loadoutList = CreateList(middle, "Loadout");
             _burdenText = UIKit.CreateText(middle, string.Empty, 26f, TextAlignmentOptions.Left, UIKit.Accent);
-            UIKit.CreateText(middle, "You can change gear and repair armor later at the station in your starting room (out of combat).", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+            UIKit.CreateText(middle, "You can change gear and repair armor later at the station in your starting room (out of combat).", 22f, TextAlignmentOptions.Left, UIKit.MutedText);
 
             RectTransform right = CreateColumn(columns, "4. Name");
             _nameBox = UIInput.CreateTextBox(right, "Unnamed Debtor", NameCharacterLimit, 64f);
@@ -261,7 +268,7 @@ namespace DebtDungeon.Game
         private static RectTransform CreateColumn(Transform parent, string heading)
         {
             RectTransform column = UIKit.CreatePanel(parent, heading, UIKit.PanelColor);
-            UIKit.AddVerticalLayout(column, 12f, 24);
+            UIKit.AddVerticalLayout(column, 16f, 24);
             UIKit.CreateText(column, heading, 32f, TextAlignmentOptions.Left, UIKit.TextColor);
             return column;
         }
@@ -269,7 +276,7 @@ namespace DebtDungeon.Game
         private static RectTransform CreateList(Transform parent, string name)
         {
             RectTransform list = UIKit.CreateGroup(parent, name);
-            UIKit.AddVerticalLayout(list, 8f, 0);
+            UIKit.AddVerticalLayout(list, 12f, 0);
             return list;
         }
     }

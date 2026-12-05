@@ -5,8 +5,9 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The title screen: Start (to character creation), How to Play, Options (master, music and SFX volume,
-    /// fullscreen), Credits and Quit.
+    /// The title screen: Continue and New Game (both go to character creation), How to Play, Options (master,
+    /// music and SFX volume, fullscreen), Credits and Quit. Shows the saved debt; Continue only appears while a
+    /// debt is in progress, and New Game asks before replacing one.
     /// Shown while the game is in MainMenu. Put it on the GameManager's object in the MainMenu scene.
     /// </summary>
     [DisallowMultipleComponent]
@@ -15,11 +16,19 @@ namespace DebtDungeon.Game
         [Tooltip("Leave empty to use the GameManager on this object.")]
         [SerializeField] private GameManager _gameManager;
 
+        [Tooltip("Data/Game/DebtSettings: the debt a New Game starts with. Empty = the default 1,500.")]
+        [SerializeField] private DebtSettings _debtSettings;
+
         private GameObject _root;
         private GameObject _credits;
         private GameObject _options;
+        private GameObject _confirmNewGame;
         private HowToPlayPanel _howToPlay;
-        private UnityEngine.UI.Button _startButton;
+        private UnityEngine.UI.Button _continueButton;
+        private UnityEngine.UI.Button _newGameButton;
+        private UnityEngine.UI.Button _confirmCancelButton;
+        private TextMeshProUGUI _debtText;
+        private TextMeshProUGUI _confirmText;
         private UnityEngine.UI.Button _howToPlayButton;
         private UnityEngine.UI.Button _optionsButton;
         private UnityEngine.UI.Button _creditsBackButton;
@@ -39,6 +48,7 @@ namespace DebtDungeon.Game
             Build();
             _credits.SetActive(false);
             _options.SetActive(false);
+            _confirmNewGame.SetActive(false);
             Show(GameEvents.CurrentGameState == GameState.MainMenu);
         }
 
@@ -64,8 +74,71 @@ namespace DebtDungeon.Game
             {
                 _credits.SetActive(false);
                 _options.SetActive(false);
+                _confirmNewGame.SetActive(false);
                 _howToPlay.Hide();
-                UIKit.Select(_startButton);
+                RefreshDebt();
+                SelectFirstButton();
+            }
+        }
+
+        // The debt line and which start buttons show. Run each time the menu appears, since a run may have
+        // changed the debt (or paid it off) since the last time.
+        private void RefreshDebt()
+        {
+            bool hasSave = DebtLedger.HasSave;
+            _continueButton.gameObject.SetActive(hasSave);
+            _debtText.gameObject.SetActive(hasSave);
+            if (hasSave)
+            {
+                _debtText.text = $"You owe {DebtLedger.Format(DebtLedger.Debt)} gold";
+            }
+        }
+
+        // Continue when there's a debt to continue, otherwise New Game.
+        private void SelectFirstButton()
+        {
+            UIKit.Select(DebtLedger.HasSave ? _continueButton : _newGameButton);
+        }
+
+        // Continue keeps the saved debt. Only the debt is saved, so a run always starts with a new character.
+        private void Continue()
+        {
+            _gameManager.OpenCharacterCreation();
+        }
+
+        // New Game with no save starts right away; with a debt in progress it asks first.
+        private void NewGame()
+        {
+            if (DebtLedger.HasSave)
+            {
+                ShowConfirmNewGame(true);
+                return;
+            }
+
+            StartNewGame();
+        }
+
+        private void StartNewGame()
+        {
+            DebtLedger.StartNewGame(DebtSettings.GetStartingDebt(_debtSettings));
+            _gameManager.OpenCharacterCreation();
+        }
+
+        private void ShowConfirmNewGame(bool visible)
+        {
+            _confirmNewGame.SetActive(visible);
+            if (visible)
+            {
+                string owed = DebtLedger.Format(DebtLedger.Debt);
+                string fresh = DebtLedger.Format(DebtSettings.GetStartingDebt(_debtSettings));
+                _confirmText.text = $"You owe {owed} gold. A new game replaces that with a fresh debt of {fresh} gold.";
+
+                // Cancel is selected first, so pressing Enter by accident doesn't wipe the save.
+                UIKit.Select(_confirmCancelButton);
+            }
+            else
+            {
+                UIKit.Select(_newGameButton);
             }
         }
 
@@ -85,7 +158,14 @@ namespace DebtDungeon.Game
         private void ShowCredits(bool visible)
         {
             _credits.SetActive(visible);
-            UIKit.Select(visible ? _creditsBackButton : _startButton);
+            if (visible)
+            {
+                UIKit.Select(_creditsBackButton);
+            }
+            else
+            {
+                SelectFirstButton();
+            }
         }
 
         private void ShowOptions(bool visible)
@@ -156,15 +236,17 @@ namespace DebtDungeon.Game
             RectTransform column = UIKit.CreateGroup(background, "Column");
             // Wide enough for the tagline on one line and tall enough for everything, so the layout never has
             // to squeeze a label below its real height (that's what made the tagline overlap Start).
-            UIKit.Center(column, new Vector2(960f, 860f));
+            UIKit.Center(column, new Vector2(960f, 940f));
             UIKit.AddVerticalLayout(column, 22f, 0);
 
             UIKit.CreateText(column, "Debt Dungeon", 96f, TextAlignmentOptions.Center, UIKit.Accent);
             UIKit.CreateText(column, "Work off what you owe. Try not to die doing it.", 28f, TextAlignmentOptions.Center, UIKit.MutedText);
+            _debtText = UIKit.CreateText(column, string.Empty, 32f, TextAlignmentOptions.Center, UIKit.WarningText);
             // The buttons sit in their own group, padded in from the sides so they stay 560 px wide.
             RectTransform buttons = UIKit.CreateGroup(column, "Buttons");
             UIKit.AddVerticalLayout(buttons, 22f, 0).padding = new RectOffset(200, 200, 0, 0);
-            _startButton = UIKit.CreateButton(buttons, "Start", _gameManager.OpenCharacterCreation, 72f);
+            _continueButton = UIKit.CreateButton(buttons, "Continue", Continue, 72f);
+            _newGameButton = UIKit.CreateButton(buttons, "New Game", NewGame, 72f);
             _howToPlayButton = UIKit.CreateButton(buttons, "How to Play", () => ShowHowToPlay(true), 72f);
             _optionsButton = UIKit.CreateButton(buttons, "Options", () => ShowOptions(true), 72f);
             UIKit.CreateButton(buttons, "Credits", () => ShowCredits(true), 72f);
@@ -203,6 +285,18 @@ namespace DebtDungeon.Game
             _fullscreenButton = UIKit.CreateButton(optionsWindow, string.Empty, ToggleFullscreen, 64f);
             UIKit.CreateText(optionsWindow, "More options in Beta.", 22f, TextAlignmentOptions.Center, UIKit.MutedText);
             _optionsBackButton = UIKit.CreateButton(optionsWindow, "Back", () => ShowOptions(false), 64f);
+
+            // New Game confirmation: shown only when a debt is in progress.
+            RectTransform confirm = UIKit.CreatePanel(background, "Confirm New Game", UIKit.Backdrop);
+            UIKit.Stretch(confirm);
+            _confirmNewGame = confirm.gameObject;
+            RectTransform confirmWindow = UIKit.CreatePanel(confirm, "Window", UIKit.PanelColor);
+            UIKit.Center(confirmWindow, new Vector2(720f, 440f));
+            UIKit.AddVerticalLayout(confirmWindow, 16f, 40);
+            UIKit.CreateText(confirmWindow, "Start over?", 56f, TextAlignmentOptions.Center, UIKit.Accent);
+            _confirmText = UIKit.CreateText(confirmWindow, string.Empty, 28f, TextAlignmentOptions.Center, UIKit.TextColor);
+            UIKit.CreateButton(confirmWindow, "Start Over", StartNewGame, 64f);
+            _confirmCancelButton = UIKit.CreateButton(confirmWindow, "Cancel", () => ShowConfirmNewGame(false), 64f);
 
             // How to Play: the shared window (also used by the pause menu), built last so it sits on top.
             _howToPlay = new HowToPlayPanel(background, () => ShowHowToPlay(false));

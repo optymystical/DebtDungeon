@@ -7,6 +7,9 @@ namespace DebtDungeon.FloorGen
         Station = 1,
         Chest = 2,
         Enemy = 3,
-        Water = 4
+        Water = 4,
+        Sign = 5,
+        SpikeTrap = 6,
+        WebTrap =7
     }
 }

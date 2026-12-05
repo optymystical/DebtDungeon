@@ -175,7 +175,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 7.265625
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -584,6 +584,7 @@ GameObject:
   - component: {fileID: 1398917787}
   - component: {fileID: 1398917788}
   - component: {fileID: 1398917789}
+  - component: {fileID: 1398917790}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -623,6 +624,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   _floorRun: {fileID: 260033914}
+  _runDebt: {fileID: 0}
 --- !u!4 &1398917775
 Transform:
   m_ObjectHideFlags: 0
@@ -870,9 +872,22 @@ MonoBehaviour:
   _goblinSlingerPrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
   _skitterlingPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
   _webWeaverPrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
+  _orcBrutePrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
+  _broodguardPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+  _undeadRisenPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
+  _undeadBoneHeadPrefab: {fileID: 4645621396471598311, guid: 166e67538f77c514eb15cc6deba7a4f6, type: 3}
+  _undeadBloaterPrefab: {fileID: 4645621396471598311, guid: 92d9de2ef13a91648a9491dba5b07627, type: 3}
   _goblinCampPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
   _spiderNestPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
+  _undeadCampPrefab: {fileID: 3260601129962617940, guid: 16961531f2b9ead438335267e586a995, type: 3}
+  _goblinKingPrefab: {fileID: 4645621396471598311, guid: 566366a09a6e01d419688551df7a3517, type: 3}
+  _spiderQueenPrefab: {fileID: 2298115806659062241, guid: cbed47221de7d5e4280def349ba1aa91, type: 3}
+  _undeadKingPrefab: {fileID: 4645621396471598311, guid: 407ca8df225908149a66bb825781eb7f, type: 3}
   _stationPrefab: {fileID: 7257112416641590013, guid: 6ecc3dfcc51967e478f54704b8f6ae6d, type: 3}
+  _chestPrefab: {fileID: 7828402977419250510, guid: a1d1ed1c5b0f7624e87f4b765f13ad08, type: 3}
+  _exitPrefab: {fileID: 3995699613843994786, guid: a91d3ceaba5658e4aad520e786dfb965, type: 3}
+  _spikeTrapPrefab: {fileID: 1376644943310205755, guid: 3f2e0f6c49803b541abbbcf2f1c753a6, type: 3}
+  _webTrapPrefab: {fileID: 3307838390477277450, guid: cf35485a627b15541a52fa46ce34aa56, type: 3}
 --- !u!114 &1398917789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -887,6 +902,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.ObjectiveTracker
   _exitSpawner: {fileID: 0}
   _bootstrap: {fileID: 0}
+--- !u!114 &1398917790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80ab59705d4d79f46a5f56738bdabc2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.RunDebt
+  _settings: {fileID: 11400000, guid: 6e17714d0aa54a56b640f0be55052419, type: 2}
+  _stats: {fileID: 0}
 --- !u!1 &1890246882
 GameObject:
   m_ObjectHideFlags: 0
