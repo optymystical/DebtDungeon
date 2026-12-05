@@ -104,7 +104,7 @@ namespace DebtDungeon.Game
             }
 
             _statsText.text =
-                $"Time  {RunStatsTracker.FormatTime(_stats.ElapsedSeconds)}     Level  {_stats.Level}     Gold  {_stats.Gold}\n" +
+                $"Floor  {RunSession.Depth}/{RunSession.FloorsPerRun}     Time  {RunStatsTracker.FormatTime(_stats.ElapsedSeconds)}     Level  {_stats.Level}     Gold  {_stats.Gold}\n" +
                 $"Goblins slain  {_stats.GetKills(Faction.Goblin)}     Spiders slain  {_stats.GetKills(Faction.Spider)}";
         }
 

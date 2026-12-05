@@ -85,13 +85,13 @@ namespace DebtDungeon.Game
             Button previous = UIKit.CreateButton(row, "<", () => CycleSlot(loadout, slot, -1), 56f);
             UIKit.SetSize(previous, 56f, 56f).flexibleWidth = 0f;
             TextMeshProUGUI slotLabel = UIKit.CreateText(row, $"{slot}: {itemName}", 26f, TextAlignmentOptions.Center, UIKit.TextColor);
-            UIKit.FitText(slotLabel, 16f);
+            UIKit.FitText(slotLabel, 20f);
             Button next = UIKit.CreateButton(row, ">", () => CycleSlot(loadout, slot, 1), 56f);
             UIKit.SetSize(next, 56f, 56f).flexibleWidth = 0f;
 
             if (equipped != null && !string.IsNullOrEmpty(equipped.Description))
             {
-                UIKit.CreateText(_list, equipped.Description, 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+                UIKit.CreateText(_list, equipped.Description, 22f, TextAlignmentOptions.Left, UIKit.MutedText);
             }
         }
 
@@ -111,7 +111,7 @@ namespace DebtDungeon.Game
             UIKit.SetSize(row, 52f);
 
             TextMeshProUGUI affixLabel = UIKit.CreateText(row, $"{affix.DisplayName}: {state}", 24f, TextAlignmentOptions.MidlineLeft, UIKit.TextColor);
-            UIKit.FitText(affixLabel, 16f);
+            UIKit.FitText(affixLabel, 18f);
             UIKit.CreateButton(row, "Offensive", () => AttuneAffix(loadout, affix, AffixForm.Offensive), 52f);
             UIKit.CreateButton(row, "Defensive", () => AttuneAffix(loadout, affix, AffixForm.Defensive), 52f);
             UIKit.CreateButton(row, "Remove", () => RemoveAffix(loadout, affix), 52f);
