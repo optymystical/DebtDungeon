@@ -25,6 +25,7 @@ GameObject:
   - component: {fileID: -4084318085639089182}
   - component: {fileID: 3223392285724038427}
   - component: {fileID: 2018102600356526299}
+  - component: {fileID: 5376546670510365110}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -317,6 +318,7 @@ MonoBehaviour:
   _rb: {fileID: 1030241875207564683}
   _hitFeedback: {fileID: 2383624863722295484}
   _abilityRunner: {fileID: 7117527635846813071}
+  _healthPotions: {fileID: 5376546670510365110}
   _baseMoveSpeed: 4
   _martialMoveSpeed: 1
   _magicMoveSpeed: 0.85
@@ -355,7 +357,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _health: {fileID: 8239117192879967569}
-  _deathClip: {fileID: 8300000, guid: 39637f361226d7941a3f4913c2b67c2e, type: 3}
 --- !u!114 &2383624863722295484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438,7 +439,11 @@ MonoBehaviour:
   _swordClip: {fileID: 8300000, guid: 7691bc100f503b24a851fc500b8f898f, type: 3}
   _blinkClip: {fileID: 8300000, guid: 3773b80e119855a4ebf28ad5f4a08273, type: 3}
   _dodgeClip: {fileID: 8300000, guid: 74a3f8087e2462844aea12609f8897d0, type: 3}
-  _testAbilities: []
+  _testAbilities:
+  - {fileID: 11400000, guid: 08ad14c6c4a6049448e42eca7fb2b45c, type: 2}
+  - {fileID: 11400000, guid: 98aa35d96533459e9922d63321de85c1, type: 2}
+  - {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
+  - {fileID: 11400000, guid: c861534537004c238ab8ee8051199017, type: 2}
 --- !u!114 &7083286062687095106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -535,3 +540,22 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: -1, y: -1, z: 0}
+--- !u!114 &5376546670510365110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707825229474092213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb64076db5235f545a4a6c95d66cc8f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.HealthPotions
+  _healthPotion: {fileID: 11400000, guid: 8bc06d6e8249c2c4f86cdfa9662b018f, type: 2}
+  _health: {fileID: 8239117192879967569}
+  _audioSource: {fileID: -6794043397519050732}
+  _pickupClip: {fileID: 8300000, guid: 8913fbd4b14b8304ca1e0da83a467883, type: 3}
+  _drinkClip: {fileID: 8300000, guid: fc68c0f3622bacd44a178f423ab189c0, type: 3}
+  _potionCap: 3
+  _cooldown: 5

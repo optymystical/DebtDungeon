@@ -75,17 +75,6 @@ namespace DebtDungeon.Player
         public event Action<int> AbilityReady;
         public event Action<int> InsufficientEnergy;
 
-        // For testing
-        [SerializeField] private List<AbilityDefinition> _testAbilities;
-
-        private void Start()
-        {
-            foreach (AbilityDefinition ability in _testAbilities)
-            {
-                GrantAbility(ability);
-            }
-        }
-
         private void Awake()
         {
             GameObject owner = _player != null ? _player : gameObject;
@@ -450,16 +439,8 @@ namespace DebtDungeon.Player
                 return false;
             }
 
-            // Determine if basic attack is heavy for screen shake
-            bool isHeavy = false;
-            if (basicAttack.IsHeavy)
-            {
-                isHeavy = true;
-            }
-
             // Player is able to make a basic attack, so starting attack
-            PlayerAttacking?.Invoke(isHeavy);
-            _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction));
+            _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction, basicAttack.IsHeavy));
             return true;
         }
 
@@ -602,7 +583,7 @@ namespace DebtDungeon.Player
             _health.SetInvulnerable(false);
         }
 
-        private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction)
+        private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction, bool isHeavy)
         {
             yield return new WaitForSeconds(basicAttack.Windup);
             _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
@@ -619,6 +600,7 @@ namespace DebtDungeon.Player
                 SoundSettings.PlaySfx(_audioSource, _swordClip);
             }
 
+            PlayerAttacking?.Invoke(isHeavy);
             basicAttack.Execute(_player, Faction.Player, direction, Mathf.RoundToInt(basicAttack.BaseDamage * power),
                 ConsumeAttackAccuracy());
             _windingUpCoroutine = null;
