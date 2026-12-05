@@ -75,17 +75,6 @@ namespace DebtDungeon.Player
         public event Action<int> AbilityReady;
         public event Action<int> InsufficientEnergy;
 
-        // For testing
-        [SerializeField] private List<AbilityDefinition> _testAbilities;
-
-        private void Start()
-        {
-            foreach (AbilityDefinition ability in _testAbilities)
-            {
-                GrantAbility(ability);
-            }
-        }
-
         private void Awake()
         {
             GameObject owner = _player != null ? _player : gameObject;
@@ -110,6 +99,11 @@ namespace DebtDungeon.Player
             _sprintCoroutine = null;
             _sprintingTimer = null;
             _iFrameCoroutine = null;
+        }
+
+        private void Start()
+        {
+            Debug.Log("AbilityRunner");
         }
 
         // ---- Passives (wrap-up additions) ----

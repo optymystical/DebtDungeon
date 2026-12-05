@@ -722,6 +722,7 @@ GameObject:
   - component: {fileID: 802778187}
   - component: {fileID: 802778189}
   - component: {fileID: 802778190}
+  - component: {fileID: 802778191}
   m_Layer: 0
   m_Name: TestsHolder
   m_TagString: Untagged
@@ -788,6 +789,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.TestStatus
   _statusEffects: {fileID: 1784213317}
+--- !u!114 &802778191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802778186}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba330ee8770d5f34988deaad21a76a5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _abilityRunner: {fileID: 7117527635846813071, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
+  _testAbilities:
+  - {fileID: 11400000, guid: 08ad14c6c4a6049448e42eca7fb2b45c, type: 2}
+  - {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
 --- !u!1001 &874915175
 PrefabInstance:
   m_ObjectHideFlags: 0

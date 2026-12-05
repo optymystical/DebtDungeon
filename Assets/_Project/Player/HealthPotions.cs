@@ -58,6 +58,8 @@ namespace DebtDungeon.Player
                 _quantity = _potionCap;
                 return false;
             }
+
+            SoundSettings.PlaySfx(_audioSource, _pickupClip);
             return true;
         }
 
@@ -67,7 +69,6 @@ namespace DebtDungeon.Player
             {
                 if (Add(1))
                 {
-                    SoundSettings.PlaySfx(_audioSource, _pickupClip);
                     Destroy(collision.gameObject);
                 }
             }
