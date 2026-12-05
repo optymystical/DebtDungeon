@@ -8,6 +8,8 @@ namespace DebtDungeon.FloorGen
         Chest = 2,
         Enemy = 3,
         Water = 4,
-        Sign = 5
+        Sign = 5,
+        SpikeTrap = 6,
+        WebTrap =7
     }
 }

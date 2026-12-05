@@ -21,6 +21,8 @@ namespace DebtDungeon.FloorGen
         [SerializeField] private TileBase _enemyMarker;
         [SerializeField] private TileBase _waterMarker;
         [SerializeField] private TileBase _signMarker;
+        [SerializeField] private TileBase _spikeTrapMarker;
+        [SerializeField] private TileBase _webTrapMarker;
         private const int MinSignsPerSpawnChunk = 3;
 
         /// <summary>Picks a chunk for a cell. Falls back to a neutral 4-way; returns null only if there is none.</summary>
@@ -121,6 +123,17 @@ namespace DebtDungeon.FloorGen
                 kind = MarkerKind.Sign;
                 return true;
             }
+            if (tile == _spikeTrapMarker)
+            {
+                kind = MarkerKind.SpikeTrap;
+                return true;
+            }
+
+            if (tile == _webTrapMarker)
+            {
+                kind = MarkerKind.WebTrap;
+                return true;
+            }
 
             return false;
         }
@@ -144,9 +157,9 @@ namespace DebtDungeon.FloorGen
             CheckFourWay(problems, Faction.Spider, ChunkIntensity.Minor, false, "Spider Minor");
             CheckFourWay(problems, Faction.Spider, ChunkIntensity.Major, false, "Spider Major");
 
-            if (_spawnerMarker == null || _stationMarker == null || _chestMarker == null || _enemyMarker == null || _waterMarker == null || _signMarker == null)
+            if (_spawnerMarker == null || _stationMarker == null || _chestMarker == null || _enemyMarker == null || _waterMarker == null || _signMarker == null || _spikeTrapMarker == null || _webTrapMarker == null)
             {
-                problems.Add("All six marker tiles need to be assigned.");
+                problems.Add("All eight marker tiles need to be assigned.");
             }
 
             foreach (ChunkDefinition chunk in _chunks)
@@ -256,6 +269,10 @@ namespace DebtDungeon.FloorGen
                         {
                             problems.Add(where + ": Sign markers only go in spawn chunks.");
                         }
+                    }
+                    else if ((kind == MarkerKind.SpikeTrap || kind == MarkerKind.WebTrap) && chunk.IsSpawnChunk)
+                    {
+                        problems.Add(where + ": traps can't go in spawn chunks; the start must stay safe.");
                     }
                 }
             }
