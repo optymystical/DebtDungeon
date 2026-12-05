@@ -39,6 +39,9 @@ namespace DebtDungeon.Core
         /// <summary>The player picked up gold (the amount). Raised by Game's gold pickups and chests. The HUD adds it to the score.</summary>
         public static event Action<int> GoldCollected;
 
+        /// <summary>The player found health potions (the count), e.g. in a chest. Raised by Game's chests. Player's potion system adds them.</summary>
+        public static event Action<int> PotionFound;
+
         /// <summary>
         /// The game flow changed state (previous, current). Raised by Game. Player ignores attack and ability input
         /// unless the state is Playing; menus show and hide their screens.
@@ -99,6 +102,12 @@ namespace DebtDungeon.Core
             GoldCollected?.Invoke(amount);
         }
 
+        /// <summary>Announces found health potions.</summary>
+        public static void RaisePotionFound(int count)
+        {
+            PotionFound?.Invoke(count);
+        }
+
         /// <summary>Announces a game state change. Only Game's state machine should call this.</summary>
         public static void RaiseGameStateChanged(GameState previous, GameState current)
         {
@@ -121,6 +130,7 @@ namespace DebtDungeon.Core
             SpawnerDestroyed = null;
             RaidStarted = null;
             GoldCollected = null;
+            PotionFound = null;
             GameStateChanged = null;
             CurrentGameState = GameState.MainMenu;
         }
