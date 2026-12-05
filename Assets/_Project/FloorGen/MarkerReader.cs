@@ -94,6 +94,18 @@ namespace DebtDungeon.FloorGen
                 case MarkerKind.Sign:
                     result.SignPositions.Add(position);
                     break;
+                case MarkerKind.SpikeTrap:
+                    if (random.NextDouble() < _config.TrapChance)
+                    {
+                        result.SpikeTraps.Add(position);
+                    }
+                    break;
+                case MarkerKind.WebTrap:
+                    if (random.NextDouble() < _config.TrapChance)
+                    {
+                        result.WebTraps.Add(position);
+                    }
+                    break;
             }
         }
     }

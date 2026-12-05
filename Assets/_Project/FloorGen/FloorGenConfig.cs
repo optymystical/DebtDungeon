@@ -45,6 +45,10 @@ namespace DebtDungeon.FloorGen
         [Header("Markers")]
         [Tooltip("Chance each Enemy marker holds an enemy, rolled once per floor.")]
         [SerializeField, Range(0f, 1f)] private float _singleEnemyChance = 0.6f;
+
+        [Tooltip("Chance each Spike or Web trap marker becomes a trap, rolled once per floor.")]
+        [SerializeField, Range(0f, 1f)] private float _trapChance = 0.5f;
+
         [Tooltip("Move speed on water tiles: 1 = normal, 0.5 = half speed.")]
         [SerializeField, Range(0.1f, 1f)] private float _waterSpeedMultiplier = 0.5f;
 
@@ -62,6 +66,7 @@ namespace DebtDungeon.FloorGen
         public int StartSafeRadius => _startSafeRadius;
         public Faction FirstFaction => _firstFaction;
         public Faction SecondFaction => _secondFaction;
+        public float TrapChance => _trapChance;
 
         private void OnValidate()
         {

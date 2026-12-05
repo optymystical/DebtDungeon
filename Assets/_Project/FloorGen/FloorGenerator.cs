@@ -57,6 +57,12 @@ namespace DebtDungeon.FloorGen
         /// <summary>Sign marker positions on the last floor built (empty before the first Generate).</summary>
         public IReadOnlyList<Vector3> SignPositions => _markers != null ? _markers.SignPositions : (IReadOnlyList<Vector3>)System.Array.Empty<Vector3>();
 
+        /// <summary>Spike traps on the last floor built (empty before the first Generate).</summary>
+        public IReadOnlyList<Vector3> SpikeTrapPositions => _markers != null ? _markers.SpikeTraps : (IReadOnlyList<Vector3>)System.Array.Empty<Vector3>();
+
+        /// <summary>Web traps on the last floor built (empty before the first Generate).</summary>
+        public IReadOnlyList<Vector3> WebTrapPositions => _markers != null ? _markers.WebTraps : (IReadOnlyList<Vector3>)System.Array.Empty<Vector3>();
+
         private void Start()
         {
             if (_generateOnStart)
