@@ -32,9 +32,20 @@ namespace DebtDungeon.Game
         private static readonly RectInt Corridor = new RectInt(-14, -3, 28, 6);
         private static readonly RectInt Passage = new RectInt(-1, 3, 3, 4);
         private static readonly RectInt SafeRoom = new RectInt(-6, 7, 13, 7);
+        private static readonly RectInt UndeadPassage = new RectInt(-1, -9, 3, 6);
+        private static readonly RectInt UndeadSide = new RectInt(-10, -27, 20, 18);
 
         private static readonly Vector2 GoblinHome = new Vector2(-24f, 0f);
         private static readonly Vector2 SpiderHome = new Vector2(24f, 0f);
+        private static readonly Vector2 UndeadHome = new Vector2(0f, -18f);
+
+        // Props in the safe room and the corridor - GR
+        private static readonly Vector2 GoldChestSpot = new Vector2(-4f, 12f);
+        private static readonly Vector2 PotionChestSpot = new Vector2(-2f, 12f);
+        private static readonly Vector2 ExitSpot = new Vector2(-5f, 8f);
+        private static readonly Vector2 SpikeTrapSpot = new Vector2(-6f, 0f);
+        private static readonly Vector2 WebTrapSpot = new Vector2(6f, 0f);
+        private const int ShowcaseChestGold = 25;
         private static readonly Vector2 PlayerArrival = new Vector2(0f, 10f);
         private static readonly Vector2 StationSpot = new Vector2(4f, 11f);
 
@@ -52,11 +63,26 @@ namespace DebtDungeon.Game
         [SerializeField] private GameObject _goblinSlingerPrefab;
         [SerializeField] private GameObject _skitterlingPrefab;
         [SerializeField] private GameObject _webWeaverPrefab;
+        [SerializeField] private GameObject _orcBrutePrefab;
+        [SerializeField] private GameObject _broodguardPrefab;
+        [SerializeField] private GameObject _undeadRisenPrefab;
+        [SerializeField] private GameObject _undeadBoneHeadPrefab;
+        [SerializeField] private GameObject _undeadBloaterPrefab;
         [SerializeField] private GameObject _goblinCampPrefab;
         [SerializeField] private GameObject _spiderNestPrefab;
+        [SerializeField] private GameObject _undeadCampPrefab;
+
+        [Header("Bosses")]
+        [SerializeField] private GameObject _goblinKingPrefab;
+        [SerializeField] private GameObject _spiderQueenPrefab;
+        [SerializeField] private GameObject _undeadKingPrefab;
 
         [Header("Props")]
         [SerializeField] private GameObject _stationPrefab;
+        [SerializeField] private Chest _chestPrefab;
+        [SerializeField] private LevelExit _exitPrefab;
+        [SerializeField] private GameObject _spikeTrapPrefab;
+        [SerializeField] private GameObject _webTrapPrefab;
 
         // Things this component spawned, so Clear can remove them. Units a camp spawns are found by area instead.
         private readonly List<GameObject> _spawned = new List<GameObject>();
@@ -72,6 +98,7 @@ namespace DebtDungeon.Game
         private LayerMask _wallMask;
         private int _wallLayer;
         private Faction _nextRaider = Faction.Goblin;
+        private GameManager _gameManager;
 
         private GameObject _hint;
         private TextMeshProUGUI _hintText;
@@ -90,12 +117,34 @@ namespace DebtDungeon.Game
             if (_bootstrap == null)
             {
                 _bootstrap = GetComponent<PlayerBootstrap>();
+                _gameManager = GetComponent<GameManager>();
             }
 
             _center = Vector2Int.RoundToInt(_roomCenter);
             _wallLayer = LayerMask.NameToLayer("Walls");
             _wallMask = LayerMask.GetMask("Walls");
             BuildUi();
+        }
+
+        private void OnEnable()
+        {
+            GameEvents.FloorGenerated += HandleFloorGenerated;
+        }
+
+        private void OnDisable()
+        {
+            GameEvents.FloorGenerated -= HandleFloorGenerated;
+        }
+
+        // The showcase exit builds the next floor, and FloorIntegration moves the player to its start,
+        // so the player is no longer in the room.
+        private void HandleFloorGenerated(IFloorQuery floor)
+        {
+            if (_isInRoom)
+            {
+                _isInRoom = false;
+                UpdateTexts();
+            }
         }
 
         private void Update()
@@ -160,6 +209,14 @@ namespace DebtDungeon.Game
             {
                 SetGhost(!_isGhost);
             }
+            else if (keyboard.f11Key.wasPressedThisFrame)
+            {
+                SpawnUndead();
+            }
+            else if (keyboard.f12Key.wasPressedThisFrame)
+            {
+                SpawnBosses();
+            }
         }
 
         // ---- Entering and leaving ----
@@ -181,6 +238,7 @@ namespace DebtDungeon.Game
             {
                 SpawnGoblins();
                 SpawnSpiders();
+                SpawnUndead();
             }
         }
 
@@ -213,23 +271,43 @@ namespace DebtDungeon.Game
         // ---- Cheats ----
 
         // Each faction spawns on its own side, anchored to that side and aimed at the other side for raids.
+        // Each faction spawns on its own side, anchored to that side and aimed at a rival side for raids.
         private void SpawnGoblins()
         {
             SpawnUnit(_goblinGruntPrefab, new Vector2(-26f, 3f), GoblinHome, SpiderHome);
             SpawnUnit(_goblinSlingerPrefab, new Vector2(-22f, -4f), GoblinHome, SpiderHome);
+            SpawnUnit(_orcBrutePrefab, new Vector2(-28f, -6f), GoblinHome, SpiderHome);
         }
 
         private void SpawnSpiders()
         {
             SpawnUnit(_skitterlingPrefab, new Vector2(26f, 3f), SpiderHome, GoblinHome);
             SpawnUnit(_webWeaverPrefab, new Vector2(22f, -4f), SpiderHome, GoblinHome);
+            SpawnUnit(_broodguardPrefab, new Vector2(28f, -6f), SpiderHome, GoblinHome);
         }
 
-        // A camp at the back of each side. Destroying one opens the exit there (if no spawner has fallen yet).
+        private void SpawnUndead()
+        {
+            SpawnUnit(_undeadRisenPrefab, new Vector2(-4f, -14f), UndeadHome, GoblinHome);
+            SpawnUnit(_undeadBoneHeadPrefab, new Vector2(4f, -14f), UndeadHome, GoblinHome);
+            SpawnUnit(_undeadBloaterPrefab, new Vector2(0f, -20f), UndeadHome, GoblinHome);
+        }
+
+        // One boss per side, so they can be seen without taking a hut down to half health first.
+        private void SpawnBosses()
+        {
+            SpawnUnit(_goblinKingPrefab, new Vector2(-20f, 6f), GoblinHome, SpiderHome);
+            SpawnUnit(_spiderQueenPrefab, new Vector2(20f, 6f), SpiderHome, GoblinHome);
+            SpawnUnit(_undeadKingPrefab, new Vector2(5f, -22f), UndeadHome, GoblinHome);
+        }
+
+        // A hut at the back of each side. At half health it spawns its boss (Larry's hut bosses);
+        // destroying one opens the exit there (if no spawner has fallen yet).
         private void SpawnCamps()
         {
             SpawnSpawner(_goblinCampPrefab, new Vector2(-29f, 8f), SpiderHome);
             SpawnSpawner(_spiderNestPrefab, new Vector2(29f, 8f), GoblinHome);
+            SpawnSpawner(_undeadCampPrefab, new Vector2(0f, -24f), GoblinHome);
         }
 
         private void SpawnUnit(GameObject prefab, Vector2 position, Vector2 home, Vector2 rivalHome)
@@ -276,7 +354,7 @@ namespace DebtDungeon.Game
         private void ForceRaid()
         {
             Faction raider = _nextRaider;
-            Vector3 target = At(raider == Faction.Goblin ? SpiderHome : GoblinHome);
+            Vector3 target = At(RaidTargetFor(raider));
 
             // A unit can have several colliders, so remember who was already sent.
             HashSet<FactionAI2D> sent = new HashSet<FactionAI2D>();
@@ -296,8 +374,25 @@ namespace DebtDungeon.Game
                 }
             }
 
-            _nextRaider = raider == Faction.Goblin ? Faction.Spider : Faction.Goblin;
+            _nextRaider = NextRaider(raider);
             UpdateTexts();
+        }
+
+        // Goblins raid the spiders; spiders and undead raid the goblins.
+        private static Vector2 RaidTargetFor(Faction raider)
+        {
+            return raider == Faction.Goblin ? SpiderHome : GoblinHome;
+        }
+
+        // F4 takes turns: goblins, then spiders, then undead.
+        private static Faction NextRaider(Faction raider)
+        {
+            if (raider == Faction.Goblin)
+            {
+                return Faction.Spider;
+            }
+
+            return raider == Faction.Spider ? Faction.Undead : Faction.Goblin;
         }
 
         // Removes everything this component spawned, plus any unit standing in the area.
@@ -442,17 +537,18 @@ namespace DebtDungeon.Game
         // A box around the whole area (sides, corridor and safe room), for Clear and Force raid.
         private Vector2 AreaCenter()
         {
-            return new Vector2(_center.x, _center.y + 1f);
+            float middleY = (SafeRoom.yMax + UndeadSide.yMin) * 0.5f;
+            return new Vector2(_center.x, _center.y + middleY);
         }
 
         private Vector2 AreaSize()
         {
-            return new Vector2(SpiderSide.xMax - GoblinSide.xMin + 2f, SafeRoom.yMax - GoblinSide.yMin + 2f);
+            return new Vector2(SpiderSide.xMax - GoblinSide.xMin + 2f, SafeRoom.yMax - UndeadSide.yMin + 2f);
         }
 
         private void BuildArea()
         {
-            RectInt[] floorParts = { GoblinSide, SpiderSide, Corridor, Passage, SafeRoom };
+            RectInt[] floorParts = { GoblinSide, SpiderSide, Corridor, Passage, SafeRoom, UndeadPassage, UndeadSide };
 
             // Every floor tile, then the enemy-walkable subset.
             HashSet<Vector2Int> floorTiles = new HashSet<Vector2Int>();
@@ -463,6 +559,8 @@ namespace DebtDungeon.Game
             AddTiles(GoblinSide, _enemyWalkable);
             AddTiles(SpiderSide, _enemyWalkable);
             AddTiles(Corridor, _enemyWalkable);
+            AddTiles(UndeadPassage, _enemyWalkable);
+            AddTiles(UndeadSide, _enemyWalkable);
 
             // A wall goes on every non-floor tile that touches a floor tile (including diagonally), so the outline
             // follows any shape without listing walls by hand.
@@ -502,6 +600,39 @@ namespace DebtDungeon.Game
             if (_stationPrefab != null)
             {
                 Instantiate(_stationPrefab, At(StationSpot), Quaternion.identity, _roomRoot.transform);
+            }
+
+            SpawnProps();
+        }
+
+        // The Alpha props: two chests (one with a potion) and the exit in the safe room, a trap of each kind
+        // in the corridor where raids cross. Parented to the area, so they're built once with it.
+        private void SpawnProps()
+        {
+            if (_chestPrefab != null)
+            {
+                Chest goldChest = Instantiate(_chestPrefab, At(GoldChestSpot), Quaternion.identity, _roomRoot.transform);
+                goldChest.Initialize(new ChestReward(ShowcaseChestGold, false));
+
+                Chest potionChest = Instantiate(_chestPrefab, At(PotionChestSpot), Quaternion.identity, _roomRoot.transform);
+                potionChest.Initialize(new ChestReward(ShowcaseChestGold, true));
+            }
+
+            if (_exitPrefab != null)
+            {
+                LevelExit exit = Instantiate(_exitPrefab, At(ExitSpot), Quaternion.identity, _roomRoot.transform);
+                exit.Initialize(_gameManager);
+            }
+
+            SpawnProp(_spikeTrapPrefab, SpikeTrapSpot);
+            SpawnProp(_webTrapPrefab, WebTrapSpot);
+        }
+
+        private void SpawnProp(GameObject prefab, Vector2 position)
+        {
+            if (prefab != null)
+            {
+                Instantiate(prefab, At(position), Quaternion.identity, _roomRoot.transform);
             }
         }
 
@@ -549,20 +680,36 @@ namespace DebtDungeon.Game
 
         private string BuildControlsText()
         {
-            string raidLine = _nextRaider == Faction.Goblin ? "goblins raid the spider side" : "spiders raid the goblin side";
+            string raidLine;
+            if (_nextRaider == Faction.Goblin)
+            {
+                raidLine = "goblins raid the spider side";
+            }
+            else if (_nextRaider == Faction.Spider)
+            {
+                raidLine = "spiders raid the goblin side";
+            }
+            else
+            {
+                raidLine = "undead raid the goblin side";
+            }
+
             return
                 "<b>SHOWCASE ROOM</b> (debug)\n" +
-                "Goblins: left side   Spiders: right side\n" +
-                "F1  Spawn goblins (Grunt, Slinger)\n" +
-                "F2  Spawn spiders (Skitter, Web Weaver)\n" +
-                "F3  Spawn a goblin camp and spider nest\n" +
+                "Goblins: left   Spiders: right   Undead: bottom\n" +
+                "F1  Spawn goblins (Grunt, Slinger, Orc Brute)\n" +
+                "F2  Spawn spiders (Skitter, Web Weaver, Broodguard)\n" +
+                "F11 Spawn undead (Risen, Bone Head, Bloater)\n" +
+                "F12 Spawn bosses (Goblin King, Spider Queen, Undead King)\n" +
+                "F3  Spawn huts (boss appears at half health)\n" +
                 "F4  Force raid: " + raidLine + "\n" +
                 "F5  Clear enemies\n" +
                 "F6  Level up\n" +
                 "F7  Heal, refill energy, repair armor\n" +
                 "F8  Ghost mode: " + (_isGhost ? "<color=#8FD0FF>ON</color>" : "off") + " (enemies ignore you)\n" +
                 "F9  Back to the floor\n" +
-                "Safe room (top): enemies can't follow you in. Station (E) here.";
+                "Safe room: station (E), chests (F), exit to the next floor (bottom-left).\n" +
+                "Corridor: spike trap (left) and web trap (right) hurt or slow anyone.";
         }
 
         private void BuildUi()
@@ -586,7 +733,7 @@ namespace DebtDungeon.Game
             panel.anchorMax = new Vector2(0.95f, 0.95f);
             panel.pivot = new Vector2(1f, 1f);
             panel.anchoredPosition = Vector2.zero;
-            panel.sizeDelta = new Vector2(520f, 380f);
+            panel.sizeDelta = new Vector2(560f, 480f);
 
             _controlsText = UIKit.CreateText(panel, BuildControlsText(), 20f, TextAlignmentOptions.TopLeft, UIKit.TextColor);
             UIKit.Stretch(_controlsText.rectTransform);
