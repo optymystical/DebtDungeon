@@ -101,11 +101,6 @@ namespace DebtDungeon.Player
             _iFrameCoroutine = null;
         }
 
-        private void Start()
-        {
-            Debug.Log("AbilityRunner");
-        }
-
         // ---- Passives (wrap-up additions) ----
 
         // Limber: when one of the player's attacks lands on someone else, the next attack gets the bonus.

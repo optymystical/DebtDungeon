@@ -27,12 +27,12 @@ namespace DebtDungeon.Player
 
         private void OnEnable()
         {
-            //GameEvents.PotionFound += Add;
+            GameEvents.PotionFound += OnPotionFound;
         }
 
         private void OnDisable()
         {
-            //GameEvents.PotionFound -= Add;
+            GameEvents.PotionFound -= OnPotionFound;
         }
 
         // Simple timer for the potion cooldown
@@ -49,8 +49,14 @@ namespace DebtDungeon.Player
             }
         }
 
+        // If the player's potions are already capped, nothing happens (potion is destroyed, essentially)
+        private void OnPotionFound(int quantity)
+        {
+            TryAddPotion(quantity);
+        }
+
         // Adds health potions up to the cap. Returns false if player is already at cap.
-        private bool Add(int quantity)
+        private bool TryAddPotion(int quantity)
         {
             _quantity += quantity;
             if (_quantity > _potionCap)
@@ -67,7 +73,7 @@ namespace DebtDungeon.Player
         {
             if (collision.TryGetComponent(out HealthPotionPickup pickup))
             {
-                if (Add(1))
+                if (TryAddPotion(1))
                 {
                     Destroy(collision.gameObject);
                 }
