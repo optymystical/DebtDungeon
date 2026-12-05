@@ -7,5 +7,19 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: AOC_Mimic
-  m_Controller: {fileID: 0}
-  m_Clips: []
+  m_Controller: {fileID: 9100000, guid: e5383f908b06562458d67c6b5653d5f2, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 0a6b9896432f1a3458e332a4a59e4d58, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c63f43e9c048fc84eaebcbd8100a1406, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5f32389efd23edb428274c1f8aa0fa4c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 366a4262e9ef1d645bafa88db3cb0699, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f832919be7ff29c448773f04811e02d7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5c64d40630b444d4b83badde0a947770, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: eccd15598ac8951449a4696163f3240e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6476a6b90293d4142959dc6fdff8a0b8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 9e7768ae590ded34db9576cb674358bd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9015cf4fe88cd50428cc0e0812a9f3eb, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 804d5f9e67ac0824dac38c409fb6752f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 18d7f9fef994c71448ed987a554b850e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 851003e0e16e0104babd478dcc3029e0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fdf1687e25ea804408293176a52f36dd, type: 2}
