@@ -41,6 +41,7 @@ namespace DebtDungeon.FloorGen
         private int _currentSeed;
         private ChunkDefinition[,] _placedChunks;
         private FloorQuery _floorQuery;
+        private FloorMarkers _markers;
         private const float SpawnGizmoRadius = 0.4f;
 
         public int CurrentSeed => _currentSeed;
@@ -52,6 +53,9 @@ namespace DebtDungeon.FloorGen
         /// The last floor built, or null before the first Generate. Most systems get it from GameEvents.FloorGenerated instead.
         /// </summary>
         public IFloorQuery Floor => _floorQuery;
+
+        /// <summary>Sign marker positions on the last floor built (empty before the first Generate).</summary>
+        public IReadOnlyList<Vector3> SignPositions => _markers != null ? _markers.SignPositions : (IReadOnlyList<Vector3>)System.Array.Empty<Vector3>();
 
         private void Start()
         {
@@ -89,6 +93,8 @@ namespace DebtDungeon.FloorGen
 
             FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _floorTilemap, _wallTilemap, seed);
             stamper.PaintWater(markers.WaterTiles, _waterTile);
+
+            _markers = markers;
 
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier, depth);
 
@@ -182,6 +188,7 @@ namespace DebtDungeon.FloorGen
             _layout = null;
             _placedChunks = null;
             _floorQuery = null;
+            _markers = null;
         }
 
         private void OnDrawGizmos()

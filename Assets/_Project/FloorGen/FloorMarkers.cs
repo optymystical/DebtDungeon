@@ -9,5 +9,7 @@ namespace DebtDungeon.FloorGen
     {
         public List<SpawnPoint> SpawnPoints { get; } = new List<SpawnPoint>();
         public HashSet<Vector2Int> WaterTiles { get; } = new HashSet<Vector2Int>();
+        /// <summary>World positions of Sign markers, in reading order (row by row from the bottom-left of each chunk).</summary>
+        public List<Vector3> SignPositions { get; } = new List<Vector3>();
     }
 }
