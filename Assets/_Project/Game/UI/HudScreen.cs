@@ -7,7 +7,7 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The in-game HUD: name and level, health, armor or Shroud, XP, gold, the debt (from DebtLedger), status
+    /// The in-game HUD: name and level, which floor of the run (RunSession.Depth), health, armor or Shroud, XP, gold, the debt (from DebtLedger), status
     /// badges (Slowed, Poisoned, In combat), and a reminder when points are waiting to be spent.
     /// Energy reads Player's PlayerEnergy; the bar hides if the player has none.
     /// The ability bar (Shift, Q, 1–5) along the bottom reads Player's AbilityRunner: name, cooldown and energy.
@@ -36,6 +36,7 @@ namespace DebtDungeon.Game
 
         private GameObject _root;
         private TextMeshProUGUI _nameText;
+        private TextMeshProUGUI _floorText;
         private HudBar _healthBar;
         private HudBar _energyBar;
         private HudBar _defenseBar;
@@ -58,6 +59,7 @@ namespace DebtDungeon.Game
 
         private string _lastName;
         private int _lastLevel = -1;
+        private int _lastDepth = -1;
         private int _lastGold = -1;
         private int _lastDebt = -1;
         private int _lastStatPoints = -1;
@@ -144,6 +146,13 @@ namespace DebtDungeon.Game
                 _lastName = character.Name;
                 _lastLevel = progress.Level;
                 _nameText.text = $"{_lastName}   Lv {_lastLevel}";
+            }
+
+            // RunSession.Depth goes up when Greg's FloorBootstrap builds the next floor in place.
+            if (RunSession.Depth != _lastDepth)
+            {
+                _lastDepth = RunSession.Depth;
+                _floorText.text = $"Floor {_lastDepth} of {RunSession.FloorsPerRun}";
             }
 
             if (_bootstrap.PlayerHealth != null)
@@ -298,10 +307,11 @@ namespace DebtDungeon.Game
             block.anchorMax = new Vector2(0.05f, 0.95f);
             block.pivot = new Vector2(0f, 1f);
             block.anchoredPosition = Vector2.zero;
-            block.sizeDelta = new Vector2(480f, 370f);
+            block.sizeDelta = new Vector2(480f, 400f);
             UIKit.AddVerticalLayout(block, 8f, 0).childAlignment = TextAnchor.UpperLeft;
 
             _nameText = UIKit.CreateText(block, string.Empty, 30f, TextAlignmentOptions.Left, UIKit.TextColor);
+            _floorText = UIKit.CreateText(block, string.Empty, 22f, TextAlignmentOptions.Left, UIKit.MutedText);
             _healthBar = new HudBar(block, "Health", HealthColor);
             _energyBar = new HudBar(block, "Energy", EnergyColor);
             _defenseBar = new HudBar(block, "Defense", ArmorColor);
