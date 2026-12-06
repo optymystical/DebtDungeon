@@ -50,7 +50,6 @@ namespace DebtDungeon.AI
         [SerializeField] private float _shadowTrackSpeed = 3.2f;
         [SerializeField] private float _slamRadius = 1.85f;
         [SerializeField] private int _slamDamage = 28;
-        [SerializeField] private GameObject _dropShadowPrefab;
         [SerializeField] private GameObject _slamVfxPrefab;
 
         [Header("Venom Fang")]
@@ -60,6 +59,8 @@ namespace DebtDungeon.AI
         [SerializeField] private float _flurryHitInterval = 0.18f;
         [SerializeField] private int _flurryDamagePerHit = 9;
         [SerializeField] private int _flurryHealPerHit = 10;
+        [Tooltip("Telegraph pass (Dec 6): the bite zone is shown this long before the first bite.")]
+        [SerializeField] private float _flurryWindupSeconds = 0.4f;
 
         private CombatAgent2D _agent;
         private Rigidbody2D _rb;
@@ -269,11 +270,11 @@ namespace DebtDungeon.AI
 
             SetBodyActive(false);
 
-            GameObject shadow = _dropShadowPrefab != null
-                ? Instantiate(_dropShadowPrefab, target != null ? target.position : transform.position, Quaternion.identity)
-                : null;
-
-            Vector3 dropPos = shadow != null ? shadow.transform.position : transform.position;
+            // Telegraph pass (Dec 6): the old shadow prefab drew on the Default sorting layer, underneath the floor,
+            // so it never showed; it was also a 3:1 side-view ellipse. Now the landing zone is the real slam circle,
+            // sliding after the target and filling over the air time: it lands when the fill does.
+            Vector3 dropPos = target != null ? target.position : transform.position;
+            AttackTelegraph2D landing = AttackTelegraph2D.Circle(dropPos, _slamRadius, _ceilingAirTime);
             float elapsed = 0f;
 
             while (elapsed < _ceilingAirTime)
@@ -282,19 +283,17 @@ namespace DebtDungeon.AI
                 if (target != null)
                 {
                     dropPos = Vector3.MoveTowards(dropPos, target.position, _shadowTrackSpeed * Time.deltaTime);
-                    if (shadow != null)
+                    if (landing != null)
                     {
-                        shadow.transform.position = dropPos;
-                        float pulse = 0.85f + (elapsed / _ceilingAirTime) * 0.55f;
-                        shadow.transform.localScale = Vector3.one * pulse;
+                        landing.MoveTo(dropPos);
                     }
                 }
                 yield return null;
             }
 
-            if (shadow != null)
+            if (landing != null)
             {
-                Destroy(shadow);
+                landing.Complete();
             }
 
             transform.position = dropPos;
@@ -334,6 +333,15 @@ namespace DebtDungeon.AI
         private IEnumerator VenomFangFlurryRoutine(Transform target)
         {
             _isBusy = true;
+
+            // Telegraph pass (Dec 6): the bites used to start instantly. Show their reach (the same distance checked
+            // below) around the Queen, then bite.
+            AttackTelegraph2D biteZone = AttackTelegraph2D.Circle(transform.position, _flurryTriggerRange + 0.4f, _flurryWindupSeconds, transform);
+            yield return new WaitForSeconds(_flurryWindupSeconds);
+            if (biteZone != null)
+            {
+                biteZone.Complete();
+            }
 
             for (int hit = 0; hit < _flurryHits; hit++)
             {

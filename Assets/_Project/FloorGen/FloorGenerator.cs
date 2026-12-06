@@ -255,6 +255,11 @@ namespace DebtDungeon.FloorGen
                 return cell.Intensity == ChunkIntensity.Major ? new Color(0.4f, 0.1f, 0.5f) : new Color(0.75f, 0.55f, 0.9f);
             }
 
+            if (cell.Owner == Faction.Undead)
+            {
+                return cell.Intensity == ChunkIntensity.Major ? new Color(0.15f, 0.45f, 0.4f) : new Color(0.5f, 0.85f, 0.75f);
+            }
+
             return new Color(0.6f, 0.6f, 0.65f);
         }
 

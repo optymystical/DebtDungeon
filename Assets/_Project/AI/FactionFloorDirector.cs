@@ -117,9 +117,17 @@ namespace DebtDungeon.AI
         [SerializeField, Min(1)] private int _maxResidentsPerFaction = 6;
         [SerializeField, Min(1)] private int _maxGuardsPerFaction = 2;
 
-        [Header("Neutral Encounters")]        
-        [SerializeField, Min(0)] private int _extraNeutralEncounters = 6;
+        [Header("Neutral Encounters (strays)")]
+        [Tooltip("Fewest strays placed in Neutral chunks when a floor is built.")]
+        [SerializeField, Min(0)] private int _minNeutralEncounters = 2;
+        [Tooltip("Most strays placed in Neutral chunks when a floor is built.")]
+        [SerializeField, Min(0)] private int _extraNeutralEncounters = 3;
         [SerializeField, Min(1f)] private float _minNeutralSpacing = 4.5f;
+        [Tooltip("Strays mostly come from the faction with no territory on this floor. A faction that does have "
+                 + "territory here is this much as likely (0.5 = half).")]
+        [SerializeField, Range(0f, 1f)] private float _presentFactionStrayWeight = 0.5f;
+        [Tooltip("No stray is placed closer than this to the player's start.")]
+        [SerializeField, Min(0f)] private float _strayStartClearance = 14f;
 
         [Header("Per-Faction Raid Scheduler")]
         [SerializeField]
@@ -128,6 +136,10 @@ namespace DebtDungeon.AI
             new FactionRaidSettings { Faction = Faction.Goblin, RaidIntervalSeconds = 45f, MinResidentsToRally = 4 },
             new FactionRaidSettings { Faction = Faction.Spider, RaidIntervalSeconds = 50f, MinResidentsToRally = 4 }
         };
+
+        [Tooltip("Dec 6: how long a raid squad has to gather at its rally point. Was a fixed 8 s, too short once " +
+                 "units patrol their whole territory instead of standing by the spawner.")]
+        [SerializeField, Min(2f)] private float _rallyTimeoutSeconds = 15f;
 
         private readonly Dictionary<Faction, List<FactionAI2D>> _unitsByFaction = new Dictionary<Faction, List<FactionAI2D>>();
         private readonly List<FactionSpawner2D> _activeSpawners = new List<FactionSpawner2D>();
@@ -471,54 +483,66 @@ namespace DebtDungeon.AI
             SpawnNeutralEncounters(floor);
         }
 
+        // QoL pass (Chris/Claude, Dec 6): a few strays in the Neutral chunks, mostly from the faction that has no
+        // territory on this floor (each floor picks 2 of the 3 factions). Factions that do hold territory here are
+        // _presentFactionStrayWeight as likely. Strays patrol the Neutral chunks (PatrolScope.Wilds).
         private void SpawnNeutralEncounters(IFloorQuery floor)
         {
-            if (_extraNeutralEncounters <= 0)
+            int maxStrays = Mathf.Max(_minNeutralEncounters, _extraNeutralEncounters);
+            if (maxStrays <= 0)
             {
                 return;
             }
 
-            // Gather all active playable/enemy faction sets (excluding Neutral) so units count toward faction caps
-            List<FactionSpawnSet> activeSets = new List<FactionSpawnSet>();
+            // Weighted faction list: absent factions weigh 1, present ones _presentFactionStrayWeight
+            List<FactionSpawnSet> sets = new List<FactionSpawnSet>();
+            List<float> weights = new List<float>();
+            float totalWeight = 0f;
             for (int i = 0; i < _factionSets.Count; i++)
             {
-                if (_factionSets[i].Faction != Faction.Neutral && _factionSets[i].ResidentPrefab != null)
+                FactionSpawnSet set = _factionSets[i];
+                if (set.Faction == Faction.Neutral || set.ResidentPrefab == null)
                 {
-                    activeSets.Add(_factionSets[i]);
+                    continue;
+                }
+
+                bool hasTerritory = floor.GetChunkCells(set.Faction, ChunkIntensity.Minor).Count > 0
+                                    || floor.GetChunkCells(set.Faction, ChunkIntensity.Major).Count > 0;
+                float weight = hasTerritory ? _presentFactionStrayWeight : 1f;
+                if (weight <= 0f)
+                {
+                    continue;
+                }
+
+                sets.Add(set);
+                weights.Add(weight);
+                totalWeight += weight;
+            }
+
+            // Neutral chunks have Neutral intensity (the old code asked for Minor/Major Neutral chunks, which never
+            // exist, so no stray ever spawned). The start chunk is skipped.
+            Vector2Int startCell = floor.TileToChunkCell(floor.WorldToCell(floor.PlayerStart));
+            List<Vector2Int> candidateChunks = new List<Vector2Int>();
+            foreach (Vector2Int cell in floor.GetChunkCells(Faction.Neutral, ChunkIntensity.Neutral))
+            {
+                if (cell != startCell)
+                {
+                    candidateChunks.Add(cell);
                 }
             }
 
-            if (activeSets.Count == 0)
+            if (sets.Count == 0 || candidateChunks.Count == 0)
             {
                 return;
             }
 
-            List<Vector2Int> candidateChunks = new List<Vector2Int>();
-            IReadOnlyList<Vector2Int> minorNeutral = floor.GetChunkCells(Faction.Neutral, ChunkIntensity.Minor);
-            IReadOnlyList<Vector2Int> majorNeutral = floor.GetChunkCells(Faction.Neutral, ChunkIntensity.Major);
-
-            if (minorNeutral != null)
-            {
-                candidateChunks.AddRange(minorNeutral);
-            }
-
-            if (majorNeutral != null)
-            {
-                candidateChunks.AddRange(majorNeutral);
-            }
-
-            if (candidateChunks.Count == 0)
-            {
-                return;
-            }
-
+            int target = UnityEngine.Random.Range(_minNeutralEncounters, maxStrays + 1);
             List<Vector3> placedPositions = new List<Vector3>();
             int spawned = 0;
 
-            for (int attempt = 0; attempt < _extraNeutralEncounters * 8 && spawned < _extraNeutralEncounters; attempt++)
+            for (int attempt = 0; attempt < target * 10 && spawned < target; attempt++)
             {
-                // Pick a random faction that still has open Resident capacity under _maxResidentsPerFaction
-                FactionSpawnSet chosenSet = activeSets[UnityEngine.Random.Range(0, activeSets.Count)];
+                FactionSpawnSet chosenSet = PickWeightedSet(sets, weights, totalWeight);
                 if (!CanSpawnForFaction(chosenSet.Faction, UnitRole.Resident))
                 {
                     continue;
@@ -526,10 +550,10 @@ namespace DebtDungeon.AI
 
                 Vector2Int chunkCell = candidateChunks[UnityEngine.Random.Range(0, candidateChunks.Count)];
                 BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
-                Vector3 rawPos = GetWalkableChunkCenter(bounds);
-                Vector3 safePos = FindNearestWalkablePosition(rawPos, 5);
+                Vector3 safePos = FindNearestWalkablePosition(GetWalkableChunkCenter(bounds), 5);
 
-                if (!floor.IsWalkable(floor.WorldToCell(safePos)))
+                if (!floor.IsWalkable(floor.WorldToCell(safePos))
+                    || Vector3.Distance(safePos, floor.PlayerStart) < _strayStartClearance)
                 {
                     continue;
                 }
@@ -567,11 +591,28 @@ namespace DebtDungeon.AI
                     Vector2 rivalPos = FindRivalTargetPosition(chosenSet.Faction, safePos);
                     ai.ConfigureRole(UnitRole.Resident, safePos, _obstacleMask, _factionData, rivalPos);
                     RegisterSpawnedUnit(chosenSet.Faction, ai);
+                    ai.SetPatrolScope(PatrolScope.Wilds);
                 }
 
                 placedPositions.Add(safePos);
                 spawned++;
             }
+        }
+
+        // Roulette-wheel pick: roll 0..total and walk the list until the running sum passes the roll.
+        private static FactionSpawnSet PickWeightedSet(List<FactionSpawnSet> sets, List<float> weights, float total)
+        {
+            float roll = UnityEngine.Random.Range(0f, total);
+            for (int i = 0; i < sets.Count; i++)
+            {
+                roll -= weights[i];
+                if (roll <= 0f)
+                {
+                    return sets[i];
+                }
+            }
+
+            return sets[sets.Count - 1];
         }
 
         private bool CanSpawnForFaction(Faction faction, UnitRole role)
@@ -610,7 +651,24 @@ namespace DebtDungeon.AI
             if (!roster.Contains(unit))
             {
                 roster.Add(unit);
+
+                // QoL pass: elites (the Rare and Rarest tiers) patrol only their faction's Major chunks;
+                // commons patrol all of its territory. Every spawn path ends here, so one check covers them all.
+                unit.SetPatrolScope(IsElite(faction, unit.Stats) ? PatrolScope.Stronghold : PatrolScope.Territory);
             }
+        }
+
+        // An elite is a unit using its faction's Rare or Rarest config (e.g. Slinger and Orc for goblins).
+        private bool IsElite(Faction faction, UnitConfig stats)
+        {
+            FactionSpawnSet set = GetSpawnSet(faction);
+            if (set == null || stats == null)
+            {
+                return false;
+            }
+
+            return (set.RareConfig != null && stats == set.RareConfig)
+                || (set.RarestConfig != null && stats == set.RarestConfig);
         }
 
         private void RemoveDeadUnits()
@@ -665,6 +723,14 @@ namespace DebtDungeon.AI
 
                 cfg.RaidSquad.Clear();
 
+                // Dec 6: take the residents closest to the rally point, not the first ones on the roster. With
+                // territory patrols, the first ones could be on the far side of the territory and miss the rally.
+                // Sort compares squared distances (no square root needed just to order them).
+                Vector2 rallyPoint = cfg.ActiveRallyPoint;
+                availableResidents.Sort((a, b) =>
+                    ((Vector2)a.transform.position - rallyPoint).sqrMagnitude.CompareTo(
+                    ((Vector2)b.transform.position - rallyPoint).sqrMagnitude));
+
                 for (int i = 0; i < cfg.MinResidentsToRally; i++)
                 {
                     FactionAI2D unit = availableResidents[i];
@@ -684,7 +750,7 @@ namespace DebtDungeon.AI
             }
 
             cfg.RallyElapsed += Time.deltaTime;
-            bool timedOut = cfg.RallyElapsed >= 8f;
+            bool timedOut = cfg.RallyElapsed >= _rallyTimeoutSeconds;
 
             List<FactionAI2D> assembledUnits = new List<FactionAI2D>();
             for (int i = 0; i < cfg.RaidSquad.Count; i++)

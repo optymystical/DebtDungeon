@@ -157,7 +157,7 @@ MonoBehaviour:
     m_Bits: 2048
   _fallbackMaxResidents: 6
   _fallbackMaxGuards: 2
-  _spawnInterval: 20
+  _spawnInterval: 40
   _rarePrefab: {fileID: 4645621396471598311, guid: 166e67538f77c514eb15cc6deba7a4f6, type: 3}
   _rareConfig: {fileID: 11400000, guid: aa793cbeaba23b34288d12a131d59217, type: 2}
   _rarestPrefab: {fileID: 4645621396471598311, guid: 92d9de2ef13a91648a9491dba5b07627, type: 3}
@@ -227,7 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 4
-  _maxHealth: 5000
+  _maxHealth: 2500
   _invulnerabilityDuration: 0
 --- !u!95 &7997746938560221747
 Animator:

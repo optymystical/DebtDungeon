@@ -21,10 +21,54 @@ namespace DebtDungeon.FloorGen
         private readonly System.Random _random;
         private FloorCell[,] _cells;
 
+        // Salt for the faction-pair roll, so picking factions never shifts the layout's own random sequence
+        private const int FactionPairSalt = 0x5F3759DF;
+
         public FloorLayoutGenerator(FloorGenConfig config, int seed)
         {
             _config = config;
             _random = new System.Random(seed);
+            FirstFaction = config.FirstFaction;
+            SecondFaction = config.SecondFaction;
+
+            if (config.RandomFactionPair)
+            {
+                PickFactionPair(seed);
+            }
+        }
+
+        /// <summary>The two factions that hold territory on this floor (QoL pass: rolled from the seed).</summary>
+        public Faction FirstFaction { get; private set; }
+        public Faction SecondFaction { get; private set; }
+
+        // Picks two different enemy factions from the config's pool. Its own Random (seed + salt) keeps the
+        // heat map, hotspots and chunks exactly as they were for a seed; only which factions own them changes.
+        private void PickFactionPair(int seed)
+        {
+            List<Faction> pool = new List<Faction>();
+            foreach (Faction faction in _config.FactionPool)
+            {
+                if (faction != Faction.Neutral && faction != Faction.Player && !pool.Contains(faction))
+                {
+                    pool.Add(faction);
+                }
+            }
+
+            if (pool.Count < 2)
+            {
+                return; // keep the two fixed slots
+            }
+
+            System.Random pairRandom = new System.Random(unchecked(seed + FactionPairSalt));
+            int first = pairRandom.Next(pool.Count);
+            int second = pairRandom.Next(pool.Count - 1);
+            if (second >= first)
+            {
+                second++; // skip over the first pick, so the two are always different
+            }
+
+            FirstFaction = pool[first];
+            SecondFaction = pool[second];
         }
 
         public FloorCell[,] Cells => _cells;
@@ -131,13 +175,13 @@ namespace DebtDungeon.FloorGen
                     continue;
                 }
 
-                cell.Owner = cell.FirstHeat >= cell.SecondHeat ? _config.FirstFaction : _config.SecondFaction;
+                cell.Owner = cell.FirstHeat >= cell.SecondHeat ? FirstFaction : SecondFaction;
                 cell.Intensity = topHeat >= _config.MajorThreshold ? ChunkIntensity.Major : ChunkIntensity.Minor;
             }
 
             KeepStartAreaSafe();
-            LimitMajorCells(_config.FirstFaction);
-            LimitMajorCells(_config.SecondFaction);
+            LimitMajorCells(FirstFaction);
+            LimitMajorCells(SecondFaction);
             LimitMajorCells(Faction.Goblin);
             LimitMajorCells(Faction.Spider);
         }
@@ -302,7 +346,7 @@ namespace DebtDungeon.FloorGen
 
         private float HeatFor(FloorCell cell, Faction faction)
         {
-            return faction == _config.FirstFaction ? cell.FirstHeat : cell.SecondHeat;
+            return faction == FirstFaction ? cell.FirstHeat : cell.SecondHeat;
         }
     }
 }

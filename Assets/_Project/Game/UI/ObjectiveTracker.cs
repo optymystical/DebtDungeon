@@ -6,14 +6,16 @@ using UnityEngine.UI;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// A line at the top-centre of the HUD that always says what to do next, plus an arrow on the screen edge
+    /// A parchment card in the HUD's top-right column (Spellbook style, Dec 6; it was a line at the top centre)
+    /// that always says what to do next, plus an arrow on the screen edge
     /// that points to the nearest open exit while it's off screen.
     /// Before any exit opens: "Destroy a goblin or spider hut to open an exit".
     /// After: which hut fell (or how many exits are open) and how far away the nearest exit is, in tiles
     /// (1 world unit = 1 tile). Listens to ExitSpawner.ExitOpened and ExitsCleared and asks ExitSpawner for the
     /// nearest exit, so it never has to search the scene. A new floor puts it back to the first message.
-    /// Below it, a raid alert appears for a few seconds when Core's GameEvents.RaidStarted fires (Larry's director
-    /// raises it as a raid party sets off), in the raiding faction's colour, with a warning if it's heading your way.
+    /// At the top centre, a raid alert appears for a few seconds when Core's GameEvents.RaidStarted fires (Larry's
+    /// director raises it as a raid party sets off), marked in the raiding faction's colour, with a warning if
+    /// it's heading your way.
     /// Put it on the GameManager's object in the Main scene, next to ExitSpawner, PlayerBootstrap and HudScreen.
     /// </summary>
     [DisallowMultipleComponent]
@@ -53,6 +55,7 @@ namespace DebtDungeon.Game
 
         private GameObject _raidBanner;
         private TextMeshProUGUI _raidText;
+        private Image _raidMarker;         // small square in the raiding faction's colour
         private float _raidHideTime;       // Time.time when the raid alert hides (game time, so pausing holds it)
 
         private void Awake()
@@ -117,7 +120,7 @@ namespace DebtDungeon.Game
             // Only the first exit's faction is named; once a second opens, the text counts exits instead.
             if (_exitSpawner.OpenExitCount == 1)
             {
-                _fallenHutName = faction == Faction.Spider ? "spider" : "goblin";
+                _fallenHutName = GetRaiderName(faction); // goblin / spider / undead
             }
 
             _lastDistance = -1; // forces the text to be written on the next frame
@@ -147,7 +150,7 @@ namespace DebtDungeon.Game
             _raidText.text = headingForPlayer
                 ? $"A {raiderName} raid is heading your way!"
                 : $"A {raiderName} raid is on the march!";
-            _raidText.color = GetFactionColor(raider);
+            _raidMarker.color = GetFactionColor(raider);
 
             _raidBanner.SetActive(true);
             _raidHideTime = Time.time + RaidAlertSeconds;
@@ -296,29 +299,51 @@ namespace DebtDungeon.Game
             Canvas canvas = UIKit.CreateCanvas(transform, "Objective Canvas", 1);
             _root = canvas.gameObject;
 
-            // Top-centre, inside the safe area (5% down from the top edge), clear of the HUD's top-left block.
-            RectTransform banner = UIKit.CreatePanel(canvas.transform, "Objective", new Color(0f, 0f, 0f, 0.6f));
-            banner.anchorMin = new Vector2(0.5f, 0.95f);
-            banner.anchorMax = new Vector2(0.5f, 0.95f);
-            banner.pivot = new Vector2(0.5f, 1f);
-            banner.anchoredPosition = Vector2.zero;
-            banner.sizeDelta = new Vector2(760f, 48f);
+            // Spellbook HUD (Dec 6): the objective is a parchment card in the top-right column, between the HUD's
+            // currency strip and its points tag (HudArt keeps the column's measurements so the two line up).
+            RectTransform card = HudArt.Frame(canvas.transform, "Objective", HudArt.Outline, HudArt.Vellum, 4f);
+            RectTransform cardOuter = (RectTransform)card.parent;
+            cardOuter.anchorMin = new Vector2(1f, 1f);
+            cardOuter.anchorMax = new Vector2(1f, 1f);
+            cardOuter.pivot = new Vector2(1f, 1f);
+            cardOuter.anchoredPosition = new Vector2(-HudArt.ScreenMargin, -HudArt.ObjectiveTop);
+            cardOuter.sizeDelta = new Vector2(HudArt.ObjectiveWidth, HudArt.ObjectiveHeight);
 
-            _objectiveText = UIKit.CreateText(banner, string.Empty, 26f, TextAlignmentOptions.Center, UIKit.Accent);
+            TextMeshProUGUI heading = HudArt.Text(card, "OBJECTIVE", 15f, TextAlignmentOptions.TopLeft, HudArt.VioletInk, false);
+            UIKit.Stretch(heading.rectTransform);
+            heading.rectTransform.offsetMin = new Vector2(14f, 8f);
+            heading.rectTransform.offsetMax = new Vector2(-14f, -8f);
+
+            _objectiveText = HudArt.Text(card, string.Empty, 22f, TextAlignmentOptions.TopLeft, HudArt.Ink, false);
             UIKit.Stretch(_objectiveText.rectTransform);
-            UIKit.FitText(_objectiveText, 18f);
+            _objectiveText.rectTransform.offsetMin = new Vector2(14f, 8f);
+            _objectiveText.rectTransform.offsetMax = new Vector2(-14f, -30f);
+            UIKit.FitText(_objectiveText, 15f);
 
-            // Raid alert: a second, reddish strip just under the objective banner.
-            RectTransform raidBanner = UIKit.CreatePanel(canvas.transform, "Raid Alert", new Color(0.3f, 0.05f, 0.05f, 0.75f));
-            raidBanner.anchorMin = new Vector2(0.5f, 0.95f);
-            raidBanner.anchorMax = new Vector2(0.5f, 0.95f);
-            raidBanner.pivot = new Vector2(0.5f, 1f);
-            raidBanner.anchoredPosition = new Vector2(0f, -56f);
-            raidBanner.sizeDelta = new Vector2(760f, 44f);
-            _raidBanner = raidBanner.gameObject;
+            // Raid alert: a parchment banner at the top centre. Crimson ink, with a square in the raiders' colour
+            // (faction colours like light green can't be read as text on parchment).
+            RectTransform banner = HudArt.Frame(canvas.transform, "Raid Alert", HudArt.Outline, HudArt.Vellum, 4f);
+            RectTransform bannerOuter = (RectTransform)banner.parent;
+            bannerOuter.anchorMin = new Vector2(0.5f, 1f);
+            bannerOuter.anchorMax = new Vector2(0.5f, 1f);
+            bannerOuter.pivot = new Vector2(0.5f, 1f);
+            bannerOuter.anchoredPosition = new Vector2(0f, -HudArt.ScreenMargin);
+            bannerOuter.sizeDelta = new Vector2(640f, 54f);
+            _raidBanner = bannerOuter.gameObject;
 
-            _raidText = UIKit.CreateText(raidBanner, string.Empty, 24f, TextAlignmentOptions.Center, UIKit.WarningText);
+            RectTransform marker = HudArt.Frame(banner, "Faction Marker", HudArt.Outline, UIKit.WarningText, 3f);
+            RectTransform markerOuter = (RectTransform)marker.parent;
+            markerOuter.anchorMin = new Vector2(0f, 0.5f);
+            markerOuter.anchorMax = new Vector2(0f, 0.5f);
+            markerOuter.pivot = new Vector2(0f, 0.5f);
+            markerOuter.anchoredPosition = new Vector2(16f, 0f);
+            markerOuter.sizeDelta = new Vector2(22f, 22f);
+            _raidMarker = marker.GetComponent<Image>();
+
+            _raidText = HudArt.Text(banner, string.Empty, 24f, TextAlignmentOptions.Center, HudArt.Alarm, false);
             UIKit.Stretch(_raidText.rectTransform);
+            _raidText.rectTransform.offsetMin = new Vector2(46f, 0f);
+            _raidText.rectTransform.offsetMax = new Vector2(-16f, 0f);
             UIKit.FitText(_raidText, 16f);
 
             // The arrow is an Image whose position is set with anchors in UpdateArrow; its pivot is its centre,
@@ -332,7 +357,7 @@ namespace DebtDungeon.Game
 
             Image arrowImage = arrowObject.GetComponent<Image>();
             arrowImage.sprite = CreateArrowSprite();
-            arrowImage.color = UIKit.Accent;
+            arrowImage.color = HudArt.VioletLight;
             arrowImage.raycastTarget = false;
         }
 

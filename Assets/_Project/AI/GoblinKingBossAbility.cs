@@ -48,6 +48,8 @@ namespace DebtDungeon.AI
         [SerializeField] private int _coinCount = 5;
         [SerializeField] private float _coinSpreadDegrees = 36f;
         [SerializeField] private float _coinSpeed = 9.0f;
+        [Tooltip("Telegraph pass (Dec 6): the coin lanes are shown this long before the coins fly.")]
+        [SerializeField] private float _coinShotWindupSeconds = 0.5f;
         [SerializeField] private int _coinDamage = 9;
         [SerializeField] private GameObject _coinProjectilePrefab;
         [SerializeField] private GameObject _floorCoinBaitPrefab;
@@ -55,6 +57,8 @@ namespace DebtDungeon.AI
         [SerializeField] private float _greedDashDuration = 0.28f;
         [SerializeField] private int _greedSlashDamage = 18;
         [SerializeField] private float _greedSlashRadius = 1.35f;
+        [Tooltip("Telegraph pass (Dec 6): pause before the dash, showing where the slash will land.")]
+        [SerializeField] private float _greedDashWindupSeconds = 0.35f;
 
         [Header("Bodyguard Swap")]
         [SerializeField] private float _swapTriggerDistance = 2.0f;
@@ -121,7 +125,7 @@ namespace DebtDungeon.AI
             if (_coinShotTimer <= 0f && distToTarget <= _coinShotRange + 1.5f)
             {
                 _coinShotTimer = _coinShotCooldown;
-                FireCoinShot(target.position);
+                StartCoroutine(CoinShotRoutine(target.position));
             }
 
             // Phase 1
@@ -261,7 +265,10 @@ namespace DebtDungeon.AI
             }
         }
 
-        private void FireCoinShot(Vector3 targetPos)
+        // Telegraph pass (Dec 6): the fan used to fire the instant the cooldown ended. Now the aim is locked first and
+        // every coin's lane is shown; the coins fly when the lanes fill. Lanes follow the King, since that's where the
+        // coins start from.
+        private IEnumerator CoinShotRoutine(Vector3 targetPos)
         {
             Vector2 baseDir = ((Vector2)targetPos - (Vector2)transform.position).normalized;
             if (baseDir == Vector2.zero)
@@ -269,6 +276,31 @@ namespace DebtDungeon.AI
                 baseDir = Vector2.down;
             }
 
+            // A coin flies straight until it hits something, at most its range + 1.5 (TelegraphedProjectile2D)
+            TelegraphedProjectile2D coinShot = _coinProjectilePrefab != null
+                ? _coinProjectilePrefab.GetComponent<TelegraphedProjectile2D>()
+                : null;
+            float laneWidth = coinShot != null ? Mathf.Max(0.3f, coinShot.CollisionRadius * 2f) : 0.4f;
+            float laneLength = _coinShotRange + 1.5f;
+
+            float startAngle = -_coinSpreadDegrees * 0.5f;
+            float stepAngle = _coinCount > 1 ? _coinSpreadDegrees / (_coinCount - 1) : 0f;
+            for (int i = 0; i < _coinCount; i++)
+            {
+                Vector2 laneDir = Quaternion.Euler(0f, 0f, startAngle + stepAngle * i) * baseDir;
+                AttackTelegraph2D.Line(transform.position, laneDir, laneLength, laneWidth, _coinShotWindupSeconds, transform);
+            }
+
+            yield return new WaitForSeconds(_coinShotWindupSeconds);
+
+            if (_agent.IsAlive)
+            {
+                FireCoinShot(baseDir);
+            }
+        }
+
+        private void FireCoinShot(Vector2 baseDir)
+        {
             UnitConfig coinConfig = _agent.Stats != null
                 ? Instantiate(_agent.Stats)
                 : ScriptableObject.CreateInstance<UnitConfig>();
@@ -337,6 +369,19 @@ namespace DebtDungeon.AI
             AIBarkPopup.Spawn(transform.position + Vector3.up * 1.1f, AIBarkType.Alert);
 
             Vector2 dir = (targetPos - (Vector2)transform.position).normalized;
+
+            // Telegraph pass (Dec 6): show the slash circle where the dash ends (speed x time, ignoring walls), filling
+            // over the pause and the dash, so it lands exactly when the fill does.
+            Vector2 dashEnd = (Vector2)transform.position + dir * (_greedDashSpeed * _greedDashDuration);
+            AttackTelegraph2D slashWarning = AttackTelegraph2D.Circle(dashEnd, _greedSlashRadius, _greedDashWindupSeconds + _greedDashDuration);
+
+            if (_rb != null)
+            {
+                _rb.linearVelocity = Vector2.zero;
+            }
+
+            yield return new WaitForSeconds(_greedDashWindupSeconds);
+
             float elapsed = 0f;
 
             while (elapsed < _greedDashDuration && _agent.IsAlive)
@@ -352,6 +397,12 @@ namespace DebtDungeon.AI
             if (_rb != null)
             {
                 _rb.linearVelocity = Vector2.zero;
+            }
+
+            if (slashWarning != null)
+            {
+                slashWarning.MoveTo(transform.position); // a wall may have stopped the dash short
+                slashWarning.Complete();
             }
 
             // Execute follow-up slash at the end of the dash

@@ -37,6 +37,8 @@ namespace DebtDungeon.AI
         [SerializeField, Min(1)] private int _fallbackMaxResidents = 6;
         [SerializeField, Min(1)] private int _fallbackMaxGuards = 2;
         [SerializeField, Min(0.5f)] private float _spawnInterval = 3.5f;
+        [Tooltip("QoL pass: units per spawn, min to max inclusive (2-3 = a small group walks out together).")]
+        [SerializeField] private Vector2Int _unitsPerSpawn = new Vector2Int(2, 3);
 
         //[Header("Specialist Roster (Optional Resident Mix-In)")]
         //[SerializeField] private GameObject _specialistPrefab;
@@ -248,7 +250,13 @@ namespace DebtDungeon.AI
             if (_spawnTimer <= 0f)
             {
                 _spawnTimer = _spawnInterval;
-                TrySpawnNextUnit();
+
+                // Random.Range with ints excludes the top value, hence the +1
+                int groupSize = UnityEngine.Random.Range(Mathf.Max(1, _unitsPerSpawn.x), Mathf.Max(1, _unitsPerSpawn.y) + 1);
+                for (int i = 0; i < groupSize; i++)
+                {
+                    TrySpawnNextUnit(); // each one still respects the map-wide caps
+                }
             }
         }
 

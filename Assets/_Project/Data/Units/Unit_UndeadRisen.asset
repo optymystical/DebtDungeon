@@ -24,7 +24,7 @@ MonoBehaviour:
   ProjectileSpeed: 4.5
   AoERadius: 1.35
   ShowTrajectoryTelegraph: 0
-  ShowGroundWarningCircle: 0
+  ShowGroundWarningCircle: 1
   SlowMultiplier: 0.45
   SlowDurationSeconds: 3
   ApplyPoison: 1

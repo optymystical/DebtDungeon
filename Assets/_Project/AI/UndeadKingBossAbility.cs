@@ -44,7 +44,6 @@ namespace DebtDungeon.AI
         [SerializeField] private float _tileSize = 1.0f;
         [SerializeField] private int _gridRadiusTiles = 3;
         [SerializeField] private int _eruptionDamage = 24;
-        [SerializeField] private GameObject _tileTelegraphPrefab;
         [SerializeField] private GameObject _eruptionFireVfxPrefab;
 
         [Header("Leech")]
@@ -72,6 +71,10 @@ namespace DebtDungeon.AI
         private bool _isTetherLocked;
         private float _tetherTickAccum;
 
+        // Telegraph pass (Dec 6): the tether is faint while it charges and solid once it drains
+        private static readonly Color TetherChargingColor = new Color(0.55f, 1f, 0.55f, 0.3f);
+        private static readonly Color TetherLockedColor = new Color(0.55f, 1f, 0.55f, 0.95f);
+
         private void Awake()
         {
             _agent = GetComponent<CombatAgent2D>();
@@ -81,6 +84,11 @@ namespace DebtDungeon.AI
             {
                 _leechLineRenderer.positionCount = 2;
                 _leechLineRenderer.enabled = false;
+
+                // Telegraph pass (Dec 6): the prefab had the line on the Default sorting layer, which draws below the
+                // floor, so the tether was invisible. Actors at order 6 puts it over the units it connects.
+                _leechLineRenderer.sortingLayerName = "Actors";
+                _leechLineRenderer.sortingOrder = 6;
             }
         }
 
@@ -310,12 +318,16 @@ namespace DebtDungeon.AI
 
         private IEnumerator NecroticEruptionRoutine()
         {
+            // Telegraph pass (Dec 6): snap to the centre of the tile the King stands on. Tile x covers x..x+1, so its
+            // centre is floor(x) + 0.5. Rounding snapped to tile *corners*, so every eruption square straddled four
+            // floor tiles instead of lining up with one.
             Vector2 centerSnap = new Vector2(
-                Mathf.Round(transform.position.x / _tileSize) * _tileSize,
-                Mathf.Round(transform.position.y / _tileSize) * _tileSize);
+                Mathf.Floor(transform.position.x / _tileSize) * _tileSize + _tileSize * 0.5f,
+                Mathf.Floor(transform.position.y / _tileSize) * _tileSize + _tileSize * 0.5f);
+            Vector2 hitSize = Vector2.one * (_tileSize * 0.85f); // the same box the damage check below uses
 
             List<Vector2> targetTiles = new List<Vector2>();
-            List<GameObject> telegraphs = new List<GameObject>();
+            List<AttackTelegraph2D> telegraphs = new List<AttackTelegraph2D>();
 
             for (int dx = -_gridRadiusTiles; dx <= _gridRadiusTiles; dx++)
             {
@@ -342,10 +354,10 @@ namespace DebtDungeon.AI
                     }
 
                     targetTiles.Add(tilePos);
-                    if (_tileTelegraphPrefab != null)
-                    {
-                        telegraphs.Add(Instantiate(_tileTelegraphPrefab, tilePos, Quaternion.identity));
-                    }
+
+                    // The old TileTelegraph prefab was on the Default sorting layer (under the floor), so it never
+                    // showed. Each square now fills over the telegraph time and flashes as it erupts.
+                    telegraphs.Add(AttackTelegraph2D.Box(tilePos, hitSize, _eruptionTelegraphDuration));
                 }
             }
 
@@ -353,17 +365,25 @@ namespace DebtDungeon.AI
 
             yield return new WaitForSeconds(_eruptionTelegraphDuration);
 
+            if (!_agent.IsAlive)
+            {
+                for (int i = 0; i < telegraphs.Count; i++)
+                {
+                    if (telegraphs[i] != null)
+                    {
+                        telegraphs[i].Cancel();
+                    }
+                }
+
+                yield break;
+            }
+
             for (int i = 0; i < telegraphs.Count; i++)
             {
                 if (telegraphs[i] != null)
                 {
-                    Destroy(telegraphs[i]);
+                    telegraphs[i].Complete();
                 }
-            }
-
-            if (!_agent.IsAlive)
-            {
-                yield break;
             }
 
             for (int i = 0; i < targetTiles.Count; i++)
@@ -374,7 +394,7 @@ namespace DebtDungeon.AI
                     Instantiate(_eruptionFireVfxPrefab, pos, Quaternion.identity);
                 }
 
-                Collider2D[] hits = Physics2D.OverlapBoxAll(pos, Vector2.one * (_tileSize * 0.85f), 0f, _hostileMask);
+                Collider2D[] hits = Physics2D.OverlapBoxAll(pos, hitSize, 0f, _hostileMask);
                 for (int h = 0; h < hits.Length; h++)
                 {
                     if (hits[h] == null)
@@ -421,18 +441,15 @@ namespace DebtDungeon.AI
                 }
                 else
                 {
-                    DisableTetherVisual();
+                    // Telegraph pass (Dec 6): show the tether forming (faint) so the player knows to break line of
+                    // sight or get out of range before it locks and starts draining
+                    ShowTetherLine(TetherChargingColor);
                     return;
                 }
             }
 
             // Leech HP
-            if (_leechLineRenderer != null)
-            {
-                _leechLineRenderer.enabled = true;
-                _leechLineRenderer.SetPosition(0, transform.position + Vector3.up * 0.4f);
-                _leechLineRenderer.SetPosition(1, _tetherCandidate.position + Vector3.up * 0.3f);
-            }
+            ShowTetherLine(TetherLockedColor);
 
             _tetherTickAccum += Time.deltaTime;
             if (_tetherTickAccum >= 1.0f)
@@ -452,6 +469,20 @@ namespace DebtDungeon.AI
             Vector2 origin = transform.position;
             Vector2 dir = (Vector2)targetPos - origin;
             return Physics2D.Raycast(origin, dir.normalized, dir.magnitude, _obstacleMask).collider == null;
+        }
+
+        private void ShowTetherLine(Color color)
+        {
+            if (_leechLineRenderer == null || _tetherCandidate == null)
+            {
+                return;
+            }
+
+            _leechLineRenderer.enabled = true;
+            _leechLineRenderer.startColor = color;
+            _leechLineRenderer.endColor = color;
+            _leechLineRenderer.SetPosition(0, transform.position + Vector3.up * 0.4f);
+            _leechLineRenderer.SetPosition(1, _tetherCandidate.position + Vector3.up * 0.3f);
         }
 
         private void DisableTetherVisual()

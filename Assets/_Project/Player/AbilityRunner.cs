@@ -16,7 +16,9 @@ namespace DebtDungeon.Player
         [SerializeField] private StatusEffects _statusEffects;
         [SerializeField] private PlayerController _playerController;
         [SerializeField] private SpriteRenderer _playerSprite;
-        [SerializeField] private PolygonCollider2D _playerCollider;
+        // Dec 6 (Chris/Claude): any Collider2D. The player's body is now a circle (it was the old triangle, which
+        // turned with the player and jammed in one-tile-wide hallways). Only .enabled is used.
+        [SerializeField] private Collider2D _playerCollider;
         [SerializeField] private Health _health;
 
         // Burden rework (Chris's card): Martial burden shortens the dodge and its i-frames; Magic burden makes

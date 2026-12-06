@@ -156,6 +156,8 @@ namespace DebtDungeon.FloorGen
             CheckFourWay(problems, Faction.Goblin, ChunkIntensity.Major, false, "Goblin Major");
             CheckFourWay(problems, Faction.Spider, ChunkIntensity.Minor, false, "Spider Minor");
             CheckFourWay(problems, Faction.Spider, ChunkIntensity.Major, false, "Spider Major");
+            CheckFourWay(problems, Faction.Undead, ChunkIntensity.Minor, false, "Undead Minor");
+            CheckFourWay(problems, Faction.Undead, ChunkIntensity.Major, false, "Undead Major");
 
             if (_spawnerMarker == null || _stationMarker == null || _chestMarker == null || _enemyMarker == null || _waterMarker == null || _signMarker == null || _spikeTrapMarker == null || _webTrapMarker == null)
             {

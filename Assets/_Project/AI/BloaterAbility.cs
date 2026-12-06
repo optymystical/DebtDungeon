@@ -28,6 +28,7 @@ namespace DebtDungeon.AI
         private bool _isPrimed;
         private bool _hasDetonated;
         private Vector3 _initialScale;
+        private AttackTelegraph2D _blastTelegraph;
 
         private void Awake()
         {
@@ -92,6 +93,9 @@ namespace DebtDungeon.AI
 
             _isPrimed = true;
             AIBarkPopup.Spawn(transform.position + Vector3.up * 0.9f, AIBarkType.Alert);
+
+            // Telegraph pass (Dec 6): show the real blast radius filling up over the fuse
+            _blastTelegraph = AttackTelegraph2D.Circle(transform.position, _blastRadius, _fuseDuration, transform);
             StartCoroutine(FuseRoutine());
         }
 
@@ -133,6 +137,12 @@ namespace DebtDungeon.AI
             }
 
             _hasDetonated = true;
+
+            if (_blastTelegraph != null)
+            {
+                _blastTelegraph.Complete();
+                _blastTelegraph = null;
+            }
 
             if (_explosionVfxPrefab != null)
             {

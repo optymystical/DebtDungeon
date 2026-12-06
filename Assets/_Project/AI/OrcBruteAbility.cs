@@ -23,6 +23,9 @@ namespace DebtDungeon.AI
         [SerializeField] private float _rushCooldown = 7.5f;
         [SerializeField] private int _rushImpactDamage = 14;
         [SerializeField] private float _wallStunDuration = 0.7f;
+        [Tooltip("Telegraph pass (Dec 6): the brute plants its feet and shows its charge path for this long first.")]
+        [SerializeField] private float _rushWindupSeconds = 0.6f;
+        [SerializeField] private float _rushWidth = 0.84f; // the hit check below sweeps a 0.42-radius circle
         [SerializeField] private LayerMask _obstacleMask;
         [SerializeField] private LayerMask _targetMask;
 
@@ -39,8 +42,16 @@ namespace DebtDungeon.AI
         private float _nextRushTime;
         private Vector2 _rushDirection;
         private float _rushDistanceRemaining;
+        private float _rushWindupTimer;
+        private AttackTelegraph2D _rushTelegraph;
 
-        public bool IsBusyWithAbility => _isRushing || _stunTimer > 0f;
+        public bool IsBusyWithAbility => _isRushing || _stunTimer > 0f || _rushWindupTimer > 0f;
+
+        // The cleave's danger zone, for FactionAI2D's cone telegraph: everything within CleaveReach of the brute and
+        // within half the cone angle of the swing direction. ExecuteOverheadCleave uses exactly the same test.
+        public float CleaveReach => _cleaveRadius + CleaveForwardOffset;
+        public float CleaveConeAngle => _cleaveConeAngle;
+        private const float CleaveForwardOffset = 0.85f;
         public float SpeedMultiplier => _isEnraged ? _enrageSpeedMultiplier : 1f;
         public float WindupMultiplier => _isEnraged ? _enrageWindupMultiplier : 1f;
 
@@ -98,6 +109,24 @@ namespace DebtDungeon.AI
             {
                 _stunTimer -= Time.fixedDeltaTime;
                 _agent.Rigidbody.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            // Charge windup: stand still while the strip fills, then go
+            if (_rushWindupTimer > 0f)
+            {
+                _rushWindupTimer -= Time.fixedDeltaTime;
+                _agent.Rigidbody.linearVelocity = Vector2.zero;
+                if (_rushWindupTimer <= 0f)
+                {
+                    _isRushing = true;
+                    if (_rushTelegraph != null)
+                    {
+                        _rushTelegraph.Complete();
+                        _rushTelegraph = null;
+                    }
+                }
+
                 return;
             }
 
@@ -172,7 +201,11 @@ namespace DebtDungeon.AI
             _nextRushTime = Time.time + _rushCooldown;
             _rushDirection = dir;
             _rushDistanceRemaining = dist + 0.75f;
-            _isRushing = true;
+
+            // Telegraph pass (Dec 6): the charge used to start instantly. Now the direction is locked here and shown
+            // as a strip; the brute charges when it fills, so the player can sidestep out of the lane.
+            _rushWindupTimer = _rushWindupSeconds * WindupMultiplier;
+            _rushTelegraph = AttackTelegraph2D.Line(transform.position, dir, _rushDistanceRemaining, _rushWidth, _rushWindupTimer, transform);
             AIBarkPopup.Spawn(transform.position + Vector3.up * 0.95f, AIBarkType.Alert);
             return true;
         }
@@ -180,8 +213,12 @@ namespace DebtDungeon.AI
         public void ExecuteOverheadCleave(Vector2 aimDirection)
         {
             Vector2 dir = aimDirection.sqrMagnitude > 0.001f ? aimDirection.normalized : Vector2.right;
-            Vector2 arcCenter = (Vector2)transform.position + dir * 0.85f;
-            Collider2D[] hits = Physics2D.OverlapCircleAll(arcCenter, _cleaveRadius, _targetMask);
+            Vector2 arcCenter = (Vector2)transform.position + dir * CleaveForwardOffset;
+
+            // Telegraph pass (Dec 6): a plain cone (within CleaveReach of the brute, inside the angle) so the hit
+            // area is exactly the cone the player was shown. It used to be a circle pushed 0.85 forward, cut by the
+            // angle, which reached less far to the sides than any simple shape could show.
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, CleaveReach, _targetMask);
 
             int baseDamage = _agent.Stats != null ? _agent.Stats.AttackDamage : 16;
             float halfAngle = _cleaveConeAngle * 0.5f;

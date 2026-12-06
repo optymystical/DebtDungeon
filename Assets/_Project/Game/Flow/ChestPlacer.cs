@@ -5,7 +5,8 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// Puts a chest on every Chest spawn point when a floor is generated, clearing the last floor's chests first.
+    /// Rolls each Chest spawn point for a chest when a floor is generated (rare in Neutral chunks, likelier the more
+    /// dangerous the chunk), clearing the last floor's chests first.
     /// Lives on the Floor prefab, so Main needs no extra setup. Loot is rolled from the floor seed, so the same run
     /// seed always gives the same chests.
     /// </summary>
@@ -24,6 +25,14 @@ namespace DebtDungeon.Game
         [Tooltip("Each chest's gold varies by up to this much either way.")]
         [SerializeField, Min(0)] private int _goldVariance = 5;
         [SerializeField, Range(0f, 1f)] private float _potionChance = 0.25f;
+
+        [Header("How often a chest marker gets a chest")]
+        [Tooltip("Neutral chunks have one chest marker and rarely use it, so a stray chest out in the open is rare.")]
+        [SerializeField, Range(0f, 1f)] private float _neutralChestChance = 0.07f;
+        [Tooltip("Minor faction chunks have two markers.")]
+        [SerializeField, Range(0f, 1f)] private float _minorChestChance = 0.2f;
+        [Tooltip("Major faction chunks have three markers: the best loot is where the danger is.")]
+        [SerializeField, Range(0f, 1f)] private float _majorChestChance = 0.35f;
 
         private readonly List<Chest> _chests = new List<Chest>();
 
@@ -61,6 +70,14 @@ namespace DebtDungeon.Game
                     continue;
                 }
 
+                // Each marker only *might* get a chest. The roll comes from the floor seed, so a seed always
+                // gives the same chests. NextDouble is 0..1, so "below the chance" happens chance% of the time.
+                ChunkIntensity intensity = floor.GetIntensityAt(floor.WorldToCell(point.Position));
+                if (random.NextDouble() >= GetChestChance(intensity))
+                {
+                    continue;
+                }
+
                 Chest chest = Instantiate(_chestPrefab, point.Position, Quaternion.identity);
                 chest.Initialize(ChestLoot.Roll(random, floor.Depth, _baseGold, _goldPerDepth, _goldVariance, _potionChance));
                 _chests.Add(chest);
@@ -68,6 +85,19 @@ namespace DebtDungeon.Game
         }
 
         // Team rule for floors rebuilt in place: each module removes what it spawned before the new floor fills in
+        private float GetChestChance(ChunkIntensity intensity)
+        {
+            switch (intensity)
+            {
+                case ChunkIntensity.Major:
+                    return _majorChestChance;
+                case ChunkIntensity.Minor:
+                    return _minorChestChance;
+                default:
+                    return _neutralChestChance;
+            }
+        }
+
         private void ClearChests()
         {
             foreach (Chest chest in _chests)
