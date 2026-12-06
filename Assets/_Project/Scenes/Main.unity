@@ -236,9 +236,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
   m_ComponentVersion: 1
-  m_AssetsPPU: 16
-  m_RefResolutionX: 320
-  m_RefResolutionY: 180
+  m_AssetsPPU: 32
+  m_RefResolutionX: 640
+  m_RefResolutionY: 360
   m_CropFrame: 0
   m_GridSnapping: 0
   m_FilterMode: 0
@@ -805,6 +805,8 @@ MonoBehaviour:
   _music: {fileID: 8300000, guid: a6648f5deac048be80af8d863e76629e, type: 3}
   _uiMove: {fileID: 8300000, guid: 5be68b670c704b9b8761ae63c293db49, type: 3}
   _uiClick: {fileID: 8300000, guid: adbdca8a5e1d4130afe3564da78e030d, type: 3}
+  _goldPickup: {fileID: 8300000, guid: 6642f3cf8560609cc986df12fe82b653, type: 3}
+  _chestOpen: {fileID: 8300000, guid: 095392cc9b14f5439a8ab867ab3a3886, type: 3}
 --- !u!114 &1398917785
 MonoBehaviour:
   m_ObjectHideFlags: 0

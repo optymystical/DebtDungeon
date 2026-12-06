@@ -744,7 +744,7 @@ namespace DebtDungeon.AI
 
                     if (TryGetComponent(out UnitAnimator2D unitAnim))
                     {
-                        unitAnim.TriggerAttackAnimation();
+                        unitAnim.TriggerAttackAnimation(windupDuration); // art pass: frames spread over the windup
                     }
 
                     if (_agent.VisualRenderer != null)
@@ -798,6 +798,12 @@ namespace DebtDungeon.AI
             {
                 _isTelegraphing = false;
                 _nextAttackTime = Time.time + cooldown;
+
+                // Art pass (Chris/Claude): the windup is over, so play the release frames.
+                if (TryGetComponent(out UnitAnimator2D releaseAnim))
+                {
+                    releaseAnim.TriggerAttackRelease();
+                }
                 ClearRangedTelegraphs();
 
                 if (_agent.VisualRenderer != null)

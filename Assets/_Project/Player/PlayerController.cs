@@ -28,11 +28,21 @@ namespace DebtDungeon.Player
                  "(0.29 for the triangle), so a player touching a wall can still blink away from it.")]
         [SerializeField, Min(0.05f)] private float _blinkClearance = 0.25f;
 
+        [Tooltip("When the full blink distance lands in a wall, step back toward the player this far at a time " +
+                 "until there's room to stand.")]
+        [SerializeField, Min(0.02f)] private float _blinkSearchStep = 0.1f;
+
+        // The current floor (FloorIntegration hands it over). Lets a blink refuse spots outside the map or in walls.
+        private IFloorQuery _floor;
+
         // Movement and Camera
         private Vector2 _moveInput;
         private Camera _camera;
         private Vector3 _mouseWorldPos; 
         private Vector2 _mouseDirection;
+
+        /// <summary>Art pass (Chris/Claude): direction from the player to the mouse, for facing the top-down sprite.</summary>
+        public Vector2 AimDirection => _mouseDirection;
         // Set through BeginSprint / BeginDodge / EndSprint (called by AbilityRunner), not written directly.
         private bool _isSprinting;
         private bool _isDodgeing;
@@ -228,7 +238,9 @@ namespace DebtDungeon.Player
             }
             else if (_sprintAction.WasPressedThisFrame())
             {
-                _abilityRunner.TryUseAbility(7, _mouseDirection);
+                // Dodge and blink go the way the player is moving; standing still, they go toward the mouse.
+                Vector2 sprintDirection = _moveInput.sqrMagnitude > 0.01f ? _moveInput.normalized : _mouseDirection;
+                _abilityRunner.TryUseAbility(7, sprintDirection);
             }
             else if (_interactAction.WasPressedThisFrame())
             {
@@ -317,18 +329,28 @@ namespace DebtDungeon.Player
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
         }
 
-        // Teleports the player a distance in direction, stopping short of the first wall in the way.
-        // A CircleCast sweeps a circle the size of the player along the path; if it touches a wall, hit.centroid is
-        // where the circle's center was at that moment, which is the furthest spot that's still clear.
+        /// <summary>Game's FloorIntegration calls this when a floor is ready, so blinks know where the floor is.</summary>
+        public void SetFloor(IFloorQuery floor)
+        {
+            _floor = floor;
+        }
+
+        // Teleports the player up to distance in direction. Walls in between don't matter (it's a teleport), but the
+        // landing spot has to have room: if the full distance ends in a wall or off the floor, it steps back toward
+        // the player until a spot fits. If nothing in range fits, the player stays put.
         public void Blink(Vector2 direction, float distance)
         {
             Vector2 start = transform.position;
-            Vector2 landing = start + direction * distance;
+            Vector2 landing = start;
 
-            RaycastHit2D hit = Physics2D.CircleCast(start, _blinkClearance, direction, distance, _blinkBlockers);
-            if (hit.collider != null)
+            for (float step = distance; step > 0f; step -= _blinkSearchStep)
             {
-                landing = hit.centroid;
+                Vector2 spot = start + direction * step;
+                if (CanStandAt(spot))
+                {
+                    landing = spot;
+                    break;
+                }
             }
 
             // Move both: the transform for this frame, the Rigidbody so physics agrees on the next step.
@@ -337,6 +359,33 @@ namespace DebtDungeon.Player
             {
                 _rb.position = landing;
             }
+        }
+
+        // A spot fits if a circle the player's size touches no wall collider and (when the floor is known) the center
+        // and four edge points of that circle are all on walkable tiles. The tile check catches walls even if their
+        // collider is outline-only, and stops a blink across the outer wall into the empty space off the map.
+        private bool CanStandAt(Vector2 spot)
+        {
+            if (Physics2D.OverlapCircle(spot, _blinkClearance, _blinkBlockers) != null)
+            {
+                return false;
+            }
+
+            if (_floor == null)
+            {
+                return true; // sandbox scenes without a floor: colliders only
+            }
+
+            return IsWalkableAt(spot)
+                && IsWalkableAt(spot + Vector2.up * _blinkClearance)
+                && IsWalkableAt(spot + Vector2.down * _blinkClearance)
+                && IsWalkableAt(spot + Vector2.left * _blinkClearance)
+                && IsWalkableAt(spot + Vector2.right * _blinkClearance);
+        }
+
+        private bool IsWalkableAt(Vector2 worldPoint)
+        {
+            return _floor.IsWalkable(_floor.WorldToCell(worldPoint));
         }
     }
 }

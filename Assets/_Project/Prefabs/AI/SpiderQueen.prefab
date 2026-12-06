@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: -581147443572989152}
   - component: {fileID: 7714984694896268979}
   - component: {fileID: 1191207582130600060}
+  - component: {fileID: 3309838521824673008}
   m_Layer: 8
   m_Name: SpiderQueen
   m_TagString: Untagged
@@ -38,7 +39,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5057800073952537236}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &145351672843802003
@@ -90,7 +92,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2140930461443777579, guid: 0567e79774240d843bd9124f64fb3ecc, type: 3}
+  m_Sprite: {fileID: 1102939197025496475, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -281,7 +283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
   _width: 1.8
   _height: 0.2
-  _offset: {x: 0, y: 1.15}
+  _offset: {x: 0, y: 1.05}
   _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
   _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
   _hideUntilDamaged: 1
@@ -335,3 +337,136 @@ MonoBehaviour:
   _flurryHitInterval: 0.18
   _flurryDamagePerHit: 9
   _flurryHealPerHit: 10
+--- !u!114 &3309838521824673008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2298115806659062241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2dd5040509c0de4995360324d8efce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.SpriteRig2D
+  _source: {fileID: 145351672843802003}
+  _visual: {fileID: 8011844429774817182}
+  _frames:
+    Idle:
+    - {fileID: 1102939197025496475, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 1068751298830853476, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    Walk:
+    - {fileID: 741503737364197756, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 615307009558005080, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 180422263429881756, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 292790679451942266, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    Windup:
+    - {fileID: 286339026536038792, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 546566408705234973, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 747075106718030408, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    Attack:
+    - {fileID: 455505956343076891, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 376820156197546658, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    - {fileID: 257411493151366937, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+    Hurt:
+    - {fileID: 764873419837198921, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+  _archetypeFrames: []
+  _idleFps: 3
+  _walkFps: 9
+  _attackFps: 14
+  _hurtSeconds: 0.14
+  _walkThreshold: 0.15
+  _rotate: 1
+  _faceMovement: 1
+  _turnSpeed: 900
+--- !u!1 &8427779592567153519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5057800073952537236}
+  - component: {fileID: 8011844429774817182}
+  m_Layer: 8
+  m_Name: TopDownArt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5057800073952537236
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8427779592567153519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 612922669817023022}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &8011844429774817182
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8427779592567153519}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 525232168
+  m_SortingLayer: 4
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 1102939197025496475, guid: ea8e9f1b424d2771c4f543887606e607, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1.5, y: 1.5}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DebtDungeon.Core;
+using DebtDungeon.Player;
 using UnityEngine;
 
 namespace DebtDungeon.Game
@@ -56,6 +57,7 @@ namespace DebtDungeon.Game
             }
 
             MovePlayer(floor.PlayerStart);
+            GiveFloorToPlayer(floor);
             PlaceStations(floor);
         }
 
@@ -78,6 +80,21 @@ namespace DebtDungeon.Game
             }
 
             player.transform.position = position;
+        }
+
+        // The Magic blink needs the floor to tell open ground from walls and the empty space off the map.
+        private void GiveFloorToPlayer(IFloorQuery floor)
+        {
+            if (_bootstrap == null || _bootstrap.PlayerObject == null)
+            {
+                return;
+            }
+
+            PlayerController controller = _bootstrap.PlayerObject.GetComponent<PlayerController>();
+            if (controller != null)
+            {
+                controller.SetFloor(floor);
+            }
         }
 
         private void PlaceStations(IFloorQuery floor)
