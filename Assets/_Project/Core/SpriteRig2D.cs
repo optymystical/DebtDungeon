@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace DebtDungeon.Core
@@ -93,6 +94,62 @@ namespace DebtDungeon.Core
         /// <summary>The transform of the art you actually see, e.g. for a pulse or pop effect. Null if unassigned.</summary>
         public Transform VisualTransform => _visual != null ? _visual.transform : null;
 
+        // ---------------------------------------------------------------- Fog of war support (Core v1.16)
+
+        private static readonly List<SpriteRig2D> ActiveRigs = new List<SpriteRig2D>();
+        private Renderer[] _fogRenderers;
+        private int _fogChildCount = -1;
+
+        /// <summary>v1.16: every enabled rig, so Game's fog of war can check them without searching the scene.</summary>
+        public static IReadOnlyList<SpriteRig2D> Active => ActiveRigs;
+
+        /// <summary>v1.16: true for units that walk around (they face their movement); false for structures, props and the player.</summary>
+        public bool IsMobile => _faceMovement;
+
+        /// <summary>v1.16: true while the fog of war hides this object.</summary>
+        public bool HiddenByFog { get; private set; }
+
+        /// <summary>
+        /// v1.16: hides or shows every renderer on this object and its children (art, health bar, text) for the fog
+        /// of war. Uses forceRenderingOff, so it never fights scripts that turn renderers on and off.
+        /// </summary>
+        public void SetHiddenByFog(bool hidden)
+        {
+            if (HiddenByFog == hidden)
+            {
+                return;
+            }
+
+            HiddenByFog = hidden;
+            ApplyFogToRenderers(true);
+        }
+
+        // Domain reload is off, so clear the list left over from the last Play session
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            ActiveRigs.Clear();
+        }
+
+        // Children can appear later (a health bar is made on first damage), so the renderer list is refreshed
+        // whenever the child count changes. The source renderer stays off no matter what: the art draws instead.
+        private void ApplyFogToRenderers(bool force)
+        {
+            if (force || _fogRenderers == null || transform.childCount != _fogChildCount)
+            {
+                _fogRenderers = GetComponentsInChildren<Renderer>(true);
+                _fogChildCount = transform.childCount;
+            }
+
+            foreach (Renderer fogRenderer in _fogRenderers)
+            {
+                if (fogRenderer != null && fogRenderer != _source)
+                {
+                    fogRenderer.forceRenderingOff = HiddenByFog;
+                }
+            }
+        }
+
         private void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
@@ -119,6 +176,7 @@ namespace DebtDungeon.Core
 
         private void OnEnable()
         {
+            ActiveRigs.Add(this);
             if (_health != null)
             {
                 _health.Damaged += OnDamaged;
@@ -128,6 +186,7 @@ namespace DebtDungeon.Core
 
         private void OnDisable()
         {
+            ActiveRigs.Remove(this);
             if (_health != null)
             {
                 _health.Damaged -= OnDamaged;
@@ -235,6 +294,11 @@ namespace DebtDungeon.Core
         private void LateUpdate()
         {
             CopySourceState();
+
+            if (HiddenByFog)
+            {
+                ApplyFogToRenderers(false); // catches a health bar created while hidden
+            }
 
             if (_state == RigState.Frozen)
             {

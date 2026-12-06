@@ -3,6 +3,13 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.16 — Dec 6, 2026
+
+- `SpriteRig2D` fog-of-war support, for Game's new `FogOfWar`: static `Active` (every enabled rig), `IsMobile`
+  (units that walk around vs structures, props and the player), `HiddenByFog` and `SetHiddenByFog(bool)`, which
+  hides every renderer on the object and its children through `forceRenderingOff` (so it never fights scripts that
+  turn renderers on and off; a health bar created while hidden is caught too). Additive. *(2, UI)*
+
 ## v1.15 — Dec 5, 2026
 
 - New `SpriteRig2D` component (with `SpriteFrameSet` and `ArchetypeFrameSet`) for the top-down art pass. It animates a

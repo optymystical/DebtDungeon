@@ -105,7 +105,8 @@ namespace DebtDungeon.Game
 
             _statsText.text =
                 $"Floor  {RunSession.Depth}/{RunSession.FloorsPerRun}     Time  {RunStatsTracker.FormatTime(_stats.ElapsedSeconds)}     Level  {_stats.Level}     Gold  {_stats.Gold}\n" +
-                $"Goblins slain  {_stats.GetKills(Faction.Goblin)}     Spiders slain  {_stats.GetKills(Faction.Spider)}";
+                $"Goblins slain  {_stats.GetKills(Faction.Goblin)}     Spiders slain  {_stats.GetKills(Faction.Spider)}     " +
+                $"Undead slain  {_stats.GetKills(Faction.Undead)}";
         }
 
         // One line about the debt. Empty until RunDebt has settled this run (PlayerDied can arrive just before that).

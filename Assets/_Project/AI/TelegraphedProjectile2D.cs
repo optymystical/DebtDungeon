@@ -15,6 +15,10 @@ namespace DebtDungeon.AI
         [SerializeField] private LayerMask _obstacleMask;
         [SerializeField] private float _collisionRadius = 0.2f;
 
+        // Read by FactionAI2D's telegraphs (Dec 6): straight shots get a lane, lobbed shots a landing circle
+        public bool IsDirectLine => _isDirectLineProjectile;
+        public float CollisionRadius => _collisionRadius;
+
         [Header("Visuals")]
         [SerializeField] private SpriteRenderer _projectileSprite;
         [SerializeField] private Transform _groundWarningRing;

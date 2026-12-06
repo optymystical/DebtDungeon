@@ -1,3 +1,4 @@
+using System.Collections;
 using DebtDungeon.Core;
 using UnityEngine;
 
@@ -15,10 +16,16 @@ namespace DebtDungeon.AI
         [SerializeField] private float _lungeCooldown = 5.0f;
         [SerializeField] private int _bonusVenomDamage = 8;
         [SerializeField] private int _healOnDebuffedHit = 8;
+        [Tooltip("Telegraph pass (Dec 6): crouch this long, showing the lunge lane, before leaping.")]
+        [SerializeField] private float _lungeWindupSeconds = 0.45f;
+        [Tooltip("The bite lands if the target is this close at any point during the leap.")]
+        [SerializeField] private float _biteReach = 0.8f;
 
         [Header("Acid puddle")]
         [SerializeField] private GameObject _acidPuddlePrefab; 
         [SerializeField] private float _acidSlamCooldown = 8.5f; 
+        [Tooltip("Telegraph pass (Dec 6): the puddle's area is shown this long before it appears.")]
+        [SerializeField] private float _acidWarningSeconds = 0.6f;
 
         [Header("Death Burst")]
         [SerializeField] private GameObject _spiderlingPrefab;
@@ -32,8 +39,13 @@ namespace DebtDungeon.AI
         private Vector2 _lungeDir;
         private float _lungeTimer;
         private Health _lungeTarget;
+        private float _lungeWindupTimer;
+        private AttackTelegraph2D _lungeTelegraph;
 
-        public bool IsLunging => _isLunging;
+        private const float LungeSeconds = 0.24f;
+
+        // FactionAI2D leaves the movement alone while this is true, so it covers the crouch as well as the leap
+        public bool IsLunging => _isLunging || _lungeWindupTimer > 0f;
 
         private void Awake()
         {
@@ -58,7 +70,31 @@ namespace DebtDungeon.AI
 
         private void FixedUpdate()
         {
-            if (!_isLunging || !_agent.IsAlive)
+            if (!_agent.IsAlive)
+            {
+                return;
+            }
+
+            // Crouch: hold still while the lane fills, then leap
+            if (_lungeWindupTimer > 0f)
+            {
+                _lungeWindupTimer -= Time.fixedDeltaTime;
+                _agent.Rigidbody.linearVelocity = Vector2.zero;
+                if (_lungeWindupTimer <= 0f)
+                {
+                    _isLunging = true;
+                    _lungeTimer = LungeSeconds;
+                    if (_lungeTelegraph != null)
+                    {
+                        _lungeTelegraph.Complete();
+                        _lungeTelegraph = null;
+                    }
+                }
+
+                return;
+            }
+
+            if (!_isLunging)
             {
                 return;
             }
@@ -67,7 +103,7 @@ namespace DebtDungeon.AI
             _agent.Rigidbody.linearVelocity = _lungeDir * _lungeSpeed;
 
             if (_lungeTarget != null && _lungeTarget.IsAlive &&
-                Vector2.Distance(transform.position, _lungeTarget.transform.position) <= 1.15f)
+                Vector2.Distance(transform.position, _lungeTarget.transform.position) <= _biteReach)
             {
                 LandLungeBite(_lungeTarget);
                 _isLunging = false;
@@ -84,6 +120,11 @@ namespace DebtDungeon.AI
 
         public bool TryLungeOrAcidSlam(Health target)
         {
+            if (_lungeWindupTimer > 0f)
+            {
+                return true; // still crouching: keep FactionAI2D from starting anything else
+            }
+
             if (_isLunging || target == null || !target.IsAlive)
             {
                 return false;
@@ -95,12 +136,7 @@ namespace DebtDungeon.AI
             if (_acidPuddlePrefab != null && dist <= 2.2f && Time.time >= _nextAcidTime)
             {
                 _nextAcidTime = Time.time + _acidSlamCooldown;
-                GameObject puddleObj = Instantiate(_acidPuddlePrefab, target.transform.position, Quaternion.identity);
-                if (puddleObj.TryGetComponent(out AcidPuddle2D puddle))
-                {
-                    puddle.Initialize(gameObject, _agent.Faction);
-                }
-                NoiseEventBus.EmitNoise(transform.position, 6.5f);
+                StartCoroutine(AcidSlamRoutine(target.transform.position));
                 return false; // Does not lock movement
             }
 
@@ -110,12 +146,44 @@ namespace DebtDungeon.AI
                 _nextLungeTime = Time.time + _lungeCooldown;
                 _lungeTarget = target;
                 _lungeDir = ((Vector2)target.transform.position - (Vector2)transform.position).normalized;
-                _lungeTimer = 0.24f;
-                _isLunging = true;
+
+                // Telegraph pass (Dec 6): the leap used to start instantly. Direction is locked now; the strip covers
+                // the leap (speed x time) plus the bite reach on every side, so standing outside it is safe.
+                _lungeWindupTimer = _lungeWindupSeconds;
+                float laneLength = _lungeSpeed * LungeSeconds + _biteReach;
+                _lungeTelegraph = AttackTelegraph2D.Line(transform.position, _lungeDir, laneLength, _biteReach * 2f, _lungeWindupSeconds, transform);
                 return true;
             }
 
             return false;
+        }
+
+        // Telegraph pass (Dec 6): show the puddle's area first, then drop it. The spot is fixed when the slam starts.
+        private IEnumerator AcidSlamRoutine(Vector2 position)
+        {
+            AcidPuddle2D puddlePrefab = _acidPuddlePrefab.GetComponent<AcidPuddle2D>();
+            float radius = puddlePrefab != null ? puddlePrefab.Radius : 1.45f;
+            AttackTelegraph2D warning = AttackTelegraph2D.Circle(position, radius, _acidWarningSeconds);
+
+            yield return new WaitForSeconds(_acidWarningSeconds);
+
+            if (!_agent.IsAlive)
+            {
+                if (warning != null)
+                {
+                    warning.Cancel();
+                }
+
+                yield break;
+            }
+
+            GameObject puddleObj = Instantiate(_acidPuddlePrefab, position, Quaternion.identity);
+            if (puddleObj.TryGetComponent(out AcidPuddle2D puddle))
+            {
+                puddle.Initialize(gameObject, _agent.Faction);
+            }
+
+            NoiseEventBus.EmitNoise(transform.position, 6.5f);
         }
 
         private void LandLungeBite(Health victim)

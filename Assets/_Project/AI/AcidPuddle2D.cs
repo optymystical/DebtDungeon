@@ -7,6 +7,8 @@ namespace DebtDungeon.AI
     {
         [SerializeField] private float _durationSeconds = 4.0f;
         [SerializeField] private float _radius = 1.45f;
+
+        public float Radius => _radius; // Broodguard shows this area before the puddle appears (Dec 6)
         [SerializeField] private int _tickDamage = 3;
         [SerializeField] private float _tickInterval = 0.8f;
         [SerializeField] private float _fadeSeconds = 1.1f;

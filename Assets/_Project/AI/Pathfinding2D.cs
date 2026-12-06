@@ -9,7 +9,10 @@ namespace DebtDungeon.AI
     /// </summary>
     public static class Pathfinding2D
     {
-        private const int MaxSearchIterations = 4000;
+        // Dec 6: raised from 4000. Raids path across the whole floor (up to ~80 tiles), and a search that ran out
+        // returned a path to the closest tile it had reached, which could be a dead end short of the raid target.
+        // Each step is a cheap floor lookup, so the larger limit costs little.
+        private const int MaxSearchIterations = 10000;
         private const float NodeRadius = 0.38f;
         private const float TileBoxCheckSize = 0.75f;
         private const float GoalFreeCheckSize = 0.7f;
@@ -27,8 +30,12 @@ namespace DebtDungeon.AI
         /// </summary>
         public static List<Vector2> FindPath(Vector2 startPos, Vector2 targetPos, LayerMask obstacleMask, Func<Vector2Int, bool> floorWalkableCheck = null)
         {
-            Vector2Int startNode = Vector2Int.RoundToInt(startPos);
-            Vector2Int targetNode = Vector2Int.RoundToInt(targetPos);
+            // QoL pass (Chris/Claude, Dec 6): a node is a tile. Tile (x, y) covers x..x+1 and y..y+1, so the tile a
+            // point is in comes from flooring it, and a unit walks to the tile's centre (x + 0.5, y + 0.5).
+            // Rounding used to put nodes, and so every waypoint, on tile *corners*, so paths ran along wall
+            // corners and units clipped walls at every turn.
+            Vector2Int startNode = Vector2Int.FloorToInt(startPos);
+            Vector2Int targetNode = Vector2Int.FloorToInt(targetPos);
 
             if (startNode == targetNode)
             {
@@ -81,7 +88,7 @@ namespace DebtDungeon.AI
                             continue;
                         }
                     }
-                    else if (Physics2D.OverlapBox((Vector2)neighbor, Vector2.one * NodeRadius * 2f, 0f, obstacleMask) != null)
+                    else if (Physics2D.OverlapBox(NodeCenter(neighbor), Vector2.one * NodeRadius * 2f, 0f, obstacleMask) != null)
                     {
                         continue;
                     }
@@ -101,6 +108,12 @@ namespace DebtDungeon.AI
             return RetracePath(cameFrom, closestNode, targetPos);
         }
 
+        // The world position of a node: the centre of its tile
+        private static Vector2 NodeCenter(Vector2Int node)
+        {
+            return new Vector2(node.x + 0.5f, node.y + 0.5f);
+        }
+
         private static float Heuristic(Vector2Int a, Vector2Int b)
         {
             return Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y); // Manhattan distance
@@ -113,7 +126,7 @@ namespace DebtDungeon.AI
 
             while (cameFrom.ContainsKey(current))
             {
-                path.Add((Vector2)current);
+                path.Add(NodeCenter(current));
                 current = cameFrom[current];
             }
 

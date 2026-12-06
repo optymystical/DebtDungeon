@@ -2,7 +2,8 @@
     "name": "DebtDungeon.EditorTools",
     "rootNamespace": "DebtDungeon.EditorTools",
     "references": [
-        "DebtDungeon.Core"
+        "DebtDungeon.Core",
+        "DebtDungeon.FloorGen"
     ],
     "includePlatforms": [
         "Editor"

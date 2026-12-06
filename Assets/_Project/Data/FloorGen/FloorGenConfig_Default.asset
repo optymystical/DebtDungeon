@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FloorGenConfig_Default
   m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.FloorGenConfig
   _gridSize: 5
+  _randomFactionPair: 1
   _minHotspotDistance: 2
   _minHotspotStrength: 0.8
   _maxHotspotStrength: 1.2

@@ -585,6 +585,8 @@ GameObject:
   - component: {fileID: 1398917788}
   - component: {fileID: 1398917789}
   - component: {fileID: 1398917790}
+  - component: {fileID: 1398917799}
+  - component: {fileID: 1398917800}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -807,6 +809,44 @@ MonoBehaviour:
   _uiClick: {fileID: 8300000, guid: adbdca8a5e1d4130afe3564da78e030d, type: 3}
   _goldPickup: {fileID: 8300000, guid: 6642f3cf8560609cc986df12fe82b653, type: 3}
   _chestOpen: {fileID: 8300000, guid: 095392cc9b14f5439a8ab867ab3a3886, type: 3}
+--- !u!114 &1398917799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e7149e3b2310871eb9c3bebd3141f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.FogOfWar
+  _bootstrap: {fileID: 0}
+  _sightRadius: 9
+  _updateInterval: 0.1
+  _unseenColor: {r: 0.02, g: 0.02, b: 0.03, a: 1}
+  _exploredDarkness: 0.55
+  _sortingLayer: FX
+  _sortingOrder: 500
+--- !u!114 &1398917800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c91c39115452a340309c588eb2afd013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.DeathEffects
+  _unitDuration: 0.45
+  _unitBits: 9
+  _structureShakeSeconds: 0.3
+  _structureCollapseSeconds: 0.5
+  _structureBits: 18
+  _bitSize: 0.09
+  _bitLifetime: 0.5
 --- !u!114 &1398917785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1110,31 +1150,45 @@ MonoBehaviour:
   - Faction: 2
     WeightsByFloor:
     - FloorDepth: 1
-      CommonWeight: 80
-      RareWeight: 20
-      RarestWeight: 0
-    - FloorDepth: 2
       CommonWeight: 60
+      RareWeight: 25
+      RarestWeight: 15
+    - FloorDepth: 2
+      CommonWeight: 50
       RareWeight: 30
-      RarestWeight: 10
+      RarestWeight: 20
     - FloorDepth: 3
       CommonWeight: 40
-      RareWeight: 40
-      RarestWeight: 20
+      RareWeight: 35
+      RarestWeight: 25
   - Faction: 3
     WeightsByFloor:
     - FloorDepth: 1
-      CommonWeight: 80
-      RareWeight: 20
-      RarestWeight: 0
-    - FloorDepth: 2
       CommonWeight: 60
+      RareWeight: 25
+      RarestWeight: 15
+    - FloorDepth: 2
+      CommonWeight: 50
       RareWeight: 30
-      RarestWeight: 10
+      RarestWeight: 20
     - FloorDepth: 3
       CommonWeight: 40
-      RareWeight: 40
+      RareWeight: 35
+      RarestWeight: 25
+  - Faction: 4
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 60
+      RareWeight: 25
+      RarestWeight: 15
+    - FloorDepth: 2
+      CommonWeight: 50
+      RareWeight: 30
       RarestWeight: 20
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 35
+      RarestWeight: 25
   _factionSets:
   - Faction: 2
     SpawnerPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
@@ -1142,24 +1196,37 @@ MonoBehaviour:
     GuardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
     ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
     ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
-    RarePrefab: {fileID: 0}
-    RareConfig: {fileID: 0}
-    RarestPrefab: {fileID: 0}
-    RarestConfig: {fileID: 0}
+    RarePrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
+    RareConfig: {fileID: 11400000, guid: d43e63da6d6252e43b05b343038b5e2a, type: 2}
+    RarestPrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
+    RarestConfig: {fileID: 11400000, guid: 83b67503f8e199344ac915d1ec977515, type: 2}
   - Faction: 3
     SpawnerPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
     GuardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     GuardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
-    RarePrefab: {fileID: 0}
-    RareConfig: {fileID: 0}
-    RarestPrefab: {fileID: 0}
-    RarestConfig: {fileID: 0}
-  _maxResidentsPerFaction: 10
-  _maxGuardsPerFaction: 4
-  _extraNeutralEncounters: 6
+    RarePrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
+    RareConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
+    RarestPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+    RarestConfig: {fileID: 11400000, guid: f30350970fb0df147b7af425b08617e7, type: 2}
+  - Faction: 4
+    SpawnerPrefab: {fileID: 3260601129962617940, guid: 16961531f2b9ead438335267e586a995, type: 3}
+    GuardPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
+    GuardConfig: {fileID: 11400000, guid: ee1ced47fe4bed14887247ae60d04792, type: 2}
+    ResidentPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: ee1ced47fe4bed14887247ae60d04792, type: 2}
+    RarePrefab: {fileID: 4645621396471598311, guid: 166e67538f77c514eb15cc6deba7a4f6, type: 3}
+    RareConfig: {fileID: 11400000, guid: aa793cbeaba23b34288d12a131d59217, type: 2}
+    RarestPrefab: {fileID: 4645621396471598311, guid: 92d9de2ef13a91648a9491dba5b07627, type: 3}
+    RarestConfig: {fileID: 11400000, guid: f4427aeacdd4a2c48afec9eebb73555f, type: 2}
+  _maxResidentsPerFaction: 20
+  _maxGuardsPerFaction: 8
+  _minNeutralEncounters: 2
+  _extraNeutralEncounters: 3
   _minNeutralSpacing: 4.5
+  _presentFactionStrayWeight: 0.5
+  _strayStartClearance: 14
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 45
@@ -1173,6 +1240,16 @@ MonoBehaviour:
     RaidSquad: []
   - Faction: 3
     RaidIntervalSeconds: 50
+    MinResidentsToRally: 4
+    RallyOffsetDistance: 2.2
+    RaidHornCue: {fileID: 0}
+    Timer: 0
+    RallyElapsed: 0
+    IsRallying: 0
+    ActiveRallyPoint: {x: 0, y: 0}
+    RaidSquad: []
+  - Faction: 4
+    RaidIntervalSeconds: 55
     MinResidentsToRally: 4
     RallyOffsetDistance: 2.2
     RaidHornCue: {fileID: 0}
