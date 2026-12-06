@@ -33,6 +33,7 @@ namespace DebtDungeon.FloorGen
         private BoxCollider2D _area;
         private TrapState _state = TrapState.Ready;
         private float _timer;
+        private SpriteRig2D _rig; // art pass (Chris/Claude): animated spikes, if the prefab has the rig
 
         // Runs when the component is first added in the Editor: makes the collider a trigger for you
         private void Reset()
@@ -43,6 +44,7 @@ namespace DebtDungeon.FloorGen
         private void Awake()
         {
             _area = GetComponent<BoxCollider2D>();
+            _rig = GetComponent<SpriteRig2D>();
             if (_sprite == null)
             {
                 Debug.LogError("SpikeTrap needs its child SpriteRenderer assigned.", this);
@@ -75,6 +77,10 @@ namespace DebtDungeon.FloorGen
             {
                 _state = TrapState.Ready;
                 _sprite.color = _readyColor;
+                if (_rig != null)
+                {
+                    _rig.ReturnToIdle(); // art pass: spikes retract
+                }
             }
         }
 
@@ -90,6 +96,10 @@ namespace DebtDungeon.FloorGen
             {
                 _state = TrapState.Armed;
                 _timer = _armSeconds;
+                if (_rig != null)
+                {
+                    _rig.PlayWindup(_armSeconds); // art pass: spikes rattle up through the warning
+                }
             }
         }
 
@@ -99,6 +109,10 @@ namespace DebtDungeon.FloorGen
             _state = TrapState.Cooling;
             _timer = _cooldownSeconds;
             _sprite.color = _cooldownColor;
+            if (_rig != null)
+            {
+                _rig.PlayAttack(true); // art pass: spikes shoot up and stay up while cooling down
+            }
 
             _struck.Clear();
             Bounds bounds = _area.bounds;

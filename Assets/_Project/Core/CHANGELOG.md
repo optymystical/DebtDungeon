@@ -3,6 +3,18 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.15 — Dec 5, 2026
+
+- New `SpriteRig2D` component (with `SpriteFrameSet` and `ArchetypeFrameSet`) for the top-down art pass. It animates a
+  child "TopDownArt" renderer (idle / walk / windup / attack / hurt, all drawn facing down) and rotates it toward
+  movement or aim. The unit's own SpriteRenderer stays the one scripts tint and flash: it stops drawing
+  (`forceRenderingOff`) and its colour and enabled state are copied to the art every frame.
+  API: `SetFacing`, `PlayWindup(seconds)`, `PlayAttack(hold)`, `ReturnToIdle`, `Freeze/Unfreeze` (mimic disguise),
+  `UseArchetype` (player Martial/Magic), read-only `VisualTransform` (the art's transform, e.g. for a pulse). The art
+  uses world rotation, so a root that turns itself (the player) doesn't add to it. Hurt and death come from Core
+  `Health` events. Added by the
+  "Debt Dungeon > Art Pass > Apply Top-Down Art" editor tool. Additive. *(1, 2, 3, UI)*
+
 ## v1.14 — Dec 4, 2026
 
 - `GameEvents.RaidStarted(Faction raider, Vector3 targetPosition)` and `RaiseRaidStarted`: a raid party set off.

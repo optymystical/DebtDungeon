@@ -24,6 +24,9 @@ namespace DebtDungeon.Player
             Vector2 center = (Vector2)user.transform.position + direction * _range;
             Collider2D[] colliders = Physics2D.OverlapCircleAll(center, _radius);
             SwingEffect.Spawn(_swingSprite, center, direction, _radius);
+
+            // One hit sound per swing, however many enemies it catches (a swarm used to play one per enemy).
+            bool hitAnything = false;
             foreach (Collider2D collider in colliders)
             {
                 // Only attack valid colliders
@@ -34,14 +37,19 @@ namespace DebtDungeon.Player
                     HitResult result = CombatRules.RollHit(accuracy);
                     if (result != HitResult.Miss)
                     {
-                        AudioSource audioSource = user.GetComponentInParent<AudioSource>();
-                        if (audioSource != null)
-                        {
-                            SoundSettings.PlaySfx(audioSource, _swordHitClip);
-                        }
+                        hitAnything = true;
                         targetsHealth.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType, user,
                             userFaction, result == HitResult.Critical));
                     }
+                }
+            }
+
+            if (hitAnything)
+            {
+                AudioSource audioSource = user.GetComponentInParent<AudioSource>();
+                if (audioSource != null)
+                {
+                    SoundSettings.PlaySfx(audioSource, _swordHitClip);
                 }
             }
         }

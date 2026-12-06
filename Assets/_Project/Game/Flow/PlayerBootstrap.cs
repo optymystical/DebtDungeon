@@ -119,6 +119,13 @@ namespace DebtDungeon.Game
                 _controller.SetArchetype(Character.Archetype);
             }
 
+            // Art pass: the player's top-down art depends on the archetype (Martial or Magic).
+            SpriteRig2D rig = PlayerObject.GetComponent<SpriteRig2D>();
+            if (rig != null)
+            {
+                rig.UseArchetype(Character.Archetype);
+            }
+
             // Abilities: granted only once Player has a component implementing Core's IAbilityUser.
             IAbilityUser abilityUser = PlayerObject.GetComponent<IAbilityUser>();
 

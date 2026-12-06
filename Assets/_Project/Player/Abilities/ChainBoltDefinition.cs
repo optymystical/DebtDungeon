@@ -101,6 +101,21 @@ namespace DebtDungeon.Player
                 context.Accuracy, DamageType.Magic, _chainBoltClip);
         }
 
+        // Jumps are spaced out by _jumpDelay, so one sound per target never piles up into a wall of noise.
+        private void PlayJumpSound(SkillContext context)
+        {
+            if (_chainBoltClip == null || context.User == null)
+            {
+                return;
+            }
+
+            AudioSource audioSource = context.User.GetComponent<AudioSource>();
+            if (audioSource != null)
+            {
+                SoundSettings.PlaySfx(audioSource, _chainBoltClip);
+            }
+        }
+
         private IEnumerator ChainRoutine(SkillContext context, Health firstTarget, int hitDamage, int rodDamage)
         {
             // Everyone this cast has hit, so a chain never hits the same target twice.
@@ -131,6 +146,7 @@ namespace DebtDungeon.Player
                 }
 
                 BeamEffect.Spawn(_beamSprite, lastPosition, nextPosition, _boltColor);
+                PlayJumpSound(context); // the bolt itself plays it on the first target; each jump plays it again
                 next.TakeDamage(new DamageInfo(CombatRules.GetDamage(hitDamage, result), DamageType.Magic,
                     context.User, context.UserFaction, result == HitResult.Critical));
 

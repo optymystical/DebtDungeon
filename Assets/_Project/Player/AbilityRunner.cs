@@ -70,6 +70,10 @@ namespace DebtDungeon.Player
 
         // Events
         public event Action<bool> PlayerAttacking;
+        /// <summary>Art pass (Chris/Claude): a basic attack or skill started winding up; the float is its windup time.</summary>
+        public event Action<float> PlayerWindingUp;
+        /// <summary>Art pass: a skill's windup ended and it fired (basic attacks use PlayerAttacking).</summary>
+        public event Action PlayerSkillReleased;
         public event Action PlayerBlinking;
         public event Action PlayerDodging;
         public event Action<int> AbilityReady;
@@ -585,6 +589,7 @@ namespace DebtDungeon.Player
 
         private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction, bool isHeavy)
         {
+            PlayerWindingUp?.Invoke(basicAttack.Windup);
             yield return new WaitForSeconds(basicAttack.Windup);
             _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
             // Power after Strengthened / Weakened (moved into GetModifiedPower so skills share it)
@@ -608,8 +613,10 @@ namespace DebtDungeon.Player
 
         private IEnumerator SkillWindup(SkillDefinition skill, Vector2 direction)
         {
+            PlayerWindingUp?.Invoke(skill.Windup);
             yield return new WaitForSeconds(skill.Windup);
             skill.Execute(new SkillContext(_player, Faction.Player, direction, ConsumeAttackAccuracy(), this));
+            PlayerSkillReleased?.Invoke();
             _windingUpCoroutine = null;
         }
 

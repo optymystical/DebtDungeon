@@ -94,6 +94,12 @@ namespace DebtDungeon.AI
                 _agent.VisualRenderer.sprite = _closedChestSprite;
             }
 
+            // Art pass (Chris/Claude): the top-down rig draws the mimic, so it shows the closed chest instead.
+            if (TryGetComponent(out SpriteRig2D rig) && _closedChestSprite != null)
+            {
+                rig.Freeze(_closedChestSprite);
+            }
+
             if (_worldHealthBarRoot != null)
             {
                 _worldHealthBarRoot.SetActive(false);
@@ -153,6 +159,11 @@ namespace DebtDungeon.AI
             if (_worldHealthBarRoot != null)
             {
                 _worldHealthBarRoot.SetActive(true);
+            }
+
+            if (TryGetComponent(out SpriteRig2D revealRig))
+            {
+                revealRig.Unfreeze(); // art pass: back to the mimic's own frames
             }
 
             if (_animator != null)
