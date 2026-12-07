@@ -10,10 +10,67 @@ namespace DebtDungeon.AI
     {
         public Faction Faction;
         public GameObject SpawnerPrefab;
-        public GameObject ResidentPrefab;
+
+        [Header("Guard Role")]
         public GameObject GuardPrefab;
-        public UnitConfig ResidentConfig;
         public UnitConfig GuardConfig;
+
+        [Header("Resident Rarity Tiers (Common / Rare / Rarest)")]
+        [Tooltip("Common Resident (e.g. Goblin Grunt / Spider Web Weaver).")]
+        public GameObject ResidentPrefab;
+        public UnitConfig ResidentConfig;
+
+        [Tooltip("Rare Resident (e.g. Goblin Slinger / Spider Specialist).")]
+        public GameObject RarePrefab;
+        public UnitConfig RareConfig;
+        [Tooltip("Rarest Resident (e.g. Orc Brute / Spider Broodguard). Falls back to Rare/Common if None.")]
+        public GameObject RarestPrefab;
+        public UnitConfig RarestConfig;
+
+    }
+
+    [Serializable]
+    public struct FloorDepthWeight
+    {
+        [Min(1)] public int FloorDepth;
+        [Min(0)] public float CommonWeight;
+        [Min(0)] public float RareWeight;
+        [Min(0)] public float RarestWeight;
+    }
+
+    [Serializable]
+    public class FactionFloorWeightTable
+    {
+        public Faction Faction;
+        public List<FloorDepthWeight> WeightsByFloor = new List<FloorDepthWeight>
+        {
+            new FloorDepthWeight { FloorDepth = 1, CommonWeight = 80f, RareWeight = 20f, RarestWeight = 0f },
+            new FloorDepthWeight { FloorDepth = 2, CommonWeight = 60f, RareWeight = 30f, RarestWeight = 10f },
+            new FloorDepthWeight { FloorDepth = 3, CommonWeight = 40f, RareWeight = 40f, RarestWeight = 20f }
+        };
+
+        public FloorDepthWeight GetWeightsForFloor(int floorDepth)
+        {
+            if (WeightsByFloor == null || WeightsByFloor.Count == 0)
+            {
+                return new FloorDepthWeight { FloorDepth = floorDepth, CommonWeight = 80f, RareWeight = 20f, RarestWeight = 0f };
+            }
+
+            FloorDepthWeight best = WeightsByFloor[0];
+            int bestDepth = int.MinValue;
+
+            for (int i = 0; i < WeightsByFloor.Count; i++)
+            {
+                FloorDepthWeight entry = WeightsByFloor[i];
+                if (entry.FloorDepth <= floorDepth && entry.FloorDepth >= bestDepth)
+                {
+                    best = entry;
+                    bestDepth = entry.FloorDepth;
+                }
+            }
+
+            return best;
+        }
     }
 
     [Serializable]
@@ -43,12 +100,34 @@ namespace DebtDungeon.AI
         [SerializeField] private FactionData _factionData;
         [SerializeField] private LayerMask _obstacleMask;
 
+        [Header("Floor Depth & Per-Faction Spawn Weights")]
+        [Tooltip("0 = auto-increment per generated floor (1, 2, 3...).")]
+        [SerializeField, Min(0)] private int _debugFloorDepthOverride = 0;
+        [SerializeField]
+        private List<FactionFloorWeightTable> _floorWeightTables = new List<FactionFloorWeightTable>
+        {
+            new FactionFloorWeightTable { Faction = Faction.Goblin },
+            new FactionFloorWeightTable { Faction = Faction.Spider }
+        };
+
         [Header("Faction Prefab Sets")]
         [SerializeField] private List<FactionSpawnSet> _factionSets = new List<FactionSpawnSet>();
 
         [Header("Map-Wide Faction Population Caps (8 Total Per Faction)")]
         [SerializeField, Min(1)] private int _maxResidentsPerFaction = 6;
         [SerializeField, Min(1)] private int _maxGuardsPerFaction = 2;
+
+        [Header("Neutral Encounters (strays)")]
+        [Tooltip("Fewest strays placed in Neutral chunks when a floor is built.")]
+        [SerializeField, Min(0)] private int _minNeutralEncounters = 2;
+        [Tooltip("Most strays placed in Neutral chunks when a floor is built.")]
+        [SerializeField, Min(0)] private int _extraNeutralEncounters = 3;
+        [SerializeField, Min(1f)] private float _minNeutralSpacing = 4.5f;
+        [Tooltip("Strays mostly come from the faction with no territory on this floor. A faction that does have "
+                 + "territory here is this much as likely (0.5 = half).")]
+        [SerializeField, Range(0f, 1f)] private float _presentFactionStrayWeight = 0.5f;
+        [Tooltip("No stray is placed closer than this to the player's start.")]
+        [SerializeField, Min(0f)] private float _strayStartClearance = 14f;
 
         [Header("Per-Faction Raid Scheduler")]
         [SerializeField]
@@ -58,10 +137,19 @@ namespace DebtDungeon.AI
             new FactionRaidSettings { Faction = Faction.Spider, RaidIntervalSeconds = 50f, MinResidentsToRally = 4 }
         };
 
+        [Tooltip("Dec 6: how long a raid squad has to gather at its rally point. Was a fixed 8 s, too short once " +
+                 "units patrol their whole territory instead of standing by the spawner.")]
+        [SerializeField, Min(2f)] private float _rallyTimeoutSeconds = 15f;
+
         private readonly Dictionary<Faction, List<FactionAI2D>> _unitsByFaction = new Dictionary<Faction, List<FactionAI2D>>();
         private readonly List<FactionSpawner2D> _activeSpawners = new List<FactionSpawner2D>();
 
         private IFloorQuery _currentFloor;
+        private int _generatedFloorCount;
+
+        public int ActiveFloorDepth => _debugFloorDepthOverride > 0
+            ? _debugFloorDepthOverride
+            : Mathf.Max(1, _generatedFloorCount);
 
         private void Awake()
         {
@@ -95,7 +183,8 @@ namespace DebtDungeon.AI
                         _obstacleMask,
                         rivalPos,
                         CanSpawnForFaction,
-                        RegisterSpawnedUnit);
+                        RegisterSpawnedUnit,
+                        PickWeightedResidentForFaction);
                 }
             }
         }
@@ -120,11 +209,66 @@ namespace DebtDungeon.AI
             }
         }
 
+        /// <summary>Allows external floor/run managers to explicitly set the current floor depth (1, 2, 3...).</summary>
+        public void SetFloorDepth(int floorDepth)
+        {
+            _generatedFloorCount = Mathf.Max(1, floorDepth);
+        }
+
+        public (GameObject prefab, UnitConfig config) PickWeightedResidentForFaction(Faction faction)
+        {
+            FactionSpawnSet set = GetSpawnSet(faction);
+            if (set == null)
+            {
+                return (null, null);
+            }
+
+            FloorDepthWeight weights = GetWeightsForFactionAndFloor(faction, ActiveFloorDepth);
+
+            
+            float wCommon = set.ResidentPrefab != null ? Mathf.Max(0f, weights.CommonWeight) : 0f;
+            float wRare = set.RarePrefab != null ? Mathf.Max(0f, weights.RareWeight) : 0f;
+            float wRarest = set.RarestPrefab != null ? Mathf.Max(0f, weights.RarestWeight) : 0f;
+
+            float totalWeight = wCommon + wRare + wRarest;
+            if (totalWeight <= 0f)
+            {
+                return (set.ResidentPrefab, set.ResidentConfig);
+            }
+
+            float roll = UnityEngine.Random.Range(0f, totalWeight);
+            if (roll < wRarest && set.RarestPrefab != null)
+            {
+                return (set.RarestPrefab, set.RarestConfig != null ? set.RarestConfig : set.ResidentConfig);
+            }
+
+            if (roll < wRarest + wRare && set.RarePrefab != null)
+            {
+                return (set.RarePrefab, set.RareConfig != null ? set.RareConfig : set.ResidentConfig);
+            }
+
+            return (set.ResidentPrefab, set.ResidentConfig);
+        }
+
+        private FloorDepthWeight GetWeightsForFactionAndFloor(Faction faction, int floorDepth)
+        {
+            for (int i = 0; i < _floorWeightTables.Count; i++)
+            {
+                if (_floorWeightTables[i].Faction == faction)
+                {
+                    return _floorWeightTables[i].GetWeightsForFloor(floorDepth);
+                }
+            }
+
+            return new FloorDepthWeight { FloorDepth = floorDepth, CommonWeight = 80f, RareWeight = 20f, RarestWeight = 0f };
+        }
+
         private void ResetAllRaidTimers()
         {
             for (int i = 0; i < _raidSettings.Count; i++)
             {
                 _raidSettings[i].Timer = _raidSettings[i].RaidIntervalSeconds;
+                _raidSettings[i].RallyElapsed = 0f;
                 _raidSettings[i].IsRallying = false;
                 _raidSettings[i].RaidSquad.Clear();
             }
@@ -144,10 +288,11 @@ namespace DebtDungeon.AI
 
         private void HandleFloorGenerated(IFloorQuery floor)
         {
-            _currentFloor = floor;
+            _currentFloor = floor;            
             //Reset Exit Floor state
             ResetAllRaidTimers();
 
+            CleanupPreviousFloorEntities();
             _unitsByFaction.Clear();
             _activeSpawners.Clear();
             EnsureFactionBuckets();
@@ -156,101 +301,318 @@ namespace DebtDungeon.AI
             {
                 return;
             }
+            
+            _generatedFloorCount = Mathf.Max(1, floor.Depth);
 
             ProcessFloorSpawnPoints(_currentFloor);
         }
-
-        private void ProcessFloorSpawnPoints(IFloorQuery floor)
+        private void CleanupPreviousFloorEntities()
         {
-            IReadOnlyList<SpawnPoint> spawnPoints = floor.GetSpawnPoints();
-            if (spawnPoints == null)
+            foreach (KeyValuePair<Faction, List<FactionAI2D>> pair in _unitsByFaction)
             {
-                return;
-            }
-
-            for (int i = 0; i < spawnPoints.Count; i++)
-            {
-                SpawnPoint sp = spawnPoints[i];
-                if (sp.Type != SpawnPointType.Spawner)
+                List<FactionAI2D> roster = pair.Value;
+                if (roster == null)
                 {
                     continue;
                 }
 
-                FactionSpawnSet set = GetSpawnSet(sp.Faction);
-                if (set == null || set.SpawnerPrefab == null)
+                for (int i = 0; i < roster.Count; i++)
                 {
-                    continue;
-                }
-
-                GameObject spawnerObj = Instantiate(set.SpawnerPrefab, sp.Position, Quaternion.identity);
-                FactionSpawner2D spawner = spawnerObj.GetComponent<FactionSpawner2D>();
-                if (spawner != null)
-                {
-                    _activeSpawners.Add(spawner);
+                    if (roster[i] != null)
+                    {
+                        Destroy(roster[i].gameObject);
+                    }
                 }
             }
 
             for (int i = 0; i < _activeSpawners.Count; i++)
             {
-                FactionSpawner2D spawner = _activeSpawners[i];
-                Vector3 rivalPos = FindRivalTargetPosition(spawner.Faction, spawner.transform.position);
-                spawner.ConfigureFromFloor(
-                    floor,
-                    _factionData,
-                    _obstacleMask,
-                    rivalPos,
-                    CanSpawnForFaction,
-                    RegisterSpawnedUnit);
+                if (_activeSpawners[i] != null)
+                {
+                    Destroy(_activeSpawners[i].gameObject);
+                }
+            }
+            SlowWebTile2D[] webs = FindObjectsByType<SlowWebTile2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < webs.Length; i++)
+            {
+                if (webs[i] != null)
+                {
+                    Destroy(webs[i].gameObject);
+                }
             }
 
-            for (int i = 0; i < spawnPoints.Count; i++)
+            BroodSac2D[] sacs = FindObjectsByType<BroodSac2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < sacs.Length; i++)
             {
-                SpawnPoint sp = spawnPoints[i];
-                if (sp.Type != SpawnPointType.SingleEnemy)
+                if (sacs[i] != null)
+                {
+                    Destroy(sacs[i].gameObject);
+                }
+            }
+
+            BonePile2D[] piles = FindObjectsByType<BonePile2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < piles.Length; i++)
+            {
+                if (piles[i] != null)
+                {
+                    Destroy(piles[i].gameObject);
+                }
+            }
+
+            FloorCoinBait2D[] coins = FindObjectsByType<FloorCoinBait2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < coins.Length; i++)
+            {
+                if (coins[i] != null)
+                {
+                    Destroy(coins[i].gameObject);
+                }
+            }
+        }
+
+        private void ProcessFloorSpawnPoints(IFloorQuery floor)
+        {
+            IReadOnlyList<SpawnPoint> spawnPoints = floor.GetSpawnPoints();
+            if (spawnPoints != null)
+            {
+                // 1. Place faction spawners on verified walkable tiles
+                for (int i = 0; i < spawnPoints.Count; i++)
+                {
+                    SpawnPoint sp = spawnPoints[i];
+                    if (sp.Type != SpawnPointType.Spawner)
+                    {
+                        continue;
+                    }
+
+                    FactionSpawnSet set = GetSpawnSet(sp.Faction);
+                    if (set == null || set.SpawnerPrefab == null)
+                    {
+                        continue;
+                    }
+
+                    Vector3 safeSpawnerPos = FindNearestWalkablePosition(sp.Position, 5);
+                    GameObject spawnerObj = Instantiate(set.SpawnerPrefab, safeSpawnerPos, Quaternion.identity);
+                    FactionSpawner2D spawner = spawnerObj.GetComponent<FactionSpawner2D>();
+                    if (spawner != null)
+                    {
+                        _activeSpawners.Add(spawner);
+                    }
+                }
+
+                for (int i = 0; i < _activeSpawners.Count; i++)
+                {
+                    FactionSpawner2D spawner = _activeSpawners[i];
+                    Vector3 rivalPos = FindRivalTargetPosition(spawner.Faction, spawner.transform.position);
+                    spawner.ConfigureFromFloor(
+                        floor,
+                        _factionData,
+                        _obstacleMask,
+                        rivalPos,
+                        CanSpawnForFaction,
+                        RegisterSpawnedUnit,
+                        PickWeightedResidentForFaction);
+                }
+
+                // 2. Place standalone enemies on verified walkable tiles (including specialists)
+                for (int i = 0; i < spawnPoints.Count; i++)
+                {
+                    SpawnPoint sp = spawnPoints[i];
+                    if (sp.Type != SpawnPointType.SingleEnemy)
+                    {
+                        continue;
+                    }
+
+                    FactionSpawnSet set = GetSpawnSet(sp.Faction);
+                    if (set == null)
+                    {
+                        continue;
+                    }
+
+                    Vector3 safeSpawnPos = FindNearestWalkablePosition(sp.Position, 5);
+                    Vector2Int tileCell = floor.WorldToCell(safeSpawnPos);
+                    if (!floor.IsWalkable(tileCell))
+                    {
+                        continue;
+                    }
+
+                    ChunkIntensity intensity = floor.GetIntensityAt(tileCell);
+                    UnitRole role = intensity == ChunkIntensity.Minor ? UnitRole.Guard : UnitRole.Resident;
+
+                    if (!CanSpawnForFaction(sp.Faction, role))
+                    {
+                        continue;
+                    }
+
+                    GameObject prefab;
+                    UnitConfig config;
+
+                    if (role == UnitRole.Guard)
+                    {
+                        prefab = set.GuardPrefab;
+                        config = set.GuardConfig;
+                    }
+                    else
+                    {
+                        (prefab, config) = PickWeightedResidentForFaction(sp.Faction);
+                    }
+
+                    if (prefab == null)
+                    {
+                        continue;
+                    }
+
+                    GameObject unitObj = Instantiate(prefab, safeSpawnPos, Quaternion.identity);
+
+                    CombatAgent2D combat = unitObj.GetComponent<CombatAgent2D>();
+                    if (combat != null && config != null)
+                    {
+                        combat.Initialize(config);
+                    }
+
+                    FactionAI2D ai = unitObj.GetComponent<FactionAI2D>();
+                    if (ai != null)
+                    {
+                        ai.SetFloorQuery(floor);
+                        Vector2 rivalPos = FindRivalTargetPosition(sp.Faction, safeSpawnPos);
+                        ai.ConfigureRole(role, safeSpawnPos, _obstacleMask, _factionData, rivalPos);
+                        RegisterSpawnedUnit(sp.Faction, ai);
+                    }
+                }
+            }
+
+            // 3. Populate extra neutral encounters on walkable neutral chunks
+            SpawnNeutralEncounters(floor);
+        }
+
+        // QoL pass (Chris/Claude, Dec 6): a few strays in the Neutral chunks, mostly from the faction that has no
+        // territory on this floor (each floor picks 2 of the 3 factions). Factions that do hold territory here are
+        // _presentFactionStrayWeight as likely. Strays patrol the Neutral chunks (PatrolScope.Wilds).
+        private void SpawnNeutralEncounters(IFloorQuery floor)
+        {
+            int maxStrays = Mathf.Max(_minNeutralEncounters, _extraNeutralEncounters);
+            if (maxStrays <= 0)
+            {
+                return;
+            }
+
+            // Weighted faction list: absent factions weigh 1, present ones _presentFactionStrayWeight
+            List<FactionSpawnSet> sets = new List<FactionSpawnSet>();
+            List<float> weights = new List<float>();
+            float totalWeight = 0f;
+            for (int i = 0; i < _factionSets.Count; i++)
+            {
+                FactionSpawnSet set = _factionSets[i];
+                if (set.Faction == Faction.Neutral || set.ResidentPrefab == null)
                 {
                     continue;
                 }
 
-                FactionSpawnSet set = GetSpawnSet(sp.Faction);
-                if (set == null)
+                bool hasTerritory = floor.GetChunkCells(set.Faction, ChunkIntensity.Minor).Count > 0
+                                    || floor.GetChunkCells(set.Faction, ChunkIntensity.Major).Count > 0;
+                float weight = hasTerritory ? _presentFactionStrayWeight : 1f;
+                if (weight <= 0f)
                 {
                     continue;
                 }
 
-                Vector2Int tileCell = floor.WorldToCell(sp.Position);
-                ChunkIntensity intensity = floor.GetIntensityAt(tileCell);
-                UnitRole role = intensity == ChunkIntensity.Minor ? UnitRole.Guard : UnitRole.Resident;
+                sets.Add(set);
+                weights.Add(weight);
+                totalWeight += weight;
+            }
 
-                if (!CanSpawnForFaction(sp.Faction, role))
+            // Neutral chunks have Neutral intensity (the old code asked for Minor/Major Neutral chunks, which never
+            // exist, so no stray ever spawned). The start chunk is skipped.
+            Vector2Int startCell = floor.TileToChunkCell(floor.WorldToCell(floor.PlayerStart));
+            List<Vector2Int> candidateChunks = new List<Vector2Int>();
+            foreach (Vector2Int cell in floor.GetChunkCells(Faction.Neutral, ChunkIntensity.Neutral))
+            {
+                if (cell != startCell)
+                {
+                    candidateChunks.Add(cell);
+                }
+            }
+
+            if (sets.Count == 0 || candidateChunks.Count == 0)
+            {
+                return;
+            }
+
+            int target = UnityEngine.Random.Range(_minNeutralEncounters, maxStrays + 1);
+            List<Vector3> placedPositions = new List<Vector3>();
+            int spawned = 0;
+
+            for (int attempt = 0; attempt < target * 10 && spawned < target; attempt++)
+            {
+                FactionSpawnSet chosenSet = PickWeightedSet(sets, weights, totalWeight);
+                if (!CanSpawnForFaction(chosenSet.Faction, UnitRole.Resident))
                 {
                     continue;
                 }
 
-                GameObject prefab = role == UnitRole.Guard ? set.GuardPrefab : set.ResidentPrefab;
-                UnitConfig config = role == UnitRole.Guard ? set.GuardConfig : set.ResidentConfig;
+                Vector2Int chunkCell = candidateChunks[UnityEngine.Random.Range(0, candidateChunks.Count)];
+                BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
+                Vector3 safePos = FindNearestWalkablePosition(GetWalkableChunkCenter(bounds), 5);
 
+                if (!floor.IsWalkable(floor.WorldToCell(safePos))
+                    || Vector3.Distance(safePos, floor.PlayerStart) < _strayStartClearance)
+                {
+                    continue;
+                }
+
+                bool tooClose = false;
+                for (int p = 0; p < placedPositions.Count; p++)
+                {
+                    if (Vector3.Distance(safePos, placedPositions[p]) < _minNeutralSpacing)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                }
+
+                if (tooClose)
+                {
+                    continue;
+                }
+
+                (GameObject prefab, UnitConfig config) = PickWeightedResidentForFaction(chosenSet.Faction);
                 if (prefab == null)
                 {
                     continue;
                 }
 
-                GameObject unitObj = Instantiate(prefab, sp.Position, Quaternion.identity);
-
-                CombatAgent2D combat = unitObj.GetComponent<CombatAgent2D>();
-                if (combat != null && config != null)
+                GameObject unitObj = Instantiate(prefab, safePos, Quaternion.identity);
+                if (unitObj.TryGetComponent(out CombatAgent2D combat) && config != null)
                 {
                     combat.Initialize(config);
                 }
 
-                FactionAI2D ai = unitObj.GetComponent<FactionAI2D>();
-                if (ai != null)
+                if (unitObj.TryGetComponent(out FactionAI2D ai))
                 {
                     ai.SetFloorQuery(floor);
-                    Vector2 rivalPos = FindRivalTargetPosition(sp.Faction, sp.Position);
-                    ai.ConfigureRole(role, sp.Position, _obstacleMask, _factionData, rivalPos);
-                    RegisterSpawnedUnit(sp.Faction, ai);
+                    Vector2 rivalPos = FindRivalTargetPosition(chosenSet.Faction, safePos);
+                    ai.ConfigureRole(UnitRole.Resident, safePos, _obstacleMask, _factionData, rivalPos);
+                    RegisterSpawnedUnit(chosenSet.Faction, ai);
+                    ai.SetPatrolScope(PatrolScope.Wilds);
+                }
+
+                placedPositions.Add(safePos);
+                spawned++;
+            }
+        }
+
+        // Roulette-wheel pick: roll 0..total and walk the list until the running sum passes the roll.
+        private static FactionSpawnSet PickWeightedSet(List<FactionSpawnSet> sets, List<float> weights, float total)
+        {
+            float roll = UnityEngine.Random.Range(0f, total);
+            for (int i = 0; i < sets.Count; i++)
+            {
+                roll -= weights[i];
+                if (roll <= 0f)
+                {
+                    return sets[i];
                 }
             }
+
+            return sets[sets.Count - 1];
         }
 
         private bool CanSpawnForFaction(Faction faction, UnitRole role)
@@ -289,7 +651,24 @@ namespace DebtDungeon.AI
             if (!roster.Contains(unit))
             {
                 roster.Add(unit);
+
+                // QoL pass: elites (the Rare and Rarest tiers) patrol only their faction's Major chunks;
+                // commons patrol all of its territory. Every spawn path ends here, so one check covers them all.
+                unit.SetPatrolScope(IsElite(faction, unit.Stats) ? PatrolScope.Stronghold : PatrolScope.Territory);
             }
+        }
+
+        // An elite is a unit using its faction's Rare or Rarest config (e.g. Slinger and Orc for goblins).
+        private bool IsElite(Faction faction, UnitConfig stats)
+        {
+            FactionSpawnSet set = GetSpawnSet(faction);
+            if (set == null || stats == null)
+            {
+                return false;
+            }
+
+            return (set.RareConfig != null && stats == set.RareConfig)
+                || (set.RarestConfig != null && stats == set.RarestConfig);
         }
 
         private void RemoveDeadUnits()
@@ -340,19 +719,17 @@ namespace DebtDungeon.AI
                 }
 
                 Vector2 rawRally = origin + toTarget * cfg.RallyOffsetDistance;
-                if (_currentFloor != null)
-                {
-                    Vector2Int rallyCell = _currentFloor.WorldToCell(rawRally);
-                    cfg.ActiveRallyPoint = _currentFloor.IsWalkable(rallyCell)
-                        ? (Vector2)_currentFloor.CellToWorld(rallyCell)
-                        : origin;
-                }
-                else
-                {
-                    cfg.ActiveRallyPoint = rawRally;
-                }
+                cfg.ActiveRallyPoint = FindNearestWalkablePosition(rawRally, 4);
 
                 cfg.RaidSquad.Clear();
+
+                // Dec 6: take the residents closest to the rally point, not the first ones on the roster. With
+                // territory patrols, the first ones could be on the far side of the territory and miss the rally.
+                // Sort compares squared distances (no square root needed just to order them).
+                Vector2 rallyPoint = cfg.ActiveRallyPoint;
+                availableResidents.Sort((a, b) =>
+                    ((Vector2)a.transform.position - rallyPoint).sqrMagnitude.CompareTo(
+                    ((Vector2)b.transform.position - rallyPoint).sqrMagnitude));
 
                 for (int i = 0; i < cfg.MinResidentsToRally; i++)
                 {
@@ -373,7 +750,7 @@ namespace DebtDungeon.AI
             }
 
             cfg.RallyElapsed += Time.deltaTime;
-            bool timedOut = cfg.RallyElapsed >= 8f;
+            bool timedOut = cfg.RallyElapsed >= _rallyTimeoutSeconds;
 
             List<FactionAI2D> assembledUnits = new List<FactionAI2D>();
             for (int i = 0; i < cfg.RaidSquad.Count; i++)
@@ -405,6 +782,7 @@ namespace DebtDungeon.AI
                     if (finalTarget != Vector3.zero)
                     {
                         PlayRaidCueSound(cfg, origin);
+                        GameEvents.RaiseRaidStarted(cfg.Faction, finalTarget);
 
                         for (int i = 0; i < assembledUnits.Count; i++)
                         {
@@ -447,7 +825,7 @@ namespace DebtDungeon.AI
         {
             if (cfg.RaidHornCue != null)
             {
-                AudioSource.PlayClipAtPoint(cfg.RaidHornCue, origin);
+                AudioSource.PlayClipAtPoint(cfg.RaidHornCue, origin, SoundSettings.SfxVolume);
             }
             else
             {
@@ -637,6 +1015,57 @@ namespace DebtDungeon.AI
             }
 
             return _currentFloor.CellToWorld(centerTile);
+        }
+
+        private Vector3 FindNearestWalkablePosition(Vector3 rawPos, int maxRadiusTiles = 5)
+        {
+            if (_currentFloor != null)
+            {
+                Vector2Int originCell = _currentFloor.WorldToCell(rawPos);
+                if (_currentFloor.IsWalkable(originCell))
+                {
+                    return _currentFloor.CellToWorld(originCell);
+                }
+
+                for (int radius = 1; radius <= maxRadiusTiles; radius++)
+                {
+                    for (int dx = -radius; dx <= radius; dx++)
+                    {
+                        for (int dy = -radius; dy <= radius; dy++)
+                        {
+                            if (Mathf.Abs(dx) != radius && Mathf.Abs(dy) != radius)
+                            {
+                                continue;
+                            }
+
+                            Vector2Int candidate = new Vector2Int(originCell.x + dx, originCell.y + dy);
+                            if (_currentFloor.IsWalkable(candidate))
+                            {
+                                return _currentFloor.CellToWorld(candidate);
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (Physics2D.OverlapCircle(rawPos, 0.35f, _obstacleMask) == null)
+                {
+                    return rawPos;
+                }
+
+                for (int i = 0; i < 12; i++)
+                {
+                    float angle = i * Mathf.PI * 2f / 12f;
+                    Vector3 candidate = rawPos + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * 1.1f;
+                    if (Physics2D.OverlapCircle(candidate, 0.35f, _obstacleMask) == null)
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            return rawPos;
         }
 
         private bool HasLivingHostilesNear(Vector3 center, Faction targetFaction, float radius)

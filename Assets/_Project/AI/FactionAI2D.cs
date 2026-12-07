@@ -1,7 +1,8 @@
-using UnityEngine;
-using System.Collections.Generic;
-using System;
 using DebtDungeon.Core;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 namespace DebtDungeon.AI
 {
@@ -23,10 +24,22 @@ namespace DebtDungeon.AI
         Guard
     }
 
+    /// <summary>
+    /// QoL pass (Chris/Claude, Dec 6): which chunks a unit patrols once the floor exists.
+    /// Territory = all of its faction's Minor and Major chunks (common units).
+    /// Stronghold = its faction's Major chunks only (elites: the two stronger types).
+    /// Wilds = Neutral chunks (stray encounters from a faction that has no territory on this floor).
+    /// </summary>
+    public enum PatrolScope
+    {
+        Territory,
+        Stronghold,
+        Wilds
+    }
+
 
     /// <summary>
-    /// Modular finite-state machine controlling faction AI perception, stateless A* pathing,
-    /// role leashing, raid execution, and Core CombatRules telegraphed attacks.
+    /// State machine that handles faction AI decisions, A* pathing, role leashing, raids, and telegraphed attacks.
     /// </summary>
     [RequireComponent(typeof(CombatAgent2D))]
     public class FactionAI2D : MonoBehaviour
@@ -39,35 +52,111 @@ namespace DebtDungeon.AI
         private float _backstepTimer;
         private Vector2 _backstepVelocity;
 
-        [Header("Diplomacy & Masks")]
+        [Header("Faction & Masks")]
         [SerializeField] private FactionData _factionData;
         [SerializeField] private LayerMask _targetMask;
         [SerializeField] private LayerMask _obstacleMask;
 
-        [Header("Role & Territory Leash")]
+        [Header("Role & Leash")]
         [SerializeField] private UnitRole _role = UnitRole.Resident;
         [SerializeField] private float _residentLeashDistance = 10f;
         [SerializeField] private float _guardLeashDistance = 4.5f;
 
-        [Header("Pathing & Corner Avoidance")]
+        [Header("Pathing")]
         [SerializeField] private float _waypointTolerance = 0.35f;
         [SerializeField] private float _repathThresholdDistance = 2.5f;
         [SerializeField] private float _repathCooldown = 0.4f;
         [SerializeField] private float _cornerAvoidanceRadius = 0.5f;
+        [SerializeField] private Vector2 _pauseRange = new Vector2(1.5f, 3.5f);
+        [SerializeField] private float _scavengeRadius = 5.0f;
+
+        [Header("Territory Patrol (used once the floor exists)")]
+        [Tooltip("Seconds a unit waits at each patrol stop before walking to the next.")]
+        [SerializeField, Min(0f)] private float _patrolPauseSeconds = 5f;
+        [Tooltip("The wait varies by up to this much either way, so a group doesn't move in lockstep.")]
+        [SerializeField, Min(0f)] private float _patrolPauseVariance = 1f;
+        [Tooltip("Melee spiders wait this long at a stop instead: they lie in ambush.")]
+        [SerializeField, Min(0f)] private float _ambushPauseSeconds = 15f;
+        [Tooltip("Stops are picked within this many chunks of the unit when possible, so patrols stay local.")]
+        [SerializeField, Min(0)] private int _patrolChunkReach = 1;
+        [Tooltip("A stop closer than this is skipped, so every leg is a real walk.")]
+        [SerializeField, Min(0f)] private float _minPatrolLeg = 3f;
+        [Tooltip("If a unit gets no closer to its stop for this long (caught on a corner), it picks another stop.")]
+        [SerializeField, Min(0.5f)] private float _stuckSeconds = 3f;
+
+        [Header("Crowding and Ally Alerts (QoL pass)")]
+        [Tooltip("Units steer apart from other units closer than this, so packs don't jam in doorways.")]
+        [SerializeField, Min(0.1f)] private float _separationRadius = 0.9f;
+        [Tooltip("How strongly units steer apart (0 = not at all).")]
+        [SerializeField, Min(0f)] private float _separationWeight = 0.8f;
+        [Tooltip("If a unit moves at under 30% of its intended speed for this long, it's blocked and side-steps.")]
+        [SerializeField, Min(0.05f)] private float _blockedSeconds = 0.35f;
+        [Tooltip("How long a side-step lasts.")]
+        [SerializeField, Min(0.05f)] private float _sidestepSeconds = 0.5f;
+        [Tooltip("A unit pushed further than this from its next waypoint (knockback, a hop) plans a new path.")]
+        [SerializeField, Min(0.5f)] private float _offPathDistance = 1.5f;
+        [Tooltip("Body radius used to check a hit-and-run hop for walls.")]
+        [SerializeField, Min(0.05f)] private float _bodyRadius = 0.35f;
+
+        [Header("Chasing (Dec 6 fix)")]
+        [Tooltip("While the unit can still see who it's chasing, its leash is this many times longer.")]
+        [SerializeField, Min(1f)] private float _visibleChaseLeashMultiplier = 2f;
+        [Tooltip("After giving up a chase at the leash, the unit ignores that target for this long (unless hit).")]
+        [SerializeField, Min(0f)] private float _giveUpIgnoreSeconds = 5f;
+
+        [Header("Raids (Dec 6 fix)")]
+        [Tooltip("Once raiders reach the target they roam around it this long, fighting what they find, then go home.")]
+        [SerializeField, Min(1f)] private float _raidSweepSeconds = 20f;
+        [Tooltip("How far from the raid target the roaming stops can be (tiles).")]
+        [SerializeField, Min(1f)] private float _raidSweepRadius = 6f;
+        [Tooltip("When a unit is hit, same-faction units this close who can see it join the fight.")]
+        [SerializeField, Min(0f)] private float _allyAlertRadius = 7f;
+
+        [Header("Spider Ambush Stealth (melee spiders only)")]
+        [Tooltip("A melee spider standing still this long blends in: Game's fog of war hides it until the player is close.")]
+        [SerializeField, Min(0f)] private float _camouflageDelay = 1.5f;
+        [Tooltip("While blended in, the spider only springs on targets this close (its ambush range).")]
+        [SerializeField, Min(0.5f)] private float _ambushTriggerRadius = 2.2f;
+        [Tooltip("The player can see a blended-in spider from this close: one step before its ambush range.")]
+        [SerializeField, Min(0.5f)] private float _camouflageRevealRadius = 3.5f;
 
         [Header("Telegraphed Combat")]
         [SerializeField, Range(0.3f, 1.5f)] private float _attackTelegraphDuration = 0.65f;
         [SerializeField] private float _attackCooldown = 1.2f;
         [SerializeField, Range(0f, 0.5f)] private float _fleeHealthThreshold = 0.2f;
 
-        [Header("Ranged Telegraph Visual")]
-        [SerializeField] private LineRenderer _trajectoryLine;
-        [SerializeField] private GameObject _windupWarningCirclePrefab;
+        [Header("Spider Tuning")]
+        [SerializeField] private float _spiderAmbushBurstSpeedMultiplier = 1.35f;
+        [SerializeField] private float _spiderAmbushBurstDuration = 1.5f;
+        [SerializeField] private float _spiderFlankWeight = 0.55f;
+
+        [Header("Visuals & Barks")]
+        [SerializeField] private Vector3 _barkOffset = new Vector3(0f, 0.85f, 0f);
+        [SerializeField] private float _barkCooldownSeconds = 2.5f;       
+        [SerializeField] private LineRenderer _trajectoryLine; // old thin aim line; replaced by AttackTelegraph2D, kept hidden
+
+        private float _nextBarkAllowedTime;
+
+        private float _pauseTimer;
+        private bool _pauseLook;
+        private bool _campPause;
+        private GameObject _targetGoldDrop;
+        private int _goldBonus;
+
+        private OrcBruteAbility _orcBruteAbility;
+        private BroodguardAbility _broodguardAbility;
+
+        public int GoldBonus => _goldBonus;
 
         private Vector2 _lockedAimPosition;
-        private GameObject _activeWindupCircle;
+        private Vector2 _lockedAttackDir;           // melee direction, fixed when the windup starts (Orc cleave cone)
+        private AttackTelegraph2D _activeTelegraph; // the warning shown during the current windup
+        private Health _ignoredTarget;              // the target this unit last gave up chasing
+        private float _ignoreTargetUntil;
         private Vector2 _investigatePosition;
         private float _investigateTimer;
+        private float _ambushBurstTimer;
+        private float _flankSign = 1f;
 
         private const float PlayerCombatPingInterval = 1.0f;
         private float _playerCombatPingTimer;
@@ -86,6 +175,9 @@ namespace DebtDungeon.AI
         private bool _isRaiding;
         private bool _isRallying;
         private float _raidSweepTimer;
+        private bool _raidArrived;          // reached the raid target and is now sweeping round it
+        private Vector2 _raidSweepPoint;    // current roaming stop near the target
+        private float _raidSweepLegTimer;   // gives up on a stop it can't reach
 
         private List<Vector2> _waypoints = new List<Vector2>();
         private int _waypointIndex;
@@ -106,8 +198,42 @@ namespace DebtDungeon.AI
         private IFloorQuery _floor;
         private Func<Vector2Int, bool> _floorWalkableQuery;
 
+        // Territory patrol (QoL pass). _patrolCells = the chunk cells this unit may patrol, built once per floor.
+        private PatrolScope _patrolScope = PatrolScope.Territory;
+        private readonly List<Vector2Int> _patrolCells = new List<Vector2Int>();
+        private Vector2 _engageAnchor;           // where the unit left its patrol to chase, investigate or raid
+        private float _bestDistanceToStop = float.MaxValue;
+        private float _stuckTimer;
+        private float _stillTimer;               // how long the unit has stood still on patrol (spider stealth)
+        private float _blockedTimer;             // how long the unit has been pushing without moving
+        private float _sidestepTimer;            // > 0 while side-stepping around a blocker
+
         public AIState CurrentState => _currentState;
         public UnitRole Role => _role;
+        public PatrolScope Scope => _patrolScope;
+
+        /// <summary>The unit's stats (UnitConfig), so the director can tell commons from elites.</summary>
+        public UnitConfig Stats => _agent != null ? _agent.Stats : null;
+
+        // True once the unit has a floor and chunks to patrol. Sandbox scenes without a floor keep Larry's
+        // original spawn-radius wandering.
+        private bool UsesTerritoryPatrol => _floor != null && _patrolCells.Count > 0;
+
+        // The point leash and Return are measured from. Patrolling units roam the whole territory, so distance
+        // from where they spawned means nothing; they're leashed to where they left their patrol instead.
+        private Vector2 LeashAnchor => UsesTerritoryPatrol ? _engageAnchor : _spawnAnchor;
+
+        /// <summary>
+        /// QoL pass: a melee spider that has stood still on patrol for _camouflageDelay is blended in. Game's fog of
+        /// war hides it from the player unless they're within CamouflageRevealRadius; it attacks inside its
+        /// (smaller) ambush range. Moving, chasing or being hit ends it.
+        /// </summary>
+        public bool IsCamouflaged => IsAmbusher && _currentState == AIState.Wander && _stillTimer >= _camouflageDelay;
+        public float CamouflageRevealRadius => _camouflageRevealRadius;
+
+        // Melee spiders lie in ambush at their stops; ranged spiders patrol like everyone else.
+        private bool IsAmbusher => _agent != null && _agent.Faction == Faction.Spider
+                                   && (_agent.Stats == null || !_agent.Stats.IsRangedKiter);
         public bool IsAlive => _agent != null && _agent.IsAlive;
 
         private void Awake()
@@ -119,17 +245,23 @@ namespace DebtDungeon.AI
                 layerMask = _targetMask,
                 useTriggers = true
             };
+
+            TryGetComponent(out _orcBruteAbility);
+            TryGetComponent(out _broodguardAbility);
         }
 
         private void Start()
         {
             _cohesionTimer = UnityEngine.Random.Range(0f, 0.25f);
+            _flankSign = UnityEngine.Random.value < 0.5f ? 1f : -1f;
 
             if (!_hasSpawnAnchor)
             {
                 _spawnAnchor = transform.position;
                 _hasSpawnAnchor = true;
             }
+
+            _engageAnchor = _spawnAnchor;
 
             if (_agent.VisualRenderer != null)
             {
@@ -168,6 +300,12 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            // Fearless units (flee threshold <= 0, e.g. Undead phalanx) ignore off-screen noise distractions
+            if (_fleeHealthThreshold <= 0f)
+            {
+                return;
+            }
+
             if (_currentState == AIState.Attack || _currentState == AIState.Chase || _currentState == AIState.Flee)
             {
                 return;
@@ -192,6 +330,7 @@ namespace DebtDungeon.AI
         {
             _role = role;
             _spawnAnchor = spawnAnchor;
+            _engageAnchor = spawnAnchor;
             _hasSpawnAnchor = true;
             _obstacleMask = obstacleMask;
 
@@ -211,6 +350,22 @@ namespace DebtDungeon.AI
             {
                 _floorWalkableQuery = _floor.IsWalkable;
             }
+
+            RebuildPatrolCells();
+        }
+
+        /// <summary>
+        /// QoL pass: which chunks this unit patrols. The director calls it after spawning (elites get Stronghold,
+        /// stray neutral encounters get Wilds); everyone else keeps the default, Territory.
+        /// </summary>
+        public void SetPatrolScope(PatrolScope scope)
+        {
+            _patrolScope = scope;
+            RebuildPatrolCells();
+            if (_currentState == AIState.Wander)
+            {
+                PickNewWanderDestination();
+            }
         }
 
         public void SetFloorWalkableQuery(Func<Vector2Int, bool> walkableQuery)
@@ -229,7 +384,8 @@ namespace DebtDungeon.AI
             _isRallying = false;
             _isRaiding = true;
             _isTelegraphing = false;
-            _raidSweepTimer = 3.0f;
+            _raidSweepTimer = _raidSweepSeconds;
+            _raidArrived = false;
             TransitionToState(AIState.Raid);
             ForceRepath(raidTargetPosition);
         }
@@ -296,6 +452,10 @@ namespace DebtDungeon.AI
             EvaluateStateTransitions();
             NotifyPlayerInCombat();
             ExecuteStateLogic();
+
+            // Stealth clock: counts while the unit stands still on patrol, resets the moment it moves or engages
+            bool standingStill = _currentState == AIState.Wander && _desiredVelocity.sqrMagnitude < 0.01f;
+            _stillTimer = standingStill ? _stillTimer + Time.deltaTime : 0f;
         }
 
         private void FixedUpdate()
@@ -305,10 +465,20 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            if ((_orcBruteAbility != null && _orcBruteAbility.IsBusyWithAbility) || (_broodguardAbility != null && _broodguardAbility.IsLunging))
+            {
+                return;
+            }
+
             if (_backstepTimer > 0f)
             {
                 _backstepTimer -= Time.fixedDeltaTime;
                 _agent.Rigidbody.linearVelocity = _backstepVelocity;
+                if (_backstepTimer <= 0f)
+                {
+                    RequestRepath(); // the hop moved it off its path; plan from where it landed
+                }
+
                 return;
             }
 
@@ -353,7 +523,7 @@ namespace DebtDungeon.AI
                 {
                     _currentTarget = null;
                     TransitionToState(AIState.Return);
-                    ForceRepath(_spawnAnchor);
+                    ForceRepath(LeashAnchor);
                 }
 
                 return;
@@ -361,16 +531,36 @@ namespace DebtDungeon.AI
 
             // 2. Territory leash check (raiders and rallying units are not leashed until their raid ends)
             bool attackingSpawner = _currentTarget != null && _currentTarget.GetComponent<FactionSpawner2D>() != null;
-            if (!_isRaiding && !_isRallying && !attackingSpawner && (_currentState == AIState.Wander || _currentState == AIState.Chase))
+            // A patrolling unit walking its territory is never leashed; only a chase is (QoL pass).
+            bool patrolWalk = UsesTerritoryPatrol && _currentState == AIState.Wander;
+            if (!_isRaiding && !_isRallying && !attackingSpawner && !patrolWalk
+                && (_currentState == AIState.Wander || _currentState == AIState.Chase))
             {
                 float maxLeash = _role == UnitRole.Guard ? _guardLeashDistance : _residentLeashDistance;
-                if (Vector2.Distance(transform.position, _spawnAnchor) > maxLeash)
+
+                // Dec 6 fix: a unit that can still see its target keeps chasing a while longer. Before, a chase that
+                // crossed the leash gave up, walked back a few tiles, spotted the player again and chased again:
+                // the "toward you, back, toward you" shamble.
+                bool chasingInSight = _currentState == AIState.Chase && hasLiveTarget && HasLineOfSight(_currentTarget.transform);
+                if (chasingInSight)
                 {
+                    maxLeash *= _visibleChaseLeashMultiplier;
+                }
+
+                if (Vector2.Distance(transform.position, LeashAnchor) > maxLeash)
+                {
+                    // ...and once it does give up, it doesn't turn straight back for the same target
+                    if (hasLiveTarget)
+                    {
+                        _ignoredTarget = _currentTarget;
+                        _ignoreTargetUntil = Time.time + _giveUpIgnoreSeconds;
+                    }
+
                     _currentTarget = null;
                     _isTelegraphing = false;
                     ClearRangedTelegraphs();
                     TransitionToState(AIState.Return);
-                    ForceRepath(_spawnAnchor);
+                    ForceRepath(LeashAnchor);
                     return;
                 }
             }
@@ -379,7 +569,7 @@ namespace DebtDungeon.AI
             if (_currentState == AIState.Return)
             {
                 float maxLeash = _role == UnitRole.Guard ? _guardLeashDistance : _residentLeashDistance;
-                if (Vector2.Distance(transform.position, _spawnAnchor) <= maxLeash * 0.6f)
+                if (Vector2.Distance(transform.position, LeashAnchor) <= maxLeash * 0.6f)
                 {
                     TransitionToState(AIState.Wander);
                     PickNewWanderDestination();
@@ -395,6 +585,14 @@ namespace DebtDungeon.AI
                 {
                     _scanTimer = ScanIntervalSeconds;
                     _currentTarget = ScanForHostileTarget();
+
+                    // A blended-in spider ignores prey outside its ambush range, so the player can spot it
+                    // first by moving carefully (Chris, Dec 6)
+                    if (_currentTarget != null && IsCamouflaged
+                        && Vector2.Distance(transform.position, _currentTarget.transform.position) > _ambushTriggerRadius)
+                    {
+                        _currentTarget = null;
+                    }
                 }
             }
             else if (!HasLineOfSight(_currentTarget.transform))
@@ -450,13 +648,91 @@ namespace DebtDungeon.AI
             switch (_currentState)
             {
                 case AIState.Wander:
+                    // Spiders lurk motionless in ambush until prey enters range or makes noise.
+                    // With a territory patrol they walk between ambush spots instead (long waits at each stop).
+                    if (IsAmbusher && !UsesTerritoryPatrol)
+                    {
+                        _desiredVelocity = Vector2.zero;
+                        break;
+                    }
+
+                    // Goblin gold scavenging
+                    if (_agent.Faction == Faction.Goblin && _role == UnitRole.Resident)
+                    {
+                        if (_targetGoldDrop == null)
+                        {
+                            _targetGoldDrop = FindNearbyGoldDrop();
+                        }
+
+                        if (_targetGoldDrop != null)
+                        {
+                            UpdatePathfinding(_targetGoldDrop.transform.position);
+                            _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.8f);
+
+                            if (Vector2.Distance(transform.position, _targetGoldDrop.transform.position) <= 0.65f)
+                            {
+                                _goldBonus += 5;
+                                Destroy(_targetGoldDrop);
+                                _targetGoldDrop = null;
+                                TryShowBark(AIBarkType.Rally);
+                            }
+                            break;
+                        }
+                    }
+
+                    // Idle pause at destination
+                    if (_pauseTimer > 0f)
+                    {
+                        _pauseTimer -= Time.deltaTime;
+                        _desiredVelocity = Vector2.zero;
+
+                        if (_campPause && _agent.VisualRenderer != null)
+                        {
+                            _agent.VisualRenderer.flipX = (_spawnAnchor.x < transform.position.x);
+                        }
+                        else if (!_pauseLook && _pauseTimer <= 1.0f && _agent.VisualRenderer != null)
+                        {
+                            _pauseLook = true;
+                            _agent.VisualRenderer.flipX = !_agent.VisualRenderer.flipX;
+                        }
+
+                        if (_pauseTimer <= 0f)
+                        {
+                            PickNewWanderDestination();
+                        }
+                        break;
+                    }
+
+                    // Move toward guard post destination
                     if (Vector2.Distance(transform.position, _wanderDestination) <= 0.6f)
                     {
-                        PickNewWanderDestination();
+                        if (UsesTerritoryPatrol)
+                        {
+                            float baseWait = IsAmbusher ? _ambushPauseSeconds : _patrolPauseSeconds;
+                            _pauseTimer = Mathf.Max(0f, baseWait + UnityEngine.Random.Range(-_patrolPauseVariance, _patrolPauseVariance));
+                        }
+                        else
+                        {
+                            _pauseTimer = UnityEngine.Random.Range(_pauseRange.x, _pauseRange.y);
+                            if (_role == UnitRole.Guard)
+                            {
+                                _pauseTimer += 1.5f;
+                            }
+                        }
+
+                        _pauseLook = false;
+                        break;
+                    }
+
+                    if (UsesTerritoryPatrol && IsStuckOnPatrol())
+                    {
+                        PickNewWanderDestination(); // caught on a corner or an unreachable stop: try another
+                        break;
                     }
 
                     UpdatePathfinding(_wanderDestination);
-                    _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.65f);
+                    float wanderScale = _fleeHealthThreshold <= 0f ? 0.55f : 0.65f;
+                    _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * wanderScale);
                     break;
 
                 case AIState.Investigate:
@@ -486,20 +762,35 @@ namespace DebtDungeon.AI
                 case AIState.Raid:
                     Vector2 raidDest = _rivalTerritoryOrigin != Vector2.zero ? _rivalTerritoryOrigin : _wanderDestination;
 
-                    if (Vector2.Distance(transform.position, raidDest) <= RaidArrivalDistance)
+                    if (!_raidArrived && Vector2.Distance(transform.position, raidDest) <= RaidArrivalDistance)
                     {
-                        _desiredVelocity = Vector2.zero;
-                        _currentTarget = ScanForHostileTarget();
-                        if (_currentTarget != null)
-                        {
-                            break;
-                        }
+                        _raidArrived = true;
+                        _raidSweepPoint = raidDest;
+                        _raidSweepLegTimer = 0f;
+                    }
 
+                    // Dec 6 fix: raiders used to stand at the target for 3 s, see nobody, and go home, so a raid
+                    // rarely showed up in enemy territory. Now they roam stops round the target for _raidSweepSeconds.
+                    // Anything hostile they see is picked up by the normal target scan in EvaluateStateTransitions,
+                    // and they come back to the sweep after each fight.
+                    if (_raidArrived)
+                    {
                         _raidSweepTimer -= Time.deltaTime;
                         if (_raidSweepTimer <= 0f)
                         {
                             EndRaid();
+                            break;
                         }
+
+                        _raidSweepLegTimer += Time.deltaTime;
+                        if (Vector2.Distance(transform.position, _raidSweepPoint) <= 1f || _raidSweepLegTimer > 6f)
+                        {
+                            _raidSweepPoint = PickRaidSweepPoint(raidDest);
+                            _raidSweepLegTimer = 0f;
+                        }
+
+                        UpdatePathfinding(_raidSweepPoint);
+                        _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.8f);
                         break;
                     }
 
@@ -508,25 +799,56 @@ namespace DebtDungeon.AI
                     break;
 
                 case AIState.Return:
-                    UpdatePathfinding(_spawnAnchor);
+                    UpdatePathfinding(LeashAnchor);
                     _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
                     break;
 
                 case AIState.Chase:
                     if (_currentTarget != null)
                     {
+                        if (_ambushBurstTimer > 0f)
+                        {
+                            _ambushBurstTimer -= Time.deltaTime;
+                        }
+
+                        if (_orcBruteAbility != null && _orcBruteAbility.TryStartBullRush(_currentTarget))
+                        {
+                            break;
+                        }
+
+                        if (_broodguardAbility != null && _broodguardAbility.TryLungeOrAcidSlam(_currentTarget))
+                        {
+                            break;
+                        }
+
+                        float effectiveMoveSpeed = _orcBruteAbility != null
+                            ? moveSpeed * _orcBruteAbility.SpeedMultiplier
+                            : moveSpeed;
+
                         float dist = Vector2.Distance(transform.position, _currentTarget.transform.position);
                         if (_agent.Stats != null && _agent.Stats.IsRangedKiter && dist < _agent.Stats.MinKeepDistance)
                         {
                             Vector2 retreatDir = ((Vector2)transform.position - (Vector2)_currentTarget.transform.position).normalized;
                             Vector2 kiteTarget = (Vector2)transform.position + retreatDir * 3f;
                             UpdatePathfinding(kiteTarget);
-                            _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                            _desiredVelocity = ComputeSmoothSteering() * effectiveMoveSpeed;
                         }
                         else
                         {
-                            UpdatePathfinding(_currentTarget.transform.position);
-                            _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                            Vector2 heading = ComputeChaseHeading(_currentTarget.transform.position);
+
+                            // Spiders circle the flanks of targets slowed by Web Weavers
+                            if (_agent.Faction == Faction.Spider &&
+                                _currentTarget.TryGetComponent(out StatusEffectReceiver2D targetStatus) &&
+                                targetStatus.SpeedMultiplier < 0.99f)
+                            {
+                                Vector2 toTarget = ((Vector2)_currentTarget.transform.position - (Vector2)transform.position).normalized;
+                                Vector2 flankPerp = new Vector2(-toTarget.y, toTarget.x) * _flankSign;
+                                heading = (heading + flankPerp * _spiderFlankWeight).normalized;
+                            }
+
+                            float burstMult = _ambushBurstTimer > 0f ? _spiderAmbushBurstSpeedMultiplier : 1f;
+                            _desiredVelocity = heading * (effectiveMoveSpeed * burstMult);
                         }
                     }
                     break;
@@ -551,9 +873,18 @@ namespace DebtDungeon.AI
                     break;
 
                 case AIState.Flee:
-                    Vector2 threatPos = _currentTarget != null ? (Vector2)_currentTarget.transform.position : _rivalTerritoryOrigin;
-                    Vector2 fleeDir = ((Vector2)transform.position - threatPos).normalized;
-                    Vector2 fleeDest = (Vector2)transform.position + fleeDir * 5f;
+                    Vector2 fleeDest;
+                    if (_agent.Faction == Faction.Goblin && TryFindNearestAlliedGuardOrBase(out Vector2 rallyBackupPos))
+                    {
+                        fleeDest = rallyBackupPos;
+                    }
+                    else
+                    {
+                        Vector2 threatPos = _currentTarget != null ? (Vector2)_currentTarget.transform.position : _rivalTerritoryOrigin;
+                        Vector2 fleeDir = ((Vector2)transform.position - threatPos).normalized;
+                        fleeDest = (Vector2)transform.position + fleeDir * 5f;
+                    }
+
                     UpdatePathfinding(fleeDest);
                     _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 1.15f);
                     break;
@@ -576,6 +907,10 @@ namespace DebtDungeon.AI
 
             float attackRange = _agent.Stats != null ? _agent.Stats.AttackRange : 1.1f;
             float windupDuration = _agent.Stats != null ? _agent.Stats.AttackWindupSeconds : _attackTelegraphDuration;
+            if (_orcBruteAbility != null)
+            {
+                windupDuration *= _orcBruteAbility.WindupMultiplier;
+            }
             float cooldown = _agent.Stats != null ? _agent.Stats.AttackCooldownSeconds : _attackCooldown;
             bool isRanged = _agent.Stats != null && _agent.Stats.IsRangedKiter && _agent.Stats.ProjectilePrefab != null;
 
@@ -598,7 +933,7 @@ namespace DebtDungeon.AI
 
                     if (TryGetComponent(out UnitAnimator2D unitAnim))
                     {
-                        unitAnim.TriggerAttackAnimation();
+                        unitAnim.TriggerAttackAnimation(windupDuration); // art pass: frames spread over the windup
                     }
 
                     if (_agent.VisualRenderer != null)
@@ -606,36 +941,13 @@ namespace DebtDungeon.AI
                         _agent.VisualRenderer.color = new Color(1f, 0.65f, 0.2f);
                     }
 
-                    // Wrap-up addition (Chris/Claude): melee attacks show their reach while winding up.
-                    // ExecuteCoreCombatAttack hits the target if it's within AttackRange * 1.25, so the ring
-                    // is that size. It follows the attacker and is removed by ClearRangedTelegraphs.
-                    if (!isRanged && _agent.Stats != null && _agent.Stats.ShowGroundWarningCircle && _windupWarningCirclePrefab != null)
-                    {
-                        ClearRangedTelegraphs();
-                        _activeWindupCircle = Instantiate(_windupWarningCirclePrefab, transform.position, Quaternion.identity, transform);
-                        float meleeDiameter = attackRange * 1.25f * 2f;
-                        _activeWindupCircle.transform.localScale = new Vector3(meleeDiameter, meleeDiameter, 1f);
-                    }
-
+                    _lockedAttackDir = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : (Vector2)transform.up;
                     if (isRanged)
                     {
                         _lockedAimPosition = _currentTarget.transform.position;
-
-                        if (_agent.Stats.ShowTrajectoryTelegraph && _trajectoryLine != null)
-                        {
-                            _trajectoryLine.enabled = true;
-                            _trajectoryLine.positionCount = 2;
-                            _trajectoryLine.SetPosition(0, transform.position);
-                            _trajectoryLine.SetPosition(1, _lockedAimPosition);
-                        }
-
-                        if (_agent.Stats.ShowGroundWarningCircle && _windupWarningCirclePrefab != null)
-                        {
-                            _activeWindupCircle = Instantiate(_windupWarningCirclePrefab, _lockedAimPosition, Quaternion.identity);
-                            float diameter = Mathf.Max(0.45f, _agent.Stats.AoERadius) * 2f;
-                            _activeWindupCircle.transform.localScale = new Vector3(diameter, diameter, 1f);
-                        }
                     }
+
+                    ShowWindupTelegraph(windupDuration, attackRange, isRanged);
                 }
                 return;
             }
@@ -643,16 +955,17 @@ namespace DebtDungeon.AI
             _agent.Rigidbody.linearVelocity = Vector2.zero;
             _telegraphTimer -= Time.deltaTime;
 
-            if (isRanged && _trajectoryLine != null && _trajectoryLine.enabled)
-            {
-                _trajectoryLine.SetPosition(0, transform.position);
-            }
-
             if (_telegraphTimer <= 0f)
             {
                 _isTelegraphing = false;
                 _nextAttackTime = Time.time + cooldown;
-                ClearRangedTelegraphs();
+
+                // Art pass (Chris/Claude): the windup is over, so play the release frames.
+                if (TryGetComponent(out UnitAnimator2D releaseAnim))
+                {
+                    releaseAnim.TriggerAttackRelease();
+                }
+                ReleaseWindupTelegraph(isRanged);
 
                 if (_agent.VisualRenderer != null)
                 {
@@ -670,10 +983,16 @@ namespace DebtDungeon.AI
                             gameObject,
                             _agent.Faction,
                             _agent.Stats,
-                            _targetMask);
+                            _targetMask,
+                            _obstacleMask);
                     }
 
                     NoiseEventBus.EmitNoise(transform.position, 6.5f);
+                }
+                else if (_orcBruteAbility != null)
+                {
+                    // The cleave hits whoever is inside the cone it showed, even if its target stepped back
+                    _orcBruteAbility.ExecuteOverheadCleave(_lockedAttackDir);
                 }
                 else if (dist <= attackRange * 1.35f)
                 {
@@ -684,8 +1003,14 @@ namespace DebtDungeon.AI
                     if (backstepDist > 0.01f && backstepDur > 0.01f)
                     {
                         Vector2 awayDir = dist > 0.01f ? -toTarget.normalized : -((Vector2)transform.up);
-                        _backstepVelocity = awayDir * (backstepDist / backstepDur);
-                        _backstepTimer = backstepDur;
+
+                        // QoL pass: hop somewhere clear. Straight back if possible, otherwise angled away; if every
+                        // direction is walled in, skip the hop rather than grind into the wall.
+                        if (TryFindClearBackstep(awayDir, backstepDist, out Vector2 clearDir))
+                        {
+                            _backstepVelocity = clearDir * (backstepDist / backstepDur);
+                            _backstepTimer = backstepDur;
+                        }
                     }
                 }
             }
@@ -698,11 +1023,102 @@ namespace DebtDungeon.AI
                 _trajectoryLine.enabled = false;
             }
 
-            if (_activeWindupCircle != null)
+            if (_activeTelegraph != null)
             {
-                Destroy(_activeWindupCircle);
-                _activeWindupCircle = null;
+                _activeTelegraph.Cancel();
+                _activeTelegraph = null;
             }
+        }
+
+        // Telegraph pass (Chris/Claude, Dec 6). Each attack shows its real hit area, filling up over the windup:
+        // - basic melee: a circle of AttackRange * 1.25 round the attacker (ExecuteCoreCombatAttack's reach)
+        // - Orc Brute: a cone in the locked direction, the exact area ExecuteOverheadCleave hits
+        // - straight shots (rock, skull): a strip from the attacker to past the aim point
+        // - lobbed shots (web): a circle where it lands, still filling while the shot is in the air
+        private void ShowWindupTelegraph(float windupDuration, float attackRange, bool isRanged)
+        {
+            ClearRangedTelegraphs();
+            UnitConfig stats = _agent.Stats;
+            if (stats == null)
+            {
+                return;
+            }
+
+            Vector2 origin = transform.position;
+
+            if (!isRanged)
+            {
+                if (_orcBruteAbility != null)
+                {
+                    _activeTelegraph = AttackTelegraph2D.Cone(origin, _lockedAttackDir, _orcBruteAbility.CleaveReach,
+                        _orcBruteAbility.CleaveConeAngle, windupDuration, transform);
+                }
+                else if (stats.ShowGroundWarningCircle)
+                {
+                    _activeTelegraph = AttackTelegraph2D.Circle(origin, attackRange * 1.25f, windupDuration, transform);
+                }
+
+                return;
+            }
+
+            TelegraphedProjectile2D shot = stats.ProjectilePrefab.GetComponent<TelegraphedProjectile2D>();
+            bool isLobbed = shot != null && !shot.IsDirectLine;
+            Vector2 toAim = _lockedAimPosition - origin;
+
+            if (isLobbed)
+            {
+                if (stats.ShowGroundWarningCircle && stats.AoERadius > 0.05f)
+                {
+                    // The fill should finish when the shot lands: windup + flight time (distance / speed)
+                    float flightSeconds = toAim.magnitude / Mathf.Max(1f, stats.ProjectileSpeed);
+                    _activeTelegraph = AttackTelegraph2D.Circle(_lockedAimPosition, stats.AoERadius, windupDuration + flightSeconds);
+                }
+            }
+            else if (stats.ShowTrajectoryTelegraph)
+            {
+                // A straight shot flies past the aim point until it hits something, so the strip runs a little beyond
+                float width = shot != null ? shot.CollisionRadius * 2f : 0.4f;
+                float length = toAim.magnitude + 1.5f;
+                _activeTelegraph = AttackTelegraph2D.Line(origin, toAim, length, Mathf.Max(0.3f, width), windupDuration);
+            }
+        }
+
+        // The windup ended and the attack went off. A lobbed shot's landing circle keeps filling until it lands
+        // (it removes itself); everything else flashes now.
+        private void ReleaseWindupTelegraph(bool isRanged)
+        {
+            if (_trajectoryLine != null)
+            {
+                _trajectoryLine.enabled = false;
+            }
+
+            if (_activeTelegraph == null)
+            {
+                return;
+            }
+
+            TelegraphedProjectile2D shot = isRanged && _agent.Stats != null && _agent.Stats.ProjectilePrefab != null
+                ? _agent.Stats.ProjectilePrefab.GetComponent<TelegraphedProjectile2D>()
+                : null;
+            bool isLobbed = shot != null && !shot.IsDirectLine;
+
+            if (!isLobbed)
+            {
+                _activeTelegraph.Complete();
+            }
+
+            _activeTelegraph = null; // no longer ours to cancel
+        }
+
+        private void TryShowBark(AIBarkType barkType, bool bypassCooldown = false)
+        {
+            if (!bypassCooldown && Time.time < _nextBarkAllowedTime)
+            {
+                return;
+            }
+
+            _nextBarkAllowedTime = Time.time + _barkCooldownSeconds;
+            AIBarkPopup.Spawn(transform.position + _barkOffset, barkType);
         }
 
         private void ExecuteCoreCombatAttack()
@@ -773,12 +1189,64 @@ namespace DebtDungeon.AI
             if (_currentTarget == null || attackerHealth.Faction == Faction.Player)
             {
                 _currentTarget = attackerHealth;
+                _ignoredTarget = null; // hitting it brings it back, even right after a give-up
                 if (_currentState != AIState.Attack && _currentState != AIState.Flee)
                 {
                     TransitionToState(AIState.Chase);
                     ForceRepath(attackerHealth.transform.position);
                 }
             }
+
+            AlertNearbyAllies(attackerHealth);
+        }
+
+        // QoL pass: being hit calls for help. Same-faction units within _allyAlertRadius that can see this unit
+        // turn on the attacker. One hop only: an alerted ally doesn't call others, so a hit can't chain across the map.
+        private void AlertNearbyAllies(Health attacker)
+        {
+            if (_allyAlertRadius <= 0f)
+            {
+                return;
+            }
+
+            _targetFilter.useLayerMask = _targetMask.value != 0;
+            _targetFilter.layerMask = _targetMask;
+            int hitCount = Physics2D.OverlapCircle(transform.position, _allyAlertRadius, _targetFilter, _scanBuffer);
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D col = _scanBuffer[i];
+                if (col == null || col.attachedRigidbody == _agent.Rigidbody)
+                {
+                    continue;
+                }
+
+                FactionAI2D ally = col.GetComponentInParent<FactionAI2D>();
+                if (ally != null && ally != this && ally.IsAlive && ally._agent.Faction == _agent.Faction)
+                {
+                    ally.ReceiveAllyAlert(attacker, transform);
+                }
+            }
+        }
+
+        // Joins the fight unless already busy with a live target, fleeing, or unable to see the ally that was hit
+        private void ReceiveAllyAlert(Health attacker, Transform hitAlly)
+        {
+            if (attacker == null || !attacker.IsAlive || !IsHostileTo(attacker.Faction))
+            {
+                return;
+            }
+
+            bool busy = _currentTarget != null && _currentTarget.IsAlive;
+            if (busy || _currentState == AIState.Flee || !HasLineOfSight(hitAlly))
+            {
+                return;
+            }
+
+            _currentTarget = attacker;
+            _ignoredTarget = null;
+            TransitionToState(AIState.Chase);
+            ForceRepath(attacker.transform.position);
+            TryShowBark(AIBarkType.Alert);
         }
 
         private Health ScanForHostileTarget()
@@ -790,7 +1258,8 @@ namespace DebtDungeon.AI
             int hitCount = Physics2D.OverlapCircle(transform.position, sightRadius, _targetFilter, _scanBuffer);
 
             Health bestTarget = null;
-            float closestDist = float.MaxValue;
+            float bestScore = float.MinValue;
+            bool isControlWeaver = _agent.Stats != null && _agent.Stats.IsRangedKiter;            
 
             for (int i = 0; i < hitCount; i++)
             {
@@ -806,15 +1275,47 @@ namespace DebtDungeon.AI
                     continue;
                 }
 
-                if (!IsHostileTo(candidate.Faction))
+                if (!IsHostileTo(candidate.Faction) || !HasLineOfSight(candidate.transform))
+                {
+                    continue;
+                }
+
+                // Gave up chasing this one a moment ago (Dec 6 fix); other targets are still fair game
+                if (candidate == _ignoredTarget && Time.time < _ignoreTargetUntil)
                 {
                     continue;
                 }
 
                 float dist = Vector2.Distance(transform.position, candidate.transform.position);
-                if (dist < closestDist && HasLineOfSight(candidate.transform))
+                float score = (sightRadius - dist) * 2.0f;
+
+                // Bonus for finishing off wounded targets (< 40% HP)
+                if (candidate.MaxHealth > 0 && (float)candidate.CurrentHealth / candidate.MaxHealth <= 0.4f)
                 {
-                    closestDist = dist;
+                    score += 4.5f;
+                }
+
+                // Deprioritize static spawners when active enemy fighters are nearby
+                if (candidate.GetComponent<FactionSpawner2D>() != null)
+                {
+                    score -= 3.5f;
+                }
+
+                // Control/ranged kiters prefer un-slowed targets to spread crowd control
+                if (isControlWeaver && candidate.TryGetComponent(out StatusEffectReceiver2D status) && status.SpeedMultiplier < 0.99f)
+                {
+                    score -= 5.0f;
+                }
+
+                if (_agent.Faction == Faction.Spider && !isControlWeaver &&
+                    candidate.TryGetComponent(out StatusEffectReceiver2D preyStatus) && preyStatus.SpeedMultiplier < 0.99f)
+                {
+                    score += 8.0f;
+                }
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
                     bestTarget = candidate;
                 }
             }
@@ -939,9 +1440,18 @@ namespace DebtDungeon.AI
                 nextWaypoint = _waypoints[_waypointIndex];
             }
 
+            // QoL pass: knocked or shoved more than a tile and a half off the path, the next waypoint may be round a
+            // corner (walking straight at it means walking into the wall), so plan again from here.
+            if (Vector2.Distance(currentPos, nextWaypoint) > _offPathDistance)
+            {
+                RequestRepath();
+            }
+
             Vector2 desiredHeading = (nextWaypoint - currentPos).normalized;
 
-            if (_currentState == AIState.Wander || _currentState == AIState.Chase)
+            // Dec 6 fix: pack cohesion only while patrolling. During a chase it pulled the leading unit back toward
+            // the pack behind it, so Grunts and Risen (the two units with strong cohesion) turned round mid-chase.
+            if (_currentState == AIState.Wander)
             {
                 Vector2 cohesion = ComputePackCohesionSteering();
                 if (cohesion != Vector2.zero)
@@ -949,6 +1459,9 @@ namespace DebtDungeon.AI
                     desiredHeading = (desiredHeading + cohesion).normalized;
                 }
             }
+
+            // QoL pass: keep a little space from other units, and side-step when shoved up against one
+            desiredHeading = ApplyCrowdAvoidance(currentPos, desiredHeading);
 
             Collider2D nearbyWall = Physics2D.OverlapCircle(currentPos, _cornerAvoidanceRadius, _obstacleMask);
             if (nearbyWall != null)
@@ -959,6 +1472,116 @@ namespace DebtDungeon.AI
             }
 
             return desiredHeading;
+        }
+
+        // Makes UpdatePathfinding plan again on its next call: forgetting the last target means any destination
+        // counts as "moved far enough", and clearing the cooldown lets it run straight away.
+        private void RequestRepath()
+        {
+            _lastPathTargetPos = new Vector2(float.MaxValue, float.MaxValue);
+            _repathTimer = 0f;
+        }
+
+        // Dec 6 fix: if a body-sized circle can slide straight to the target without touching a wall, go straight at
+        // it. Otherwise follow the A* path. The path only re-plans once the target has moved 2.5 tiles, so following
+        // it in the open meant walking to where the player *used* to be, sometimes away from where they are now.
+        private Vector2 ComputeChaseHeading(Vector2 targetPos)
+        {
+            Vector2 currentPos = transform.position;
+            Vector2 toTarget = targetPos - currentPos;
+            float distance = toTarget.magnitude;
+            if (distance < 0.01f)
+            {
+                return Vector2.zero;
+            }
+
+            Vector2 direction = toTarget / distance;
+            bool clearShot = !Physics2D.CircleCast(currentPos, _bodyRadius, direction, distance, _obstacleMask);
+            if (!clearShot)
+            {
+                UpdatePathfinding(targetPos);
+                return ComputeSmoothSteering();
+            }
+
+            RequestRepath(); // the old path is stale now; plan fresh if the way gets blocked again
+            return ApplyCrowdAvoidance(currentPos, direction);
+        }
+
+        // Tries the hop straight back, then 45 and 90 degrees to either side. A circle the size of the body is swept
+        // along each (CircleCast); the first one that doesn't touch a wall wins.
+        private bool TryFindClearBackstep(Vector2 awayDir, float distance, out Vector2 clearDir)
+        {
+            float[] angles = { 0f, 45f, -45f, 90f, -90f };
+            foreach (float angle in angles)
+            {
+                Vector2 candidate = Quaternion.Euler(0f, 0f, angle) * awayDir;
+                if (!Physics2D.CircleCast(transform.position, _bodyRadius, candidate, distance, _obstacleMask))
+                {
+                    clearDir = candidate;
+                    return true;
+                }
+            }
+
+            clearDir = Vector2.zero;
+            return false;
+        }
+
+        // Separation (a classic flocking rule): every nearby unit pushes this one away, harder the closer it is
+        // (push = away / distance², so a unit half as far pushes four times as hard). Added to the path heading,
+        // packs fan out instead of stacking on one doorway tile.
+        // Blocked check: if the Rigidbody moves much slower than the unit is trying to, something is in the way
+        // (usually another unit on the same path), so it steps sideways for a moment and the jam unpicks itself.
+        private Vector2 ApplyCrowdAvoidance(Vector2 currentPos, Vector2 heading)
+        {
+            Vector2 push = Vector2.zero;
+            if (_separationWeight > 0f)
+            {
+                _targetFilter.useLayerMask = _targetMask.value != 0;
+                _targetFilter.layerMask = _targetMask;
+                int hitCount = Physics2D.OverlapCircle(currentPos, _separationRadius, _targetFilter, _scanBuffer);
+                for (int i = 0; i < hitCount; i++)
+                {
+                    Collider2D col = _scanBuffer[i];
+                    if (col == null || col.isTrigger || col.attachedRigidbody == _agent.Rigidbody)
+                    {
+                        continue;
+                    }
+
+                    // Never shy away from the thing it's fighting, or melee units would hover out of reach
+                    if (_currentTarget != null && col.transform.IsChildOf(_currentTarget.transform))
+                    {
+                        continue;
+                    }
+
+                    Vector2 away = currentPos - (Vector2)col.transform.position;
+                    float distanceSquared = Mathf.Max(away.sqrMagnitude, 0.01f);
+                    push += away / distanceSquared;
+                }
+            }
+
+            Vector2 result = heading + push * (_separationWeight * 0.25f);
+
+            if (_agent.Rigidbody != null && _desiredVelocity.sqrMagnitude > 0.25f)
+            {
+                bool barelyMoving = _agent.Rigidbody.linearVelocity.sqrMagnitude < _desiredVelocity.sqrMagnitude * 0.09f;
+                _blockedTimer = barelyMoving ? _blockedTimer + Time.deltaTime : 0f;
+                if (_blockedTimer >= _blockedSeconds)
+                {
+                    _blockedTimer = 0f;
+                    _sidestepTimer = _sidestepSeconds;
+                    _flankSign = -_flankSign; // alternate sides, so two stuck units don't dodge into each other forever
+                    RequestRepath();           // and plan a fresh path from wherever it's stuck
+                }
+            }
+
+            if (_sidestepTimer > 0f)
+            {
+                _sidestepTimer -= Time.deltaTime;
+                Vector2 sideways = new Vector2(-heading.y, heading.x) * _flankSign;
+                result += sideways * 1.2f;
+            }
+
+            return result.sqrMagnitude > 0.0001f ? result.normalized : heading;
         }
 
         private Vector2 ComputePackCohesionSteering()
@@ -1012,18 +1635,223 @@ namespace DebtDungeon.AI
 
         private void PickNewWanderDestination()
         {
-            float wanderRadius = _role == UnitRole.Guard ? _guardLeashDistance * 0.7f : _residentLeashDistance * 0.7f;
-            Vector2 randomOffset = UnityEngine.Random.insideUnitCircle * wanderRadius;
-            _wanderDestination = _spawnAnchor + randomOffset;
+            _campPause = false;
+            _bestDistanceToStop = float.MaxValue;
+            _stuckTimer = 0f;
+
+            if (UsesTerritoryPatrol && TryPickPatrolStop(out Vector2 stop))
+            {
+                _wanderDestination = stop;
+                ForceRepath(stop);
+                return;
+            }
+
+            if (_role == UnitRole.Guard)
+            {
+                Vector2 postOffset = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(0.8f, 2.0f);
+                _wanderDestination = _spawnAnchor + postOffset;
+                return;
+            }
+
+            // 35% chance for Residents to gather near their spawner hut/nest and face inward
+            if (UnityEngine.Random.value < 0.35f)
+            {
+                Vector2 campRing = UnityEngine.Random.insideUnitCircle.normalized * UnityEngine.Random.Range(1.4f, 2.4f);
+                _wanderDestination = _spawnAnchor + campRing;
+                _campPause = true;
+                return;
+            }
+
+            float wanderRadius = _residentLeashDistance * 0.7f;
+            _wanderDestination = _spawnAnchor + UnityEngine.Random.insideUnitCircle * wanderRadius;
+        }
+
+        // ---------------------------------------------------------------- Territory patrol (QoL pass, Dec 6)
+
+        // Collects the chunk cells this unit may patrol. Asked once per floor; the floor never changes under it.
+        private void RebuildPatrolCells()
+        {
+            _patrolCells.Clear();
+            if (_floor == null || _agent == null)
+            {
+                return;
+            }
+
+            Faction faction = _agent.Faction;
+            if (_patrolScope == PatrolScope.Stronghold)
+            {
+                _patrolCells.AddRange(_floor.GetChunkCells(faction, ChunkIntensity.Major));
+            }
+
+            // Territory, or a Stronghold unit whose faction has no Major chunk left to patrol
+            if (_patrolCells.Count == 0 && _patrolScope != PatrolScope.Wilds)
+            {
+                _patrolCells.AddRange(_floor.GetChunkCells(faction, ChunkIntensity.Minor));
+                _patrolCells.AddRange(_floor.GetChunkCells(faction, ChunkIntensity.Major));
+            }
+
+            // Wilds, or a faction with no territory on this floor at all: roam the neutral chunks
+            if (_patrolCells.Count == 0)
+            {
+                _patrolCells.AddRange(_floor.GetChunkCells(Faction.Neutral, ChunkIntensity.Neutral));
+            }
+        }
+
+        // Picks an open tile in one of the unit's patrol chunks, preferring chunks close by so a patrol
+        // walks between neighbouring rooms instead of marching across the whole floor every time.
+        private bool TryPickPatrolStop(out Vector2 stop)
+        {
+            stop = transform.position;
+            Vector2Int here = _floor.TileToChunkCell(_floor.WorldToCell(transform.position));
+
+            List<Vector2Int> nearby = new List<Vector2Int>();
+            foreach (Vector2Int cell in _patrolCells)
+            {
+                // Chebyshev distance: diagonal neighbours count as one step, like a king in chess
+                int steps = Mathf.Max(Mathf.Abs(cell.x - here.x), Mathf.Abs(cell.y - here.y));
+                if (steps <= _patrolChunkReach)
+                {
+                    nearby.Add(cell);
+                }
+            }
+
+            List<Vector2Int> pool = nearby.Count > 0 ? nearby : _patrolCells;
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                Vector2Int cell = pool[UnityEngine.Random.Range(0, pool.Count)];
+                BoundsInt bounds = _floor.GetChunkTileBounds(cell);
+
+                // Skip the chunk's border ring: it's wall except for the door slots
+                Vector2Int tile = new Vector2Int(
+                    UnityEngine.Random.Range(bounds.xMin + 1, bounds.xMax - 1),
+                    UnityEngine.Random.Range(bounds.yMin + 1, bounds.yMax - 1));
+
+                if (!IsOpenTile(tile))
+                {
+                    continue;
+                }
+
+                Vector2 candidate = _floor.CellToWorld(tile);
+                if (Vector2.Distance(candidate, transform.position) < _minPatrolLeg)
+                {
+                    continue;
+                }
+
+                stop = candidate;
+                return true;
+            }
+
+            return false;
+        }
+
+        // A stop has to be walkable and so do its four neighbours, so units never park against a wall.
+        private bool IsOpenTile(Vector2Int tile)
+        {
+            return _floor.IsWalkable(tile)
+                && _floor.IsWalkable(tile + Vector2Int.up)
+                && _floor.IsWalkable(tile + Vector2Int.down)
+                && _floor.IsWalkable(tile + Vector2Int.left)
+                && _floor.IsWalkable(tile + Vector2Int.right);
+        }
+
+        // True when the unit hasn't got meaningfully closer to its stop for _stuckSeconds.
+        private bool IsStuckOnPatrol()
+        {
+            float distance = Vector2.Distance(transform.position, _wanderDestination);
+            if (distance < _bestDistanceToStop - 0.25f)
+            {
+                _bestDistanceToStop = distance;
+                _stuckTimer = 0f;
+                return false;
+            }
+
+            _stuckTimer += Time.deltaTime;
+            return _stuckTimer >= _stuckSeconds;
+        }
+
+        private GameObject FindNearbyGoldDrop()
+        {
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _scavengeRadius);
+            GameObject closest = null;
+            float bestDist = float.MaxValue;
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i] != null && hits[i].name.IndexOf("Gold", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    float dist = Vector2.Distance(transform.position, hits[i].transform.position);
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        closest = hits[i].gameObject;
+                    }
+                }
+            }
+
+            return closest;
+        }
+
+        private bool TryFindNearestAlliedGuardOrBase(out Vector2 backupPos)
+        {
+            backupPos = _spawnAnchor;
+            float bestDist = float.MaxValue;
+            bool found = false;
+
+            int hitCount = Physics2D.OverlapCircle(transform.position, 14f, _targetFilter, _scanBuffer);
+            for (int i = 0; i < hitCount; i++)
+            {
+                Collider2D col = _scanBuffer[i];
+                if (col == null || col.gameObject == gameObject)
+                {
+                    continue;
+                }
+
+                if (col.TryGetComponent(out FactionAI2D allyAI) && allyAI.IsAlive &&
+                    allyAI.Role == UnitRole.Guard && allyAI.GetComponent<Health>()?.Faction == _agent.Faction)
+                {
+                    float dist = Vector2.Distance(transform.position, allyAI.transform.position);
+                    if (dist < bestDist)
+                    {
+                        bestDist = dist;
+                        backupPos = allyAI.transform.position;
+                        found = true;
+                    }
+                }
+            }
+
+            return found || _hasSpawnAnchor;
+        }
+
+        // A random open tile within _raidSweepRadius of the raid target. Tries a dozen spots; without a floor
+        // (sandbox scenes) or if none is open, it just uses the target itself.
+        private Vector2 PickRaidSweepPoint(Vector2 raidTarget)
+        {
+            if (_floor == null)
+            {
+                return raidTarget;
+            }
+
+            for (int attempt = 0; attempt < 12; attempt++)
+            {
+                Vector2 candidate = raidTarget + UnityEngine.Random.insideUnitCircle * _raidSweepRadius;
+                Vector2Int tile = _floor.WorldToCell(candidate);
+                if (IsOpenTile(tile))
+                {
+                    return _floor.CellToWorld(tile);
+                }
+            }
+
+            return raidTarget;
         }
 
         private void EndRaid()
         {
+            _raidArrived = false;
             _isRallying = false;
             _isRaiding = false;
             _desiredVelocity = Vector2.zero;
             TransitionToState(AIState.Return);
-            ForceRepath(_spawnAnchor);
+            ForceRepath(LeashAnchor);
         }
 
         private void TransitionToState(AIState newState)
@@ -1033,11 +1861,55 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            AIState previousState = _currentState;
             _currentState = newState;
+
+            // Leaving the patrol (to chase, investigate, rally or raid): remember the spot to come back to.
+            if (previousState == AIState.Wander)
+            {
+                _engageAnchor = transform.position;
+            }
 
             if (_agent != null && _agent.VisualRenderer != null && !_isTelegraphing)
             {
                 _agent.VisualRenderer.color = Color.white;
+            }
+
+            switch (newState)
+            {
+                case AIState.Chase:
+                    if (previousState == AIState.Wander || previousState == AIState.Investigate)
+                    {
+                        TryShowBark(AIBarkType.Alert);
+
+                        if (_agent.Faction == Faction.Goblin)
+                        {
+                            NoiseEventBus.EmitNoise(transform.position, 6.5f);
+                        }
+                        else if (_agent.Faction == Faction.Spider)
+                        {
+                            _ambushBurstTimer = _spiderAmbushBurstDuration;
+                        }
+                    }
+                    break;
+                case AIState.Investigate:
+                    TryShowBark(AIBarkType.Investigate);
+                    break;
+                case AIState.Flee:
+                    TryShowBark(AIBarkType.Flee, bypassCooldown: true);
+                    break;
+                case AIState.Rally:
+                    if (previousState == AIState.Wander)
+                    {
+                        TryShowBark(AIBarkType.Rally);
+                    }
+                    break;
+                case AIState.Return:
+                    if (previousState == AIState.Chase || previousState == AIState.Investigate)
+                    {
+                        TryShowBark(AIBarkType.Confused);
+                    }
+                    break;
             }
         }
 

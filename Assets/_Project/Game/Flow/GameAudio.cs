@@ -1,10 +1,12 @@
+using DebtDungeon.Core;
 using UnityEngine;
 
 namespace DebtDungeon.Game
 {
     /// <summary>
     /// One per scene, on the GameManager's object: loops this scene's music track at the music volume and
-    /// hands the menu sounds to UISounds. MainMenu gets the menu track; Main gets the dungeon track.
+    /// hands the menu sounds to UISounds and the pickup sounds to GameplaySounds. MainMenu gets the menu track;
+    /// Main gets the dungeon track. Every GoldCollected plays the gold sound.
     /// Moving between menus inside one scene (title, options, creator) never restarts the music,
     /// because they're all screens in the same scene.
     /// </summary>
@@ -20,11 +22,18 @@ namespace DebtDungeon.Game
         [Tooltip("Plays when a button is pressed.")]
         [SerializeField] private AudioClip _uiClick;
 
+        [Tooltip("Plays whenever gold is picked up: drops, bait coins and chests.")]
+        [SerializeField] private AudioClip _goldPickup;
+
+        [Tooltip("Plays when a chest's lid opens (the gold sound follows from the gold inside).")]
+        [SerializeField] private AudioClip _chestOpen;
+
         private AudioSource _musicSource;
 
         private void Awake()
         {
             UISounds.SetClips(_uiMove, _uiClick);
+            GameplaySounds.SetClips(_goldPickup, _chestOpen);
 
             if (_music == null)
             {
@@ -42,11 +51,18 @@ namespace DebtDungeon.Game
         private void OnEnable()
         {
             GameSettings.VolumeChanged += ApplyVolume;
+            GameEvents.GoldCollected += OnGoldCollected;
         }
 
         private void OnDisable()
         {
             GameSettings.VolumeChanged -= ApplyVolume;
+            GameEvents.GoldCollected -= OnGoldCollected;
+        }
+
+        private void OnGoldCollected(int amount)
+        {
+            GameplaySounds.PlayGold();
         }
 
         private void ApplyVolume()

@@ -67,6 +67,46 @@ namespace DebtDungeon.Game.Tests
             Assert.AreEqual(rolled, RunSession.Seed);
         }
 
+        // Next-floor card: a run is exactly 3 floors, and the depth never passes the last one
+        [Test]
+        public void AdvanceDepth_GoesFrom1To3_ThenStops()
+        {
+            RunSession.StartAtDepth(1);
+
+            Assert.IsTrue(RunSession.AdvanceDepth());
+            Assert.IsTrue(RunSession.AdvanceDepth());
+            Assert.AreEqual(RunSession.FloorsPerRun, RunSession.Depth);
+            Assert.IsTrue(RunSession.IsFinalFloor);
+            Assert.IsFalse(RunSession.AdvanceDepth(), "Advanced past the last floor.");
+            Assert.AreEqual(RunSession.FloorsPerRun, RunSession.Depth);
+        }
+
+        [Test]
+        public void StartAtDepth_StaysInsideTheRun()
+        {
+            RunSession.StartAtDepth(0);
+            Assert.AreEqual(1, RunSession.Depth);
+
+            RunSession.StartAtDepth(99);
+            Assert.AreEqual(RunSession.FloorsPerRun, RunSession.Depth);
+        }
+
+        // Each floor gets its own seed, and the same run seed always rebuilds the same floors
+        [Test]
+        public void FloorSeed_DiffersPerFloor_AndRepeatsForTheSameRun()
+        {
+            RunSession.SetSeed(424242);
+            RunSession.StartAtDepth(1);
+            int floorOne = RunSession.FloorSeed;
+            RunSession.AdvanceDepth();
+            int floorTwo = RunSession.FloorSeed;
+
+            Assert.AreNotEqual(floorOne, floorTwo);
+
+            RunSession.StartAtDepth(1);
+            Assert.AreEqual(floorOne, RunSession.FloorSeed);
+        }
+
         private static CharacterBlueprint CreateBlueprint(string characterName)
         {
             PresetDefinition preset = AssetDatabase.LoadAssetAtPath<PresetDefinition>(PresetPath);

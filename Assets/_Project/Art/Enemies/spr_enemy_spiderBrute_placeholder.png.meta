@@ -1,0 +1,1344 @@
+fileFormatVersion: 2
+guid: 63e624df498b2c94f84eb538ea9cee8a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6674977087338976242
+    second: spr_enemy_spiderBrute_0
+  - first:
+      213: 4704351519276303937
+    second: spr_enemy_spiderBrute_1
+  - first:
+      213: 8724299116589477415
+    second: spr_enemy_spiderBrute_2
+  - first:
+      213: 3624947522273429184
+    second: spr_enemy_spiderBrute_3
+  - first:
+      213: 91342068847987522
+    second: spr_enemy_spiderBrute_4
+  - first:
+      213: -2437664302190866332
+    second: spr_enemy_spiderBrute_5
+  - first:
+      213: 8744822741728593521
+    second: spr_enemy_spiderBrute_6
+  - first:
+      213: 6905272508489444750
+    second: spr_enemy_spiderBrute_7
+  - first:
+      213: 3513742484584354487
+    second: spr_enemy_spiderBrute_8
+  - first:
+      213: -5437110448262578536
+    second: spr_enemy_spiderBrute_9
+  - first:
+      213: -1042649577817435942
+    second: spr_enemy_spiderBrute_10
+  - first:
+      213: -2667821860744606589
+    second: spr_enemy_spiderBrute_11
+  - first:
+      213: 2542661239625369948
+    second: spr_enemy_spiderBrute_12
+  - first:
+      213: -7006950106020806472
+    second: spr_enemy_spiderBrute_13
+  - first:
+      213: 4038556144111272382
+    second: spr_enemy_spiderBrute_14
+  - first:
+      213: 8676898159660647996
+    second: spr_enemy_spiderBrute_15
+  - first:
+      213: -3152186098327387144
+    second: spr_enemy_spiderBrute_16
+  - first:
+      213: -7962145872504760361
+    second: spr_enemy_spiderBrute_17
+  - first:
+      213: 201438505610177319
+    second: spr_enemy_spiderBrute_18
+  - first:
+      213: -4377227806670558944
+    second: spr_enemy_spiderBrute_19
+  - first:
+      213: -9159033650577917262
+    second: spr_enemy_spiderBrute_20
+  - first:
+      213: -6031205314915202356
+    second: spr_enemy_spiderBrute_21
+  - first:
+      213: -9093811824899949889
+    second: spr_enemy_spiderBrute_22
+  - first:
+      213: 3570266472868000498
+    second: spr_enemy_spiderBrute_23
+  - first:
+      213: 5127461587991170839
+    second: spr_enemy_spiderBrute_24
+  - first:
+      213: 2531962781083615676
+    second: spr_enemy_spiderBrute_25
+  - first:
+      213: -5341515147307737794
+    second: spr_enemy_spiderBrute_26
+  - first:
+      213: -6646509901091463808
+    second: spr_enemy_spiderBrute_27
+  - first:
+      213: 363997175114838268
+    second: spr_enemy_spiderBrute_28
+  - first:
+      213: 2607443039354929815
+    second: spr_enemy_spiderBrute_29
+  - first:
+      213: -1431777046563854526
+    second: spr_enemy_spiderBrute_30
+  - first:
+      213: -3051792378214489731
+    second: spr_enemy_spiderBrute_31
+  - first:
+      213: 6675442896103930563
+    second: spr_enemy_spiderBrute_32
+  - first:
+      213: 8859619383071845036
+    second: spr_enemy_spiderBrute_33
+  - first:
+      213: -4276899658455164868
+    second: spr_enemy_spiderBrute_34
+  - first:
+      213: -6541158598070442990
+    second: spr_enemy_spiderBrute_35
+  - first:
+      213: -7205591338230015705
+    second: spr_enemy_spiderBrute_36
+  - first:
+      213: 5498676338832484531
+    second: spr_enemy_spiderBrute_37
+  - first:
+      213: -8588197084639268128
+    second: spr_enemy_spiderBrute_38
+  - first:
+      213: -4483191419032919672
+    second: spr_enemy_spiderBrute_39
+  - first:
+      213: 5955839884210692111
+    second: spr_enemy_spiderBrute_40
+  - first:
+      213: 7507992044575549766
+    second: spr_enemy_spiderBrute_41
+  - first:
+      213: -5293536494702777197
+    second: spr_enemy_spiderBrute_42
+  - first:
+      213: 7384685555820058262
+    second: spr_enemy_spiderBrute_43
+  - first:
+      213: -1423356785088216358
+    second: spr_enemy_spiderBrute_44
+  - first:
+      213: 761801299230769393
+    second: spr_enemy_spiderBrute_45
+  - first:
+      213: -6729561704447782330
+    second: spr_enemy_spiderBrute_46
+  - first:
+      213: 3634529191542118240
+    second: spr_enemy_spiderBrute_47
+  - first:
+      213: 6969803406333834419
+    second: spr_enemy_spiderBrute_48
+  - first:
+      213: -31359786180901721
+    second: spr_enemy_spiderBrute_49
+  - first:
+      213: -448563702421162890
+    second: spr_enemy_spiderBrute_50
+  - first:
+      213: -7762400523302061492
+    second: spr_enemy_spiderBrute_51
+  - first:
+      213: 7096088134987190896
+    second: spr_enemy_spiderBrute_52
+  - first:
+      213: 7726130465509180390
+    second: spr_enemy_spiderBrute_53
+  - first:
+      213: 6414444659607133972
+    second: spr_enemy_spiderBrute_54
+  - first:
+      213: 8297347935631873764
+    second: spr_enemy_spiderBrute_55
+  - first:
+      213: -219117712944745540
+    second: spr_enemy_spiderBrute_56
+  - first:
+      213: -2321677294100001962
+    second: spr_enemy_spiderBrute_57
+  - first:
+      213: -2791023546812772081
+    second: spr_enemy_spiderBrute_58
+  - first:
+      213: 8318782057751001799
+    second: spr_enemy_spiderBrute_59
+  - first:
+      213: 2125049202869641457
+    second: spr_enemy_spiderBrute_60
+  - first:
+      213: -3703717558065591455
+    second: spr_enemy_spiderBrute_61
+  - first:
+      213: -2589690742693473532
+    second: spr_enemy_spiderBrute_62
+  - first:
+      213: 7236529655578653033
+    second: spr_enemy_spiderBrute_63
+  - first:
+      213: 8432186073597589720
+    second: spr_enemy_spiderBrute_64
+  - first:
+      213: 7266327060761035446
+    second: spr_enemy_spiderBrute_65
+  - first:
+      213: 1397506930578611322
+    second: spr_enemy_spiderBrute_66
+  - first:
+      213: -3233448902626413410
+    second: spr_enemy_spiderBrute_67
+  - first:
+      213: -8536609916538115148
+    second: spr_enemy_spiderBrute_68
+  - first:
+      213: -6603927996376909314
+    second: spr_enemy_spiderBrute_69
+  - first:
+      213: 275714480705213658
+    second: spr_enemy_spiderBrute_70
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 148
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f316be9b4842ac50800000000000000
+      internalID: 6674977087338976242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146880538c6394140800000000000000
+      internalID: 4704351519276303937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ee19eb2dfe21970800000000000000
+      internalID: 8724299116589477415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c64a82d0966e4230800000000000000
+      internalID: 3624947522273429184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24bcbbea023844100800000000000000
+      internalID: 91342068847987522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46053428b3dab2ed0800000000000000
+      internalID: -2437664302190866332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1768d7893f9db5970800000000000000
+      internalID: 8744822741728593521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8da8c1c2c474df50800000000000000
+      internalID: 6905272508489444750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b259d15c2253c030800000000000000
+      internalID: 3513742484584354487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89e7eb6bad08b84b0800000000000000
+      internalID: -5437110448262578536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad01bf0bbb3c781f0800000000000000
+      internalID: -1042649577817435942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ccb42072ef9fad0800000000000000
+      internalID: -2667821860744606589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5946040de8594320800000000000000
+      internalID: 2542661239625369948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b08eb3c00052ce90800000000000000
+      internalID: -7006950106020806472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb149377a65db0830800000000000000
+      internalID: 4038556144111272382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3640de67e88a6870800000000000000
+      internalID: 8676898159660647996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3854fc17f2144d0800000000000000
+      internalID: -3152186098327387144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7d283a386c08190800000000000000
+      internalID: -7962145872504760361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72beafae047abc200800000000000000
+      internalID: 201438505610177319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029607a5086f043c0800000000000000
+      internalID: -4377227806670558944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba3473eb6394e080800000000000000
+      internalID: -9159033650577917262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca080588badc4ca0800000000000000
+      internalID: -6031205314915202356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba779a835a4cc180800000000000000
+      internalID: -9093811824899949889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2b8c4e0722c8130800000000000000
+      internalID: 3570266472868000498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f8ca7d527682740800000000000000
+      internalID: 5127461587991170839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1cff60cb6532320800000000000000
+      internalID: 2531962781083615676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d9a5a26402fd5b0800000000000000
+      internalID: -5341515147307737794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08d935da57ad2c3a0800000000000000
+      internalID: -6646509901091463808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf037f1908d2d0500800000000000000
+      internalID: 363997175114838268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792c0d421af7f2420800000000000000
+      internalID: 2607443039354929815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247e00eac5e412ce0800000000000000
+      internalID: -1431777046563854526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71e748400bd5a5d0800000000000000
+      internalID: -3051792378214489731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cafdac22ffe3ac50800000000000000
+      internalID: 6675442896103930563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caaa92d73e0b3fa70800000000000000
+      internalID: 8859619383071845036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c385acdab6665a4c0800000000000000
+      internalID: -4276899658455164868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214e48e59e22935a0800000000000000
+      internalID: -6541158598070442990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7291b20dad8900c90800000000000000
+      internalID: -7205591338230015705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_37
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8a4f63ff83f4c40800000000000000
+      internalID: 5498676338832484531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_38
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e2f705f04890d880800000000000000
+      internalID: -8588197084639268128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_39
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881a678482188c1c0800000000000000
+      internalID: -4483191419032919672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_40
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f006b7db1d467a250800000000000000
+      internalID: 5955839884210692111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_41
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64962694cfeb13860800000000000000
+      internalID: 7507992044575549766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_42
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39cacabba949986b0800000000000000
+      internalID: -5293536494702777197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_spiderBrute_43
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696dc94236cab7660800000000000000
+      internalID: 7384685555820058262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f1b3f9b4eb91cfb42bdb80b884e3a07f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_enemy_spiderBrute_0: 6674977087338976242
+      spr_enemy_spiderBrute_1: 4704351519276303937
+      spr_enemy_spiderBrute_10: -1042649577817435942
+      spr_enemy_spiderBrute_11: -2667821860744606589
+      spr_enemy_spiderBrute_12: 2542661239625369948
+      spr_enemy_spiderBrute_13: -7006950106020806472
+      spr_enemy_spiderBrute_14: 4038556144111272382
+      spr_enemy_spiderBrute_15: 8676898159660647996
+      spr_enemy_spiderBrute_16: -3152186098327387144
+      spr_enemy_spiderBrute_17: -7962145872504760361
+      spr_enemy_spiderBrute_18: 201438505610177319
+      spr_enemy_spiderBrute_19: -4377227806670558944
+      spr_enemy_spiderBrute_2: 8724299116589477415
+      spr_enemy_spiderBrute_20: -9159033650577917262
+      spr_enemy_spiderBrute_21: -6031205314915202356
+      spr_enemy_spiderBrute_22: -9093811824899949889
+      spr_enemy_spiderBrute_23: 3570266472868000498
+      spr_enemy_spiderBrute_24: 5127461587991170839
+      spr_enemy_spiderBrute_25: 2531962781083615676
+      spr_enemy_spiderBrute_26: -5341515147307737794
+      spr_enemy_spiderBrute_27: -6646509901091463808
+      spr_enemy_spiderBrute_28: 363997175114838268
+      spr_enemy_spiderBrute_29: 2607443039354929815
+      spr_enemy_spiderBrute_3: 3624947522273429184
+      spr_enemy_spiderBrute_30: -1431777046563854526
+      spr_enemy_spiderBrute_31: -3051792378214489731
+      spr_enemy_spiderBrute_32: 6675442896103930563
+      spr_enemy_spiderBrute_33: 8859619383071845036
+      spr_enemy_spiderBrute_34: -4276899658455164868
+      spr_enemy_spiderBrute_35: -6541158598070442990
+      spr_enemy_spiderBrute_36: -7205591338230015705
+      spr_enemy_spiderBrute_37: 5498676338832484531
+      spr_enemy_spiderBrute_38: -8588197084639268128
+      spr_enemy_spiderBrute_39: -4483191419032919672
+      spr_enemy_spiderBrute_4: 91342068847987522
+      spr_enemy_spiderBrute_40: 5955839884210692111
+      spr_enemy_spiderBrute_41: 7507992044575549766
+      spr_enemy_spiderBrute_42: -5293536494702777197
+      spr_enemy_spiderBrute_43: 7384685555820058262
+      spr_enemy_spiderBrute_5: -2437664302190866332
+      spr_enemy_spiderBrute_6: 8744822741728593521
+      spr_enemy_spiderBrute_7: 6905272508489444750
+      spr_enemy_spiderBrute_8: 3513742484584354487
+      spr_enemy_spiderBrute_9: -5437110448262578536
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

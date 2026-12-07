@@ -1,5 +1,96 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1242874519761402991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8241395986471868881}
+  - component: {fileID: 5706130577944695370}
+  m_Layer: 8
+  m_Name: TopDownArt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8241395986471868881
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242874519761402991}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 612922669817023022}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &5706130577944695370
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242874519761402991}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 525232168
+  m_SortingLayer: 4
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 463402952022136893, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &2298115806659062241
 GameObject:
   m_ObjectHideFlags: 0
@@ -17,6 +108,8 @@ GameObject:
   - component: {fileID: 7192877917674648436}
   - component: {fileID: 6505486765359569911}
   - component: {fileID: -581147443572989152}
+  - component: {fileID: 7714984694896268979}
+  - component: {fileID: 1216284912506338563}
   m_Layer: 8
   m_Name: SpiderSkitterling
   m_TagString: Untagged
@@ -36,7 +129,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8241395986471868881}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &145351672843802003
@@ -88,7 +182,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5459007189452134653, guid: f13505ae0eec96a499c6c6923dccf76d, type: 3}
+  m_Sprite: {fileID: 463402952022136893, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -160,7 +254,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.4
+  m_Radius: 0.35
 --- !u!114 &1295393456707509916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,7 +284,7 @@ MonoBehaviour:
   _factionData: {fileID: 11400000, guid: d773133b004fb2b4aa3146eb24bfb05d, type: 2}
   _targetMask:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 2240
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
@@ -201,9 +295,16 @@ MonoBehaviour:
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
   _cornerAvoidanceRadius: 0.5
+  _pauseRange: {x: 1.5, y: 3.5}
+  _scavengeRadius: 5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0.2
+  _spiderAmbushBurstSpeedMultiplier: 1.35
+  _spiderAmbushBurstDuration: 1.5
+  _spiderFlankWeight: 0.55
+  _barkOffset: {x: 0, y: 0.85, z: 0}
+  _barkCooldownSeconds: 2.5
   _trajectoryLine: {fileID: 0}
   _windupWarningCirclePrefab: {fileID: 5038285919432990541, guid: a6e8a9ff5e483a74ca4096ffc23133a9, type: 3}
 --- !u!114 &7192877917674648436
@@ -219,7 +320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 3
-  _maxHealth: 25
+  _maxHealth: 65
   _invulnerabilityDuration: 0
 --- !u!95 &6505486765359569911
 Animator:
@@ -255,6 +356,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85ddc8439a6cad841a6e021ec50f749e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.UnitAnimator2D
-  _animator: {fileID: 0}
-  _spriteRenderer: {fileID: 0}
+  _animator: {fileID: 6505486765359569911}
+  _spriteRenderer: {fileID: 145351672843802003}
   _deathAnimDuration: 0.65
+--- !u!114 &7714984694896268979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2298115806659062241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbb6d8fb271ea048bc73c4d7b61477f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
+  _width: 1
+  _height: 0.125
+  _offset: {x: 0, y: 0.75}
+  _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
+  _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
+  _hideUntilDamaged: 1
+--- !u!114 &1216284912506338563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2298115806659062241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2dd5040509c0de4995360324d8efce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.SpriteRig2D
+  _source: {fileID: 145351672843802003}
+  _visual: {fileID: 5706130577944695370}
+  _frames:
+    Idle:
+    - {fileID: 463402952022136893, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 351893665952336883, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    Walk:
+    - {fileID: 82535277043312167, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 739136359528022661, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 475555803949412090, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 408955773657223827, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    Windup:
+    - {fileID: 10577909251874666, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 1059923794237231462, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 1125238147501665939, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    Attack:
+    - {fileID: 494229517672877917, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 812379209220960195, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    - {fileID: 343740496411163875, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+    Hurt:
+    - {fileID: 448426823143995022, guid: 92ba15466c62cf1e03c5e816148587f4, type: 3}
+  _archetypeFrames: []
+  _idleFps: 3
+  _walkFps: 9
+  _attackFps: 14
+  _hurtSeconds: 0.14
+  _walkThreshold: 0.15
+  _rotate: 1
+  _faceMovement: 1
+  _turnSpeed: 900

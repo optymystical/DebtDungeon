@@ -1,0 +1,1401 @@
+fileFormatVersion: 2
+guid: 841ec638f17a2c045b731ec2737083f6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -815992382092557054
+    second: spr_enemy_undeadKing_0
+  - first:
+      213: 6673198141567099245
+    second: spr_enemy_undeadKing_1
+  - first:
+      213: 3466995382357849922
+    second: spr_enemy_undeadKing_2
+  - first:
+      213: 1209210797980072247
+    second: spr_enemy_undeadKing_3
+  - first:
+      213: -7330027017985073286
+    second: spr_enemy_undeadKing_4
+  - first:
+      213: 957302239931077806
+    second: spr_enemy_undeadKing_5
+  - first:
+      213: -7719267376848651704
+    second: spr_enemy_undeadKing_6
+  - first:
+      213: -6367016610849089419
+    second: spr_enemy_undeadKing_7
+  - first:
+      213: -4615779412669246239
+    second: spr_enemy_undeadKing_8
+  - first:
+      213: -6546969006204845371
+    second: spr_enemy_undeadKing_9
+  - first:
+      213: -8472182781600573658
+    second: spr_enemy_undeadKing_10
+  - first:
+      213: -4999275826740280254
+    second: spr_enemy_undeadKing_11
+  - first:
+      213: 4310301830886834510
+    second: spr_enemy_undeadKing_12
+  - first:
+      213: 7861979496372246389
+    second: spr_enemy_undeadKing_13
+  - first:
+      213: 7851935429603736489
+    second: spr_enemy_undeadKing_14
+  - first:
+      213: -2881018247416890901
+    second: spr_enemy_undeadKing_15
+  - first:
+      213: 1037245590832103556
+    second: spr_enemy_undeadKing_16
+  - first:
+      213: -1317250699539299534
+    second: spr_enemy_undeadKing_17
+  - first:
+      213: 8112166595046761435
+    second: spr_enemy_undeadKing_18
+  - first:
+      213: 3713144896615168943
+    second: spr_enemy_undeadKing_19
+  - first:
+      213: -7450878177582336996
+    second: spr_enemy_undeadKing_20
+  - first:
+      213: -1060842174722053256
+    second: spr_enemy_undeadKing_21
+  - first:
+      213: -2416226515669464339
+    second: spr_enemy_undeadKing_22
+  - first:
+      213: -4020706467781020230
+    second: spr_enemy_undeadKing_23
+  - first:
+      213: -1337035994100377213
+    second: spr_enemy_undeadKing_24
+  - first:
+      213: -5462644559978407517
+    second: spr_enemy_undeadKing_25
+  - first:
+      213: 9190723129974609600
+    second: spr_enemy_undeadKing_26
+  - first:
+      213: -7364494452413872452
+    second: spr_enemy_undeadKing_27
+  - first:
+      213: -5732688143897076283
+    second: spr_enemy_undeadKing_28
+  - first:
+      213: -2615303875129378395
+    second: spr_enemy_undeadKing_29
+  - first:
+      213: -2541525790155186028
+    second: spr_enemy_undeadKing_30
+  - first:
+      213: 9029442323056748698
+    second: spr_enemy_undeadKing_31
+  - first:
+      213: 551788068296915485
+    second: spr_enemy_undeadKing_32
+  - first:
+      213: -2675172944178196404
+    second: spr_enemy_undeadKing_33
+  - first:
+      213: -174152446432427297
+    second: spr_enemy_undeadKing_34
+  - first:
+      213: 4193603261518667316
+    second: spr_enemy_undeadKing_35
+  - first:
+      213: -7626767150240275600
+    second: spr_enemy_undeadKing_36
+  - first:
+      213: 7565858743811485564
+    second: spr_enemy_undeadKing_37
+  - first:
+      213: 8701585836960930897
+    second: spr_enemy_undeadKing_38
+  - first:
+      213: -2052861197741248788
+    second: spr_enemy_undeadKing_39
+  - first:
+      213: -872492300901106233
+    second: spr_enemy_undeadKing_40
+  - first:
+      213: 4310646184209186768
+    second: spr_enemy_undeadKing_41
+  - first:
+      213: -991245690749278233
+    second: spr_enemy_undeadKing_42
+  - first:
+      213: 8478657554540753114
+    second: spr_enemy_undeadKing_43
+  - first:
+      213: -2546986015946889661
+    second: spr_enemy_undeadKing_44
+  - first:
+      213: -5846055406744619015
+    second: spr_enemy_undeadKing_45
+  - first:
+      213: -9148798053555204093
+    second: spr_enemy_undeadKing_46
+  - first:
+      213: -1408351776670056360
+    second: spr_enemy_undeadKing_47
+  - first:
+      213: 6046365443521456203
+    second: spr_enemy_undeadKing_48
+  - first:
+      213: -7880243445548291528
+    second: spr_enemy_undeadKing_49
+  - first:
+      213: -8400094615122949125
+    second: spr_enemy_undeadKing_50
+  - first:
+      213: 7634937232136729136
+    second: spr_enemy_undeadKing_51
+  - first:
+      213: -5592133401488405177
+    second: spr_enemy_undeadKing_52
+  - first:
+      213: -8252622154234247624
+    second: spr_enemy_undeadKing_53
+  - first:
+      213: 4893264737400849459
+    second: spr_enemy_undeadKing_54
+  - first:
+      213: 8832604582325209645
+    second: spr_enemy_undeadKing_55
+  - first:
+      213: 6258175453529464466
+    second: spr_enemy_undeadKing_56
+  - first:
+      213: 2447977489373912181
+    second: spr_enemy_undeadKing_57
+  - first:
+      213: -3204181950538791931
+    second: spr_enemy_undeadKing_58
+  - first:
+      213: -3497497138611475654
+    second: spr_enemy_undeadKing_59
+  - first:
+      213: -3840916844729992054
+    second: spr_enemy_undeadKing_60
+  - first:
+      213: 1318995294564945514
+    second: spr_enemy_undeadKing_61
+  - first:
+      213: -2417824002718526282
+    second: spr_enemy_undeadKing_62
+  - first:
+      213: 7125132120598168852
+    second: spr_enemy_undeadKing_63
+  - first:
+      213: 23290314376229320
+    second: spr_enemy_undeadKing_64
+  - first:
+      213: 4542782900316107051
+    second: spr_enemy_undeadKing_65
+  - first:
+      213: -1505473434229114716
+    second: spr_enemy_undeadKing_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205c2f570430da4f0800000000000000
+      internalID: -815992382092557054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_1
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6167e78a56fb9c50800000000000000
+      internalID: 6673198141567099245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_2
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247fb5b6eed3d1030800000000000000
+      internalID: 3466995382357849922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_3
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7393b2860daf7c010800000000000000
+      internalID: 1209210797980072247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_4
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7fdbf66343864a90800000000000000
+      internalID: -7330027017985073286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_5
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea417c1b055094d00800000000000000
+      internalID: 957302239931077806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_6
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84abcac1837afd490800000000000000
+      internalID: -7719267376848651704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_7
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1494
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57814575020d3a7a0800000000000000
+      internalID: -6367016610849089419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4d942641571ffb0800000000000000
+      internalID: -4615779412669246239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_9
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c20bad406e7425a0800000000000000
+      internalID: -6546969006204845371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_10
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627548ec5a2cc6a80800000000000000
+      internalID: -8472182781600573658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_11
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 244c2f47f110f9ab0800000000000000
+      internalID: -4999275826740280254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_12
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41c9b0ada441db30800000000000000
+      internalID: 4310301830886834510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_13
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5771ca882bc5b1d60800000000000000
+      internalID: 7861979496372246389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_14
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9abb5d00cada7fc60800000000000000
+      internalID: 7851935429603736489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_15
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 1196
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be93c431b219408d0800000000000000
+      internalID: -2881018247416890901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480436a8e59056e00800000000000000
+      internalID: 1037245590832103556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_17
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23343d5c77f28bde0800000000000000
+      internalID: -1317250699539299534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_18
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd36d80c984349070800000000000000
+      internalID: 8112166595046761435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_19
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab3d424c9db78330800000000000000
+      internalID: 3713144896615168943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_20
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c14be7026c9299890800000000000000
+      internalID: -7450878177582336996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_21
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87b60f4a9a12741f0800000000000000
+      internalID: -1060842174722053256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_22
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea44a429c6d77ed0800000000000000
+      internalID: -2416226515669464339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_23
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 898
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5fbc925c49338c0800000000000000
+      internalID: -4020706467781020230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3895cb7e8d4e17de0800000000000000
+      internalID: -1337035994100377213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_25
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9544c07b9c034b0800000000000000
+      internalID: -5462644559978407517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_26
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c65a1ffdf10c8f70800000000000000
+      internalID: 9190723129974609600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_27
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb64985705f0cc990800000000000000
+      internalID: -7364494452413872452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_28
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cddbe691866170b0800000000000000
+      internalID: -5732688143897076283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_29
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9f5376bf294bbd0800000000000000
+      internalID: -2615303875129378395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_30
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4906e4a62cfaabcd0800000000000000
+      internalID: -2541525790155186028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_31
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 600
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98eca9e3f50f4d70800000000000000
+      internalID: 9029442323056748698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1af22a135858a700800000000000000
+      internalID: 551788068296915485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_33
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40d5858160efdad0800000000000000
+      internalID: -2675172944178196404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_34
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd241adc549459df0800000000000000
+      internalID: -174152446432427297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_35
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e5dbb92fba23a30800000000000000
+      internalID: 4193603261518667316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_36
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0736f496fa7482690800000000000000
+      internalID: -7626767150240275600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_37
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7faaad11745ff860800000000000000
+      internalID: 7565858743811485564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_38
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 302
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c50aa373e32c870800000000000000
+      internalID: 8701585836960930897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee237ffd95c283e0800000000000000
+      internalID: -2052861197741248788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_40
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cdb68fffd844e3f0800000000000000
+      internalID: -872492300901106233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_41
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df7e22addd72db30800000000000000
+      internalID: 4310646184209186768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_42
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7a0cdcb436e32f0800000000000000
+      internalID: -991245690749278233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_43
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0759ebf1e3aa570800000000000000
+      internalID: 8478657554540753114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_44
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346299786b947acd0800000000000000
+      internalID: -2546986015946889661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_45
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f73cbfc493aedea0800000000000000
+      internalID: -5846055406744619015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_enemy_undeadKing_46
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 4
+        width: 300
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3009e0884a0f80180800000000000000
+      internalID: -9148798053555204093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 21a4d2c270c244f4fb587f9c92f1ad4d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":6.0},"gridSpriteSize":{"x":300.0,"y":298.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      spr_enemy_undeadKing_0: -815992382092557054
+      spr_enemy_undeadKing_1: 6673198141567099245
+      spr_enemy_undeadKing_10: -8472182781600573658
+      spr_enemy_undeadKing_11: -4999275826740280254
+      spr_enemy_undeadKing_12: 4310301830886834510
+      spr_enemy_undeadKing_13: 7861979496372246389
+      spr_enemy_undeadKing_14: 7851935429603736489
+      spr_enemy_undeadKing_15: -2881018247416890901
+      spr_enemy_undeadKing_16: 1037245590832103556
+      spr_enemy_undeadKing_17: -1317250699539299534
+      spr_enemy_undeadKing_18: 8112166595046761435
+      spr_enemy_undeadKing_19: 3713144896615168943
+      spr_enemy_undeadKing_2: 3466995382357849922
+      spr_enemy_undeadKing_20: -7450878177582336996
+      spr_enemy_undeadKing_21: -1060842174722053256
+      spr_enemy_undeadKing_22: -2416226515669464339
+      spr_enemy_undeadKing_23: -4020706467781020230
+      spr_enemy_undeadKing_24: -1337035994100377213
+      spr_enemy_undeadKing_25: -5462644559978407517
+      spr_enemy_undeadKing_26: 9190723129974609600
+      spr_enemy_undeadKing_27: -7364494452413872452
+      spr_enemy_undeadKing_28: -5732688143897076283
+      spr_enemy_undeadKing_29: -2615303875129378395
+      spr_enemy_undeadKing_3: 1209210797980072247
+      spr_enemy_undeadKing_30: -2541525790155186028
+      spr_enemy_undeadKing_31: 9029442323056748698
+      spr_enemy_undeadKing_32: 551788068296915485
+      spr_enemy_undeadKing_33: -2675172944178196404
+      spr_enemy_undeadKing_34: -174152446432427297
+      spr_enemy_undeadKing_35: 4193603261518667316
+      spr_enemy_undeadKing_36: -7626767150240275600
+      spr_enemy_undeadKing_37: 7565858743811485564
+      spr_enemy_undeadKing_38: 8701585836960930897
+      spr_enemy_undeadKing_39: -2052861197741248788
+      spr_enemy_undeadKing_4: -7330027017985073286
+      spr_enemy_undeadKing_40: -872492300901106233
+      spr_enemy_undeadKing_41: 4310646184209186768
+      spr_enemy_undeadKing_42: -991245690749278233
+      spr_enemy_undeadKing_43: 8478657554540753114
+      spr_enemy_undeadKing_44: -2546986015946889661
+      spr_enemy_undeadKing_45: -5846055406744619015
+      spr_enemy_undeadKing_46: -9148798053555204093
+      spr_enemy_undeadKing_5: 957302239931077806
+      spr_enemy_undeadKing_6: -7719267376848651704
+      spr_enemy_undeadKing_7: -6367016610849089419
+      spr_enemy_undeadKing_8: -4615779412669246239
+      spr_enemy_undeadKing_9: -6546969006204845371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

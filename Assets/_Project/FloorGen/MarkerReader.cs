@@ -10,6 +10,7 @@ namespace DebtDungeon.FloorGen
     /// </summary>
     public class MarkerReader
     {
+        private const int MaxRelocateSteps = 3;
         private readonly ChunkLibrary _library;
         private readonly FloorGenConfig _config;
 
@@ -20,7 +21,7 @@ namespace DebtDungeon.FloorGen
         }
 
         /// <summary>Reads every placed chunk's markers. The same seed always gives the same spawn points.</summary>
-        public FloorMarkers Read(FloorCell[,] cells, ChunkDefinition[,] chunks, Tilemap floor, int seed)
+        public FloorMarkers Read(FloorCell[,] cells, ChunkDefinition[,] chunks, Tilemap floor, Tilemap walls, int seed)
         {
             System.Random random = new System.Random(seed);
             FloorMarkers result = new FloorMarkers();
@@ -43,9 +44,24 @@ namespace DebtDungeon.FloorGen
                         continue;
                     }
 
-                    // GetTilesBlock fills a row at a time: x first, then y
                     Vector3Int tile = origin + new Vector3Int(i % ChunkRules.Size, i / ChunkRules.Size, 0);
-                    AddMarker(result, kind, tile, cell, floor.GetCellCenterWorld(tile), random);
+
+                    // Checked on the stamped tiles, because a door plug can wall in a marker after authoring.
+                    // Stay inside this chunk so the spawn point keeps the chunk's faction.
+                    BoundsInt chunkArea = new BoundsInt(origin, ChunkRules.LocalBounds.size);
+                    Vector3Int placed;
+                    if (!TileSearch.TryFindNearestWalkable(floor, walls, tile, chunkArea, MaxRelocateSteps, out placed))
+                    {
+                        Debug.LogWarning(kind + " marker at " + tile + " has no walkable tile nearby, so it was skipped.");
+                        continue;
+                    }
+
+                    if (placed != tile)
+                    {
+                        Debug.LogWarning(kind + " marker at " + tile + " was inside a wall and moved to " + placed + ".");
+                    }
+
+                    AddMarker(result, kind, placed, cell, floor.GetCellCenterWorld(placed), random);
                 }
             }
 
@@ -74,6 +90,21 @@ namespace DebtDungeon.FloorGen
                     break;
                 case MarkerKind.Water:
                     result.WaterTiles.Add(new Vector2Int(tile.x, tile.y));
+                    break;
+                case MarkerKind.Sign:
+                    result.SignPositions.Add(position);
+                    break;
+                case MarkerKind.SpikeTrap:
+                    if (random.NextDouble() < _config.TrapChance)
+                    {
+                        result.SpikeTraps.Add(position);
+                    }
+                    break;
+                case MarkerKind.WebTrap:
+                    if (random.NextDouble() < _config.TrapChance)
+                    {
+                        result.WebTraps.Add(position);
+                    }
                     break;
             }
         }

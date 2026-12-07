@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using DebtDungeon.Core;
 
 namespace DebtDungeon.FloorGen
 {
@@ -13,9 +15,20 @@ namespace DebtDungeon.FloorGen
         [Tooltip("Chunks per side. 5 = a 5x5 floor.")]
         [SerializeField, Min(3)] private int _gridSize = 5;
 
+        [Header("Factions")]
+        [Tooltip("The two factions that claim territory on this floor. Alpha has two slots; Beta turns these into a list.")]
+        [SerializeField] private Faction _firstFaction = Faction.Goblin;
+        [SerializeField] private Faction _secondFaction = Faction.Spider;
+        [Tooltip("QoL pass (Chris/Claude, Dec 6): each floor picks two factions from the pool below, using the floor "
+                 + "seed, instead of the two slots above. The third shows up only as a few strays in Neutral chunks.")]
+        [SerializeField] private bool _randomFactionPair;
+        [SerializeField] private List<Faction> _factionPool = new List<Faction> { Faction.Goblin, Faction.Spider, Faction.Undead };
+
         [Header("Hotspots")]
         [Tooltip("Minimum distance, in chunk cells, from the start to each hotsppot and between the two hotspots")]
         [SerializeField, Min(1)] private int _minHotspotDistance = 2;
+        [Tooltip("Cells within this many steps of the start (diagonals count) can't be Major, so a run never starts beside an enemy camp.")]
+        [SerializeField, Min(0)] private int _startSafeRadius = 1;
         [Tooltip("Weakest hotspot strength a seed can roll.")]
         [SerializeField, Min(0f)] private float _minHotspotStrength = 0.8f;
         [Tooltip("Strongest hotspot strength a seed can roll.")]
@@ -37,6 +50,10 @@ namespace DebtDungeon.FloorGen
         [Header("Markers")]
         [Tooltip("Chance each Enemy marker holds an enemy, rolled once per floor.")]
         [SerializeField, Range(0f, 1f)] private float _singleEnemyChance = 0.6f;
+
+        [Tooltip("Chance each Spike or Web trap marker becomes a trap, rolled once per floor.")]
+        [SerializeField, Range(0f, 1f)] private float _trapChance = 0.5f;
+
         [Tooltip("Move speed on water tiles: 1 = normal, 0.5 = half speed.")]
         [SerializeField, Range(0.1f, 1f)] private float _waterSpeedMultiplier = 0.5f;
 
@@ -51,6 +68,12 @@ namespace DebtDungeon.FloorGen
         public int ExtraConnections => _extraConnections;
         public float SingleEnemyChance => _singleEnemyChance;
         public float WaterSpeedMultiplier => _waterSpeedMultiplier;
+        public int StartSafeRadius => _startSafeRadius;
+        public Faction FirstFaction => _firstFaction;
+        public Faction SecondFaction => _secondFaction;
+        public bool RandomFactionPair => _randomFactionPair;
+        public IReadOnlyList<Faction> FactionPool => _factionPool;
+        public float TrapChance => _trapChance;
 
         private void OnValidate()
         {
@@ -64,6 +87,22 @@ namespace DebtDungeon.FloorGen
             {
                 _majorThreshold = _minorThreshold;
             }
+            // Each slot needs a real, different enemy faction; anything else falls back to the Alpha pair
+            if (!IsEnemyFaction(_firstFaction) || !IsEnemyFaction(_secondFaction) || _firstFaction == _secondFaction)
+            {
+                Debug.LogWarning(name + ": faction slots must be two different enemy factions. Reset to Goblin and Spider.", this);
+                _firstFaction = Faction.Goblin;
+                _secondFaction = Faction.Spider;
+            }
+
+            // Each faction's hotspot is always Major. Keeping hotspots outside the safe zone means every faction
+            // keeps at least one Major cell, so every floor has a spawner (and therefore an exit) to reach.
+            _minHotspotDistance = Mathf.Max(_minHotspotDistance, _startSafeRadius + 1);
+        }
+
+        private static bool IsEnemyFaction(Faction faction)
+        {
+            return faction != Faction.Neutral && faction != Faction.Player;
         }
     }
 }

@@ -11,6 +11,7 @@ namespace DebtDungeon.FloorGen.Tests
     public class FloorQueryTests
     {
         private const int SeedCount = 20;
+        private const int AcceptanceSeedCount = 50;
         private const int TestSeed = 12345;
 
         private GameObject _gridObject;
@@ -125,9 +126,9 @@ namespace DebtDungeon.FloorGen.Tests
             FloorStamper stamper = new FloorStamper(_floor, _walls, _plugTile);
             stamper.Stamp(cells, chunks);
 
-            _markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, seed);
+            _markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, _walls, seed);
             stamper.PaintWater(_markers.WaterTiles, _plugTile); // Any tile works for water in a test
-            return new FloorQuery(cells, layout.StartCell, _floor, _walls, _markers, _config.WaterSpeedMultiplier);
+            return new FloorQuery(cells, layout.StartCell, _floor, _walls, _markers, _config.WaterSpeedMultiplier, 1);
         }
 
         private Tilemap CreateTilemap(string name)
@@ -211,9 +212,9 @@ namespace DebtDungeon.FloorGen.Tests
         }
 
         [Test]
-        public void EverySpawnPoint_IsOnAWalkableTile_Over20Seeds()
+        public void EverySpawnPoint_IsOnAWalkableTile_Over50Seeds()
         {
-            for (int seed = 0; seed < SeedCount; seed++)
+            for (int seed = 0; seed < AcceptanceSeedCount; seed++)
             {
                 FloorQuery floor = Build(new FloorLayoutGenerator(_config, seed), seed);
                 foreach (SpawnPoint point in floor.GetSpawnPoints())
@@ -255,6 +256,139 @@ namespace DebtDungeon.FloorGen.Tests
                 Assert.AreEqual(first[i].Type, second[i].Type);
                 Assert.AreEqual(first[i].Faction, second[i].Faction);
             }
+        }
+
+        // Next-floor card: the floor tells listeners (AI spawn weights) which depth it is
+        [Test]
+        public void FloorQuery_ReportsTheDepthItWasBuiltFor()
+        {
+            FloorLayoutGenerator layout = new FloorLayoutGenerator(_config, TestSeed);
+            FloorCell[,] cells = layout.Generate();
+            ChunkDefinition[,] chunks = _library.PickAll(cells, TestSeed);
+            new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, chunks, _floor, _walls, TestSeed);
+
+            FloorQuery floor = new FloorQuery(cells, layout.StartCell, _floor, _walls, markers, _config.WaterSpeedMultiplier, 3);
+
+            Assert.AreEqual(3, floor.Depth);
+        }
+
+        // Chests card: does every floor of the run have at least one chest, over 50 seeds?
+        [Test]
+        public void EveryFloor_HasChests_Over50Seeds()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+                {
+                    FloorCell[,] cells = new FloorLayoutGenerator(depth.Layout, seed).Generate();
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, seed);
+                    new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+                    FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, _floor, _walls, seed);
+
+                    int chests = 0;
+                    foreach (SpawnPoint point in markers.SpawnPoints)
+                    {
+                        if (point.Type == SpawnPointType.Chest)
+                        {
+                            chests++;
+                        }
+                    }
+
+                    Assert.Greater(chests, 0, "No chest on " + depth.name + " seed " + seed);
+                }
+            }
+        }
+
+        // Tutorial signs card: does every floor's spawn chunk carry its signs, over 50 seeds?
+        [Test]
+        public void EveryFloor_HasTutorialSignsInItsStartChunk_Over50Seeds()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout = new FloorLayoutGenerator(depth.Layout, seed);
+                    FloorCell[,] cells = layout.Generate();
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, seed);
+                    new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+                    FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, _floor, _walls, seed);
+
+                    Assert.GreaterOrEqual(markers.SignPositions.Count, 3, "Too few signs on " + depth.name + " seed " + seed);
+                    foreach (Vector3 position in markers.SignPositions)
+                    {
+                        Vector2Int chunkCell = new Vector2Int(Mathf.FloorToInt(position.x / ChunkRules.Size), Mathf.FloorToInt(position.y / ChunkRules.Size));
+                        Assert.AreEqual(layout.StartCell, chunkCell, "Sign outside the start chunk on " + depth.name + " seed " + seed);
+                    }
+                }
+            }
+        }
+
+        // Traps card: traps roll their chance at generation. Chance 0 places none; chance 1 places them
+        [Test]
+        public void TrapChance_ZeroPlacesNone_OnePlacesTraps()
+        {
+            FloorGenConfig never = CreateConfigWithTrapChance(0f);
+            FloorGenConfig always = CreateConfigWithTrapChance(1f);
+            int placedNever = 0;
+            int placedAlways = 0;
+
+            for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+            {
+                FloorCell[,] cells = new FloorLayoutGenerator(never, seed).Generate();
+                ChunkDefinition[,] chunks = _library.PickAll(cells, seed);
+                new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+
+                FloorMarkers none = new MarkerReader(_library, never).Read(cells, chunks, _floor, _walls, seed);
+                FloorMarkers all = new MarkerReader(_library, always).Read(cells, chunks, _floor, _walls, seed);
+                placedNever += none.SpikeTraps.Count + none.WebTraps.Count;
+                placedAlways += all.SpikeTraps.Count + all.WebTraps.Count;
+            }
+
+            Object.DestroyImmediate(never);
+            Object.DestroyImmediate(always);
+            Assert.AreEqual(0, placedNever, "Traps placed at 0% chance.");
+            Assert.Greater(placedAlways, 0, "No traps placed at 100% chance. Are trap markers painted?");
+        }
+
+        // The start must stay safe, and a trap is only fair if creatures can actually step on it
+        [Test]
+        public void Traps_AreOnWalkableTiles_AndNeverInTheStartChunk_Over50Seeds()
+        {
+            FloorGenConfig always = CreateConfigWithTrapChance(1f);
+            for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+            {
+                FloorLayoutGenerator layout = new FloorLayoutGenerator(always, seed);
+                FloorCell[,] cells = layout.Generate();
+                ChunkDefinition[,] chunks = _library.PickAll(cells, seed);
+                new FloorStamper(_floor, _walls, _plugTile).Stamp(cells, chunks);
+                FloorMarkers markers = new MarkerReader(_library, always).Read(cells, chunks, _floor, _walls, seed);
+
+                List<Vector3> traps = new List<Vector3>(markers.SpikeTraps);
+                traps.AddRange(markers.WebTraps);
+                foreach (Vector3 position in traps)
+                {
+                    Vector3Int tile = _floor.WorldToCell(position);
+                    Assert.IsTrue(TileSearch.IsWalkable(_floor, _walls, tile), "Trap on a wall at " + tile + " on seed " + seed);
+                    Vector2Int chunkCell = new Vector2Int(Mathf.FloorToInt((float)tile.x / ChunkRules.Size), Mathf.FloorToInt((float)tile.y / ChunkRules.Size));
+                    Assert.AreNotEqual(layout.StartCell, chunkCell, "Trap in the start chunk on seed " + seed);
+                }
+            }
+
+            Object.DestroyImmediate(always);
+        }
+
+        // A test-only config with one value changed. SerializedObject edits private serialized fields the same
+        // way the Inspector does, so the class doesn't need a public setter just for tests
+        private static FloorGenConfig CreateConfigWithTrapChance(float chance)
+        {
+            FloorGenConfig config = ScriptableObject.CreateInstance<FloorGenConfig>();
+            SerializedObject serialized = new SerializedObject(config);
+            serialized.FindProperty("_trapChance").floatValue = chance;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return config;
         }
     }
 }

@@ -16,8 +16,8 @@ namespace DebtDungeon.FloorGen
         }
 
         public Vector2Int Coord { get; }
-        public float GoblinHeat { get; internal set; }
-        public float SpiderHeat { get; internal set; }
+        public float FirstHeat { get; internal set; }
+        public float SecondHeat { get; internal set; }
         public Faction Owner { get; internal set; }
         public ChunkIntensity Intensity { get; internal set; }
         public bool IsStart { get; internal set; }

@@ -12,7 +12,8 @@ namespace DebtDungeon.Game
     /// The character screen (Tab): spend stat points, buy skill tree nodes, see owned abilities and worn gear.
     /// All rules live in Progression (CharacterData, CharacterSkills); this class only draws them and passes
     /// clicks along, so refusals (in combat, no points, wrong archetype) come back as text from the same rules.
-    /// It doesn't pause the game. Put it on the GameManager's object in the Main scene, next to PlayerBootstrap.
+    /// Buying a node in a tree the worn gear can't use asks first, since its abilities stay inactive until that gear
+    /// is worn. It doesn't pause the game. Put it on the GameManager's object in the Main scene, next to PlayerBootstrap.
     /// </summary>
     [DisallowMultipleComponent]
     public class SkillScreen : MonoBehaviour
@@ -31,12 +32,22 @@ namespace DebtDungeon.Game
         private List<SkillTreeDefinition> _trees = new List<SkillTreeDefinition>();
         private bool _isDirty;
 
+        // The in-combat value the open screen was last drawn with. Combat has no event, so Update compares
+        // against this and redraws when it flips (buttons unlock as soon as combat ends, and lock if it starts).
+        private bool _wasInCombat;
+
         private GameObject _root;
         private RectTransform _statsList;
         private RectTransform _treeRow;
         private RectTransform _ownedList;
         private TextMeshProUGUI _detailsText;
         private TextMeshProUGUI _statusText;
+
+        // "Buy anyway?" box for trees the worn gear can't use. _pendingTree is the tree waiting for an answer.
+        private GameObject _confirmPanel;
+        private TextMeshProUGUI _confirmText;
+        private Button _confirmCancelButton;
+        private SkillTreeDefinition _pendingTree;
 
         private void Awake()
         {
@@ -47,6 +58,7 @@ namespace DebtDungeon.Game
 
             Build();
             _root.SetActive(false);
+            _confirmPanel.SetActive(false);
         }
 
         private void Start()
@@ -104,6 +116,16 @@ namespace DebtDungeon.Game
                 SetOpen(!_root.activeSelf);
             }
 
+            if (_root.activeSelf)
+            {
+                bool inCombat = IsInCombat();
+                if (inCombat != _wasInCombat)
+                {
+                    _wasInCombat = inCombat;
+                    _isDirty = true;
+                }
+            }
+
             // Several events can fire in one frame (e.g. a level-up changes points and stats); redraw once.
             if (_isDirty && _root.activeSelf)
             {
@@ -122,9 +144,11 @@ namespace DebtDungeon.Game
 
         private void SetOpen(bool open)
         {
+            HideConfirm();
             _root.SetActive(open);
             if (open)
             {
+                _wasInCombat = IsInCombat();
                 _statusText.text = string.Empty;
                 _detailsText.text = "Hover a stat, node or ability for details.";
                 Redraw();
@@ -134,6 +158,12 @@ namespace DebtDungeon.Game
         private void MarkDirty()
         {
             _isDirty = true;
+        }
+
+        // Same rule Progression uses: no ICombatState means "not in combat".
+        private bool IsInCombat()
+        {
+            return _combatState != null && _combatState.InCombat;
         }
 
         private void OnHoverChanged(string text)
@@ -175,7 +205,7 @@ namespace DebtDungeon.Game
                 string usedBy = GetGearUsingStat(choice);
                 string usedByText = usedBy.Length > 0 ? $"   <color=#33BFB3>· {usedBy}</color>" : string.Empty;
                 TextMeshProUGUI label = UIKit.CreateText(row, $"{choice}  {value}   (Power {power:0.0}){usedByText}", 24f, TextAlignmentOptions.MidlineLeft, UIKit.TextColor);
-                UIKit.FitText(label, 16f);
+                UIKit.FitText(label, 20f);
                 string usedByTip = usedBy.Length > 0 ? $"\n\nUsed by your {usedBy}." : string.Empty;
                 UITooltipTarget.Attach(label, $"{choice} {value}. Power = stat / 10 = {power:0.0}. Abilities and attacks that scale with {choice} multiply by this.{usedByTip}");
                 label.raycastTarget = true; // so the tooltip can see the mouse
@@ -223,7 +253,8 @@ namespace DebtDungeon.Game
                 if (gearNote != null)
                 {
                     bool usable = tree.IsUsableWith(_character.Loadout);
-                    UIKit.CreateText(panel, usable ? gearNote + " (worn)" : gearNote, 20f, TextAlignmentOptions.Center, usable ? UIKit.MutedText : UIKit.WarningText);
+                    string gearText = usable ? gearNote + " (worn)" : gearNote + " (not worn: abilities inactive)";
+                    UIKit.CreateText(panel, gearText, 22f, TextAlignmentOptions.Center, usable ? UIKit.MutedText : UIKit.WarningText);
                 }
 
                 for (int i = 0; i < tree.NodeCount; i++)
@@ -354,11 +385,55 @@ namespace DebtDungeon.Game
             }
         }
 
+        // Trees can be bought without their gear (Alpha rule), but their abilities stay inactive until it's worn,
+        // so a tree the current gear can't use asks first instead of spending the point straight away.
         private void UnlockNext(SkillTreeDefinition tree)
+        {
+            if (!tree.IsUsableWith(_character.Loadout))
+            {
+                ShowConfirm(tree);
+                return;
+            }
+
+            TryUnlock(tree);
+        }
+
+        private void TryUnlock(SkillTreeDefinition tree)
         {
             if (!_character.Skills.TryUnlockNextNode(tree, _combatState, out string reason))
             {
                 _statusText.text = reason;
+            }
+        }
+
+        private void ShowConfirm(SkillTreeDefinition tree)
+        {
+            _pendingTree = tree;
+            string need = tree.GetEquipmentNote() ?? "Needs different gear";
+            _confirmText.text = $"{tree.DisplayName}: {need}, and you're not wearing it.\n\n" +
+                                "Its abilities won't work until you do. Spend a skill point anyway?";
+            _confirmPanel.SetActive(true);
+
+            // Cancel first, so pressing Enter by accident doesn't spend the point.
+            UIKit.Select(_confirmCancelButton);
+        }
+
+        private void ConfirmUnlock()
+        {
+            SkillTreeDefinition tree = _pendingTree;
+            HideConfirm();
+            if (tree != null)
+            {
+                TryUnlock(tree); // the normal rules still apply (in combat, no points)
+            }
+        }
+
+        private void HideConfirm()
+        {
+            _pendingTree = null;
+            if (_confirmPanel != null)
+            {
+                _confirmPanel.SetActive(false);
             }
         }
 
@@ -392,7 +467,7 @@ namespace DebtDungeon.Game
 
             // No layout group here: the three columns are pinned with anchors below (UIKit.PlaceColumns).
             RectTransform columns = UIKit.CreateGroup(backdrop, "Columns");
-            UIKit.SetSize(columns, 720f);
+            UIKit.SetSize(columns, 680f);
 
             RectTransform statsPanel = UIKit.CreatePanel(columns, "Stats", UIKit.PanelColor);
             UIKit.AddVerticalLayout(statsPanel, 10f, 20);
@@ -410,11 +485,23 @@ namespace DebtDungeon.Game
             UIKit.PlaceColumns(24f, new[] { statsPanel, _treeRow, ownedPanel }, new[] { 1f, 2f, 1.2f });
 
             RectTransform details = UIKit.CreatePanel(backdrop, "Details", UIKit.PanelColor);
-            UIKit.SetSize(details, 150f);
+            UIKit.SetSize(details, 190f);
             UIKit.AddVerticalLayout(details, 4f, 16);
-            _detailsText = UIKit.CreateText(details, string.Empty, 22f, TextAlignmentOptions.TopLeft, UIKit.TextColor);
-            UIKit.FitText(_detailsText, 14f); // long ability descriptions shrink to fit the fixed-height box
+            _detailsText = UIKit.CreateText(details, string.Empty, 24f, TextAlignmentOptions.TopLeft, UIKit.TextColor);
+            UIKit.FitText(_detailsText, 18f); // long ability descriptions shrink to fit, but never below 18
             _statusText = UIKit.CreateText(backdrop, string.Empty, 24f, TextAlignmentOptions.Center, UIKit.WarningText);
+
+            // The unusable-tree confirmation, drawn over everything else on this canvas.
+            RectTransform confirm = UIKit.CreatePanel(canvas.transform, "Confirm Unusable Tree", UIKit.Backdrop);
+            UIKit.Stretch(confirm);
+            _confirmPanel = confirm.gameObject;
+            RectTransform window = UIKit.CreatePanel(confirm, "Window", UIKit.PanelColor);
+            UIKit.Center(window, new Vector2(760f, 420f));
+            UIKit.AddVerticalLayout(window, 16f, 40);
+            UIKit.CreateText(window, "Buy this tree?", 48f, TextAlignmentOptions.Center, UIKit.Accent);
+            _confirmText = UIKit.CreateText(window, string.Empty, 26f, TextAlignmentOptions.Center, UIKit.TextColor);
+            UIKit.CreateButton(window, "Buy Anyway", ConfirmUnlock, 60f);
+            _confirmCancelButton = UIKit.CreateButton(window, "Cancel", HideConfirm, 60f);
         }
     }
 }

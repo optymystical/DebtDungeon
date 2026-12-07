@@ -27,6 +27,13 @@ namespace DebtDungeon.Game
         [Tooltip("Toggles pause while Playing or Paused. Its own action, so it works whatever action maps the player has enabled.")]
         [SerializeField] private InputAction _pauseAction = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
 
+        // GR Addition
+        [Tooltip("The Floor object's FloorBootstrap. Exits on floors before the last build the next floor instead of ending the run.")]
+        [SerializeField] private FloorBootstrap _floorRun;
+
+        [Tooltip("Main only. Leave empty to use the RunDebt on this object; the MainMenu scene has none.")]
+        [SerializeField] private RunDebt _runDebt;
+
         private GameStateMachine _machine;
 
         /// <summary>The state the game is in now.</summary>
@@ -41,6 +48,11 @@ namespace DebtDungeon.Game
         private void Awake()
         {
             _machine = new GameStateMachine(_startState);
+
+            if (_runDebt == null)
+            {
+                _runDebt = GetComponent<RunDebt>();
+            }
         }
 
         private void OnEnable()
@@ -151,6 +163,12 @@ namespace DebtDungeon.Game
         [ContextMenu("Report Exit Reached")]
         public void ReportExitReached()
         {
+            // Floors 1-2: the exit leads down to the next floor. The last floor's exit ends the run. - GR
+            if (_floorRun != null && _floorRun.TryBuildNextFloor())
+            {
+                return;
+            }
+
             TryChange(GameState.Won);
         }
 
@@ -193,6 +211,14 @@ namespace DebtDungeon.Game
         private void OnStateChanged(GameState previous, GameState current)
         {
             ApplyTimeScale(current);
+
+            // Settle the debt before announcing Won or Dead, so the end screens hear the state change with the
+            // debt already updated (listener order between components isn't guaranteed, so we don't rely on it).
+            if (_runDebt != null && (current == GameState.Won || current == GameState.Dead))
+            {
+                _runDebt.Settle(current);
+            }
+
             GameEvents.RaiseGameStateChanged(previous, current);
         }
 

@@ -27,6 +27,7 @@ namespace DebtDungeon.AI
 
         private Rigidbody2D _rb;
         private Health _health;
+        private SpriteRig2D _rig; // art pass (Chris/Claude): top-down art, if this unit has it
         private Vector2 _lastFacing = Vector2.down;
         private bool _isDead;
 
@@ -36,6 +37,7 @@ namespace DebtDungeon.AI
         {
             _rb = GetComponent<Rigidbody2D>();
             _health = GetComponent<Health>();
+            _rig = GetComponent<SpriteRig2D>();
 
             if (_animator == null)
             {
@@ -85,18 +87,38 @@ namespace DebtDungeon.AI
             _animator.SetFloat(MoveXHash, _lastFacing.x);
             _animator.SetFloat(MoveYHash, _lastFacing.y);
 
-            // Flip right-facing side sprites when moving/facing left
-            if (_spriteRenderer != null && Mathf.Abs(_lastFacing.x) > 0.1f)
+            // Flip right-facing side sprites when moving/facing left (not needed with top-down art, which rotates)
+            if (_rig == null && _spriteRenderer != null && Mathf.Abs(_lastFacing.x) > 0.1f)
             {
                 _spriteRenderer.flipX = _lastFacing.x < 0f;
             }
         }
 
-        public void TriggerAttackAnimation()
+        /// <summary>Called when the windup starts. windupSeconds spreads the top-down windup frames over it.</summary>
+        public void TriggerAttackAnimation(float windupSeconds = 0.5f)
         {
-            if (!_isDead && _animator != null)
+            if (_isDead)
+            {
+                return;
+            }
+
+            if (_rig != null)
+            {
+                _rig.PlayWindup(windupSeconds);
+            }
+
+            if (_animator != null)
             {
                 _animator.SetTrigger(AttackHash);
+            }
+        }
+
+        /// <summary>Art pass: called when the windup ends and the attack lands, to play the release frames.</summary>
+        public void TriggerAttackRelease()
+        {
+            if (!_isDead && _rig != null)
+            {
+                _rig.PlayAttack();
             }
         }
 

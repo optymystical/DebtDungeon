@@ -3,6 +3,62 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.16 — Dec 6, 2026
+
+- `SpriteRig2D` fog-of-war support, for Game's new `FogOfWar`: static `Active` (every enabled rig), `IsMobile`
+  (units that walk around vs structures, props and the player), `HiddenByFog` and `SetHiddenByFog(bool)`, which
+  hides every renderer on the object and its children through `forceRenderingOff` (so it never fights scripts that
+  turn renderers on and off; a health bar created while hidden is caught too). Additive. *(2, UI)*
+
+## v1.15 — Dec 5, 2026
+
+- New `SpriteRig2D` component (with `SpriteFrameSet` and `ArchetypeFrameSet`) for the top-down art pass. It animates a
+  child "TopDownArt" renderer (idle / walk / windup / attack / hurt, all drawn facing down) and rotates it toward
+  movement or aim. The unit's own SpriteRenderer stays the one scripts tint and flash: it stops drawing
+  (`forceRenderingOff`) and its colour and enabled state are copied to the art every frame.
+  API: `SetFacing`, `PlayWindup(seconds)`, `PlayAttack(hold)`, `ReturnToIdle`, `Freeze/Unfreeze` (mimic disguise),
+  `UseArchetype` (player Martial/Magic), read-only `VisualTransform` (the art's transform, e.g. for a pulse). The art
+  uses world rotation, so a root that turns itself (the player) doesn't add to it. Hurt and death come from Core
+  `Health` events. Added by the
+  "Debt Dungeon > Art Pass > Apply Top-Down Art" editor tool. Additive. *(1, 2, 3, UI)*
+
+## v1.14 — Dec 4, 2026
+
+- `GameEvents.RaidStarted(Faction raider, Vector3 targetPosition)` and `RaiseRaidStarted`: a raid party set off.
+  Raised by AI's `FactionFloorDirector` when the party leaves (next to the war horn); Game's objective tracker shows
+  a raid alert ("A goblin raid is on the march!", plus a warning when it's heading toward the player). Cleared on
+  Play start like the other events. Additive. *(2, UI)*
+- Follows v1.13 (Larry's `Faction.Undead` and Greg's `PotionFound`).
+
+## v1.13 — Dec 4, 2026
+
+- `Faction.Undead = 4` (Larry, Dec 2): supports the Undead faction roster, spawners, and floor territory chunks.
+  Additive: existing values unchanged. *(1, 2)*
+- `GameEvents.PotionFound(int count)` and `RaisePotionFound` (Greg): health potions the player found. Raised by
+  Game's chests; Player's potion system listens and adds them (Player can't reference Game, so the event lives here,
+  next to `GoldCollected`). Cleared on Play start like the other events. Additive. *(3, UI)*
+
+## v1.12 — Dec 2, 2026
+
+- New static `SoundSettings`: `SfxVolume` (0–1), `SfxVolumeChanged`, and `PlaySfx(source, clip[, volumeScale])`,
+  which plays a one-shot at the SFX volume. Game's `GameSettings` pushes the saved option in on load and whenever
+  the slider moves (`SetSfxVolume`; modules only read). Lets combat, enemy and trap sounds follow the Options
+  slider without referencing Game. Master volume already applies to everything through `AudioListener.volume`.
+  Additive: nothing existing changed. *(1, 2, 3)*
+
+## v1.11 — Dec 2, 2026
+
+- `IFloorQuery.Depth`: which floor of the run this is (1 = first). FloorGen's `FloorQuery` reports the depth it was
+  built for; Game's `DebugFloorQuery` returns 1. AI reads it in `HandleFloorGenerated` instead of counting events,
+  so spawn weights stay right when a run starts deeper for testing. Every `IFloorQuery` implementer must add it. *(1, 2, UI)*
+
+## v1.10 — Nov 28, 2026
+
+- New `WorldHealthBar` component: a small bar above anything with `Health` (found on the same object or a parent).
+  Builds its own sprites at runtime (FX sorting layer), resizes on `Health.HealthChanged`, hides on `Died`.
+  Inspector: width, height, offset, fill/background colour, and "hide until damaged" (on by default; turn it off
+  for bosses). AI adds it to enemy, hut and boss prefabs. Additive: nothing existing changed. *(2)*
+
 ## v1.9 — Nov 19, 2026
 
 - `Health.SetInvulnerable(bool)` and `Health.IsInvulnerable`: while on, `TakeDamage` returns before anything else
@@ -104,3 +160,4 @@ First version committed to the repo. Everything below is new compared with the v
 Faction and ChunkIntensity enums; `DamageType`, `DamageInfo`, `IDamageable`; `Archetype`, placeholder `StatType`,
 `StatRules`, `StatModifier`, `IStatProvider`; `AbilityDefinition`, `IAbilityUser`; `SpawnPoint`, `IFloorQuery`;
 `GameEvents` (`FloorGenerated`, `ActorKilled`, `PlayerDied`).
+

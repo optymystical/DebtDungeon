@@ -36,11 +36,11 @@ namespace DebtDungeon.FloorGen.Tests
                 FloorCell start = cells[layout.StartCell.x, layout.StartCell.y];
 
                 Assert.AreEqual(Faction.Neutral, start.Owner, "Start not neutral on seed " + seed);
-                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.GoblinHotspot),
+                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.FirstHotspot),
                                       _config.MinHotspotDistance, "Goblin hotspot too close on seed " + seed);
-                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.SpiderHotspot),
+                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.StartCell, layout.SecondHotspot),
                                       _config.MinHotspotDistance, "Spider hotspot too close on seed " + seed);
-                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.GoblinHotspot, layout.SpiderHotspot),
+                Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.FirstHotspot, layout.SecondHotspot),
                                       _config.MinHotspotDistance, "Hotspots too close on seed " + seed);
             }
         }
@@ -202,6 +202,57 @@ namespace DebtDungeon.FloorGen.Tests
             }
 
             return reached.Count;
+        }
+
+        // Acceptance test: over 50 seeds, every cell beside the start is Neutral or Minor, so the nearest spawner is 2+ cells away
+        [Test]
+        public void NoMajorCell_IsInsideTheStartSafeZone_Over50Seeds()
+        {
+            for (int seed = 0; seed < SeedCount; seed++)
+            {
+                FloorLayoutGenerator layout = new FloorLayoutGenerator(_config, seed);
+                FloorCell[,] cells = layout.Generate();
+
+                foreach (FloorCell cell in cells)
+                {
+                    if (FloorLayoutGenerator.ChebyshevDistance(cell.Coord, layout.StartCell) <= _config.StartSafeRadius)
+                    {
+                        Assert.AreNotEqual(ChunkIntensity.Major, cell.Intensity, "Major cell at " + cell.Coord + " beside the start on seed " + seed);
+                    }
+                }
+            }
+        }
+
+        // The exit appears where the first spawner is destroyed, so every floor needs a Major cell (a spawner) per faction
+        [Test]
+        public void EveryFaction_KeepsAtLeastOneMajorCell_Over50Seeds()
+        {
+            for (int seed = 0; seed < SeedCount; seed++)
+            {
+                FloorCell[,] cells = new FloorLayoutGenerator(_config, seed).Generate();
+                int goblinMajors = 0;
+                int spiderMajors = 0;
+
+                foreach (FloorCell cell in cells)
+                {
+                    if (cell.Intensity != ChunkIntensity.Major)
+                    {
+                        continue;
+                    }
+
+                    if (cell.Owner == Faction.Goblin)
+                    {
+                        goblinMajors++;
+                    }
+                    else if (cell.Owner == Faction.Spider)
+                    {
+                        spiderMajors++;
+                    }
+                }
+
+                Assert.Greater(goblinMajors, 0, "No goblin Major cell on seed " + seed);
+                Assert.Greater(spiderMajors, 0, "No spider Major cell on seed " + seed);
+            }
         }
     }
 }

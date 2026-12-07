@@ -17,4 +17,8 @@ MonoBehaviour:
     FactionB: 3
   - FactionA: 2
     FactionB: 1
+  - FactionA: 2
+    FactionB: 4
+  - FactionA: 3
+    FactionB: 4
   _factionColors: []

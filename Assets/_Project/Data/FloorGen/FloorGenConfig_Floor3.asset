@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c01c94b81a0bafd419b5e3a5aa1c7d23, type: 3}
+  m_Name: FloorGenConfig_Floor3
+  m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.FloorGenConfig
+  _gridSize: 7
+  _randomFactionPair: 1
+  _firstFaction: 2
+  _secondFaction: 3
+  _minHotspotDistance: 3
+  _startSafeRadius: 1
+  _minHotspotStrength: 1
+  _maxHotspotStrength: 1.4
+  _heatRadius: 4
+  _minorThreshold: 0.3
+  _majorThreshold: 0.75
+  _maxMajorPerFaction: 3
+  _extraConnections: 11
+  _singleEnemyChance: 0.8
+  _trapChance: 0.7
+  _waterSpeedMultiplier: 0.5

@@ -21,16 +21,60 @@ namespace DebtDungeon.FloorGen
         private readonly System.Random _random;
         private FloorCell[,] _cells;
 
+        // Salt for the faction-pair roll, so picking factions never shifts the layout's own random sequence
+        private const int FactionPairSalt = 0x5F3759DF;
+
         public FloorLayoutGenerator(FloorGenConfig config, int seed)
         {
             _config = config;
             _random = new System.Random(seed);
+            FirstFaction = config.FirstFaction;
+            SecondFaction = config.SecondFaction;
+
+            if (config.RandomFactionPair)
+            {
+                PickFactionPair(seed);
+            }
+        }
+
+        /// <summary>The two factions that hold territory on this floor (QoL pass: rolled from the seed).</summary>
+        public Faction FirstFaction { get; private set; }
+        public Faction SecondFaction { get; private set; }
+
+        // Picks two different enemy factions from the config's pool. Its own Random (seed + salt) keeps the
+        // heat map, hotspots and chunks exactly as they were for a seed; only which factions own them changes.
+        private void PickFactionPair(int seed)
+        {
+            List<Faction> pool = new List<Faction>();
+            foreach (Faction faction in _config.FactionPool)
+            {
+                if (faction != Faction.Neutral && faction != Faction.Player && !pool.Contains(faction))
+                {
+                    pool.Add(faction);
+                }
+            }
+
+            if (pool.Count < 2)
+            {
+                return; // keep the two fixed slots
+            }
+
+            System.Random pairRandom = new System.Random(unchecked(seed + FactionPairSalt));
+            int first = pairRandom.Next(pool.Count);
+            int second = pairRandom.Next(pool.Count - 1);
+            if (second >= first)
+            {
+                second++; // skip over the first pick, so the two are always different
+            }
+
+            FirstFaction = pool[first];
+            SecondFaction = pool[second];
         }
 
         public FloorCell[,] Cells => _cells;
         public Vector2Int StartCell { get; private set; }
-        public Vector2Int GoblinHotspot { get; private set; }
-        public Vector2Int SpiderHotspot { get; private set; }
+        public Vector2Int FirstHotspot { get; private set; }
+        public Vector2Int SecondHotspot { get; private set; }
 
         /// <summary>Builds the layout. The same config and seed always give the same layout.</summary>
         public FloorCell[,] Generate()
@@ -83,13 +127,13 @@ namespace DebtDungeon.FloorGen
                 Debug.LogWarning("No valid goblin hotspot; using a corner. Check MinHotspotDistance.");
                 goblinOptions.Add(new Vector2Int(0, 0));
             }
-            GoblinHotspot = goblinOptions[_random.Next(goblinOptions.Count)];
+            FirstHotspot = goblinOptions[_random.Next(goblinOptions.Count)];
 
             // The spider hotspot must be far from the start AND from the goblins
             List<Vector2Int> spiderOptions = new List<Vector2Int>();
             foreach (Vector2Int option in goblinOptions)
             {
-                if (ChebyshevDistance(option, GoblinHotspot) >= _config.MinHotspotDistance)
+                if (ChebyshevDistance(option, FirstHotspot) >= _config.MinHotspotDistance)
                 {
                     spiderOptions.Add(option);
                 }
@@ -100,7 +144,7 @@ namespace DebtDungeon.FloorGen
                 Debug.LogWarning("No valid spider hotspot; using the opposite corner.");
                 spiderOptions.Add(new Vector2Int(_config.GridSize - 1, _config.GridSize - 1));
             }
-            SpiderHotspot = spiderOptions[_random.Next(spiderOptions.Count)];
+            SecondHotspot = spiderOptions[_random.Next(spiderOptions.Count)];
         }
 
         private void BuildHeatMap()
@@ -111,8 +155,8 @@ namespace DebtDungeon.FloorGen
 
             foreach (FloorCell cell in _cells)
             {
-                cell.GoblinHeat = Influence(cell.Coord, GoblinHotspot, goblinStrength);
-                cell.SpiderHeat = Influence(cell.Coord, SpiderHotspot, spiderStrength);
+                cell.FirstHeat = Influence(cell.Coord, FirstHotspot, goblinStrength);
+                cell.SecondHeat = Influence(cell.Coord, SecondHotspot, spiderStrength);
             }
         }
 
@@ -125,16 +169,19 @@ namespace DebtDungeon.FloorGen
                     continue;
                 }
 
-                float topHeat = Mathf.Max(cell.GoblinHeat, cell.SpiderHeat);
+                float topHeat = Mathf.Max(cell.FirstHeat, cell.SecondHeat);
                 if (topHeat < _config.MinorThreshold)
                 {
                     continue;
                 }
 
-                cell.Owner = cell.GoblinHeat >= cell.SpiderHeat ? Faction.Goblin : Faction.Spider;
+                cell.Owner = cell.FirstHeat >= cell.SecondHeat ? FirstFaction : SecondFaction;
                 cell.Intensity = topHeat >= _config.MajorThreshold ? ChunkIntensity.Major : ChunkIntensity.Minor;
             }
 
+            KeepStartAreaSafe();
+            LimitMajorCells(FirstFaction);
+            LimitMajorCells(SecondFaction);
             LimitMajorCells(Faction.Goblin);
             LimitMajorCells(Faction.Spider);
         }
@@ -167,6 +214,19 @@ namespace DebtDungeon.FloorGen
                 }
 
                 weakest.Intensity = ChunkIntensity.Minor;
+            }
+        }
+
+        // Major cells hold spawner camps, so none may sit inside the safe zone around the start
+        private void KeepStartAreaSafe()
+        {
+            foreach (FloorCell cell in _cells)
+            {
+                bool nearStart = ChebyshevDistance(cell.Coord, StartCell) <= _config.StartSafeRadius;
+                if (nearStart && cell.Intensity == ChunkIntensity.Major)
+                {
+                    cell.Intensity = ChunkIntensity.Minor;
+                }
             }
         }
 
@@ -284,9 +344,9 @@ namespace DebtDungeon.FloorGen
             return min + (float)_random.NextDouble() * (max - min);
         }
 
-        private static float HeatFor(FloorCell cell, Faction faction)
+        private float HeatFor(FloorCell cell, Faction faction)
         {
-            return faction == Faction.Goblin ? cell.GoblinHeat : cell.SpiderHeat;
+            return faction == FirstFaction ? cell.FirstHeat : cell.SecondHeat;
         }
     }
 }

@@ -148,6 +148,19 @@ namespace DebtDungeon.Progression.Tests
             Assert.AreEqual(1, retry.Progress.Level);
         }
 
+        [Test]
+        public void SetName_StoresTheName_WithoutRaisingChanged()
+        {
+            // Typing in the name box calls SetName every keystroke; a Changed event would redraw the whole screen.
+            int changedCount = 0;
+            _creator.Changed += () => changedCount++;
+
+            _creator.SetName("Ada");
+
+            Assert.AreEqual("Ada", _creator.Name);
+            Assert.AreEqual(0, changedCount);
+        }
+
         private PresetDefinition FindPreset(string assetName)
         {
             foreach (Archetype archetype in _catalog.GetArchetypes())

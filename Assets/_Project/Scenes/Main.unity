@@ -175,7 +175,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 6.921875
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -236,9 +236,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
   m_ComponentVersion: 1
-  m_AssetsPPU: 16
-  m_RefResolutionX: 320
-  m_RefResolutionY: 180
+  m_AssetsPPU: 32
+  m_RefResolutionX: 640
+  m_RefResolutionY: 360
   m_CropFrame: 0
   m_GridSnapping: 0
   m_FilterMode: 0
@@ -382,6 +382,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 037f9b3a4ddd4a449b0d051e140ecddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.FloorGenerator
+--- !u!114 &260033914 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3428146044213646400, guid: 6b9f2f3e26fbdc343bc5b8ad5509c310, type: 3}
+  m_PrefabInstance: {fileID: 260033912}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8a2bf16519822f4ba4e368cdfd71e2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.FloorBootstrap
 --- !u!1 &541089412
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,6 +583,10 @@ GameObject:
   - component: {fileID: 1398917786}
   - component: {fileID: 1398917787}
   - component: {fileID: 1398917788}
+  - component: {fileID: 1398917789}
+  - component: {fileID: 1398917790}
+  - component: {fileID: 1398917799}
+  - component: {fileID: 1398917800}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -610,6 +625,8 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+  _floorRun: {fileID: 260033914}
+  _runDebt: {fileID: 0}
 --- !u!4 &1398917775
 Transform:
   m_ObjectHideFlags: 0
@@ -714,6 +731,8 @@ MonoBehaviour:
   _catalog: {fileID: 11400000, guid: f61356037d7a475a91b73169cb955798, type: 2}
   _fallbackPreset: {fileID: 11400000, guid: 484736db625b461faf61b75acd6e6a7b, type: 2}
   _cameraTarget: {fileID: 834524533}
+  _dodgeAbility: {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
+  _blinkAbility: {fileID: 11400000, guid: eebd34f4790c29748ae5f1b32edd3d29, type: 2}
 --- !u!114 &1398917781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -788,6 +807,46 @@ MonoBehaviour:
   _music: {fileID: 8300000, guid: a6648f5deac048be80af8d863e76629e, type: 3}
   _uiMove: {fileID: 8300000, guid: 5be68b670c704b9b8761ae63c293db49, type: 3}
   _uiClick: {fileID: 8300000, guid: adbdca8a5e1d4130afe3564da78e030d, type: 3}
+  _goldPickup: {fileID: 8300000, guid: 6642f3cf8560609cc986df12fe82b653, type: 3}
+  _chestOpen: {fileID: 8300000, guid: 095392cc9b14f5439a8ab867ab3a3886, type: 3}
+--- !u!114 &1398917799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e7149e3b2310871eb9c3bebd3141f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.FogOfWar
+  _bootstrap: {fileID: 0}
+  _sightRadius: 9
+  _updateInterval: 0.1
+  _unseenColor: {r: 0.02, g: 0.02, b: 0.03, a: 1}
+  _exploredDarkness: 0.55
+  _sortingLayer: FX
+  _sortingOrder: 500
+--- !u!114 &1398917800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c91c39115452a340309c588eb2afd013, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.DeathEffects
+  _unitDuration: 0.45
+  _unitBits: 9
+  _structureShakeSeconds: 0.3
+  _structureCollapseSeconds: 0.5
+  _structureBits: 18
+  _bitSize: 0.09
+  _bitLifetime: 0.5
 --- !u!114 &1398917785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -818,6 +877,7 @@ MonoBehaviour:
   _floorGenerator: {fileID: 260033913}
   _useSeedOverride: 0
   _seedOverride: 0
+  _startDepth: 1
 --- !u!114 &1398917787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -848,16 +908,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.ShowcaseRoom
   _bootstrap: {fileID: 0}
   _roomCenter: {x: -60, y: 40}
-  _roomSize: {x: 28, y: 18}
   _floorSprite: {fileID: 21300000, guid: 8a2b3c4d5e6f40718293a4b5c6d7e8f9, type: 3}
   _wallSprite: {fileID: 21300000, guid: 9b3c4d5e6f70418293a4b5c6d7e8f9a0, type: 3}
   _goblinGruntPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
   _goblinSlingerPrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
   _skitterlingPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
   _webWeaverPrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
+  _orcBrutePrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
+  _broodguardPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+  _undeadRisenPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
+  _undeadBoneHeadPrefab: {fileID: 4645621396471598311, guid: 166e67538f77c514eb15cc6deba7a4f6, type: 3}
+  _undeadBloaterPrefab: {fileID: 4645621396471598311, guid: 92d9de2ef13a91648a9491dba5b07627, type: 3}
   _goblinCampPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
   _spiderNestPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
+  _undeadCampPrefab: {fileID: 3260601129962617940, guid: 16961531f2b9ead438335267e586a995, type: 3}
+  _goblinKingPrefab: {fileID: 4645621396471598311, guid: 566366a09a6e01d419688551df7a3517, type: 3}
+  _spiderQueenPrefab: {fileID: 2298115806659062241, guid: cbed47221de7d5e4280def349ba1aa91, type: 3}
+  _undeadKingPrefab: {fileID: 4645621396471598311, guid: 407ca8df225908149a66bb825781eb7f, type: 3}
   _stationPrefab: {fileID: 7257112416641590013, guid: 6ecc3dfcc51967e478f54704b8f6ae6d, type: 3}
+  _chestPrefab: {fileID: 7828402977419250510, guid: a1d1ed1c5b0f7624e87f4b765f13ad08, type: 3}
+  _exitPrefab: {fileID: 3995699613843994786, guid: a91d3ceaba5658e4aad520e786dfb965, type: 3}
+  _spikeTrapPrefab: {fileID: 1376644943310205755, guid: 3f2e0f6c49803b541abbbcf2f1c753a6, type: 3}
+  _webTrapPrefab: {fileID: 3307838390477277450, guid: cf35485a627b15541a52fa46ce34aa56, type: 3}
+--- !u!114 &1398917789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b06c55618b0621c47941ceeb12f4ae45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.ObjectiveTracker
+  _exitSpawner: {fileID: 0}
+  _bootstrap: {fileID: 0}
+--- !u!114 &1398917790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398917773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80ab59705d4d79f46a5f56738bdabc2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.RunDebt
+  _settings: {fileID: 11400000, guid: 6e17714d0aa54a56b640f0be55052419, type: 2}
+  _stats: {fileID: 0}
 --- !u!1 &1890246882
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,6 +970,7 @@ GameObject:
   - component: {fileID: 1890246885}
   - component: {fileID: 1890246884}
   - component: {fileID: 1890246883}
+  - component: {fileID: 1890246887}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -986,6 +1087,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1890246887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1890246882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseListener
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 0
+  UseCameraSpace: 1
+  SignalCombinationMode: 0
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &2085050228
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,21 +1145,88 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
+  _debugFloorDepthOverride: 0
+  _floorWeightTables:
+  - Faction: 2
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 60
+      RareWeight: 25
+      RarestWeight: 15
+    - FloorDepth: 2
+      CommonWeight: 50
+      RareWeight: 30
+      RarestWeight: 20
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 35
+      RarestWeight: 25
+  - Faction: 3
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 60
+      RareWeight: 25
+      RarestWeight: 15
+    - FloorDepth: 2
+      CommonWeight: 50
+      RareWeight: 30
+      RarestWeight: 20
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 35
+      RarestWeight: 25
+  - Faction: 4
+    WeightsByFloor:
+    - FloorDepth: 1
+      CommonWeight: 60
+      RareWeight: 25
+      RarestWeight: 15
+    - FloorDepth: 2
+      CommonWeight: 50
+      RareWeight: 30
+      RarestWeight: 20
+    - FloorDepth: 3
+      CommonWeight: 40
+      RareWeight: 35
+      RarestWeight: 25
   _factionSets:
   - Faction: 2
     SpawnerPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
-    ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
     GuardPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
-    ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
     GuardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
+    ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
+    RarePrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
+    RareConfig: {fileID: 11400000, guid: d43e63da6d6252e43b05b343038b5e2a, type: 2}
+    RarestPrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
+    RarestConfig: {fileID: 11400000, guid: 83b67503f8e199344ac915d1ec977515, type: 2}
   - Faction: 3
     SpawnerPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
-    ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     GuardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
-    ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     GuardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
-  _maxResidentsPerFaction: 10
-  _maxGuardsPerFaction: 4
+    ResidentPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
+    RarePrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
+    RareConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
+    RarestPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
+    RarestConfig: {fileID: 11400000, guid: f30350970fb0df147b7af425b08617e7, type: 2}
+  - Faction: 4
+    SpawnerPrefab: {fileID: 3260601129962617940, guid: 16961531f2b9ead438335267e586a995, type: 3}
+    GuardPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
+    GuardConfig: {fileID: 11400000, guid: ee1ced47fe4bed14887247ae60d04792, type: 2}
+    ResidentPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
+    ResidentConfig: {fileID: 11400000, guid: ee1ced47fe4bed14887247ae60d04792, type: 2}
+    RarePrefab: {fileID: 4645621396471598311, guid: 166e67538f77c514eb15cc6deba7a4f6, type: 3}
+    RareConfig: {fileID: 11400000, guid: aa793cbeaba23b34288d12a131d59217, type: 2}
+    RarestPrefab: {fileID: 4645621396471598311, guid: 92d9de2ef13a91648a9491dba5b07627, type: 3}
+    RarestConfig: {fileID: 11400000, guid: f4427aeacdd4a2c48afec9eebb73555f, type: 2}
+  _maxResidentsPerFaction: 20
+  _maxGuardsPerFaction: 8
+  _minNeutralEncounters: 2
+  _extraNeutralEncounters: 3
+  _minNeutralSpacing: 4.5
+  _presentFactionStrayWeight: 0.5
+  _strayStartClearance: 14
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 45
@@ -1048,6 +1240,16 @@ MonoBehaviour:
     RaidSquad: []
   - Faction: 3
     RaidIntervalSeconds: 50
+    MinResidentsToRally: 4
+    RallyOffsetDistance: 2.2
+    RaidHornCue: {fileID: 0}
+    Timer: 0
+    RallyElapsed: 0
+    IsRallying: 0
+    ActiveRallyPoint: {x: 0, y: 0}
+    RaidSquad: []
+  - Faction: 4
+    RaidIntervalSeconds: 55
     MinResidentsToRally: 4
     RallyOffsetDistance: 2.2
     RaidHornCue: {fileID: 0}

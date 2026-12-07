@@ -22,8 +22,9 @@ namespace DebtDungeon.FloorGen
         private readonly int _floorSize;
 
         public FloorQuery(FloorCell[,] cells, Vector2Int startCell, Tilemap floor, Tilemap walls,
-                  FloorMarkers markers, float waterSpeedMultiplier)
+                  FloorMarkers markers, float waterSpeedMultiplier, int depth)
         {
+            Depth = depth;
             _cells = cells;
             _floor = floor;
             _spawnPoints = markers.SpawnPoints;
@@ -50,6 +51,7 @@ namespace DebtDungeon.FloorGen
 
         public BoundsInt Bounds { get; }
         public Vector3 PlayerStart { get; }
+        public int Depth { get; }
 
         public bool IsWalkable(Vector2Int tileCell)
         {

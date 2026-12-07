@@ -1,15 +1,17 @@
-using UnityEngine;
-using UnityEngine.Serialization;
 using DebtDungeon.Core;
 using System.Collections;
+using UnityEngine;
 
 namespace DebtDungeon.Player
 {
     public class HitFeedback : MonoBehaviour
     {
+        [Header("References")]
         [SerializeField] private Health _health;
         [SerializeField] private SpriteRenderer _spriteRenderer;
         [SerializeField] private Rigidbody2D _rigidBody;
+
+        [Header("Settings")]
         [SerializeField] private float _knockbackForce = 1f;
         [SerializeField] private float _knockbackDelay = 0.5f;
         [SerializeField] private PlayerCombatState _playerCombatState;
@@ -19,8 +21,14 @@ namespace DebtDungeon.Player
         private Coroutine _knockbackRoutine;
         public bool IsKnockingBack => _isKnockingBack;
 
+        [Header("Sound Effects")]
+        private AudioSource _audioSource;
+        [SerializeField] private AudioClip _hurtClip;
+
         private void Awake()
         {
+            _audioSource = GetComponent<AudioSource>();
+
             if (_health == null)
             {
                 _health = GetComponent<Health>();
@@ -32,6 +40,7 @@ namespace DebtDungeon.Player
         {
             _playerCombatState.MarkInCombat();
             FlashSprite();
+            SoundSettings.PlaySfx(_audioSource, _hurtClip);
 
             // Wrap-up fix (Chris/Claude): poison ticks are damage over time, not a hit, so they don't knock back.
             if (info.Type != DamageType.Poison)

@@ -19,8 +19,9 @@ namespace DebtDungeon.Progression
         }
 
         /// <summary>
-        /// Raised when the archetype, preset or name changes, so the screen can redraw. Loadout edits raise
-        /// Draft.Loadout.LoadoutChanged instead.
+        /// Raised when the archetype or preset changes, so the screen can redraw. Loadout edits raise
+        /// Draft.Loadout.LoadoutChanged instead. Typing a name doesn't raise it: nothing else on the screen
+        /// depends on the name, and redrawing on every keystroke made the creator's buttons flash.
         /// </summary>
         public event Action Changed;
 
@@ -94,11 +95,10 @@ namespace DebtDungeon.Progression
             return true;
         }
 
-        /// <summary>Sets the typed name.</summary>
+        /// <summary>Sets the typed name. Doesn't raise Changed (see Changed).</summary>
         public void SetName(string characterName)
         {
             Name = characterName ?? string.Empty;
-            Changed?.Invoke();
         }
 
         /// <summary>True once there's a draft to confirm. The UI uses it to enable the Confirm button.</summary>

@@ -1,7 +1,9 @@
 using DebtDungeon.Core;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static DebtDungeon.Player.SprintSkillDefinition;
 
 namespace DebtDungeon.Player
 {
@@ -12,10 +14,36 @@ namespace DebtDungeon.Player
         [SerializeField] private PlayerCombatState _playerCombatState;
         [SerializeField] private PlayerEnergy _playerEnergy;
         [SerializeField] private StatusEffects _statusEffects;
+        [SerializeField] private PlayerController _playerController;
+        [SerializeField] private SpriteRenderer _playerSprite;
+        // Dec 6 (Chris/Claude): any Collider2D. The player's body is now a circle (it was the old triangle, which
+        // turned with the player and jammed in one-tile-wide hallways). Only .enabled is used.
+        [SerializeField] private Collider2D _playerCollider;
+        [SerializeField] private Health _health;
+
+        // Burden rework (Chris's card): Martial burden shortens the dodge and its i-frames; Magic burden makes
+        // blink recharge slower. Values are per burden step (0, 1 or 2), so they scale with any distance or cooldown.
+        [Header("Burden (per step)")]
+        [Tooltip("Blink cooldown added per burden step, as a fraction of its base cooldown (0.2 = +20%).")]
+        [SerializeField, Min(0f)] private float _blinkCooldownPerBurdenStep = 0.2f;
+
+        [Tooltip("Dodge distance lost per burden step, as a fraction (0.15 = 15% shorter).")]
+        [SerializeField, Range(0f, 0.5f)] private float _dodgeDistanceLossPerBurdenStep = 0.15f;
+
+        [Tooltip("Seconds of dodge i-frames lost per burden step.")]
+        [SerializeField, Min(0f)] private float _dodgeIFrameLossPerBurdenStep = 0.05f;
 
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+
+        [Header("Sound Effects")]
+        private AudioSource _audioSource;
+        [SerializeField] private AudioClip _errorClip;
+        [SerializeField] private AudioClip _boltClip;
+        [SerializeField] private AudioClip _swordClip;
+        [SerializeField] private AudioClip _blinkClip;
+        [SerializeField] private AudioClip _dodgeClip; 
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
@@ -24,8 +52,9 @@ namespace DebtDungeon.Player
         private AbilityDefinition _ability4 = null;
         private AbilityDefinition _ability5 = null;
         private AbilityDefinition _defensiveAbility = null;
+        private AbilityDefinition _sprintAbility = null;
 
-        // Timer coroutines
+        // Timer Coroutines
         private Coroutine _windingUpCoroutine = null;
         private Coroutine _active1Coroutine = null;
         private Coroutine _active2Coroutine = null;
@@ -33,27 +62,29 @@ namespace DebtDungeon.Player
         private Coroutine _active4Coroutine = null;
         private Coroutine _active5Coroutine = null;
         private Coroutine _defensiveCoroutine = null;
+        private Coroutine _sprintCoroutine = null;
+        private Coroutine _sprintingTimer = null;
+        private Coroutine _iFrameCoroutine = null;
 
         // Wrap-up additions (Chris/Claude): passives and timed barriers
-        private Health _health;
         private int _pendingAccuracyBonus;   // Limber: waiting for the next attack
         private float _pendingBonusUntil;
 
-        // For testing
-        //[SerializeField] private List<AbilityDefinition> _testAbilities;
-
-        //private void Start()
-        //{
-        //    foreach (AbilityDefinition ability in _testAbilities)
-        //    {
-        //        GrantAbility(ability);
-        //    }
-        //}
+        // Events
+        public event Action<bool> PlayerAttacking;
+        /// <summary>Art pass (Chris/Claude): a basic attack or skill started winding up; the float is its windup time.</summary>
+        public event Action<float> PlayerWindingUp;
+        /// <summary>Art pass: a skill's windup ended and it fired (basic attacks use PlayerAttacking).</summary>
+        public event Action PlayerSkillReleased;
+        public event Action PlayerBlinking;
+        public event Action PlayerDodging;
+        public event Action<int> AbilityReady;
+        public event Action<int> InsufficientEnergy;
 
         private void Awake()
         {
             GameObject owner = _player != null ? _player : gameObject;
-            _health = owner.GetComponent<Health>();
+            _audioSource = owner.GetComponent<AudioSource>();
         }
 
         private void OnEnable()
@@ -65,7 +96,15 @@ namespace DebtDungeon.Player
         {
             GameEvents.ActorDamaged -= HandleActorDamaged;
             _windingUpCoroutine = null;
+            _active1Coroutine = null;
+            _active2Coroutine = null;
+            _active3Coroutine = null;
+            _active4Coroutine = null;
+            _active5Coroutine = null;
             _defensiveCoroutine = null;
+            _sprintCoroutine = null;
+            _sprintingTimer = null;
+            _iFrameCoroutine = null;
         }
 
         // ---- Passives (wrap-up additions) ----
@@ -187,8 +226,16 @@ namespace DebtDungeon.Player
                 }
                 else if (ability.Kind == AbilityKind.Defensive)
                 {
-                    // Wrap-up fix (Chris/Claude): defensives go in the Q slot, so TryUseAbility(6) can find them.
-                    _defensiveAbility = ability;
+                    // Dodge and blink are Defensive-kind too, but they have their own key (Shift), so they go by
+                    // type, not by which one was granted first. A tree defensive (Shield) always gets Q.
+                    if (ability is SprintSkillDefinition)
+                    {
+                        _sprintAbility = ability;
+                    }
+                    else
+                    {
+                        _defensiveAbility = ability;
+                    }
                 }
             }
         }
@@ -272,6 +319,10 @@ namespace DebtDungeon.Player
             {
                 _defensiveAbility = null;
             }
+            else if (_sprintAbility == ability)
+            {
+                _sprintAbility = null;
+            }
         }
 
         public void SetStats(IStatProvider stats)
@@ -335,7 +386,7 @@ namespace DebtDungeon.Player
             return Mathf.RoundToInt(basicAttack.BaseDamage * GetModifiedPower(basicAttack.ScalingStat));
         }
 
-        /// <summary>The ability in a key slot: 1–5 for actives, 6 for the defensive (Q). Null if empty.</summary>
+        /// <summary>The ability in a key slot: 1–5 for actives, 6 for the defensive (Q), 7 for sprint. Null if empty.</summary>
         public AbilityDefinition GetSlot(int num)
         {
             switch (num)
@@ -346,6 +397,7 @@ namespace DebtDungeon.Player
                 case 4: return _ability4;
                 case 5: return _ability5;
                 case 6: return _defensiveAbility;
+                case 7: return _sprintAbility;
                 default: return null;
             }
         }
@@ -394,7 +446,7 @@ namespace DebtDungeon.Player
             }
 
             // Player is able to make a basic attack, so starting attack
-            _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction));
+            _windingUpCoroutine = StartCoroutine(WindingUp(basicAttack, direction, basicAttack.IsHeavy));
             return true;
         }
 
@@ -422,6 +474,15 @@ namespace DebtDungeon.Player
             if (_playerEnergy.UseEnergy(activeAbility.EnergyCost))
             {
                 _readyTime[activeAbility] = Time.time + activeAbility.Cooldown;
+
+                // Magic burden: each step adds a share of blink's base cooldown (0.2 per step = +20% / +40%).
+                float burdenCooldown = 0f;
+                if (activeAbility is SprintSkillDefinition sprintSkill && sprintSkill.Type == SprintType.Blink)
+                {
+                    burdenCooldown = activeAbility.Cooldown * _blinkCooldownPerBurdenStep * GetBurdenStep();
+                    _readyTime[activeAbility] += burdenCooldown;
+                }
+
                 if (activeAbility == _ability1)
                 {
                     _active1Coroutine = StartCoroutine(Active1Timer(activeAbility.Cooldown));
@@ -446,6 +507,10 @@ namespace DebtDungeon.Player
                 {
                     _defensiveCoroutine = StartCoroutine(DefensiveTimer(activeAbility.Cooldown));
                 }
+                else if (activeAbility == _sprintAbility)
+                {
+                    _sprintCoroutine = StartCoroutine(SprintTimer(activeAbility.Cooldown + burdenCooldown));
+                }
 
                 // Wrap-up addition: real skills run after their windup. Placeholder assets still do nothing.
                 if (activeAbility is SkillDefinition skill)
@@ -454,16 +519,95 @@ namespace DebtDungeon.Player
                 }
                 return true;
             }
+            InsufficientEnergy?.Invoke(num);
+            SoundSettings.PlaySfx(_audioSource, _errorClip);
             return false;
         }
 
-        private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction)
+        public void Sprint(SprintType type, Vector2 direction, float distance, float duration)
         {
+            // Block player input and make invulnerable
+            _playerController.BeginSprint();
+            _health.SetInvulnerable(true);
+
+            // Start timer which will revert the player
+            _sprintingTimer = StartCoroutine(SprintingTimer(duration));
+
+            if (type == SprintType.Blink)
+            {
+                _playerSprite.enabled = false;
+                _playerCollider.enabled = false;
+                PlayerBlinking?.Invoke();
+                SoundSettings.PlaySfx(_audioSource, _blinkClip);
+                _playerController.Blink(direction, distance);
+            }
+            else
+            {
+                // Martial burden: each step shortens the roll (15% per step) and its i-frames (0.05 s per step).
+                // As a fraction of the distance it can never go negative, however short the roll is.
+                int burdenStep = GetBurdenStep();
+                float distanceMultiplier = Mathf.Max(0f, 1f - _dodgeDistanceLossPerBurdenStep * burdenStep);
+
+                Vector2 start = _playerController.transform.position;
+                PlayerDodging?.Invoke();
+                SoundSettings.PlaySfx(_audioSource, _dodgeClip);
+                _playerController.BeginDodge(start + direction * (distance * distanceMultiplier));
+
+                float iFrames = Mathf.Max(0f, duration - _dodgeIFrameLossPerBurdenStep * burdenStep);
+                if (iFrames < duration)
+                {
+                    _iFrameCoroutine = StartCoroutine(EndInvulnerabilityAfter(iFrames));
+                }
+            }
+        }
+
+        // 0, 1 or 2 (PlayerController clamps it). Burden comes from the loadout through Game's PlayerBootstrap.
+        private int GetBurdenStep()
+        {
+            return _playerController != null ? _playerController.CurrentBurdenStep : 0;
+        }
+
+        // Dodge only: ends the i-frames before the roll itself ends, so a heavier character is exposed for
+        // the last part of the roll. SprintingTimer still ends the roll (and sets vulnerable again) as before.
+        private IEnumerator EndInvulnerabilityAfter(float seconds)
+        {
+            yield return new WaitForSeconds(seconds);
+            _iFrameCoroutine = null;
+            _health.SetInvulnerable(false);
+        }
+
+        // Once sprinting is done, tell player to return to normal 
+        private IEnumerator SprintingTimer(float duration)
+        {
+            yield return new WaitForSeconds(duration);
+            _sprintingTimer = null;
+
+            // reenable player sprite, input, make targetable, and vulnerable
+            _playerSprite.enabled = true;
+            _playerCollider.enabled = true;
+            _playerController.EndSprint();
+            _health.SetInvulnerable(false);
+        }
+
+        private IEnumerator WindingUp(BasicAttackDefinition basicAttack, Vector2 direction, bool isHeavy)
+        {
+            PlayerWindingUp?.Invoke(basicAttack.Windup);
             yield return new WaitForSeconds(basicAttack.Windup);
             _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
             // Power after Strengthened / Weakened (moved into GetModifiedPower so skills share it)
             float power = GetModifiedPower(basicAttack.ScalingStat);
 
+            // Play appropriate attack sound
+            if (basicAttack.Id == "wand_bolt" || basicAttack.Id == "scroll_bolt")
+            {
+                SoundSettings.PlaySfx(_audioSource, _boltClip);
+            }
+            else // Assumes only other basicAttacks are the two swords
+            {
+                SoundSettings.PlaySfx(_audioSource, _swordClip);
+            }
+
+            PlayerAttacking?.Invoke(isHeavy);
             basicAttack.Execute(_player, Faction.Player, direction, Mathf.RoundToInt(basicAttack.BaseDamage * power),
                 ConsumeAttackAccuracy());
             _windingUpCoroutine = null;
@@ -471,8 +615,10 @@ namespace DebtDungeon.Player
 
         private IEnumerator SkillWindup(SkillDefinition skill, Vector2 direction)
         {
+            PlayerWindingUp?.Invoke(skill.Windup);
             yield return new WaitForSeconds(skill.Windup);
             skill.Execute(new SkillContext(_player, Faction.Player, direction, ConsumeAttackAccuracy(), this));
+            PlayerSkillReleased?.Invoke();
             _windingUpCoroutine = null;
         }
 
@@ -480,32 +626,50 @@ namespace DebtDungeon.Player
         {
             yield return new WaitForSeconds(cooldown);
             _active1Coroutine = null;
+            AbilityReady?.Invoke(1);
         }
+
         private IEnumerator Active2Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active2Coroutine = null;
+            AbilityReady?.Invoke(2);
         }
+
         private IEnumerator Active3Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active3Coroutine = null;
+            AbilityReady?.Invoke(3);
         }
+
         private IEnumerator Active4Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active4Coroutine = null;
+            AbilityReady?.Invoke(4);
         }
+
         private IEnumerator Active5Timer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _active5Coroutine = null;
+            AbilityReady?.Invoke(5);
         }
 
         private IEnumerator DefensiveTimer(float cooldown)
         {
             yield return new WaitForSeconds(cooldown);
             _defensiveCoroutine = null;
+            AbilityReady?.Invoke(6);
+        }
+
+        // Timer for sprint ability CD (to activate)
+        private IEnumerator SprintTimer(float cooldown)
+        {
+            yield return new WaitForSeconds(cooldown);
+            _sprintCoroutine = null;
+            AbilityReady?.Invoke(7);
         }
     }
 }
