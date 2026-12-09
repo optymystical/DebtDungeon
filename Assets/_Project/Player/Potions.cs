@@ -1,6 +1,8 @@
+using Codice.Client.BaseCommands;
 using DebtDungeon.Core;
 using System;
 using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 namespace DebtDungeon.Player
 {
@@ -75,8 +77,13 @@ namespace DebtDungeon.Player
         }
 
         // If the player's potions are already capped, nothing happens (potion is destroyed, essentially)
-        private void OnSpawnPotion(int count, Vector2 spawnPoint)
+        private void OnSpawnPotion(int count, Vector2 spawnerPoint)
         {
+            // Potion pickup's collider info
+            Collider2D col = _healthPotionPrefab.GetComponent<Collider2D>();
+            Vector2 min = new Vector2(-col.bounds.extents.x, -col.bounds.extents.y);
+            Vector2 max = new Vector2(col.bounds.extents.x, col.bounds.extents.y);
+
             // Roll for each potion's type
             for (int i = 0; i < count; i++)
             {
@@ -85,14 +92,17 @@ namespace DebtDungeon.Player
 
                 // Random point around spawnPoint, but not too close to player
                 Vector2 edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
+                Vector2 spawnPoint = spawnerPoint + edgePoint;
                 float minDistance = 1f;
-                while (Vector2.Distance((Vector2)transform.position, spawnPoint + edgePoint) < minDistance)
+                while (Vector2.Distance((Vector2)transform.position, spawnPoint) < minDistance
+                    || Physics2D.OverlapAreaAll(spawnPoint + min, spawnPoint + max, LayerMask.NameToLayer("Walls")).Length != 0)
                 {
                     edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
+                    spawnPoint = spawnerPoint + edgePoint;
                 }
 
                 // Instantiate potion near spawnPoint
-                Instantiate(potion, spawnPoint + edgePoint, Quaternion.identity);
+                Instantiate(potion, spawnPoint, Quaternion.identity);
             }
         }
 
