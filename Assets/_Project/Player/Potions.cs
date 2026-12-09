@@ -20,10 +20,18 @@ namespace DebtDungeon.Player
         [SerializeField] private AudioSource _audioSource;
         [SerializeField] private AudioClip _pickupClip;
         [SerializeField] private AudioClip _drinkClip;
+        [SerializeField] private HealthPotionPickup _healthPotionPrefab;
+        [SerializeField] private EnergyPotionPickup _energyPotionPrefab;
 
         [Header("Settings")]
         [SerializeField] private int _potionCap = 3;
         [SerializeField] private int _cooldown = 5;
+        [SerializeField] private float _spawnDistance = 1;
+        [SerializeField] private float _potionTypeChance = 50;
+        [SerializeField] private float _commonChance = 1;
+        [SerializeField] private float _uncommonChance = 5;
+        [SerializeField] private float _rareChance = 10;
+        [SerializeField] private float _bossChance = 25;
 
         private int _quantityHealth = 0;
         private int _quantityEnergy = 0;
@@ -64,8 +72,20 @@ namespace DebtDungeon.Player
         // If the player's potions are already capped, nothing happens (potion is destroyed, essentially)
         private void OnSpawnPotion(int count, Vector2 spawnPoint)
         {
-            // Instantiate potion near spawnPoint, but not where player is
+            System.Random random = new System.Random(1);
 
+            // Roll for each potion's type
+            for (int i = 0; i < count; i++)
+            {
+                // 50% chance each potion is health or energy
+                PotionPickup potion = random.NextDouble() < _potionTypeChance ? _healthPotionPrefab : _energyPotionPrefab;
+
+                // Random point around spawnPoint
+                Vector2 edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
+
+                // Instantiate potion near spawnPoint, but not where player is
+                Instantiate(potion, spawnPoint + edgePoint, Quaternion.identity);
+            }
         }
 
         // Adds potions up to their separate caps. Returns false if player is already at that cap.

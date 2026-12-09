@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace DebtDungeon.Player
 {
-    public class EnergyPotionPickup : MonoBehaviour
+    public class EnergyPotionPickup : PotionPickup
     {
         
     }
