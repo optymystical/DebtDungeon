@@ -41,6 +41,7 @@ namespace DebtDungeon.Player
         private AudioSource _audioSource;
         [SerializeField] private AudioClip _errorClip;
         [SerializeField] private AudioClip _boltClip;
+        [SerializeField] private AudioClip _arrowClip;
         [SerializeField] private AudioClip _swordClip;
         [SerializeField] private AudioClip _blinkClip;
         [SerializeField] private AudioClip _dodgeClip; 
@@ -597,6 +598,10 @@ namespace DebtDungeon.Player
             if (basicAttack.Id == "wand_bolt" || basicAttack.Id == "scroll_bolt")
             {
                 SoundSettings.PlaySfx(_audioSource, _boltClip);
+            }
+            else if (basicAttack.Id == "shortbow")
+            {
+                SoundSettings.PlaySfx(_audioSource, _arrowClip);
             }
             else // Assumes only other basicAttacks are the two swords
             {

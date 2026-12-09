@@ -30,6 +30,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ff156e87f8164d4fb1bff8be64fd7d3c, type: 2}
   - {fileID: 11400000, guid: 35cc67f573c84164dbef93522e47286b, type: 2}
   - {fileID: 11400000, guid: 0849e4196ce086d449602d442a55f09f, type: 2}
+  - {fileID: 11400000, guid: b737d4e9ff428ce4fb17dc145162f464, type: 2}
   _skillTrees:
   - {fileID: 11400000, guid: 358677012cd64ee9ae270973ec812502, type: 2}
   - {fileID: 11400000, guid: 266bdbd4f4204bb4b85f23de3566d7ba, type: 2}
