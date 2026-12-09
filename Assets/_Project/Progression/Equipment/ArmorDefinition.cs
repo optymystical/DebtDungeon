@@ -7,7 +7,8 @@ namespace DebtDungeon.Progression
     public enum ArmorWeight
     {
         Light = 0,
-        Medium = 1
+        Medium = 1,
+        Heavy = 2
     }
 
     /// <summary>
@@ -19,6 +20,7 @@ namespace DebtDungeon.Progression
     {
         private const int LightArmorBurden = 1;
         private const int MediumArmorBurden = 2;
+        private const int HeavyArmorBurden = 3;
 
         [Header("Armor")]
         [SerializeField] private ArmorWeight _weight = ArmorWeight.Medium;
@@ -48,6 +50,7 @@ namespace DebtDungeon.Progression
         public override Archetype Archetype => Archetype.Martial;
 
         /// <summary>Light armor costs 1 burden step, Medium costs 2.</summary>
-        public override int BurdenSteps => _weight == ArmorWeight.Light ? LightArmorBurden : MediumArmorBurden;
+        public override int BurdenSteps => _weight == ArmorWeight.Light ? LightArmorBurden :
+            _weight == ArmorWeight.Medium ? MediumArmorBurden : HeavyArmorBurden;
     }
 }

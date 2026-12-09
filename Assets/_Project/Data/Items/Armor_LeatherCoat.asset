@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Progression::DebtDungeon.Progression.ArmorDefinition
   _id: leather_coat
   _displayName: Leather Coat
-  _description: "Medium armor (2 burden steps). Absorbs Physical damage; breaks at 0 until repaired at the station."
+  _description: Medium armor (2 burden steps). Absorbs Physical damage; breaks at
+    0 until repaired at the station.
   _icon: {fileID: 0}
   _statBonuses: []
   _grantedAbilities: []
-  _tags:
-  - 2
+  _tags: 
   _weight: 1
   _durability: 40
   _limit: 8
