@@ -636,7 +636,8 @@ MonoBehaviour:
   _energyPotionPrefab: {fileID: 3496036350578251935, guid: dfc56eadfef8cb049a83f3f336785f43, type: 3}
   _potionCap: 3
   _cooldown: 5
-  _potionTypeChance: 50
+  _spawnDistance: 1
+  _potionTypeChance: 0.5
   _commonChance: 1
   _uncommonChance: 5
   _rareChance: 10
