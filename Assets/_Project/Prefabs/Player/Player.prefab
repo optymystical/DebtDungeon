@@ -471,6 +471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.ScreenShake
   _abilityRunner: {fileID: 7117527635846813071}
   impulseSource: {fileID: 2018102600356526299}
+  _impulseForce: 0.25
 --- !u!114 &2018102600356526299
 MonoBehaviour:
   m_ObjectHideFlags: 0
