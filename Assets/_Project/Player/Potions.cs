@@ -26,15 +26,16 @@ namespace DebtDungeon.Player
         [Header("Settings")]
         [SerializeField] private int _potionCap = 3;
         [SerializeField] private int _cooldown = 5;
-        [SerializeField] private float _spawnDistance = 1;
-        [SerializeField] private float _potionTypeChance = 50;
-        [SerializeField] private float _commonChance = 1;
-        [SerializeField] private float _uncommonChance = 5;
-        [SerializeField] private float _rareChance = 10;
-        [SerializeField] private float _bossChance = 25;
+        [SerializeField] private float _spawnDistance = 0.5f;
+        [SerializeField] private float _potionTypeChance = 0.5f;
+        [SerializeField] private float _commonChance = 1f;
+        [SerializeField] private float _uncommonChance = 5f;
+        [SerializeField] private float _rareChance = 10f;
+        [SerializeField] private float _bossChance = 25f;
 
         private int _quantityHealth = 0;
         private int _quantityEnergy = 0;
+        private System.Random _random = new System.Random(1);
 
         // All potions share the same CD/timer
         private bool _onCooldown = false;
@@ -48,11 +49,13 @@ namespace DebtDungeon.Player
         private void OnEnable()
         {
             GameEvents.SpawnPotion += OnSpawnPotion;
+            GameEvents.FloorGenerated += OnFloorGenerated;
         }
 
         private void OnDisable()
         {
             GameEvents.SpawnPotion -= OnSpawnPotion;
+            GameEvents.FloorGenerated -= OnFloorGenerated;
         }
 
         // Simple timer for the potion cooldown
@@ -72,19 +75,32 @@ namespace DebtDungeon.Player
         // If the player's potions are already capped, nothing happens (potion is destroyed, essentially)
         private void OnSpawnPotion(int count, Vector2 spawnPoint)
         {
-            System.Random random = new System.Random(1);
-
             // Roll for each potion's type
             for (int i = 0; i < count; i++)
             {
                 // 50% chance each potion is health or energy
-                PotionPickup potion = random.NextDouble() < _potionTypeChance ? _healthPotionPrefab : _energyPotionPrefab;
+                PotionPickup potion = _random.NextDouble() < _potionTypeChance ? _healthPotionPrefab : _energyPotionPrefab;
 
-                // Random point around spawnPoint
+                // Random point around spawnPoint, but not too close to player
                 Vector2 edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
+                float minDistance = 1f;
+                while (Vector2.Distance((Vector2)transform.position, spawnPoint + edgePoint) < minDistance)
+                {
+                    edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
+                }
 
-                // Instantiate potion near spawnPoint, but not where player is
+                // Instantiate potion near spawnPoint
                 Instantiate(potion, spawnPoint + edgePoint, Quaternion.identity);
+            }
+        }
+
+        private void OnFloorGenerated(IFloorQuery floor)
+        {
+            // Destroy all active potion pickups in the scene
+            PotionPickup[] potions = FindObjectsByType<PotionPickup>(FindObjectsSortMode.None);
+            foreach (PotionPickup potion in potions)
+            {
+                Destroy(potion);
             }
         }
 
