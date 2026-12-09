@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2787e023a428643478e473c5e1c86a1e, type: 3}
+  m_Name: Energy_Potion
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.EnergyPotionDefinition
+  _id: energy_potion
+  _displayName: Energy_Potion
+  _description: An alchemical concoction that restores the player's energy.
+  _icon: {fileID: -4856231323156773865, guid: 06b44351a77a98c47998245e28b605d6, type: 3}
+  _cost: 5
+  _magnitude: 50

@@ -157,9 +157,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "Use Item",
+                    "name": "Energy Potion",
                     "type": "Button",
                     "id": "6d502065-f3bf-48e5-8bd0-2d50daea83bf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Health Potion",
+                    "type": "Button",
+                    "id": "52993728-3246-4ea8-8769-9e4c28a4c74f",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -666,7 +676,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Use Item",
+                    "action": "Energy Potion",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bac3c050-1754-4b4c-9072-e8f637f43486",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Health Potion",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

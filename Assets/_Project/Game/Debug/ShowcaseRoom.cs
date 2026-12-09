@@ -444,7 +444,7 @@ namespace DebtDungeon.Game
             PlayerEnergy energy = _bootstrap.PlayerObject.GetComponent<PlayerEnergy>();
             if (energy != null)
             {
-                energy.RechargeEnergy(energy.EnergyMax);
+                energy.RechargeEnergy(energy.MaxEnergy);
             }
         }
 

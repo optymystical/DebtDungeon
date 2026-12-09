@@ -10,7 +10,7 @@ namespace DebtDungeon.Player
         [SerializeField] private Rigidbody2D _rb;
         [SerializeField] private HitFeedback _hitFeedback;
         [SerializeField] private AbilityRunner _abilityRunner;
-        [SerializeField] private HealthPotions _healthPotions;
+        [SerializeField] private Potions _potions;
 
         [Header("Settings")]
         [SerializeField] private float _baseMoveSpeed = 1f;
@@ -59,7 +59,8 @@ namespace DebtDungeon.Player
         private InputAction _defensiveAction;
         private InputAction _sprintAction;
         private InputAction _interactAction;
-        private InputAction _useItemAction;
+        private InputAction _useHealthPotionAction;
+        private InputAction _useEnergyPotionAction;
         private InputAction _openInventoryAction;
         private InputAction _openSkillsAction;
         private InputAction _pauseAction;
@@ -92,7 +93,8 @@ namespace DebtDungeon.Player
             _defensiveAction = InputSystem.actions.FindAction("Player/Defensive Ability");
             _sprintAction = InputSystem.actions.FindAction("Player/Sprint");
             _interactAction = InputSystem.actions.FindAction("Player/Interact");
-            _useItemAction = InputSystem.actions.FindAction("Player/Use Item");
+            _useHealthPotionAction = InputSystem.actions.FindAction("Player/Health Potion");
+            _useEnergyPotionAction = InputSystem.actions.FindAction("Player/Energy Potion");
             _openInventoryAction = InputSystem.actions.FindAction("Player/Open Inventory");
             _openSkillsAction = InputSystem.actions.FindAction("Player/Open Skills");
             _pauseAction = InputSystem.actions.FindAction("Player/Pause");
@@ -246,9 +248,13 @@ namespace DebtDungeon.Player
             {
                 // Not used for now?
             }
-            else if (_useItemAction.WasPressedThisFrame())
+            else if (_useHealthPotionAction.WasPressedThisFrame())
             {
-                _healthPotions.TryDrinkPotion();
+                _potions.TryDrinkPotion(Potions.PotionTypes.Health);
+            }
+            else if (_useEnergyPotionAction.WasPressedThisFrame())
+            {
+                _potions.TryDrinkPotion(Potions.PotionTypes.Energy);
             }
             // Menu keys
             else if (_openInventoryAction.WasPressedThisFrame())
