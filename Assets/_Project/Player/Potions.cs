@@ -1,0 +1,152 @@
+using DebtDungeon.Core;
+using System;
+using UnityEngine;
+
+namespace DebtDungeon.Player
+{
+    public class Potions : MonoBehaviour
+    {
+        public enum PotionTypes
+        {
+            Health,
+            Energy
+        } 
+
+        [Header("References")]
+        [SerializeField] private HealthPotionDefinition _healthPotion;
+        [SerializeField] private EnergyPotionDefinition _energyPotion;
+        [SerializeField] private Health _health;
+        [SerializeField] private PlayerEnergy _energy;
+        [SerializeField] private AudioSource _audioSource;
+        [SerializeField] private AudioClip _pickupClip;
+        [SerializeField] private AudioClip _drinkClip;
+
+        [Header("Settings")]
+        [SerializeField] private int _potionCap = 3;
+        [SerializeField] private int _cooldown = 5;
+
+        private int _quantityHealth = 0;
+        private int _quantityEnergy = 0;
+
+        // All potions share the same CD/timer
+        private bool _onCooldown = false;
+        private float _timer = 0;
+
+        public int QuantityHealth => _quantityHealth;
+        public int QuantityEnergy => _quantityEnergy;
+        public int Cooldown => _cooldown;
+        public bool OnCooldown => _onCooldown;
+
+        private void OnEnable()
+        {
+            //GameEvents.SpawnPotion += OnSpawnPotion;
+        }
+
+        private void OnDisable()
+        {
+            //GameEvents.SpawnPotion -= OnSpawnPotion;
+        }
+
+        // Simple timer for the potion cooldown
+        private void Update()
+        {
+            if (_onCooldown)
+            {
+                _timer += Time.deltaTime;
+            }
+            if (_timer >= _cooldown)
+            {
+                _onCooldown = false;
+                _timer = 0;
+            }
+        }
+
+        // If the player's potions are already capped, nothing happens (potion is destroyed, essentially)
+        private void OnSpawnPotion(ConsumableDefinition potion, Transform spawnPoint)
+        {
+            // Instantiate potion near spawnPoint, but not where player is
+
+        }
+
+        // Adds potions up to their separate caps. Returns false if player is already at that cap.
+        private bool TryAddPotion(PotionTypes potionType)
+        {
+            int quantity = 0;
+            if (potionType == PotionTypes.Health)
+            {
+                quantity = _quantityHealth;
+            }
+            else if (potionType == PotionTypes.Energy)
+            {
+                quantity = _quantityEnergy;
+            }
+
+            quantity++;
+            if (quantity > _potionCap)
+            {
+                quantity = _potionCap;
+                return false;
+            }
+
+            if (potionType == PotionTypes.Health)
+            {
+                _quantityHealth++;
+            }
+            else if (potionType == PotionTypes.Energy)
+            {
+                _quantityEnergy++;
+            }
+
+            SoundSettings.PlaySfx(_audioSource, _pickupClip);
+            return true;
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            if (collision.TryGetComponent(out HealthPotionPickup healthPickup))
+            {
+                if (TryAddPotion(PotionTypes.Health))
+                {
+                    Destroy(collision.gameObject);
+                }
+            }
+            if (collision.TryGetComponent(out EnergyPotionPickup energyPickup))
+            {
+                if (TryAddPotion(PotionTypes.Energy))
+                {
+                    Destroy(collision.gameObject);
+                }
+            }
+        }
+
+        // Player attempts to drink a potion
+        public bool TryDrinkPotion(PotionTypes potionType)
+        {
+            if (potionType == PotionTypes.Health)
+            {
+                // Ignore if the player has none, is at full health, or it is on CD
+                if (_quantityHealth == 0 || _health.CurrentHealth == _health.MaxHealth || _onCooldown)
+                {
+                    return false;
+                }
+                _healthPotion.Use(gameObject);
+                _quantityHealth--;
+            }
+
+            else if (potionType == PotionTypes.Energy)
+            {
+                // Ignore if the player has none, is at full energy, or it is on CD
+                if (_quantityEnergy == 0 || _energy.CurrentEnergy == _energy.MaxEnergy || _onCooldown)
+                {
+                    return false;
+                }
+                _energyPotion.Use(gameObject);
+                _quantityEnergy--;
+            }
+
+            SoundSettings.PlaySfx(_audioSource, _drinkClip);
+            _onCooldown = true;
+            return true;
+        }
+    }
+}

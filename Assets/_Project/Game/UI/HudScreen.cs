@@ -88,7 +88,7 @@ namespace DebtDungeon.Game
         private StatusEffects _statusEffects;
         private PlayerEnergy _energy;
         private AbilityRunner _abilityRunner;
-        private HealthPotions _potions;
+        private Potions _potions;
         private ICombatState _combatState;
         private bool _hasLookedForPlayerParts;
 
@@ -210,7 +210,7 @@ namespace DebtDungeon.Game
             _combatState = _bootstrap.PlayerObject.GetComponent<ICombatState>();
             _energy = _bootstrap.PlayerObject.GetComponent<PlayerEnergy>();
             _abilityRunner = _bootstrap.PlayerObject.GetComponent<AbilityRunner>();
-            _potions = _bootstrap.PlayerObject.GetComponent<HealthPotions>();
+            _potions = _bootstrap.PlayerObject.GetComponent<Potions>();
 
             if (_abilityRunner != null)
             {
@@ -357,11 +357,11 @@ namespace DebtDungeon.Game
                 return;
             }
 
-            _energyOrb.Set(_energy.EnergyCurrent, _energy.EnergyMax);
-            if (_energy.EnergyCurrent != _lastEnergyCurrent || _energy.EnergyMax != _lastEnergyMax)
+            _energyOrb.Set(_energy.CurrentEnergy, _energy.MaxEnergy);
+            if (_energy.CurrentEnergy != _lastEnergyCurrent || _energy.MaxEnergy != _lastEnergyMax)
             {
-                _lastEnergyCurrent = _energy.EnergyCurrent;
-                _lastEnergyMax = _energy.EnergyMax;
+                _lastEnergyCurrent = _energy.CurrentEnergy;
+                _lastEnergyMax = _energy.MaxEnergy;
                 _energyCaption.text = $"ENERGY {_lastEnergyCurrent}/{_lastEnergyMax}";
             }
         }
@@ -386,7 +386,7 @@ namespace DebtDungeon.Game
                 return;
             }
 
-            int energy = _energy != null ? _energy.EnergyCurrent : int.MaxValue;
+            int energy = _energy != null ? _energy.CurrentEnergy : int.MaxValue;
             foreach (AbilitySlotView slot in _abilitySlots)
             {
                 AbilityDefinition ability = _abilityRunner.GetSlot(slot.SlotNumber);
@@ -394,7 +394,7 @@ namespace DebtDungeon.Game
                 slot.UpdateFlash();
             }
 
-            _potionSlot.Show(_potions != null ? _potions.Quantity : 0);
+            _potionSlot.Show(_potions != null ? _potions.QuantityHealth : 0);
         }
 
         private static void SetActiveIfChanged(GameObject target, bool visible)
