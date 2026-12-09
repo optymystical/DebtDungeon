@@ -40,7 +40,7 @@ namespace DebtDungeon.Core
         public static event Action<int> GoldCollected;
 
         /// <summary>The player found health potions (the count), e.g. in a chest. Raised by Game's chests. Player's potion system adds them.</summary>
-        public static event Action<int> PotionFound;
+        public static event Action<PointerType> SpawnPotion;
 
         /// <summary>
         /// The game flow changed state (previous, current). Raised by Game. Player ignores attack and ability input
@@ -103,9 +103,9 @@ namespace DebtDungeon.Core
         }
 
         /// <summary>Announces found health potions.</summary>
-        public static void RaisePotionFound(int count)
+        public static void RaiseSpawnPotion(PointerType potionType)
         {
-            PotionFound?.Invoke(count);
+            SpawnPotion?.Invoke(potionType);
         }
 
         /// <summary>Announces a game state change. Only Game's state machine should call this.</summary>
@@ -130,7 +130,7 @@ namespace DebtDungeon.Core
             SpawnerDestroyed = null;
             RaidStarted = null;
             GoldCollected = null;
-            PotionFound = null;
+            SpawnPotion = null;
             GameStateChanged = null;
             CurrentGameState = GameState.MainMenu;
         }
