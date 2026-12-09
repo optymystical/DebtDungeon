@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6070218691388063656}
   - component: {fileID: 3387175383435599440}
-  - component: {fileID: 637786627402056514}
+  - component: {fileID: 8150371377232422176}
   - component: {fileID: 6500989363597975720}
   - component: {fileID: 3403093708445954116}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: ScrollBolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80,7 +80,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2609442706
+  m_SortingLayerID: -1685524590
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
@@ -94,8 +94,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!70 &637786627402056514
-CapsuleCollider2D:
+--- !u!58 &8150371377232422176
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -129,8 +129,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
-  m_Direction: 0
+  m_Radius: 0.5
 --- !u!50 &6500989363597975720
 Rigidbody2D:
   serializedVersion: 5
