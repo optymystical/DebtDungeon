@@ -425,8 +425,6 @@ namespace DebtDungeon.Player
 
         public bool TryUseBasicAttack(Vector2 direction)
         {
-            _playerCombatState.MarkInCombat();
-
             BasicAttackDefinition basicAttack = null;
 
             // Since player should only have one, find first basic attack
