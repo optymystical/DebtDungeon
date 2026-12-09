@@ -39,12 +39,12 @@ namespace DebtDungeon.Player
 
         private void OnEnable()
         {
-            //GameEvents.SpawnPotion += OnSpawnPotion;
+            GameEvents.SpawnPotion += OnSpawnPotion;
         }
 
         private void OnDisable()
         {
-            //GameEvents.SpawnPotion -= OnSpawnPotion;
+            GameEvents.SpawnPotion -= OnSpawnPotion;
         }
 
         // Simple timer for the potion cooldown
@@ -62,7 +62,7 @@ namespace DebtDungeon.Player
         }
 
         // If the player's potions are already capped, nothing happens (potion is destroyed, essentially)
-        private void OnSpawnPotion(ConsumableDefinition potion, Transform spawnPoint)
+        private void OnSpawnPotion(int count, Vector2 spawnPoint)
         {
             // Instantiate potion near spawnPoint, but not where player is
 

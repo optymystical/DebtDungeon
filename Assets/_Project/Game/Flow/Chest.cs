@@ -7,7 +7,7 @@ namespace DebtDungeon.Game
 {
     /// <summary>
     /// A chest on a floor's Chest spawn point. The player opens it with Interact (F) while standing beside it: it pays
-    /// its gold through GameEvents.GoldCollected (the HUD and run stats count it) and sometimes holds a health potion.
+    /// its gold through GameEvents.GoldCollected (the HUD and run stats count it) and sometimes holds potions.
     /// Unopened chests pulse so they're easy to spot; opening one gives a quick pop and dims it.
     /// While the player stands beside an unopened chest, a "[F] Open" prompt fades in above it.
     /// </summary>
@@ -114,12 +114,13 @@ namespace DebtDungeon.Game
             GameplaySounds.PlayChestOpen(); // the coin sound follows from GoldCollected below
 
             GameEvents.RaiseGoldCollected(_reward.Gold);
-            if (_reward.HasPotion)
+            if (_reward.Potions > 0)
             {
-                GameEvents.RaisePotionFound(1);
+                GameEvents.RaiseSpawnPotion(_reward.Potions, transform.position);
             }
 
-            Debug.Log("Chest opened: " + _reward.Gold + " gold" + (_reward.HasPotion ? " and a health potion." : "."), this);
+            Debug.Log("Chest opened: " + _reward.Gold + " gold" + (_reward.Potions > 0 ? " and "
+                + _reward.Potions + " potion." : "."), this);
         }
 
         // Grows the unopened chest a little and back, so it stands out on the floor
