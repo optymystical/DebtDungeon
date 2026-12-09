@@ -12,13 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77886d4b7a4a77041ab767c862fa3a6d, type: 3}
   m_Name: Armor_LeatherJerkin
   m_EditorClassIdentifier: DebtDungeon.Progression::DebtDungeon.Progression.ArmorDefinition
-  _id: 
-  _displayName: 
-  _description: 
+  _id: leather_jerkin
+  _displayName: Leather Jerkin
+  _description: Light armor (1 burden step). Absorbs Physical damage; breaks at 0
+    until repaired at the station.
   _icon: {fileID: 0}
   _statBonuses: []
   _grantedAbilities: []
-  _tags: 
-  _weight: 1
-  _durability: 40
-  _limit: 8
+  _tags: 01000000
+  _weight: 0
+  _durability: 20
+  _limit: 4

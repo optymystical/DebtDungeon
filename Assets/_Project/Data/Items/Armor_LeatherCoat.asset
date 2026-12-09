@@ -19,7 +19,7 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _statBonuses: []
   _grantedAbilities: []
-  _tags: 
+  _tags: 02000000
   _weight: 1
   _durability: 40
   _limit: 8

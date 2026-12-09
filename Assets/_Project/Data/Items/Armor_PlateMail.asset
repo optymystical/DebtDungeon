@@ -21,5 +21,5 @@ MonoBehaviour:
   _grantedAbilities: []
   _tags: 
   _weight: 2
-  _durability: 80
-  _limit: 16
+  _durability: 60
+  _limit: 12
