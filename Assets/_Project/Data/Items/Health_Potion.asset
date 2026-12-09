@@ -17,4 +17,4 @@ MonoBehaviour:
   _description: An alchemical concoction that heals the player's wounds.
   _icon: {fileID: 8861937640472561223, guid: b61933a57caa36e4b9385d69fe52e5b2, type: 3}
   _cost: 5
-  _magnitude: 30
+  _magnitude: 50

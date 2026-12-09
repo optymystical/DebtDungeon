@@ -38,8 +38,8 @@ namespace DebtDungeon.Game.Tests
             System.Random random = new System.Random(2);
             for (int i = 0; i < Rolls; i++)
             {
-                Assert.IsFalse(ChestLoot.Roll(random, 1, BaseGold, GoldPerDepth, Variance, 0f).HasPotion);
-                Assert.IsTrue(ChestLoot.Roll(random, 1, BaseGold, GoldPerDepth, Variance, 1f).HasPotion);
+                Assert.IsFalse(ChestLoot.Roll(random, 1, BaseGold, GoldPerDepth, Variance, 0f).Potions > 0);
+                Assert.IsTrue(ChestLoot.Roll(random, 1, BaseGold, GoldPerDepth, Variance, 1f).Potions > 0);
             }
         }
 
@@ -50,7 +50,7 @@ namespace DebtDungeon.Game.Tests
             ChestReward second = ChestLoot.Roll(new System.Random(77), 2, BaseGold, GoldPerDepth, Variance, 0.25f);
 
             Assert.AreEqual(first.Gold, second.Gold);
-            Assert.AreEqual(first.HasPotion, second.HasPotion);
+            Assert.AreEqual(first.Potions > 0, second.Potions > 0);
         }
 
         private static float AverageGold(int depth)

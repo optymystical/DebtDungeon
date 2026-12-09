@@ -457,8 +457,6 @@ namespace DebtDungeon.Player
         /// <summary>Uses the ability in a key slot, aimed in direction (player to mouse).</summary>
         public bool TryUseAbility(int num, Vector2 direction)
         {
-            _playerCombatState.MarkInCombat();
-
             // Identify which ability is being used
             AbilityDefinition activeAbility = GetSlot(num);
 

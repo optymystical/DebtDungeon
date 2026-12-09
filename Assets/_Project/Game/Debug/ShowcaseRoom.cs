@@ -612,10 +612,10 @@ namespace DebtDungeon.Game
             if (_chestPrefab != null)
             {
                 Chest goldChest = Instantiate(_chestPrefab, At(GoldChestSpot), Quaternion.identity, _roomRoot.transform);
-                goldChest.Initialize(new ChestReward(ShowcaseChestGold, false));
+                goldChest.Initialize(new ChestReward(ShowcaseChestGold, 0));
 
                 Chest potionChest = Instantiate(_chestPrefab, At(PotionChestSpot), Quaternion.identity, _roomRoot.transform);
-                potionChest.Initialize(new ChestReward(ShowcaseChestGold, true));
+                potionChest.Initialize(new ChestReward(ShowcaseChestGold, 1));
             }
 
             if (_exitPrefab != null)
