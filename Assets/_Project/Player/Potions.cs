@@ -49,12 +49,14 @@ namespace DebtDungeon.Player
         private void OnEnable()
         {
             GameEvents.SpawnPotion += OnSpawnPotion;
+            GameEvents.ActorKilled += OnActorKilled;
             GameEvents.FloorGenerated += OnFloorGenerated;
         }
 
         private void OnDisable()
         {
             GameEvents.SpawnPotion -= OnSpawnPotion;
+            GameEvents.ActorKilled -= OnActorKilled;
             GameEvents.FloorGenerated -= OnFloorGenerated;
         }
 
@@ -91,6 +93,21 @@ namespace DebtDungeon.Player
 
                 // Instantiate potion near spawnPoint
                 Instantiate(potion, spawnPoint + edgePoint, Quaternion.identity);
+            }
+        }
+
+        // Mobs have a chance to drop a potion based on their rarity
+        private void OnActorKilled(KillInfo info)
+        {
+            if (info.VictimFaction == Faction.Player)
+            {
+                return;
+            }
+
+            bool dropPotion = _random.NextDouble() < 0.25f ? true : false;
+            if (dropPotion)
+            {
+                OnSpawnPotion(1, info.Position);
             }
         }
 
