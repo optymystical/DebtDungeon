@@ -2,7 +2,6 @@ using Codice.Client.BaseCommands;
 using DebtDungeon.Core;
 using System;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 namespace DebtDungeon.Player
 {
@@ -109,12 +108,36 @@ namespace DebtDungeon.Player
         // Mobs have a chance to drop a potion based on their rarity
         private void OnActorKilled(KillInfo info)
         {
+            // Ignore player deaths
             if (info.VictimFaction == Faction.Player)
             {
                 return;
             }
 
-            bool dropPotion = _random.NextDouble() < 0.25f ? true : false;
+            // Potion drop chance: common 1%, uncommon 5%, rare 10%, boss 25%
+            float chance = 0f;
+            switch (info.VictimRarity)
+            {
+                case MobRarity.Common:
+                    Debug.Log("Common");
+                    chance = _commonChance;
+                    break;
+                case MobRarity.Uncommon:
+                    Debug.Log("Uncommon");
+                    chance = _uncommonChance;
+                    break;
+                case MobRarity.Rare:
+                    Debug.Log("Rare");
+                    chance = _rareChance;
+                    break;
+                case MobRarity.Boss:
+                    Debug.Log("Boss");
+                    chance = _bossChance;
+                    break;
+            }
+
+            // Spawn a potion at the dead mob's position, if there is one
+            bool dropPotion = _random.NextDouble() < chance;
             if (dropPotion)
             {
                 OnSpawnPotion(1, info.Position);
