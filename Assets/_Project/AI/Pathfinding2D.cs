@@ -81,14 +81,26 @@ namespace DebtDungeon.AI
                     }
 
                     // 1. Check FloorQuery if available, else Physics overlap on Walls layer
-                    if (floorWalkableCheck != null)
+                    //if (floorWalkableCheck != null)
+                    //{
+                    //    if (!floorWalkableCheck(neighbor))
+                    //    {
+                    //        continue;
+                    //    }
+                    //}
+                    //else if (Physics2D.OverlapBox(NodeCenter(neighbor), Vector2.one * NodeRadius * 2f, 0f, obstacleMask) != null)
+                    //{
+                    //    continue;
+                    //}
+
+                    if (floorWalkableCheck != null && !floorWalkableCheck(neighbor))
                     {
-                        if (!floorWalkableCheck(neighbor))
-                        {
-                            continue;
-                        }
+                        continue;
                     }
-                    else if (Physics2D.OverlapBox(NodeCenter(neighbor), Vector2.one * NodeRadius * 2f, 0f, obstacleMask) != null)
+
+                    // 2. Structure & dynamic obstacle colliders
+                    if (obstacleMask.value != 0 &&
+                        Physics2D.OverlapBox(NodeCenter(neighbor), Vector2.one * NodeRadius * 2f, 0f, obstacleMask) != null)
                     {
                         continue;
                     }

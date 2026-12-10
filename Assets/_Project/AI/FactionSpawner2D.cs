@@ -16,7 +16,12 @@ namespace DebtDungeon.AI
     [RequireComponent(typeof(Health))]
     public class FactionSpawner2D : MonoBehaviour, IKillReward
     {
-        private const float DefaultSpawnRadius = 0.8f;
+        //private const float DefaultSpawnRadius = 0.8f;       
+
+        [Header("Spawn Offsets")]
+        [SerializeField, Min(0.5f)] private float _spawnRadius = 1.6f;
+        [SerializeField, Min(0.5f)] private float _bossSpawnOffset = 2.0f;
+
         private const float HitFlashDuration = 0.1f;
 
         [Header("Spawner Identity & Rewards")]
@@ -61,7 +66,7 @@ namespace DebtDungeon.AI
         [Header("Hut Boss")]
         [SerializeField] private GameObject _bossPrefab;
         [SerializeField] private UnitConfig _bossConfig;
-        [SerializeField] private float _bossSpawnOffset = 1.4f;
+        //[SerializeField] private float _bossSpawnOffset = 1.4f;
 
         private bool _bossSpawned;
 
@@ -370,18 +375,19 @@ namespace DebtDungeon.AI
         {
             for (int attempt = 0; attempt < 10; attempt++)
             {
-                Vector2 candidate = (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * DefaultSpawnRadius;
+                Vector2 candidate = (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * _spawnRadius;
                 if (IsPositionWalkable(candidate))
                 {
                     return candidate;
                 }
             }
 
-            // Widen search radius to 1.6 units if immediate perimeter is blocked
+            // Widen search radius if immediate perimeter is blocked
+            float fallbackRadius = _spawnRadius + 0.8f;
             for (int i = 0; i < 12; i++)
             {
                 float angle = i * Mathf.PI * 2f / 12f;
-                Vector2 candidate = (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 1.6f;
+                Vector2 candidate = (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * fallbackRadius;
                 if (IsPositionWalkable(candidate))
                 {
                     return candidate;

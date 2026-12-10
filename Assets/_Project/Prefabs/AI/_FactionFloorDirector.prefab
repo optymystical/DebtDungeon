@@ -119,7 +119,7 @@ MonoBehaviour:
   _strayStartClearance: 14
   _mimicPrefab: {fileID: 4645621396471598311, guid: 61be3de02395ebe458da74a38da305e4, type: 3}
   _mimicConfig: {fileID: 11400000, guid: e6344fceed2c4a2439612706a8b75232, type: 2}
-  _mimicChestChance: 0.987
+  _mimicChestChance: 1
   _maxMimicsPerFloor: 7
   _mimicStartClearance: 12
   _raidSettings:
