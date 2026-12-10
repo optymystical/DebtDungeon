@@ -3,6 +3,12 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.17 — Dec 9, 2026
+
+- New `MobRarity` enum (`Common`, `Uncommon`, `Rare`, `Boss`), `IKillReward.Rarity` (defaults to `Common`), and
+  `KillInfo.VictimRarity` (filled by `Health` at death). Lets Player/Game scale potion drop rates on
+  `GameEvents.ActorKilled` without referencing AI. Additive. *(2, 3, UI)*
+
 ## v1.16 — Dec 6, 2026
 
 - `SpriteRig2D` fog-of-war support, for Game's new `FogOfWar`: static `Active` (every enabled rig), `IsMobile`

@@ -129,6 +129,13 @@ namespace DebtDungeon.AI
         [Tooltip("No stray is placed closer than this to the player's start.")]
         [SerializeField, Min(0f)] private float _strayStartClearance = 14f;
 
+        [Header("Mimic Spawns")]        
+        [SerializeField] private GameObject _mimicPrefab;
+        [SerializeField] private UnitConfig _mimicConfig;        
+        [SerializeField, Range(0f, 1f)] private float _mimicChestChance = 0.25f;
+        [SerializeField, Min(0)] private int _maxMimicsPerFloor = 2;        
+        [SerializeField, Min(0f)] private float _mimicStartClearance = 12f;
+
         [Header("Per-Faction Raid Scheduler")]
         [SerializeField]
         private List<FactionRaidSettings> _raidSettings = new List<FactionRaidSettings>
@@ -143,6 +150,7 @@ namespace DebtDungeon.AI
 
         private readonly Dictionary<Faction, List<FactionAI2D>> _unitsByFaction = new Dictionary<Faction, List<FactionAI2D>>();
         private readonly List<FactionSpawner2D> _activeSpawners = new List<FactionSpawner2D>();
+        private readonly List<MimicAmbush2D> _activeMimics = new List<MimicAmbush2D>();
 
         private IFloorQuery _currentFloor;
         private int _generatedFloorCount;
@@ -295,6 +303,7 @@ namespace DebtDungeon.AI
             CleanupPreviousFloorEntities();
             _unitsByFaction.Clear();
             _activeSpawners.Clear();
+            _activeMimics.Clear();
             EnsureFactionBuckets();
 
             if (_currentFloor == null)
@@ -332,6 +341,15 @@ namespace DebtDungeon.AI
                     Destroy(_activeSpawners[i].gameObject);
                 }
             }
+
+            for (int i = 0; i < _activeMimics.Count; i++)
+            {
+                if (_activeMimics[i] != null)
+                {
+                    Destroy(_activeMimics[i].gameObject);
+                }
+            }
+
             SlowWebTile2D[] webs = FindObjectsByType<SlowWebTile2D>(FindObjectsSortMode.None);
             for (int i = 0; i < webs.Length; i++)
             {
@@ -481,6 +499,7 @@ namespace DebtDungeon.AI
 
             // 3. Populate extra neutral encounters on walkable neutral chunks
             SpawnNeutralEncounters(floor);
+            SpawnMimicEncounters(floor);
         }
 
         // QoL pass (Chris/Claude, Dec 6): a few strays in the Neutral chunks, mostly from the faction that has no
@@ -599,6 +618,99 @@ namespace DebtDungeon.AI
             }
         }
 
+        private void SpawnMimicEncounters(IFloorQuery floor)
+        {
+            if (_mimicPrefab == null || _maxMimicsPerFloor <= 0 || _mimicChestChance <= 0f)
+            {
+                return;
+            }
+
+            IReadOnlyList<SpawnPoint> spawnPoints = floor.GetSpawnPoints();
+            if (spawnPoints == null)
+            {
+                return;
+            }
+
+            int spawned = 0;
+            for (int i = 0; i < spawnPoints.Count && spawned < _maxMimicsPerFloor; i++)
+            {
+                SpawnPoint sp = spawnPoints[i];
+                if (sp.Type != SpawnPointType.Chest)
+                {
+                    continue;
+                }
+
+                if (UnityEngine.Random.value > _mimicChestChance)
+                {
+                    continue;
+                }
+
+                if (!TryFindOffsetMimicTile(floor, sp.Position, out Vector3 mimicPos))
+                {
+                    continue;
+                }
+
+                if (Vector3.Distance(mimicPos, floor.PlayerStart) < _mimicStartClearance)
+                {
+                    continue;
+                }
+
+                GameObject mimicObj = Instantiate(_mimicPrefab, mimicPos, Quaternion.identity);
+
+                if (mimicObj.TryGetComponent(out CombatAgent2D combat) && _mimicConfig != null)
+                {
+                    combat.Initialize(_mimicConfig);
+                }
+
+                if (mimicObj.TryGetComponent(out FactionAI2D ai))
+                {
+                    ai.SetFloorQuery(floor);
+                    ai.ConfigureRole(UnitRole.Resident, mimicPos, _obstacleMask, _factionData, mimicPos);
+                    ai.SetPatrolScope(PatrolScope.Wilds);
+                }
+
+                if (mimicObj.TryGetComponent(out MimicAmbush2D mimic))
+                {
+                    _activeMimics.Add(mimic);
+                }
+
+                spawned++;
+            }
+        }
+
+        private bool TryFindOffsetMimicTile(IFloorQuery floor, Vector3 chestPos, out Vector3 mimicPos)
+        {
+            mimicPos = chestPos;
+            Vector2Int chestCell = floor.WorldToCell(chestPos);
+            Vector2Int chunkCell = floor.TileToChunkCell(chestCell);
+            BoundsInt chunkBounds = floor.GetChunkTileBounds(chunkCell);
+
+            // Pick a walkable tile 2..5 tiles away inside the same chunk so it never stacks on the real chest
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                int dx = UnityEngine.Random.Range(-5, 6);
+                int dy = UnityEngine.Random.Range(-5, 6);
+                if (Mathf.Abs(dx) < 2 && Mathf.Abs(dy) < 2)
+                {
+                    continue;
+                }
+
+                Vector2Int candidate = new Vector2Int(chestCell.x + dx, chestCell.y + dy);
+                if (!chunkBounds.Contains(new Vector3Int(candidate.x, candidate.y, 0)))
+                {
+                    continue;
+                }
+
+                if (floor.IsWalkable(candidate))
+                {
+                    mimicPos = floor.CellToWorld(candidate);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         // Roulette-wheel pick: roll 0..total and walk the list until the running sum passes the roll.
         private static FactionSpawnSet PickWeightedSet(List<FactionSpawnSet> sets, List<float> weights, float total)
         {
@@ -674,6 +786,7 @@ namespace DebtDungeon.AI
         private void RemoveDeadUnits()
         {
             _activeSpawners.RemoveAll(s => s == null || s.IsDestroyed);
+            _activeMimics.RemoveAll(m => m == null);
 
             foreach (KeyValuePair<Faction, List<FactionAI2D>> pair in _unitsByFaction)
             {
