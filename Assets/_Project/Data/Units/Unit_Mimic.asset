@@ -33,6 +33,7 @@ MonoBehaviour:
   PoisonDurationSeconds: 4
   DisplayName: Goblin Grunt
   Style: 0
+  Rarity: 2
   GoldDropAmount: 30
   XpReward: 35
   SightRadius: 8.5

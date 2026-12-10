@@ -33,6 +33,7 @@ MonoBehaviour:
   PoisonDurationSeconds: 4
   DisplayName: Undead Bloater
   Style: 0
+  Rarity: 2
   GoldDropAmount: 5
   XpReward: 10
   SightRadius: 7.5
