@@ -2,7 +2,6 @@ using Codice.Client.BaseCommands;
 using DebtDungeon.Core;
 using System;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 namespace DebtDungeon.Player
 {
@@ -30,10 +29,10 @@ namespace DebtDungeon.Player
         [SerializeField] private int _cooldown = 5;
         [SerializeField] private float _spawnDistance = 0.5f;
         [SerializeField] private float _potionTypeChance = 0.5f;
-        [SerializeField] private float _commonChance = 1f;
-        [SerializeField] private float _uncommonChance = 5f;
-        [SerializeField] private float _rareChance = 10f;
-        [SerializeField] private float _bossChance = 25f;
+        [SerializeField] private float _commonChance = 0.01f;
+        [SerializeField] private float _uncommonChance = 0.05f;
+        [SerializeField] private float _rareChance = 0.10f;
+        [SerializeField] private float _bossChance = 0.25f;
 
         private int _quantityHealth = 0;
         private int _quantityEnergy = 0;
@@ -109,12 +108,32 @@ namespace DebtDungeon.Player
         // Mobs have a chance to drop a potion based on their rarity
         private void OnActorKilled(KillInfo info)
         {
+            // Ignore player deaths
             if (info.VictimFaction == Faction.Player)
             {
                 return;
             }
 
-            bool dropPotion = _random.NextDouble() < 0.25f ? true : false;
+            // Potion drop chance: common 1%, uncommon 5%, rare 10%, boss 25%
+            float chance = 0f;
+            switch (info.VictimRarity)
+            {
+                case MobRarity.Common:
+                    chance = _commonChance;
+                    break;
+                case MobRarity.Uncommon:
+                    chance = _uncommonChance;
+                    break;
+                case MobRarity.Rare:
+                    chance = _rareChance;
+                    break;
+                case MobRarity.Boss:
+                    chance = _bossChance;
+                    break;
+            }
+
+            // Spawn a potion at the dead mob's position, if there is one
+            bool dropPotion = _random.NextDouble() < chance;
             if (dropPotion)
             {
                 OnSpawnPotion(1, info.Position);
