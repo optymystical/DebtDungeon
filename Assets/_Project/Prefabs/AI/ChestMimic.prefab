@@ -330,7 +330,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.MimicAmbush2D
   _closedChestSprite: {fileID: 511718247395799733, guid: 1f457fc36b55cd498a2ebf894d6cbaaf, type: 3}
   _interactRadius: 1.15
-  _interactKey: 102
   _playerMask:
     serializedVersion: 2
     m_Bits: 64
@@ -383,7 +382,7 @@ MonoBehaviour:
   _hurtSeconds: 0.14
   _walkThreshold: 0.15
   _rotate: 1
-  _faceMovement: 1
+  _faceMovement: 0
   _turnSpeed: 900
 --- !u!1 &4658487548104567781
 GameObject:
