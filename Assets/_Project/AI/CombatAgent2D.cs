@@ -45,6 +45,7 @@ namespace DebtDungeon.AI
 
         public int XpReward => _stats != null ? _stats.XpReward : 10;
         public int GoldReward => _stats != null ? _stats.GoldDropAmount : 5;
+        public MobRarity Rarity => _stats != null ? _stats.Rarity : MobRarity.Common;
 
         private bool _statsCloned;
 

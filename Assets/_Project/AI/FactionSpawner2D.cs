@@ -83,6 +83,8 @@ namespace DebtDungeon.AI
         public string DisplayName => !string.IsNullOrWhiteSpace(_displayName) ? _displayName : gameObject.name;
         public int XpReward => _xpReward;
         public int GoldReward => _goldReward;
+        [SerializeField] private MobRarity _rarity = MobRarity.Rare;
+        public MobRarity Rarity => _rarity;
 
         public Faction Faction => _health != null ? _health.Faction : Faction.Neutral;
         public bool IsDestroyed => _health == null || !_health.IsAlive;
