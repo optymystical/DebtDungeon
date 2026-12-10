@@ -16,9 +16,9 @@ namespace DebtDungeon.Progression.Tests
             Assert.IsTrue(PlayerProgression.IsPlayerKill(Kill(Faction.Goblin, Faction.Player)));
         }
 
-        // Acceptance test (Trello): does each level grant exactly 3 stat points and 1 skill point?
+        // Acceptance test (Trello): does each level grant exactly 1 skill point? (Stats grow by preset since Dec 9.)
         [Test]
-        public void EachLevel_GrantsThreeStatPointsAndOneSkillPoint()
+        public void EachLevel_GrantsOneSkillPoint()
         {
             CharacterProgress progress = new CharacterProgress(DefaultCurve());
             int startingSkillPoints = progress.UnspentSkillPoints;
@@ -26,7 +26,6 @@ namespace DebtDungeon.Progression.Tests
             progress.AddXp(50);
 
             Assert.AreEqual(2, progress.Level);
-            Assert.AreEqual(3, progress.UnspentStatPoints);
             Assert.AreEqual(startingSkillPoints + 1, progress.UnspentSkillPoints);
         }
 
@@ -63,7 +62,6 @@ namespace DebtDungeon.Progression.Tests
             Assert.AreEqual(10, progress.Level);
             Assert.IsTrue(progress.IsMaxLevel);
             Assert.AreEqual(0, progress.CurrentXp);
-            Assert.AreEqual(27, progress.UnspentStatPoints);
             Assert.AreEqual(10, progress.UnspentSkillPoints);
             Assert.AreEqual(0, progress.AddXp(50));
         }
@@ -87,7 +85,6 @@ namespace DebtDungeon.Progression.Tests
 
             Assert.IsTrue(progress.TryUseSkillPoint());
             Assert.IsFalse(progress.TryUseSkillPoint());
-            Assert.IsFalse(progress.TryUseStatPoint());
         }
 
         private static LevelCurveDefinition DefaultCurve()

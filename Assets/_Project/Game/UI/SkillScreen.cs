@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DebtDungeon.Core;
+using DebtDungeon.Player;
 using DebtDungeon.Progression;
 using TMPro;
 using UnityEngine;
@@ -9,9 +10,12 @@ using UnityEngine.UI;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The character screen (Tab): spend stat points, buy skill tree nodes, see owned abilities and worn gear.
-    /// All rules live in Progression (CharacterData, CharacterSkills); this class only draws them and passes
-    /// clicks along, so refusals (in combat, no points, wrong archetype) come back as text from the same rules.
+    /// The character screen (Tab). Two pages:
+    ///   Character: who you are, how each stat grows per level, HP, energy, burden, worn gear and owned abilities.
+    ///   Skill Trees: buy skill tree nodes with skill points.
+    /// Stats are no longer spent by hand (Beta): they grow by the preset's growth each level (CharacterData), so the
+    /// Character page only reads them. All rules live in Progression (CharacterData, CharacterSkills); this class only
+    /// draws them and passes clicks along, so refusals (in combat, no points) come back as text from the same rules.
     /// Buying a node in a tree the worn gear can't use asks first, since its abilities stay inactive until that gear
     /// is worn. It doesn't pause the game. Put it on the GameManager's object in the Main scene, next to PlayerBootstrap.
     /// </summary>
@@ -21,6 +25,8 @@ namespace DebtDungeon.Game
         private static readonly EquipmentSlot[] WornSlots =
             { EquipmentSlot.Weapon, EquipmentSlot.Armor, EquipmentSlot.Foci, EquipmentSlot.Shroud };
 
+        private enum Page { Character, SkillTrees }
+
         [Tooltip("Leave empty to use the PlayerBootstrap on this object.")]
         [SerializeField] private PlayerBootstrap _bootstrap;
 
@@ -29,17 +35,32 @@ namespace DebtDungeon.Game
 
         private CharacterData _character;
         private ICombatState _combatState;
+        private PlayerEnergy _energy;
         private List<SkillTreeDefinition> _trees = new List<SkillTreeDefinition>();
         private bool _isDirty;
+        private Page _page = Page.Character;
 
         // The in-combat value the open screen was last drawn with. Combat has no event, so Update compares
         // against this and redraws when it flips (buttons unlock as soon as combat ends, and lock if it starts).
         private bool _wasInCombat;
 
         private GameObject _root;
+
+        // Header: one button per page. The open page's button is greyed out (not clickable).
+        private Button _characterTabButton;
+        private Button _treesTabButton;
+
+        // Character page: three fixed columns.
+        private GameObject _characterPage;
         private RectTransform _statsList;
+        private RectTransform _resourcesList;
+        private RectTransform _gearList;
+
+        // Skill Trees page: a points line above the tree panels.
+        private GameObject _treesPage;
+        private TextMeshProUGUI _treePointsText;
         private RectTransform _treeRow;
-        private RectTransform _ownedList;
+
         private TextMeshProUGUI _detailsText;
         private TextMeshProUGUI _statusText;
 
@@ -73,8 +94,13 @@ namespace DebtDungeon.Game
             _character = _bootstrap.Character;
             _trees = _bootstrap.Catalog.GetSkillTrees(_character.Archetype);
 
-            // Null until Player's In-combat flag exists; null means "not in combat", so spending is allowed.
-            _combatState = _bootstrap.PlayerObject != null ? _bootstrap.PlayerObject.GetComponent<ICombatState>() : null;
+            if (_bootstrap.PlayerObject != null)
+            {
+                // Null until Player's In-combat flag exists; null means "not in combat", so buying is allowed.
+                _combatState = _bootstrap.PlayerObject.GetComponent<ICombatState>();
+                // Null if the player has no energy component; the energy line then shows a dash.
+                _energy = _bootstrap.PlayerObject.GetComponent<PlayerEnergy>();
+            }
 
             _character.Progress.ProgressChanged += MarkDirty;
             _character.Stats.StatsChanged += MarkDirty;
@@ -126,7 +152,7 @@ namespace DebtDungeon.Game
                 }
             }
 
-            // Several events can fire in one frame (e.g. a level-up changes points and stats); redraw once.
+            // Several events can fire in one frame (a level-up changes XP, stats and points); redraw once.
             if (_isDirty && _root.activeSelf)
             {
                 _isDirty = false;
@@ -146,13 +172,38 @@ namespace DebtDungeon.Game
         {
             HideConfirm();
             _root.SetActive(open);
-            if (open)
+            if (!open)
             {
-                _wasInCombat = IsInCombat();
-                _statusText.text = string.Empty;
-                _detailsText.text = "Hover a stat, node or ability for details.";
-                Redraw();
+                return;
             }
+
+            // The level-up banner says "Skill point ready: press TAB", so with a point to spend we open on the trees.
+            // Otherwise the screen reopens on whichever page was last used.
+            if (_character.Progress.UnspentSkillPoints > 0)
+            {
+                _page = Page.SkillTrees;
+            }
+
+            _wasInCombat = IsInCombat();
+            _statusText.text = string.Empty;
+            ShowPage(_page);
+        }
+
+        private void ShowPage(Page page)
+        {
+            _page = page;
+            HideConfirm();
+            _characterPage.SetActive(page == Page.Character);
+            _treesPage.SetActive(page == Page.SkillTrees);
+
+            // The open page's button can't be pressed, which also shows which page you're on.
+            _characterTabButton.interactable = page != Page.Character;
+            _treesTabButton.interactable = page != Page.SkillTrees;
+
+            _detailsText.text = page == Page.Character
+                ? "Hover a stat, gear or ability for details."
+                : "Hover a tree or node for details.";
+            Redraw();
         }
 
         private void MarkDirty()
@@ -176,59 +227,151 @@ namespace DebtDungeon.Game
 
         // ----- Drawing -----
 
+        // Only the open page is rebuilt; the hidden one is redrawn when it's shown (ShowPage calls Redraw).
         private void Redraw()
         {
-            DrawStats();
-            DrawTrees();
-            DrawOwned();
+            int points = _character.Progress.UnspentSkillPoints;
+            UIKit.SetButtonLabel(_treesTabButton, points > 0 ? $"Skill Trees  ({points})" : "Skill Trees");
+
+            if (_page == Page.Character)
+            {
+                DrawStats();
+                DrawResources();
+                DrawGear();
+            }
+            else
+            {
+                DrawTrees();
+            }
         }
 
         private void DrawStats()
         {
             UIKit.ClearChildren(_statsList);
             CharacterProgress progress = _character.Progress;
+            PresetDefinition preset = _character.Preset;
+
+            UIKit.CreateText(_statsList, _character.Name, 32f, TextAlignmentOptions.Left, UIKit.TextColor);
+            if (preset != null)
+            {
+                TextMeshProUGUI presetLabel = UIKit.CreateText(_statsList, $"{_character.Archetype} · {preset.DisplayName}", 24f, TextAlignmentOptions.Left, UIKit.Accent);
+                presetLabel.raycastTarget = true;
+                UITooltipTarget.Attach(presetLabel, $"{preset.DisplayName}\nFocus: {preset.FocusStat} (grows fastest)\n\n{preset.Description}");
+            }
 
             string xp = progress.IsMaxLevel ? "MAX" : $"{progress.CurrentXp} / {progress.XpToNextLevel}";
-            UIKit.CreateText(_statsList, $"{_character.Name}\nLevel {progress.Level}   XP {xp}", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
-            UIKit.CreateText(_statsList, $"Stat points: {progress.UnspentStatPoints}", 26f, TextAlignmentOptions.Left, UIKit.Accent);
+            UIKit.CreateText(_statsList, $"Level {progress.Level}   XP {xp}", 24f, TextAlignmentOptions.Left, UIKit.TextColor);
 
+            UIKit.CreateText(_statsList, "Stats", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
             foreach (StatType stat in ArchetypeStats.GetStats(_character.Archetype))
             {
-                StatType choice = stat; // copy for the click handler
-                int value = _character.Stats.GetStat(choice);
+                int value = _character.Stats.GetStat(stat);
                 float power = StatRules.GetPower(value);
+                int growth = preset != null ? preset.GetGrowthPerLevel(stat) : 0;
 
-                RectTransform row = UIKit.CreateGroup(_statsList, choice + " Row");
-                UIKit.AddHorizontalLayout(row, 8f, 0);
-                UIKit.SetSize(row, 52f);
                 // Name the worn gear that scales with this stat, so it's clear which stats matter right now.
-                string usedBy = GetGearUsingStat(choice);
+                string usedBy = GetGearUsingStat(stat);
                 string usedByText = usedBy.Length > 0 ? $"   <color=#33BFB3>· {usedBy}</color>" : string.Empty;
-                TextMeshProUGUI label = UIKit.CreateText(row, $"{choice}  {value}   (Power {power:0.0}){usedByText}", 24f, TextAlignmentOptions.MidlineLeft, UIKit.TextColor);
-                UIKit.FitText(label, 20f);
-                string usedByTip = usedBy.Length > 0 ? $"\n\nUsed by your {usedBy}." : string.Empty;
-                UITooltipTarget.Attach(label, $"{choice} {value}. Power = stat / 10 = {power:0.0}. Abilities and attacks that scale with {choice} multiply by this.{usedByTip}");
+                string growthText = growth > 0 ? $"   <color=#A6A6B3>+{growth}/lvl</color>" : string.Empty;
+
+                TextMeshProUGUI label = UIKit.CreateText(_statsList, $"{stat}  {value}{growthText}{usedByText}", 24f, TextAlignmentOptions.MidlineLeft, UIKit.TextColor);
+                UIKit.SetSize(label, 44f);
+                UIKit.FitText(label, 18f);
                 label.raycastTarget = true; // so the tooltip can see the mouse
 
-                Button plus = UIKit.CreateButton(row, "+1", () => SpendStat(choice), 52f);
-                UIKit.SetSize(plus, 52f, 72f).flexibleWidth = 0f;
-                plus.interactable = _character.CanSpendStatPoint(choice, _combatState, out string reason);
-                if (!plus.interactable)
-                {
-                    UITooltipTarget.Attach(plus, reason);
-                }
+                string usedByTip = usedBy.Length > 0 ? $"\n\nUsed by your {usedBy}." : string.Empty;
+                string growthTip = growth > 0 ? $"\nGrows by {growth} every level." : string.Empty;
+                UITooltipTarget.Attach(label, $"{stat} {value}. Power = stat / 10 = {power:0.0}. Abilities and attacks that scale with {stat} multiply by this.{growthTip}{usedByTip}");
             }
 
+            UIKit.CreateText(_statsList, "Stats rise on their own each level, by your preset's growth.", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+        }
+
+        private void DrawResources()
+        {
+            UIKit.ClearChildren(_resourcesList);
+
+            UIKit.CreateText(_resourcesList, "Health", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
             if (_bootstrap.PlayerHealth != null)
             {
-                UIKit.CreateText(_statsList, $"Max HP {_bootstrap.PlayerHealth.MaxHealth}", 24f, TextAlignmentOptions.Left, UIKit.MutedText);
+                UIKit.CreateText(_resourcesList, $"Max HP {_bootstrap.PlayerHealth.MaxHealth}", 24f, TextAlignmentOptions.Left, UIKit.TextColor);
+            }
+            UIKit.CreateText(_resourcesList, "Constitution raises it. Health potions refill it.", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+
+            // Energy is explained here rather than on the HUD (the HUD keeps only the orb).
+            UIKit.CreateText(_resourcesList, "Energy", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
+            string energyLine = _energy != null ? $"Max Energy {_energy.MaxEnergy}" : "Max Energy -";
+            UIKit.CreateText(_resourcesList, energyLine, 24f, TextAlignmentOptions.Left, UIKit.TextColor);
+            UIKit.CreateText(_resourcesList, "Abilities (keys 1-5 and Q) spend energy. It refills on its own, a little every second, so if an ability won't fire, wait a moment.", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+
+            UIKit.CreateText(_resourcesList, "Burden", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
+            Loadout loadout = _character.Loadout;
+            int speed = Mathf.RoundToInt(loadout.MoveSpeedMultiplier * 100f);
+            Color burdenColor = loadout.BurdenSteps > 0 ? UIKit.WarningText : UIKit.TextColor;
+            UIKit.CreateText(_resourcesList, $"Burden {loadout.BurdenSteps}/{Loadout.MaxBurdenSteps}   Move speed {speed}%", 24f, TextAlignmentOptions.Left, burdenColor);
+            UIKit.CreateText(_resourcesList, "Heavy gear and affixes add burden. Each step slows you down.", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+        }
+
+        private void DrawGear()
+        {
+            UIKit.ClearChildren(_gearList);
+
+            UIKit.CreateText(_gearList, "Equipped", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
+            bool anyGear = false;
+            foreach (EquipmentSlot slot in WornSlots)
+            {
+                EquipmentDefinition item = _character.Loadout.GetEquipped(slot);
+                if (item == null)
+                {
+                    continue;
+                }
+
+                anyGear = true;
+                string statNote = TryGetScalingStat(item, out StatType itemStat) ? $"  (uses {itemStat})" : string.Empty;
+                TextMeshProUGUI label = UIKit.CreateText(_gearList, $"{slot}: {item.DisplayName}{statNote}", 22f, TextAlignmentOptions.Left, UIKit.TextColor);
+                label.raycastTarget = true;
+                UITooltipTarget.Attach(label, item.Description);
             }
 
-            UIKit.CreateText(_statsList, $"Burden {_character.Loadout.BurdenSteps}/{Loadout.MaxBurdenSteps}   Move speed {Mathf.RoundToInt(_character.Loadout.MoveSpeedMultiplier * 100f)}%", 22f, TextAlignmentOptions.Left, UIKit.MutedText);
+            foreach (EquippedAffix affix in _character.Loadout.Affixes)
+            {
+                anyGear = true;
+                UIKit.CreateText(_gearList, $"Affix: {affix.Affix.DisplayName} ({affix.Form})", 22f, TextAlignmentOptions.Left, UIKit.TextColor);
+            }
+
+            if (!anyGear)
+            {
+                UIKit.CreateText(_gearList, "Nothing worn.", 22f, TextAlignmentOptions.Left, UIKit.MutedText);
+            }
+
+            UIKit.CreateText(_gearList, "Owned abilities", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
+            List<OwnedSkillAbility> owned = _character.Skills.GetOwnedAbilities(_character.Loadout);
+            if (owned.Count == 0)
+            {
+                UIKit.CreateText(_gearList, "None yet. Buy them on the Skill Trees page.", 22f, TextAlignmentOptions.Left, UIKit.MutedText);
+            }
+
+            foreach (OwnedSkillAbility row in owned)
+            {
+                string text = row.IsActive ? row.Ability.DisplayName : $"{row.Ability.DisplayName}  (inactive: {row.InactiveReason})";
+                TextMeshProUGUI label = UIKit.CreateText(_gearList, text, 22f, TextAlignmentOptions.Left, row.IsActive ? UIKit.TextColor : UIKit.WarningText);
+                label.raycastTarget = true;
+                UITooltipTarget.Attach(label, DescribeAbility(row.Ability, null));
+            }
+
+            int points = _character.Progress.UnspentSkillPoints;
+            if (points > 0)
+            {
+                string plural = points == 1 ? string.Empty : "s";
+                UIKit.CreateText(_gearList, $"{points} skill point{plural} to spend on the Skill Trees page.", 22f, TextAlignmentOptions.Left, UIKit.Accent);
+            }
         }
 
         private void DrawTrees()
         {
+            int points = _character.Progress.UnspentSkillPoints;
+            _treePointsText.text = $"Skill points: {points}   (one per level)";
+
             UIKit.ClearChildren(_treeRow);
             if (_trees.Count == 0)
             {
@@ -277,7 +420,7 @@ namespace DebtDungeon.Game
 
             if (state == SkillNodeState.Next)
             {
-                SkillTreeDefinition choice = tree;
+                SkillTreeDefinition choice = tree; // copy for the click handler
                 Button unlock = UIKit.CreateButton(panel, $"{index + 1}. Unlock {abilityName}", () => UnlockNext(choice), 56f);
                 unlock.interactable = skills.CanUnlockNextNode(tree, _combatState, out string reason);
                 UITooltipTarget.Attach(unlock, unlock.interactable ? tooltip : reason + "\n\n" + tooltip);
@@ -289,46 +432,6 @@ namespace DebtDungeon.Game
             TextMeshProUGUI label = UIKit.CreateText(panel, $"{index + 1}. {abilityName}  ({stateText})", 24f, TextAlignmentOptions.Left, color);
             label.raycastTarget = true;
             UITooltipTarget.Attach(label, tooltip);
-        }
-
-        private void DrawOwned()
-        {
-            UIKit.ClearChildren(_ownedList);
-            CharacterProgress progress = _character.Progress;
-            UIKit.CreateText(_ownedList, $"Skill points: {progress.UnspentSkillPoints}", 26f, TextAlignmentOptions.Left, UIKit.Accent);
-
-            UIKit.CreateText(_ownedList, "Owned abilities", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
-            List<OwnedSkillAbility> owned = _character.Skills.GetOwnedAbilities(_character.Loadout);
-            if (owned.Count == 0)
-            {
-                UIKit.CreateText(_ownedList, "None yet.", 22f, TextAlignmentOptions.Left, UIKit.MutedText);
-            }
-
-            foreach (OwnedSkillAbility row in owned)
-            {
-                string text = row.IsActive ? row.Ability.DisplayName : $"{row.Ability.DisplayName}  (inactive: {row.InactiveReason})";
-                TextMeshProUGUI label = UIKit.CreateText(_ownedList, text, 22f, TextAlignmentOptions.Left, row.IsActive ? UIKit.TextColor : UIKit.WarningText);
-                label.raycastTarget = true;
-                UITooltipTarget.Attach(label, DescribeAbility(row.Ability, null));
-            }
-
-            UIKit.CreateText(_ownedList, "Equipped", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
-            foreach (EquipmentSlot slot in WornSlots)
-            {
-                EquipmentDefinition item = _character.Loadout.GetEquipped(slot);
-                if (item != null)
-                {
-                    string statNote = TryGetScalingStat(item, out StatType itemStat) ? $"  (uses {itemStat})" : string.Empty;
-                    TextMeshProUGUI label = UIKit.CreateText(_ownedList, $"{slot}: {item.DisplayName}{statNote}", 22f, TextAlignmentOptions.Left, UIKit.TextColor);
-                    label.raycastTarget = true;
-                    UITooltipTarget.Attach(label, item.Description);
-                }
-            }
-
-            foreach (EquippedAffix affix in _character.Loadout.Affixes)
-            {
-                UIKit.CreateText(_ownedList, $"Affix: {affix.Affix.DisplayName} ({affix.Form})", 22f, TextAlignmentOptions.Left, UIKit.TextColor);
-            }
         }
 
         // The stat an item scales with: the weapon's or Foci's attack stat, or the armor's or Shroud's defensive stat.
@@ -376,14 +479,6 @@ namespace DebtDungeon.Game
         }
 
         // ----- Actions -----
-
-        private void SpendStat(StatType stat)
-        {
-            if (!_character.TrySpendStatPoint(stat, _combatState, out string reason))
-            {
-                _statusText.text = reason;
-            }
-        }
 
         // Trees can be bought without their gear (Alpha rule), but their abilities stay inactive until it's worn,
         // so a tree the current gear can't use asks first instead of spending the point straight away.
@@ -454,6 +549,16 @@ namespace DebtDungeon.Game
             return $"{ability.DisplayName}\n{upgrade}{kind}{cost}\n\n{ability.Description}";
         }
 
+        // A panel holding a vertical list; returns the list (where the rows go) and hands back the panel to place.
+        private static RectTransform CreateColumn(Transform parent, string name, out RectTransform panel)
+        {
+            panel = UIKit.CreatePanel(parent, name, UIKit.PanelColor);
+            UIKit.AddVerticalLayout(panel, 8f, 20);
+            RectTransform list = UIKit.CreateGroup(panel, name + " List");
+            UIKit.AddVerticalLayout(list, 8f, 0);
+            return list;
+        }
+
         private void Build()
         {
             Canvas canvas = UIKit.CreateCanvas(transform, "Skill Screen Canvas", 50);
@@ -463,26 +568,39 @@ namespace DebtDungeon.Game
             UIKit.Stretch(backdrop);
             UIKit.AddVerticalLayout(backdrop, 16f, 48);
 
-            UIKit.CreateText(backdrop, "Character   (Tab to close)", 48f, TextAlignmentOptions.Center, UIKit.Accent);
+            // Header: the title takes the spare width; the two page buttons keep a fixed width on the right.
+            RectTransform header = UIKit.CreateGroup(backdrop, "Header");
+            UIKit.AddHorizontalLayout(header, 16f, 0).childForceExpandWidth = false;
+            UIKit.SetSize(header, 64f);
+            TextMeshProUGUI title = UIKit.CreateText(header, "Character   (Tab to close)", 44f, TextAlignmentOptions.MidlineLeft, UIKit.Accent);
+            UIKit.SetSize(title, 64f).flexibleWidth = 1f;
+            _characterTabButton = UIKit.CreateButton(header, "Character", () => ShowPage(Page.Character), 60f);
+            UIKit.SetSize(_characterTabButton, 60f, 260f);
+            _treesTabButton = UIKit.CreateButton(header, "Skill Trees", () => ShowPage(Page.SkillTrees), 60f);
+            UIKit.SetSize(_treesTabButton, 60f, 300f);
 
-            // No layout group here: the three columns are pinned with anchors below (UIKit.PlaceColumns).
-            RectTransform columns = UIKit.CreateGroup(backdrop, "Columns");
-            UIKit.SetSize(columns, 680f);
+            // Both pages fill the same fixed-height area; only one is active at a time.
+            RectTransform pageArea = UIKit.CreateGroup(backdrop, "Page Area");
+            UIKit.SetSize(pageArea, 640f);
 
-            RectTransform statsPanel = UIKit.CreatePanel(columns, "Stats", UIKit.PanelColor);
-            UIKit.AddVerticalLayout(statsPanel, 10f, 20);
-            _statsList = UIKit.CreateGroup(statsPanel, "Stats List");
-            UIKit.AddVerticalLayout(_statsList, 8f, 0);
+            // Character page: stats 1, resources 1, gear and abilities 1.2. No layout group on the page itself:
+            // the columns are pinned with anchors (UIKit.PlaceColumns), so they never move as text changes.
+            RectTransform characterPage = UIKit.CreateGroup(pageArea, "Character Page");
+            UIKit.Stretch(characterPage);
+            _characterPage = characterPage.gameObject;
+            _statsList = CreateColumn(characterPage, "Stats", out RectTransform statsPanel);
+            _resourcesList = CreateColumn(characterPage, "Resources", out RectTransform resourcesPanel);
+            _gearList = CreateColumn(characterPage, "Gear", out RectTransform gearPanel);
+            UIKit.PlaceColumns(24f, new[] { statsPanel, resourcesPanel, gearPanel }, new[] { 1f, 1f, 1.2f });
 
-            _treeRow = UIKit.CreateGroup(columns, "Trees");
-
-            RectTransform ownedPanel = UIKit.CreatePanel(columns, "Owned", UIKit.PanelColor);
-            UIKit.AddVerticalLayout(ownedPanel, 8f, 20);
-            _ownedList = UIKit.CreateGroup(ownedPanel, "Owned List");
-            UIKit.AddVerticalLayout(_ownedList, 6f, 0);
-
-            // Fixed slices of the width (stats 1, trees 2, owned 1.2), so the columns never move as text changes.
-            UIKit.PlaceColumns(24f, new[] { statsPanel, _treeRow, ownedPanel }, new[] { 1f, 2f, 1.2f });
+            // Skill Trees page: the points line on top, the tree panels filling the rest.
+            RectTransform treesPage = UIKit.CreateGroup(pageArea, "Skill Trees Page");
+            UIKit.Stretch(treesPage);
+            UIKit.AddVerticalLayout(treesPage, 12f, 0);
+            _treesPage = treesPage.gameObject;
+            _treePointsText = UIKit.CreateText(treesPage, string.Empty, 28f, TextAlignmentOptions.Center, UIKit.Accent);
+            _treeRow = UIKit.CreateGroup(treesPage, "Trees");
+            UIKit.SetSize(_treeRow, 580f);
 
             RectTransform details = UIKit.CreatePanel(backdrop, "Details", UIKit.PanelColor);
             UIKit.SetSize(details, 190f);

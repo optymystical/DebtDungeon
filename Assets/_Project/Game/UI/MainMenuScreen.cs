@@ -257,16 +257,24 @@ namespace DebtDungeon.Game
             UIKit.Stretch(credits);
             _credits = credits.gameObject;
             RectTransform window = UIKit.CreatePanel(credits, "Window", UIKit.PanelColor);
-            UIKit.Center(window, new Vector2(720f, 560f));
-            UIKit.AddVerticalLayout(window, 16f, 40);
-            UIKit.CreateText(window, "Debt Collectors", 56f, TextAlignmentOptions.Center, UIKit.Accent);
+            UIKit.Center(window, new Vector2(860f, 780f));
+            UIKit.AddVerticalLayout(window, 14f, 40);
+            UIKit.CreateText(window, "Debt Dungeon", 56f, TextAlignmentOptions.Center, UIKit.Accent);
+            UIKit.CreateText(window, "by Debt Collectors", 28f, TextAlignmentOptions.Center, UIKit.MutedText);
             UIKit.CreateText(window,
-                "Christopher Caplinger: Progression, Core, Game (team lead)\n" +
+                "Christopher Caplinger: team lead, Progression, Core, integration\n" +
                 "Gregory Rooney: Floor & Levels\n" +
                 "Larry Miller: Faction AI\n" +
-                "Matthew Phillips: Player & Combat\n\n" +
-                "Skill trees adapted from Flow State. Full Sail University, 2026.",
+                "Matthew Phillips: Player & Combat",
                 26f, TextAlignmentOptions.Center, UIKit.TextColor);
+            UIKit.CreateText(window,
+                "Skill trees and stats adapted from Flow State, a tabletop RPG by Christopher Caplinger\n" +
+                "Inspired by Streets of Rogue\n\n" +
+                "Font: Pixelify Sans (SIL Open Font License)\n" +
+                "Made in Unity 6\n" +
+                "Pixel art, sound effects and code support: Claude (Anthropic)\n\n" +
+                "Full Sail University, 2026",
+                22f, TextAlignmentOptions.Center, UIKit.MutedText);
             _creditsBackButton = UIKit.CreateButton(window, "Back", () => ShowCredits(false), 64f);
 
             // Options: same kind of window. Volume uses - / + buttons (like the creator's < / >) so the keyboard works.

@@ -14,5 +14,8 @@ namespace DebtDungeon.Core
 
         /// <summary>Readable name, e.g. "Goblin Brute". Used for "Slain by a Goblin Brute".</summary>
         string DisplayName { get; }
+
+        /// <summary>Rarity tier of the unit. Used for loot generation and other things.</summary>
+        MobRarity Rarity => MobRarity.Common;
     }
 }

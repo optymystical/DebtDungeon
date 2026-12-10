@@ -13,10 +13,13 @@ namespace DebtDungeon.Progression.Tests
         private const int HealthPerPoint = 5;
 
         // Acceptance test (Trello): does each preset load with the right stats and gear?
-        [TestCase("Preset_Bladesworn", Archetype.Martial, 10, 20, 10, "sword")]
-        [TestCase("Preset_Vanguard", Archetype.Martial, 15, 5, 20, "greatsword", "leather_coat")]
-        [TestCase("Preset_Stormcaller", Archetype.Magic, 10, 20, 10, "wand", "bastion")]
-        [TestCase("Preset_Warden", Archetype.Magic, 15, 5, 20, "scroll", "bastion")]
+        // Progression rework (Dec 9): the focus stat starts at 12, the other two at 11 and 10.
+        [TestCase("Preset_Breaker", Archetype.Martial, 12, 10, 11, "greatsword")]
+        [TestCase("Preset_Bladesworn", Archetype.Martial, 11, 12, 10, "sword")]
+        [TestCase("Preset_Vanguard", Archetype.Martial, 11, 10, 12, "greatsword", "leather_coat")]
+        [TestCase("Preset_Farseer", Archetype.Magic, 12, 10, 11, "scroll", "bastion")]
+        [TestCase("Preset_Stormcaller", Archetype.Magic, 11, 12, 10, "wand", "bastion")]
+        [TestCase("Preset_Warden", Archetype.Magic, 11, 10, 12, "scroll", "bastion")]
         public void Preset_LoadsWithRightStatsAndGear(
             string assetName,
             Archetype archetype,
@@ -49,8 +52,30 @@ namespace DebtDungeon.Progression.Tests
             CollectionAssert.AreEquivalent(gearIds, equippedIds);
         }
 
+        // Each preset grows its focus stat by 2 per level and the other two by 1 (2-1-1).
+        [TestCase("Preset_Breaker", StatType.Strength)]
+        [TestCase("Preset_Bladesworn", StatType.Dexterity)]
+        [TestCase("Preset_Vanguard", StatType.Constitution)]
+        [TestCase("Preset_Farseer", StatType.Reach)]
+        [TestCase("Preset_Stormcaller", StatType.Grasp)]
+        [TestCase("Preset_Warden", StatType.Build)]
+        public void Preset_FocusStatGrowsByTwo_OthersByOne(string assetName, StatType focus)
+        {
+            PresetDefinition preset = LoadPreset(assetName);
+            int firstStat = (int)preset.Archetype * StatRules.StatsPerArchetype;
+
+            Assert.AreEqual(focus, preset.FocusStat);
+            for (int i = 0; i < StatRules.StatsPerArchetype; i++)
+            {
+                StatType stat = (StatType)(firstStat + i);
+                Assert.AreEqual(stat == focus ? 2 : 1, preset.GetGrowthPerLevel(stat), stat.ToString());
+            }
+
+            Assert.AreEqual(0, preset.GetGrowthPerLevel(StatType.Willpower), "Other archetypes' stats never grow.");
+        }
+
         [Test]
-        public void ThereAreFourPresets_TwoPerAlphaArchetype()
+        public void ThereAreSixPresets_ThreePerBetaArchetype()
         {
             string[] guids = AssetDatabase.FindAssets("t:PresetDefinition", new[] { PresetsFolder });
             int martial = 0;
@@ -69,18 +94,18 @@ namespace DebtDungeon.Progression.Tests
                 }
             }
 
-            Assert.AreEqual(2, martial);
-            Assert.AreEqual(2, magic);
+            Assert.AreEqual(3, martial);
+            Assert.AreEqual(3, magic);
         }
 
         [Test]
-        public void DefensePresets_StartWithMoreHealthThanOffense()
+        public void ConstitutionFocus_StartsWithMoreHealth()
         {
             int bladesworn = PlayerStats.CalculateMaxHealth(LoadPreset("Preset_Bladesworn").CreateStats(), BaseMaxHealth, HealthPerPoint);
             int vanguard = PlayerStats.CalculateMaxHealth(LoadPreset("Preset_Vanguard").CreateStats(), BaseMaxHealth, HealthPerPoint);
 
-            Assert.AreEqual(100, bladesworn);
-            Assert.AreEqual(150, vanguard);
+            Assert.AreEqual(100, bladesworn); // Constitution 10
+            Assert.AreEqual(110, vanguard);   // Constitution 12
         }
 
         private static PresetDefinition LoadPreset(string assetName)

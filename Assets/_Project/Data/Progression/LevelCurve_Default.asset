@@ -16,5 +16,4 @@ MonoBehaviour:
   _xpIncreasePerLevel: 50
   _maxLevel: 10
   _startingSkillPoints: 1
-  _statPointsPerLevel: 3
   _skillPointsPerLevel: 1

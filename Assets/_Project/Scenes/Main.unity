@@ -150,7 +150,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -809,6 +809,7 @@ MonoBehaviour:
   _uiClick: {fileID: 8300000, guid: adbdca8a5e1d4130afe3564da78e030d, type: 3}
   _goldPickup: {fileID: 8300000, guid: 6642f3cf8560609cc986df12fe82b653, type: 3}
   _chestOpen: {fileID: 8300000, guid: 095392cc9b14f5439a8ab867ab3a3886, type: 3}
+  _levelUp: {fileID: 8300000, guid: 58caffe34f6240678bbc82702257a4a7, type: 3}
 --- !u!114 &1398917799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -862,6 +863,7 @@ MonoBehaviour:
   _bootstrap: {fileID: 0}
   _stationPrefab: {fileID: 7257112416641590013, guid: 6ecc3dfcc51967e478f54704b8f6ae6d, type: 3}
   _placeholderStation: {fileID: 1009783181}
+  _borderWallSprite: {fileID: 592956896813724683, guid: 252f0b311b0900efed26bc2e72548169, type: 3}
 --- !u!114 &1398917786
 MonoBehaviour:
   m_ObjectHideFlags: 0

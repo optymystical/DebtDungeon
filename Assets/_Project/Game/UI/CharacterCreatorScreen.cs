@@ -149,11 +149,12 @@ namespace DebtDungeon.Game
             {
                 PresetDefinition choice = preset;
                 bool selected = _creator.Preset == choice;
-                string label = Marked($"{choice.DisplayName}  ({choice.Role})", selected);
+                string label = Marked($"{choice.DisplayName}  ({choice.FocusStat})", selected);
                 UIKit.CreateButton(_presetList, label, () => SelectPreset(choice), 60f);
 
-                // Split for readability: the flavour text, then the numbers on their own line in the accent colour.
-                if (!string.IsNullOrEmpty(choice.Description))
+                // Three presets per archetype now (Dec 9), so only the picked one shows its flavour text; every preset
+                // keeps its numbers line, so they can still be compared at a glance without the column overflowing.
+                if (selected && !string.IsNullOrEmpty(choice.Description))
                 {
                     UIKit.CreateText(_presetList, choice.Description, 22f, TextAlignmentOptions.Left, UIKit.MutedText);
                 }

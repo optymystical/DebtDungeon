@@ -3,6 +3,25 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.18 — Dec 10, 2026
+
+- Main and side structures: `SpawnPointType.SideStructure = 4` (goblin hut, spider egg sack, undead graveyard) and
+  `GameEvents.SideStructureDestroyed(Faction, Vector3)` with `RaiseSideStructureDestroyed`. The existing `Spawner`
+  type and `SpawnerDestroyed` event now mean the faction's main structure; only those open the exit, so AI raises
+  `SpawnerDestroyed` for main structures only. Additive. *(1, 2, UI)*
+- Irregular floors: `IFloorQuery.HasChunk(chunkCell)` (false for a switched-off cell) and `IsOnFloor(tileCell)`
+  (inside the floor's shape). Both have defaults (every cell used), so FloorGen and `DebugFloorQuery` keep compiling;
+  FloorGen overrides `HasChunk` once cave-like floors switch cells off. AI can use `IsOnFloor` to keep summons on the
+  map. Additive. *(1, 2, UI)*
+- Recorded late: `GameEvents.PotionFound(int)` became `SpawnPotion(int count, Vector2 spawnPoint)` and
+  `RaiseSpawnPotion` (Matthew, Dec 9, already in develop): potions drop on the ground around the point. *(3, UI)*
+
+## v1.17 — Dec 9, 2026
+
+- New `MobRarity` enum (`Common`, `Uncommon`, `Rare`, `Boss`), `IKillReward.Rarity` (defaults to `Common`), and
+  `KillInfo.VictimRarity` (filled by `Health` at death). Lets Player/Game scale potion drop rates on
+  `GameEvents.ActorKilled` without referencing AI. Additive. *(2, 3, UI)*
+
 ## v1.16 — Dec 6, 2026
 
 - `SpriteRig2D` fog-of-war support, for Game's new `FogOfWar`: static `Active` (every enabled rig), `IsMobile`

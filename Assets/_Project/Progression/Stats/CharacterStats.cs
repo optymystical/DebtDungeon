@@ -72,7 +72,7 @@ namespace DebtDungeon.Progression
         }
 
         /// <summary>
-        /// Sets a base value (from a preset, or after spending stat points). Ignored for stats outside the archetype.
+        /// Sets a base value (from a preset, or from level-up growth). Ignored for stats outside the archetype.
         /// Negative values are raised to 0. Raises StatsChanged if the value changed.
         /// </summary>
         public void SetBaseStat(StatType stat, int value)

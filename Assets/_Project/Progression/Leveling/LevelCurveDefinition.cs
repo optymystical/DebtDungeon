@@ -3,7 +3,8 @@ using UnityEngine;
 namespace DebtDungeon.Progression
 {
     /// <summary>
-    /// How leveling works, as data: XP needed per level, the level cap and the points each level grants.
+    /// How leveling works, as data: XP needed per level, the level cap and the skill points each level grants.
+    /// (Stats grow by the character's preset instead of from points, since the Dec 9 rework.)
     /// Default curve (Module 4 prototype): 50 XP to reach level 2, then 50 more per level (100, 150 ... 450).
     /// </summary>
     [CreateAssetMenu(fileName = "LevelCurve_New", menuName = "Debt Dungeon/Level Curve")]
@@ -23,9 +24,6 @@ namespace DebtDungeon.Progression
         [Tooltip("Skill points a new character starts with.")]
         [SerializeField, Min(0)] private int _startingSkillPoints = 1;
 
-        [Tooltip("Stat points granted per level, spent freely among the archetype's 3 stats.")]
-        [SerializeField, Min(0)] private int _statPointsPerLevel = 3;
-
         [Tooltip("Skill points granted per level.")]
         [SerializeField, Min(0)] private int _skillPointsPerLevel = 1;
 
@@ -34,9 +32,6 @@ namespace DebtDungeon.Progression
 
         /// <summary>Skill points a new character starts with.</summary>
         public int StartingSkillPoints => _startingSkillPoints;
-
-        /// <summary>Stat points per level.</summary>
-        public int StatPointsPerLevel => _statPointsPerLevel;
 
         /// <summary>Skill points per level.</summary>
         public int SkillPointsPerLevel => _skillPointsPerLevel;

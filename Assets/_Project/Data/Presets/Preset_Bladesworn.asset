@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Preset_Bladesworn
   m_EditorClassIdentifier: DebtDungeon.Progression::DebtDungeon.Progression.PresetDefinition
   _displayName: Bladesworn
-  _description: "Martial Offense. A quick blade and no armor: fast, light on your feet, and fragile."
+  _description: "Martial, Dexterity focus. A quick blade and no armor: fast, light on your feet, and fragile."
   _archetype: 0
-  _role: 0
-  _firstAttackStat: 10
-  _secondAttackStat: 20
+  _firstAttackStat: 11
+  _secondAttackStat: 12
   _defensiveStat: 10
+  _firstAttackGrowth: 1
+  _secondAttackGrowth: 2
+  _defensiveGrowth: 1
   _startingEquipment:
   - {fileID: 11400000, guid: 21e8f33ce4524fcf9acfd358e363edb8, type: 2}
