@@ -9,7 +9,8 @@ namespace DebtDungeon.Game
     /// A parchment card in the HUD's top-right column (Spellbook style, Dec 6; it was a line at the top centre)
     /// that always says what to do next, plus an arrow on the screen edge
     /// that points to the nearest open exit while it's off screen.
-    /// Before any exit opens: "Destroy a goblin or spider hut to open an exit".
+    /// Before any exit opens: "Destroy an enemy camp's spawner to open an exit" (Dec 9: was "a goblin or spider hut";
+    /// huts are side structures since Core v1.17, and only main structures open an exit).
     /// After: which hut fell (or how many exits are open) and how far away the nearest exit is, in tiles
     /// (1 world unit = 1 tile). Listens to ExitSpawner.ExitOpened and ExitsCleared and asks ExitSpawner for the
     /// nearest exit, so it never has to search the scene. A new floor puts it back to the first message.
@@ -21,7 +22,7 @@ namespace DebtDungeon.Game
     [DisallowMultipleComponent]
     public class ObjectiveTracker : MonoBehaviour
     {
-        private const string FindExitText = "Destroy a goblin or spider hut to open an exit";
+        private const string FindExitText = "Destroy an enemy camp's spawner to open an exit. Escape with gold to pay your debt.";
 
         // How far in from each screen edge the arrow sits, as a fraction of the screen (viewport units).
         // The same margin decides when the exit counts as "on screen" and the arrow hides.
@@ -246,7 +247,7 @@ namespace DebtDungeon.Game
 
             if (exitCount == 1)
             {
-                _objectiveText.text = $"A {_fallenHutName} hut fell. Reach the exit: {distance} tiles away";
+                _objectiveText.text = $"A {_fallenHutName} camp fell. Reach the exit: {distance} tiles away";
             }
             else
             {

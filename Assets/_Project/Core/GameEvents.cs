@@ -27,8 +27,17 @@ namespace DebtDungeon.Core
         /// <summary>The player reached a new level (the parameter). Raised by Progression. UI shows the level-up popup.</summary>
         public static event Action<int> PlayerLeveledUp;
 
-        /// <summary>A faction spawner was destroyed at a position. Raised by AI. Game spawns the exit on the first one.</summary>
+        /// <summary>
+        /// A faction's main structure (its spawner) was destroyed at a position. Raised by AI. Game spawns the exit on
+        /// the first one. Core v1.18: side structures do NOT raise this; they raise SideStructureDestroyed.
+        /// </summary>
         public static event Action<Faction, Vector3> SpawnerDestroyed;
+
+        /// <summary>
+        /// Core v1.18. A faction's side structure (a goblin hut, a spider egg sack, an undead graveyard) was destroyed
+        /// at a position. Raised by AI. Never opens the exit; Game only uses it for messages and stats.
+        /// </summary>
+        public static event Action<Faction, Vector3> SideStructureDestroyed;
 
         /// <summary>
         /// Core v1.14. A faction sent a raid party: (the raiding faction, where the raid is heading). Raised by AI's
@@ -39,7 +48,11 @@ namespace DebtDungeon.Core
         /// <summary>The player picked up gold (the amount). Raised by Game's gold pickups and chests. The HUD adds it to the score.</summary>
         public static event Action<int> GoldCollected;
 
-        /// <summary>The player found health potions (the count), e.g. in a chest. Raised by Game's chests. Player's potion system adds them.</summary>
+        /// <summary>
+        /// Renamed from PotionFound(int) on Dec 9 (recorded in Core v1.18). Potions (the count) should drop on the ground around a point,
+        /// e.g. a chest that was just opened. Raised by Game's chests and by Player when an enemy drops one.
+        /// Player's potion system spawns the pickups.
+        /// </summary>
         public static event Action<int, Vector2> SpawnPotion;
 
         /// <summary>
@@ -96,13 +109,19 @@ namespace DebtDungeon.Core
             RaidStarted?.Invoke(raider, targetPosition);
         }
 
+        /// <summary>Announces a destroyed side structure. Only AI should call this.</summary>
+        public static void RaiseSideStructureDestroyed(Faction faction, Vector3 position)
+        {
+            SideStructureDestroyed?.Invoke(faction, position);
+        }
+
         /// <summary>Announces collected gold.</summary>
         public static void RaiseGoldCollected(int amount)
         {
             GoldCollected?.Invoke(amount);
         }
 
-        /// <summary>Announces found health potions.</summary>
+        /// <summary>Announces potions to drop around a point.</summary>
         public static void RaiseSpawnPotion(int count, Vector2 spawnPoint)
         {
             SpawnPotion?.Invoke(count, spawnPoint);
@@ -128,6 +147,7 @@ namespace DebtDungeon.Core
             PlayerDied = null;
             PlayerLeveledUp = null;
             SpawnerDestroyed = null;
+            SideStructureDestroyed = null;
             RaidStarted = null;
             GoldCollected = null;
             SpawnPotion = null;

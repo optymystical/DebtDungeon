@@ -28,12 +28,16 @@ namespace DebtDungeon.Game
         [Tooltip("Plays when a chest's lid opens (the gold sound follows from the gold inside).")]
         [SerializeField] private AudioClip _chestOpen;
 
+        [Tooltip("Plays with the level-up banner (Main only). Audio/SFX/sfx_ui_levelup_placeholder.wav.")]
+        [SerializeField] private AudioClip _levelUp;
+
         private AudioSource _musicSource;
 
         private void Awake()
         {
             UISounds.SetClips(_uiMove, _uiClick);
             GameplaySounds.SetClips(_goldPickup, _chestOpen);
+            GameplaySounds.SetLevelUpClip(_levelUp);
 
             if (_music == null)
             {

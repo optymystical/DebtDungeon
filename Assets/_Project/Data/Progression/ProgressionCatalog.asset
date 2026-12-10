@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Progression::DebtDungeon.Progression.ProgressionCatalog
   _levelCurve: {fileID: 11400000, guid: cffd322554c94135b6ed756ca6fc57ee, type: 2}
   _presets:
+  - {fileID: 11400000, guid: ca1f64e518554927820665b90c30aaf4, type: 2}
   - {fileID: 11400000, guid: 484736db625b461faf61b75acd6e6a7b, type: 2}
   - {fileID: 11400000, guid: 37af5c9ba64d46f893a6cff370340a7f, type: 2}
+  - {fileID: 11400000, guid: d82542bdff3f4ed281cbece9ae537e32, type: 2}
   - {fileID: 11400000, guid: 4a79a80be80f4e32879e8818901bf002, type: 2}
   - {fileID: 11400000, guid: 8e686fa8495248ae984bad8a755d4e86, type: 2}
   _equipment:

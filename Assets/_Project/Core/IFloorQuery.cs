@@ -51,5 +51,25 @@ namespace DebtDungeon.Core
 
         /// <summary>The tile-cell bounds of one chunk, for patrol areas.</summary>
         BoundsInt GetChunkTileBounds(Vector2Int chunkCell);
+
+        /// <summary>
+        /// Core v1.18. False for a chunk cell that was switched off to give the floor an irregular (cave-like) shape:
+        /// nothing is built there, not even walls. Defaults to true (every cell used), so existing implementers keep
+        /// compiling; FloorGen overrides it once floors have empty cells.
+        /// </summary>
+        bool HasChunk(Vector2Int chunkCell) => true;
+
+        /// <summary>
+        /// Core v1.18. True if a tile cell is part of the floor (a floor or a wall tile), false for empty space
+        /// outside an irregular floor's shape. The minimap and fog skip empty space. Defaults to "inside Bounds and
+        /// its chunk exists", which is already right for FloorGen if it overrides HasChunk.
+        /// </summary>
+        bool IsOnFloor(Vector2Int tileCell)
+        {
+            BoundsInt bounds = Bounds;
+            bool insideBounds = tileCell.x >= bounds.xMin && tileCell.x < bounds.xMax
+                && tileCell.y >= bounds.yMin && tileCell.y < bounds.yMax;
+            return insideBounds && HasChunk(TileToChunkCell(tileCell));
+        }
     }
 }

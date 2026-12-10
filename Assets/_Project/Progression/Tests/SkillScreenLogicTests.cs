@@ -84,21 +84,6 @@ namespace DebtDungeon.Progression.Tests
         }
 
         [Test]
-        public void CanSpendStatPoint_ChecksWithoutSpending()
-        {
-            CharacterData character = CharacterData.CreateFromPreset(
-                AssetDatabase.LoadAssetAtPath<PresetDefinition>("Assets/_Project/Data/Presets/Preset_Vanguard.asset"),
-                "Test",
-                ScriptableObject.CreateInstance<LevelCurveDefinition>());
-            character.Progress.AddXp(50); // level 2: 3 stat points
-
-            Assert.IsTrue(character.CanSpendStatPoint(StatType.Strength, null, out _));
-            Assert.AreEqual(3, character.Progress.UnspentStatPoints);
-            Assert.IsFalse(character.CanSpendStatPoint(StatType.Reach, null, out string reason));
-            Assert.IsNotNull(reason);
-        }
-
-        [Test]
         public void ArchetypeStats_ListsTheThreeOwnStatsInOrder()
         {
             List<StatType> martial = ArchetypeStats.GetStats(Archetype.Martial);

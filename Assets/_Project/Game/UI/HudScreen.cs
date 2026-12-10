@@ -14,8 +14,11 @@ namespace DebtDungeon.Game
     ///   health orb is the defense: violet Shroud for Magic, steel Armor for Martial. Under the book, a nameplate
     ///   (name, level, XP); above it, the status badges (Slowed, Poisoned, In combat).
     /// - Top left: the minimap (MinimapView), drawn from FogOfWar's explored tiles.
-    /// - Top right: floor, gold and debt; under that ObjectiveTracker's objective card; under that a reminder
-    ///   when stat or skill points are waiting.
+    /// - Top right: floor, gold and debt; under that ObjectiveTracker's objective card.
+    ///   (Dec 9: the "points waiting" tag is gone; the level-up banner from LevelUpFeedback says when a skill point is
+    ///   ready, and stats grow on their own.)
+    /// - Dec 9 (playtest: "the HUD covers incoming enemies"): everything at the bottom sits in one group that is
+    ///   scaled by _bottomHudScale around the bottom-centre of the screen, so it shrinks as a unit.
     /// Same data as before: health, defense, XP from Progression; energy from PlayerEnergy (orb hides without it);
     /// abilities from AbilityRunner; potions from HealthPotions; debt from DebtLedger; gold from RunStatsTracker.
     /// Values are read every frame, but text is only rewritten when something changed.
@@ -52,6 +55,10 @@ namespace DebtDungeon.Game
         [Tooltip("Leave empty to use the RunStatsTracker on this object.")]
         [SerializeField] private RunStatsTracker _stats;
 
+        [Tooltip("Size of the spellbook, orbs, nameplate and badges at the bottom (1 = the Dec 6 size). Playtest: smaller, " +
+                 "so enemies coming from below stay visible.")]
+        [SerializeField, Range(0.5f, 1f)] private float _bottomHudScale = 0.78f;
+
         private GameObject _root;
 
         // Top left
@@ -71,8 +78,6 @@ namespace DebtDungeon.Game
         private TextMeshProUGUI _goldText;
         private GameObject _debtLabel;
         private TextMeshProUGUI _debtText;
-        private GameObject _pointsTag;
-        private TextMeshProUGUI _pointsText;
 
         // Bottom
         private OrbView _healthOrb;
@@ -97,8 +102,6 @@ namespace DebtDungeon.Game
         private int _lastDepth = -1;
         private int _lastGold = -1;
         private int _lastDebt = -1;
-        private int _lastStatPoints = -1;
-        private int _lastSkillPoints = -1;
         private int _lastXp = -1;
         private string _lastHealthCaption;
         private int _lastEnergyCurrent = -1;
@@ -117,6 +120,13 @@ namespace DebtDungeon.Game
             }
 
             Build();
+
+            // The level-up banner and burst (Dec 9) live on this object too; added here so the Main scene needs no
+            // extra setup. It finds this HUD's canvas through BannerParent.
+            if (!TryGetComponent(out LevelUpFeedback _))
+            {
+                gameObject.AddComponent<LevelUpFeedback>();
+            }
 
             // FogOfWar and ExitSpawner live on this same GameManager object; either may be missing in a test scene
             _minimap = new MinimapView(_root.transform, GetComponent<FogOfWar>(), GetComponent<ExitSpawner>());
@@ -185,7 +195,7 @@ namespace DebtDungeon.Game
             FindPlayerParts();
             UpdateNameAndLevel(character.Name, progress.Level);
             UpdateXp(progress);
-            UpdateTopRight(progress);
+            UpdateTopRight();
             UpdateHealthAndDefense();
             UpdateEnergy();
             UpdateStatusBadges();
@@ -254,7 +264,7 @@ namespace DebtDungeon.Game
             _xpText.text = $"XP {progress.CurrentXp}/{progress.XpToNextLevel}";
         }
 
-        private void UpdateTopRight(CharacterProgress progress)
+        private void UpdateTopRight()
         {
             // RunSession.Depth goes up when Greg's FloorBootstrap builds the next floor in place.
             if (RunSession.Depth != _lastDepth)
@@ -281,14 +291,6 @@ namespace DebtDungeon.Game
                 _debtText.text = showDebt ? DebtLedger.Format(debt) : string.Empty;
             }
 
-            if (progress.UnspentStatPoints != _lastStatPoints || progress.UnspentSkillPoints != _lastSkillPoints)
-            {
-                _lastStatPoints = progress.UnspentStatPoints;
-                _lastSkillPoints = progress.UnspentSkillPoints;
-                bool hasPoints = _lastStatPoints > 0 || _lastSkillPoints > 0;
-                _pointsTag.SetActive(hasPoints);
-                _pointsText.text = $"[TAB] {_lastStatPoints} STAT · {_lastSkillPoints} SKILL POINTS";
-            }
         }
 
         // Health fills the left orb; Armor or Shroud fills the ring round it (hidden if the player has neither).
@@ -413,10 +415,17 @@ namespace DebtDungeon.Game
             _root = canvas.gameObject;
 
             BuildTopRight(canvas.transform);
-            BuildSpellbook(canvas.transform);
-            BuildOrbs(canvas.transform);
-            BuildNameplate(canvas.transform);
-            BuildBadges(canvas.transform);
+
+            // One zero-size group pinned to the bottom-centre of the screen. Everything below is placed relative to
+            // that same point (PlaceBottomCentre), so scaling the group shrinks the whole bottom HUD toward it.
+            RectTransform bottom = UIKit.CreateGroup(canvas.transform, "Bottom HUD");
+            PlaceBottomCentre(bottom, 0f, 0f, 0f, 0f);
+            bottom.localScale = new Vector3(_bottomHudScale, _bottomHudScale, 1f);
+
+            BuildSpellbook(bottom);
+            BuildOrbs(bottom);
+            BuildNameplate(bottom);
+            BuildBadges(bottom);
         }
 
         // Under the book: name, level tag, then a long XP bar with its numbers, centred as one row. A layout row
@@ -483,16 +492,10 @@ namespace DebtDungeon.Game
             AddSpacer(stripFill, 10f);
             _debtLabel = HudArt.Text(stripFill, "DEBT", 15f, TextAlignmentOptions.Left, HudArt.Debt, false).gameObject;
             _debtText = HudArt.Text(stripFill, string.Empty, 30f, TextAlignmentOptions.Left, HudArt.Debt, false);
-
-            // ObjectiveTracker's card goes between the strip and this tag (HudArt.ObjectiveTop)
-            RectTransform tagFill = HudArt.Frame(canvas, "Points Tag", HudArt.Outline, HudArt.VioletLight, 3f);
-            RectTransform tag = (RectTransform)tagFill.parent;
-            PlaceTopRight(tag, HudArt.PointsTop, 360f, 32f);
-            _pointsTag = tag.gameObject;
-            _pointsText = HudArt.Text(tagFill, string.Empty, 16f, TextAlignmentOptions.Center, HudArt.Outline, false);
-            UIKit.Stretch(_pointsText.rectTransform);
-            _pointsTag.SetActive(false);
         }
+
+        /// <summary>The HUD canvas, so LevelUpFeedback can put its banner on it. Null before Awake.</summary>
+        public Transform BannerParent => _root != null ? _root.transform : null;
 
         // The open book: two pages of slots with a spine line between, on a violet shadow
         private void BuildSpellbook(Transform canvas)

@@ -100,7 +100,7 @@ namespace DebtDungeon.Progression
             ApplyStatScaling();
         }
 
-        // Stats changed (a stat point, an affix, a level) or an item was swapped: rescale both pools.
+        // Stats changed (a level-up, an affix) or an item was swapped: rescale both pools.
         private void ApplyStatScaling()
         {
             ApplyStatPower(_armor);
