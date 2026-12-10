@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections;
 using DebtDungeon.Core;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace DebtDungeon.AI
 {
@@ -10,10 +11,12 @@ namespace DebtDungeon.AI
     [RequireComponent(typeof(CombatAgent2D), typeof(FactionAI2D), typeof(Health))]
     public class MimicAmbush2D : MonoBehaviour
     {
+        private const string InteractActionName = "Player/Interact";
+
         [Header("Disguise")]
         [SerializeField] private Sprite _closedChestSprite;
         [SerializeField] private float _interactRadius = 1.15f;
-        [SerializeField] private KeyCode _interactKey = KeyCode.F;
+       // [SerializeField] private KeyCode _interactKey = KeyCode.F;
         [SerializeField] private LayerMask _playerMask;
 
         [Header("Ambush")]
@@ -33,6 +36,7 @@ namespace DebtDungeon.AI
         private FactionAI2D _ai;
         private Health _health;
         private Rigidbody2D _rb;
+        private InputAction _interactAction;
         private bool _isAwakened;
 
         public bool IsAwakened => _isAwakened;
@@ -47,6 +51,11 @@ namespace DebtDungeon.AI
             if (_animator == null)
             {
                 _animator = GetComponentInChildren<Animator>();
+            }
+
+            if (InputSystem.actions != null)
+            {
+                _interactAction = InputSystem.actions.FindAction(InteractActionName);
             }
 
             SetDisguisedState();
@@ -108,14 +117,20 @@ namespace DebtDungeon.AI
 
         private void Update()
         {
-            if (_isAwakened || !_agent.IsAlive)
+            if (_isAwakened || !_agent.IsAlive || GameEvents.CurrentGameState != GameState.Playing)
+            {
+                return;
+            }
+
+            bool interactPressed = _interactAction != null && _interactAction.WasPressedThisFrame();
+            if (!interactPressed)
             {
                 return;
             }
 
             // Check if player is within range and presses key
             Collider2D playerCol = Physics2D.OverlapCircle(transform.position, _interactRadius, _playerMask);
-            if (playerCol != null && Input.GetKeyDown(_interactKey))
+            if (playerCol != null)
             {
                 TriggerAmbush(playerCol.transform);
             }

@@ -60,7 +60,8 @@ namespace DebtDungeon.AI
         public string DisplayName = "Goblin Grunt";
         public AttackStyle Style = AttackStyle.MeleeBrawler;
 
-        [Header("Core Vitals & Kill Rewards")]        
+        [Header("Core Vitals & Kill Rewards")]
+        public MobRarity Rarity = MobRarity.Common;
         [Min(0)] public int GoldDropAmount = 5;
         [Min(0)] public int XpReward = 10;
 

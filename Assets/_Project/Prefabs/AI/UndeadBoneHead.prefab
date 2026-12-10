@@ -207,16 +207,35 @@ MonoBehaviour:
   _cornerAvoidanceRadius: 0.5
   _pauseRange: {x: 1.5, y: 3.5}
   _scavengeRadius: 5
+  _patrolPauseSeconds: 5
+  _patrolPauseVariance: 1
+  _ambushPauseSeconds: 15
+  _patrolChunkReach: 1
+  _minPatrolLeg: 3
+  _stuckSeconds: 3
+  _separationRadius: 0.9
+  _separationWeight: 0.8
+  _blockedSeconds: 0.35
+  _sidestepSeconds: 0.5
+  _offPathDistance: 1.5
+  _bodyRadius: 0.35
+  _visibleChaseLeashMultiplier: 2
+  _giveUpIgnoreSeconds: 5
+  _raidSweepSeconds: 20
+  _raidSweepRadius: 6
+  _allyAlertRadius: 7
+  _camouflageDelay: 1.5
+  _ambushTriggerRadius: 2.2
+  _camouflageRevealRadius: 3.5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
-  _fleeHealthThreshold: 0.2
+  _fleeHealthThreshold: 0
   _spiderAmbushBurstSpeedMultiplier: 1.35
   _spiderAmbushBurstDuration: 1.5
   _spiderFlankWeight: 0.55
   _barkOffset: {x: 0, y: 0.85, z: 0}
   _barkCooldownSeconds: 2.5
   _trajectoryLine: {fileID: 2611249876894450255}
-  _windupWarningCirclePrefab: {fileID: 5038285919432990541, guid: a6e8a9ff5e483a74ca4096ffc23133a9, type: 3}
 --- !u!114 &7938495285181322973
 MonoBehaviour:
   m_ObjectHideFlags: 0
