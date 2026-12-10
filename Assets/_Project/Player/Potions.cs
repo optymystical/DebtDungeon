@@ -29,10 +29,10 @@ namespace DebtDungeon.Player
         [SerializeField] private int _cooldown = 5;
         [SerializeField] private float _spawnDistance = 0.5f;
         [SerializeField] private float _potionTypeChance = 0.5f;
-        [SerializeField] private float _commonChance = 1f;
-        [SerializeField] private float _uncommonChance = 5f;
-        [SerializeField] private float _rareChance = 10f;
-        [SerializeField] private float _bossChance = 25f;
+        [SerializeField] private float _commonChance = 0.01f;
+        [SerializeField] private float _uncommonChance = 0.05f;
+        [SerializeField] private float _rareChance = 0.10f;
+        [SerializeField] private float _bossChance = 0.25f;
 
         private int _quantityHealth = 0;
         private int _quantityEnergy = 0;
@@ -119,19 +119,15 @@ namespace DebtDungeon.Player
             switch (info.VictimRarity)
             {
                 case MobRarity.Common:
-                    Debug.Log("Common");
                     chance = _commonChance;
                     break;
                 case MobRarity.Uncommon:
-                    Debug.Log("Uncommon");
                     chance = _uncommonChance;
                     break;
                 case MobRarity.Rare:
-                    Debug.Log("Rare");
                     chance = _rareChance;
                     break;
                 case MobRarity.Boss:
-                    Debug.Log("Boss");
                     chance = _bossChance;
                     break;
             }

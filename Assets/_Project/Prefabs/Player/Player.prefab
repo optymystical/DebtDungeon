@@ -639,10 +639,10 @@ MonoBehaviour:
   _cooldown: 5
   _spawnDistance: 1
   _potionTypeChance: 0.5
-  _commonChance: 25
-  _uncommonChance: 50
-  _rareChance: 75
-  _bossChance: 100
+  _commonChance: 0.01
+  _uncommonChance: 0.05
+  _rareChance: 0.1
+  _bossChance: 0.25
 --- !u!1 &1803789125812227857
 GameObject:
   m_ObjectHideFlags: 0
