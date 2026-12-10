@@ -204,9 +204,9 @@ namespace DebtDungeon.FloorGen.Tests
             return reached.Count;
         }
 
-        // Acceptance test: over 50 seeds, every cell beside the start is Neutral or Minor, so the nearest spawner is 2+ cells away
+        // Beta acceptance: no camp, hut or faction territory touches the start cell, over 50 seeds
         [Test]
-        public void NoMajorCell_IsInsideTheStartSafeZone_Over50Seeds()
+        public void EveryCellBesideTheStart_IsNeutral_Over50Seeds()
         {
             for (int seed = 0; seed < SeedCount; seed++)
             {
@@ -217,7 +217,8 @@ namespace DebtDungeon.FloorGen.Tests
                 {
                     if (FloorLayoutGenerator.ChebyshevDistance(cell.Coord, layout.StartCell) <= _config.StartSafeRadius)
                     {
-                        Assert.AreNotEqual(ChunkIntensity.Major, cell.Intensity, "Major cell at " + cell.Coord + " beside the start on seed " + seed);
+                        Assert.AreEqual(Faction.Neutral, cell.Owner, "Faction cell at " + cell.Coord + " beside the start on seed " + seed);
+                        Assert.AreEqual(ChunkIntensity.Neutral, cell.Intensity, "Non-neutral cell at " + cell.Coord + " beside the start on seed " + seed);
                     }
                 }
             }

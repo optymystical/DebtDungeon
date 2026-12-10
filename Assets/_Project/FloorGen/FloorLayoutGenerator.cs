@@ -217,15 +217,16 @@ namespace DebtDungeon.FloorGen
             }
         }
 
-        // Major cells hold spawner camps, so none may sit inside the safe zone around the start
+        // The start room is a safe place to get your bearings (Beta, professor feedback 7): every cell within
+        // StartSafeRadius of the start is Neutral, so no camp, hut or faction territory sits right next to it.
         private void KeepStartAreaSafe()
         {
             foreach (FloorCell cell in _cells)
             {
-                bool nearStart = ChebyshevDistance(cell.Coord, StartCell) <= _config.StartSafeRadius;
-                if (nearStart && cell.Intensity == ChunkIntensity.Major)
+                if (ChebyshevDistance(cell.Coord, StartCell) <= _config.StartSafeRadius)
                 {
-                    cell.Intensity = ChunkIntensity.Minor;
+                    cell.Owner = Faction.Neutral;
+                    cell.Intensity = ChunkIntensity.Neutral;
                 }
             }
         }
