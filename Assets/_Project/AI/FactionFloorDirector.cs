@@ -626,16 +626,23 @@ namespace DebtDungeon.AI
             }
 
             IReadOnlyList<SpawnPoint> spawnPoints = floor.GetSpawnPoints();
-            if (spawnPoints == null)
+            if (spawnPoints == null || spawnPoints.Count == 0)
             {
                 return;
             }
 
             int spawned = 0;
+
+            // Primary pass: place disguised mimics 2-5 tiles away from real Chest markers
             for (int i = 0; i < spawnPoints.Count && spawned < _maxMimicsPerFloor; i++)
             {
                 SpawnPoint sp = spawnPoints[i];
                 if (sp.Type != SpawnPointType.Chest)
+                {
+                    continue;
+                }
+
+                if (Vector2.Distance(sp.Position, floor.PlayerStart) < _mimicStartClearance)
                 {
                     continue;
                 }
@@ -645,37 +652,100 @@ namespace DebtDungeon.AI
                     continue;
                 }
 
-                if (!TryFindOffsetMimicTile(floor, sp.Position, out Vector3 mimicPos))
+                if (TryFindMimicSpotNearPoint(floor, sp.Position, 2f, 5f, out Vector3 mimicPos))
                 {
-                    continue;
+                    SpawnMimicAt(floor, mimicPos);
+                    spawned++;
                 }
-
-                if (Vector3.Distance(mimicPos, floor.PlayerStart) < _mimicStartClearance)
-                {
-                    continue;
-                }
-
-                GameObject mimicObj = Instantiate(_mimicPrefab, mimicPos, Quaternion.identity);
-
-                if (mimicObj.TryGetComponent(out CombatAgent2D combat) && _mimicConfig != null)
-                {
-                    combat.Initialize(_mimicConfig);
-                }
-
-                if (mimicObj.TryGetComponent(out FactionAI2D ai))
-                {
-                    ai.SetFloorQuery(floor);
-                    ai.ConfigureRole(UnitRole.Resident, mimicPos, _obstacleMask, _factionData, mimicPos);
-                    ai.SetPatrolScope(PatrolScope.Wilds);
-                }
-
-                if (mimicObj.TryGetComponent(out MimicAmbush2D mimic))
-                {
-                    _activeMimics.Add(mimic);
-                }
-
-                spawned++;
             }
+
+            // Fallback pass: if no chest-adjacent mimics spawned on this seed, place one on a SingleEnemy marker in Minor/Major territory
+            if (spawned == 0)
+            {
+                for (int i = 0; i < spawnPoints.Count && spawned < _maxMimicsPerFloor; i++)
+                {
+                    SpawnPoint sp = spawnPoints[i];
+                    if (sp.Type != SpawnPointType.SingleEnemy)
+                    {
+                        continue;
+                    }
+
+                    if (Vector2.Distance(sp.Position, floor.PlayerStart) < _mimicStartClearance)
+                    {
+                        continue;
+                    }
+
+                    ChunkIntensity intensity = floor.GetIntensityAt(floor.WorldToCell(sp.Position));
+                    if (intensity == ChunkIntensity.Neutral)
+                    {
+                        continue;
+                    }
+
+                    if (UnityEngine.Random.value > _mimicChestChance)
+                    {
+                        continue;
+                    }
+
+                    if (TryFindMimicSpotNearPoint(floor, sp.Position, 0.5f, 2.5f, out Vector3 mimicPos))
+                    {
+                        SpawnMimicAt(floor, mimicPos);
+                        spawned++;
+                    }
+                }
+            }
+        }
+
+        private void SpawnMimicAt(IFloorQuery floor, Vector3 mimicPos)
+        {
+            GameObject mimicObj = Instantiate(_mimicPrefab, mimicPos, Quaternion.identity, transform);
+
+            if (mimicObj.TryGetComponent(out CombatAgent2D combat) && _mimicConfig != null)
+            {
+                combat.Initialize(_mimicConfig);
+            }
+
+            if (mimicObj.TryGetComponent(out FactionAI2D ai))
+            {
+                ai.SetFloorQuery(floor);
+                ai.ConfigureRole(UnitRole.Guard, mimicPos, _obstacleMask, _factionData, Vector2.zero);
+            }
+
+            if (mimicObj.TryGetComponent(out MimicAmbush2D mimic))
+            {
+                _activeMimics.Add(mimic);
+            }
+        }
+
+        private bool TryFindMimicSpotNearPoint(IFloorQuery floor, Vector3 anchorPos, float minDist, float maxDist, out Vector3 result)
+        {
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                Vector2 dir = UnityEngine.Random.insideUnitCircle.normalized;
+                if (dir == Vector2.zero)
+                {
+                    dir = Vector2.right;
+                }
+
+                float dist = UnityEngine.Random.Range(minDist, maxDist);
+                Vector3 candidate = anchorPos + (Vector3)(dir * dist);
+                Vector2Int cell = floor.WorldToCell(candidate);
+
+                if (!floor.IsWalkable(cell))
+                {
+                    continue;
+                }
+
+                if (Physics2D.OverlapCircle(candidate, 0.45f, _obstacleMask) != null)
+                {
+                    continue;
+                }
+
+                result = candidate;
+                return true;
+            }
+
+            result = Vector3.zero;
+            return false;
         }
 
         private bool TryFindOffsetMimicTile(IFloorQuery floor, Vector3 chestPos, out Vector3 mimicPos)

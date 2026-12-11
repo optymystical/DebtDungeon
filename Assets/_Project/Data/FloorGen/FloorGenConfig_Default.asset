@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: FloorGenConfig_Default
   m_EditorClassIdentifier: DebtDungeon.FloorGen::DebtDungeon.FloorGen.FloorGenConfig
   _gridSize: 5
+  _firstFaction: 2
+  _secondFaction: 3
   _randomFactionPair: 1
+  _factionPool: 020000000300000004000000
+  _shapePool: 010000000200000003000000
   _minHotspotDistance: 2
+  _startSafeRadius: 1
   _minHotspotStrength: 0.8
   _maxHotspotStrength: 1.2
   _heatRadius: 3
@@ -22,3 +27,6 @@ MonoBehaviour:
   _majorThreshold: 0.75
   _maxMajorPerFaction: 2
   _extraConnections: 6
+  _singleEnemyChance: 0.6
+  _trapChance: 0.5
+  _waterSpeedMultiplier: 0.5

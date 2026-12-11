@@ -67,7 +67,7 @@ namespace DebtDungeon.FloorGen.Tests
                     FloorCell[,] cells = layout.Generate();
                     string where = floor.name + " seed " + seed;
 
-                    Assert.AreEqual(cells.Length, CountReachable(cells, layout.StartCell), "Unreachable cells on " + where);
+                    Assert.AreEqual(FloorLayoutGenerator.CountUsedCells(cells), CountReachable(cells, layout.StartCell), "Unreachable cells on " + where);
                     // QoL pass: a floor may roll its own faction pair, so ask the layout which two it picked
                     Assert.IsTrue(HasMajor(cells, layout.FirstFaction), "No " + layout.FirstFaction + " Major on " + where);
                     Assert.IsTrue(HasMajor(cells, layout.SecondFaction), "No " + layout.SecondFaction + " Major on " + where);
@@ -177,7 +177,7 @@ namespace DebtDungeon.FloorGen.Tests
             for (int seed = 0; seed < SeedCount; seed++)
             {
                 FloorCell[,] cells = new FloorLayoutGenerator(floor.Layout, seed).Generate();
-                cellCount += cells.Length;
+                cellCount += FloorLayoutGenerator.CountUsedCells(cells);
                 foreach (FloorCell cell in cells)
                 {
                     if (cell.Owner != DebtDungeon.Core.Faction.Neutral)

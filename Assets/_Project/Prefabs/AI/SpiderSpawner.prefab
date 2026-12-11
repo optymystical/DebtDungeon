@@ -102,10 +102,10 @@ GameObject:
   - component: {fileID: 8282751325776492793}
   - component: {fileID: 1666856103449189834}
   - component: {fileID: 1343616601263768819}
+  - component: {fileID: 5466016760098901255}
   - component: {fileID: 142783305003954384}
   - component: {fileID: 3588899924476854840}
   - component: {fileID: 4184363257564738494}
-  - component: {fileID: 1816350114223370517}
   - component: {fileID: 1376131169413144971}
   - component: {fileID: 1827308563474839338}
   m_Layer: 8
@@ -125,7 +125,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2131552198884107473}
@@ -143,6 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3dff9cc0c09b62f4890084ce78a55a8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.FactionSpawner2D
+  _spawnRadius: 2
+  _bossSpawnOffset: 2.4
   _displayName: Spider Nest
   _xpReward: 50
   _goldReward: 25
@@ -158,6 +160,7 @@ MonoBehaviour:
   _fallbackMaxResidents: 6
   _fallbackMaxGuards: 2
   _spawnInterval: 40
+  _unitsPerSpawn: {x: 2, y: 3}
   _rarePrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
   _rareConfig: {fileID: 11400000, guid: ada639a6de2087a4c8abcfe499b06226, type: 2}
   _rarestPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
@@ -167,7 +170,7 @@ MonoBehaviour:
   _fallbackRarestWeight: 0
   _bossPrefab: {fileID: 2298115806659062241, guid: cbed47221de7d5e4280def349ba1aa91, type: 3}
   _bossConfig: {fileID: 11400000, guid: 925f34b5053139c46b4925ee819986a6, type: 2}
-  _bossSpawnOffset: 1.4
+  _rarity: 2
 --- !u!61 &1343616601263768819
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -175,7 +178,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4357668866879366134}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -212,8 +215,44 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.85, y: 0.95}
   m_EdgeRadius: 0
+--- !u!58 &5466016760098901255
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4357668866879366134}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.05}
+  m_Radius: 0.42
 --- !u!114 &142783305003954384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,52 +349,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1816350114223370517
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4357668866879366134}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1.1720078, y: 1.1640625}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.1720078, y: 1.1640625}
-  m_EdgeRadius: 0
 --- !u!114 &1376131169413144971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,9 +361,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5dbb6d8fb271ea048bc73c4d7b61477f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.WorldHealthBar
-  _width: 2.5
-  _height: 0.125
-  _offset: {x: 0, y: 1.25}
+  _width: 1
+  _height: 0.12
+  _offset: {x: 0, y: 0.65}
   _fillColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
   _backgroundColor: {r: 0, g: 0, b: 0, a: 0.65}
   _hideUntilDamaged: 0
