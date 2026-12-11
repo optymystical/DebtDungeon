@@ -119,8 +119,12 @@ namespace DebtDungeon.Game
                 GameEvents.RaiseSpawnPotion(_reward.Potions, transform.position);
             }
 
-            Debug.Log("Chest opened: " + _reward.Gold + " gold" + (_reward.Potions > 0 ? " and "
-                + _reward.Potions + " potion." : "."), this);
+            // Debug-only log (Dec 10): Editor and Development Builds, not release
+            if (Debug.isDebugBuild)
+            {
+                Debug.Log("Chest opened: " + _reward.Gold + " gold" + (_reward.Potions > 0 ? " and "
+                    + _reward.Potions + " potion." : "."), this);
+            }
         }
 
         // Grows the unopened chest a little and back, so it stands out on the floor

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: careful_steps
   _displayName: Careful Steps
   _description: "Passive. Medium armor counts as 1 burden step instead of 2."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 13fd795543604b158fd0f8a08ee23cdd, type: 3}
   _kind: 3
   _cooldown: 0
   _energyCost: 0

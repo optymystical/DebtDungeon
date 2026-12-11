@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: wand_bolt
   _displayName: Wand Bolt
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 01438e678fc74d2f8d9c627da846dada, type: 3}
   _kind: 0
   _cooldown: 1
   _energyCost: 0

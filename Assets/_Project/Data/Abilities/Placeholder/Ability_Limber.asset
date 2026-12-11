@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: limber
   _displayName: Limber
   _description: "Passive. When one of your attacks lands, your next attack within 3 s gets +20% Accuracy."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 1d8eb2f0d36442b28e80fa62263d8a23, type: 3}
   _kind: 3
   _cooldown: 0
   _energyCost: 0

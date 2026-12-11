@@ -10,7 +10,7 @@ namespace DebtDungeon.Game
     /// <summary>
     /// Level-up feedback (Trello: "Level-up feedback", Dec 9). When the player levels up:
     /// - a banner fades in at the top-centre of the HUD: "LEVEL 4", the stats that just grew ("+2 Constitution
-    ///   +1 Strength +1 Dexterity", read from the character's preset), and "Skill point ready: press TAB";
+    ///   +1 Strength +1 Dexterity", read from the character's preset), and "Skill point ready: press TAB" (the key shown is whatever Open Skills is bound to);
     /// - a gold ring bursts outward from the player and sparks rise off them;
     /// - the level-up chime plays (GameplaySounds, clip set on GameAudio).
     /// HudScreen adds this component in its Awake, so the Main scene needs no extra setup.
@@ -97,7 +97,7 @@ namespace DebtDungeon.Game
             }
 
             _titleText.text = $"LEVEL {newLevel}";
-            _detailText.text = DescribeGrowth() + "\nSkill point ready: press TAB";
+            _detailText.text = DescribeGrowth() + "\nSkill point ready: press " + KeyBindings.GetLabel("Player/Open Skills");
 
             if (_bannerRoutine != null)
             {

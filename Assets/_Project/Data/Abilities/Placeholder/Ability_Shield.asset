@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: shield
   _displayName: Shield
   _description: "Q: a shield that absorbs up to 15 x Power (Build) damage for 3 s, before your Shroud."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 2278c0be94fc47ecae13198ba5c01e2b, type: 3}
   _kind: 1
   _cooldown: 6
   _energyCost: 20

@@ -5,8 +5,8 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The title screen: Continue and New Game (both go to character creation), How to Play, Options (master,
-    /// music and SFX volume, fullscreen), Credits and Quit. Shows the saved debt; Continue only appears while a
+    /// The title screen: Continue and New Game (both go to character creation), How to Play, Options (the shared
+    /// OptionsPanel: General, Audio, Video, Controls), Credits and Quit. Shows the saved debt; Continue only appears while a
     /// debt is in progress, and New Game asks before replacing one.
     /// Shown while the game is in MainMenu. Put it on the GameManager's object in the MainMenu scene.
     /// </summary>
@@ -21,7 +21,7 @@ namespace DebtDungeon.Game
 
         private GameObject _root;
         private GameObject _credits;
-        private GameObject _options;
+        private OptionsPanel _options;
         private GameObject _confirmNewGame;
         private HowToPlayPanel _howToPlay;
         private UnityEngine.UI.Button _continueButton;
@@ -32,11 +32,6 @@ namespace DebtDungeon.Game
         private UnityEngine.UI.Button _howToPlayButton;
         private UnityEngine.UI.Button _optionsButton;
         private UnityEngine.UI.Button _creditsBackButton;
-        private UnityEngine.UI.Button _optionsBackButton;
-        private UnityEngine.UI.Button _fullscreenButton;
-        private TextMeshProUGUI _volumeText;
-        private TextMeshProUGUI _musicText;
-        private TextMeshProUGUI _sfxText;
 
         private void Awake()
         {
@@ -47,7 +42,7 @@ namespace DebtDungeon.Game
 
             Build();
             _credits.SetActive(false);
-            _options.SetActive(false);
+            _options.Hide();
             _confirmNewGame.SetActive(false);
             Show(GameEvents.CurrentGameState == GameState.MainMenu);
         }
@@ -73,7 +68,7 @@ namespace DebtDungeon.Game
             if (visible)
             {
                 _credits.SetActive(false);
-                _options.SetActive(false);
+                _options.Hide();
                 _confirmNewGame.SetActive(false);
                 _howToPlay.Hide();
                 RefreshDebt();
@@ -170,50 +165,15 @@ namespace DebtDungeon.Game
 
         private void ShowOptions(bool visible)
         {
-            _options.SetActive(visible);
             if (visible)
             {
-                RefreshOptions();
+                _options.Show();
             }
-
-            UIKit.Select(visible ? _optionsBackButton : _optionsButton);
-        }
-
-        private void ChangeVolume(float step)
-        {
-            GameSettings.SetMasterVolume(GameSettings.MasterVolume + step);
-            RefreshOptions();
-        }
-
-        private void ChangeMusic(float step)
-        {
-            GameSettings.SetMusicVolume(GameSettings.MusicVolume + step);
-            RefreshOptions();
-        }
-
-        private void ChangeSfx(float step)
-        {
-            GameSettings.SetSfxVolume(GameSettings.SfxVolume + step);
-            RefreshOptions();
-        }
-
-        private void ToggleFullscreen()
-        {
-            GameSettings.SetFullscreen(!GameSettings.Fullscreen);
-            RefreshOptions();
-        }
-
-        private void RefreshOptions()
-        {
-            _volumeText.text = $"Master  {Percent(GameSettings.MasterVolume)}";
-            _musicText.text = $"Music  {Percent(GameSettings.MusicVolume)}";
-            _sfxText.text = $"Sound effects  {Percent(GameSettings.SfxVolume)}";
-            UIKit.SetButtonLabel(_fullscreenButton, GameSettings.Fullscreen ? "Fullscreen: On" : "Fullscreen: Off");
-        }
-
-        private static string Percent(float volume)
-        {
-            return Mathf.RoundToInt(volume * 100f) + "%";
+            else
+            {
+                _options.Hide();
+                UIKit.Select(_optionsButton);
+            }
         }
 
         private void Quit()
@@ -230,7 +190,7 @@ namespace DebtDungeon.Game
             Canvas canvas = UIKit.CreateCanvas(transform, "Main Menu Canvas", 10);
             _root = canvas.gameObject;
 
-            RectTransform background = UIKit.CreatePanel(canvas.transform, "Background", new Color(0.07f, 0.07f, 0.08f, 1f));
+            RectTransform background = UIKit.CreatePanel(canvas.transform, "Background", new Color(0.05f, 0.04f, 0.07f, 1f));
             UIKit.Stretch(background);
 
             RectTransform column = UIKit.CreateGroup(background, "Column");
@@ -239,9 +199,10 @@ namespace DebtDungeon.Game
             UIKit.Center(column, new Vector2(960f, 940f));
             UIKit.AddVerticalLayout(column, 22f, 0);
 
-            UIKit.CreateText(column, "Debt Dungeon", 96f, TextAlignmentOptions.Center, UIKit.Accent);
-            UIKit.CreateText(column, "Work off what you owe. Try not to die doing it.", 28f, TextAlignmentOptions.Center, UIKit.MutedText);
-            _debtText = UIKit.CreateText(column, string.Empty, 32f, TextAlignmentOptions.Center, UIKit.WarningText);
+            // The title sits straight on the dark background, so it uses the on-dark colours (gold and vellum)
+            UIKit.CreateText(column, "Debt Dungeon", 104f, TextAlignmentOptions.Center, UIKit.TitleOnDark);
+            UIKit.CreateText(column, "Work off what you owe. Try not to die doing it.", 28f, TextAlignmentOptions.Center, UIKit.TextOnDark);
+            _debtText = UIKit.CreateText(column, string.Empty, 32f, TextAlignmentOptions.Center, UIKit.WarningOnDark);
             // The buttons sit in their own group, padded in from the sides so they stay 560 px wide.
             RectTransform buttons = UIKit.CreateGroup(column, "Buttons");
             UIKit.AddVerticalLayout(buttons, 22f, 0).padding = new RectOffset(200, 200, 0, 0);
@@ -250,7 +211,10 @@ namespace DebtDungeon.Game
             _howToPlayButton = UIKit.CreateButton(buttons, "How to Play", () => ShowHowToPlay(true), 72f);
             _optionsButton = UIKit.CreateButton(buttons, "Options", () => ShowOptions(true), 72f);
             UIKit.CreateButton(buttons, "Credits", () => ShowCredits(true), 72f);
+#if !UNITY_WEBGL || UNITY_EDITOR
+            // A web page can't close itself, so the browser build has no Quit button.
             UIKit.CreateButton(buttons, "Quit", Quit, 72f);
+#endif
 
             // Credits: a window over the menu
             RectTransform credits = UIKit.CreatePanel(background, "Credits", UIKit.Backdrop);
@@ -277,22 +241,8 @@ namespace DebtDungeon.Game
                 22f, TextAlignmentOptions.Center, UIKit.MutedText);
             _creditsBackButton = UIKit.CreateButton(window, "Back", () => ShowCredits(false), 64f);
 
-            // Options: same kind of window. Volume uses - / + buttons (like the creator's < / >) so the keyboard works.
-            RectTransform options = UIKit.CreatePanel(background, "Options", UIKit.Backdrop);
-            UIKit.Stretch(options);
-            _options = options.gameObject;
-            RectTransform optionsWindow = UIKit.CreatePanel(options, "Window", UIKit.PanelColor);
-            UIKit.Center(optionsWindow, new Vector2(680f, 620f));
-            UIKit.AddVerticalLayout(optionsWindow, 16f, 40);
-            UIKit.CreateText(optionsWindow, "Options", 56f, TextAlignmentOptions.Center, UIKit.Accent);
-
-            _volumeText = CreateVolumeRow(optionsWindow, "Master", ChangeVolume);
-            _musicText = CreateVolumeRow(optionsWindow, "Music", ChangeMusic);
-            _sfxText = CreateVolumeRow(optionsWindow, "Sound effects", ChangeSfx);
-
-            _fullscreenButton = UIKit.CreateButton(optionsWindow, string.Empty, ToggleFullscreen, 64f);
-            UIKit.CreateText(optionsWindow, "More options in Beta.", 22f, TextAlignmentOptions.Center, UIKit.MutedText);
-            _optionsBackButton = UIKit.CreateButton(optionsWindow, "Back", () => ShowOptions(false), 64f);
+            // Options: the shared window with General / Audio / Video / Controls pages (Dec 10)
+            _options = new OptionsPanel(background, () => ShowOptions(false));
 
             // New Game confirmation: shown only when a debt is in progress.
             RectTransform confirm = UIKit.CreatePanel(background, "Confirm New Game", UIKit.Backdrop);
@@ -308,18 +258,6 @@ namespace DebtDungeon.Game
 
             // How to Play: the shared window (also used by the pause menu), built last so it sits on top.
             _howToPlay = new HowToPlayPanel(background, () => ShowHowToPlay(false));
-        }
-
-        // One "-  Music 60%  +" row. changeBy is called with -0.1 or +0.1.
-        private static TextMeshProUGUI CreateVolumeRow(Transform parent, string name, System.Action<float> changeBy)
-        {
-            RectTransform row = UIKit.CreateGroup(parent, name + " Row");
-            UIKit.AddHorizontalLayout(row, 12f, 0);
-            UIKit.SetSize(row, 64f);
-            UIKit.SetSize(UIKit.CreateButton(row, "-", () => changeBy(-0.1f), 64f), 64f, 80f).flexibleWidth = 0f;
-            TextMeshProUGUI text = UIKit.CreateText(row, string.Empty, 30f, TextAlignmentOptions.Center, UIKit.TextColor);
-            UIKit.SetSize(UIKit.CreateButton(row, "+", () => changeBy(0.1f), 64f), 64f, 80f).flexibleWidth = 0f;
-            return text;
         }
     }
 }

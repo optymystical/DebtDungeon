@@ -110,7 +110,10 @@ namespace DebtDungeon.Game
             LevelExit exit = Instantiate(_exitPrefab, position, Quaternion.identity);
             exit.Initialize(_gameManager);
             _exitsByFaction.Add(faction, exit);
-            Debug.Log($"The first {faction} hut fell. An exit is open at {position}.", exit);
+            if (Debug.isDebugBuild)
+            {
+                Debug.Log($"The first {faction} hut fell. An exit is open at {position}.", exit);
+            }
             ExitOpened?.Invoke(faction, exit);
         }
 

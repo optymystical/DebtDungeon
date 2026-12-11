@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ed80ccdf24249f690553961a03b3261, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.SoundLibrary
+  _footstepsStone:
+  - {fileID: 8300000, guid: b41018b3fb72407a96c42a9a8aa72bc3, type: 3}
+  - {fileID: 8300000, guid: 2ca3bbed0a2249e69075f09c78629e7f, type: 3}
+  - {fileID: 8300000, guid: 672acb00c8ac45caa330435b0057ee6a, type: 3}
+  - {fileID: 8300000, guid: d3bbe05ad9e7492783bb338fae81a777, type: 3}
+  _footstepsWater:
+  - {fileID: 8300000, guid: 0386d98506604bc7a763963d593fee3d, type: 3}
+  - {fileID: 8300000, guid: 5e6e2dbb2f934b429c13e9f9f4995ca6, type: 3}
+  _slowed: {fileID: 8300000, guid: 963b7580b1234714b8ed2b3db5eb158b, type: 3}
+  _playerDeath: {fileID: 8300000, guid: 39637f361226d7941a3f4913c2b67c2e, type: 3}
+  _spiderSkitter:
+  - {fileID: 8300000, guid: e0534bbbd5604db49e99c1222255617c, type: 3}
+  - {fileID: 8300000, guid: 748136d38a404d64ab2133b52ec661a7, type: 3}
+  - {fileID: 8300000, guid: c653319f66c248f4a794b2cdc4cce86a, type: 3}
+  _goblinPatter:
+  - {fileID: 8300000, guid: 360d7f89d1f0414692f78d82cd0005c6, type: 3}
+  - {fileID: 8300000, guid: e2815fbe2c374daf8af7fd7f2cd768f6, type: 3}
+  _undeadRattle:
+  - {fileID: 8300000, guid: a9ca093df08b4c58a5f15b4648eada85, type: 3}
+  - {fileID: 8300000, guid: 5f895acbcbb04a52a0d1ae7bdd339bb8, type: 3}
+  _enemyHurt: {fileID: 8300000, guid: b5f10741e2d84682aa2f9c8e50833fb8, type: 3}
+  _goblinDeath: {fileID: 8300000, guid: 5e314caa2eb040399cb53bec5e361f3e, type: 3}
+  _spiderDeath: {fileID: 8300000, guid: d54bc0a742a24b038df26233aa59df26, type: 3}
+  _undeadDeath: {fileID: 8300000, guid: 6a71ca0569404c8b8cd79a07edb7e63c, type: 3}
+  _trapArm: {fileID: 8300000, guid: b59fcb182e4f4a7992aba38d6604e5c9, type: 3}
+  _trapStrike: {fileID: 8300000, guid: 02fe7014fabb4f788926f9f4f18052d4, type: 3}
+  _structureDestroyed: {fileID: 8300000, guid: 1ecc88785e3c4eb68d6afa6fd929b59e, type: 3}
+  _raidHorn: {fileID: 8300000, guid: b0cf8258868541eba18d49c46f79c9f5, type: 3}
+  _exitAppear: {fileID: 8300000, guid: d6f31c4b615049439eb98c4fbcbdedc2, type: 3}
+  _fullVolumeDistance: 3
+  _silentDistance: 16

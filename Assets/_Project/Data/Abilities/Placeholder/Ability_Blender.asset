@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: blender
   _displayName: Blender
   _description: "Upgrades Whirlwind: spin twice, 0.25 s apart, hitting everything in reach both times."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 1940e2fdfb4f4a9f9f7af80bca5e951f, type: 3}
   _kind: 2
   _cooldown: 6
   _energyCost: 30

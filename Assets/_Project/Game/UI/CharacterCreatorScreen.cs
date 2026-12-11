@@ -239,7 +239,7 @@ namespace DebtDungeon.Game
             UIKit.Stretch(background);
             UIKit.AddVerticalLayout(background, 20f, 48);
 
-            UIKit.CreateText(background, "Create Your Debtor", 64f, TextAlignmentOptions.Center, UIKit.Accent);
+            UIKit.CreateText(background, "Create Your Debtor", 64f, TextAlignmentOptions.Center, UIKit.TitleOnDark);
 
             // No layout group here: the three columns are pinned with anchors below (UIKit.PlaceColumns).
             RectTransform columns = UIKit.CreateGroup(background, "Columns");

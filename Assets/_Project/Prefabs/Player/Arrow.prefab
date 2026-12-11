@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5255371588130219473}
   - component: {fileID: 99096846855472924}
   - component: {fileID: 8537543836161227434}
+  - component: {fileID: 2026847926404610461}
   m_Layer: 10
   m_Name: Arrow
   m_TagString: Untagged
@@ -84,8 +85,8 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3c9b5e7f1a2d4c8e9b0a6f5e4d3c2b1a, type: 3}
-  m_Color: {r: 0.5176471, g: 0.12253987, b: 0, a: 1}
+  m_Sprite: {fileID: 232669834495290122, guid: e8919b9780744bbc9c19035d17825a75, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -170,3 +171,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed7b400781f345a4996d0af55f3edf09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &2026847926404610461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3323936701490682110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2dd5040509c0de4995360324d8efce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.SpriteRig2D
+  _source: {fileID: 2607925446956048816}
+  _visual: {fileID: 2607925446956048816}
+  _frames:
+    Idle:
+    - {fileID: 232669834495290122, guid: e8919b9780744bbc9c19035d17825a75, type: 3}
+    - {fileID: 597596553020795474, guid: e8919b9780744bbc9c19035d17825a75, type: 3}
+    Walk: []
+    Windup: []
+    Attack: []
+    Hurt: []
+  _archetypeFrames: []
+  _idleFps: 12
+  _walkFps: 9
+  _attackFps: 14
+  _hurtSeconds: 0.14
+  _walkThreshold: 0.15
+  _rotate: 1
+  _faceMovement: 1
+  _turnSpeed: 5000

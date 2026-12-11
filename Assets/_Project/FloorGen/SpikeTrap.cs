@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DebtDungeon.Core;
 using UnityEngine;
@@ -34,6 +35,19 @@ namespace DebtDungeon.FloorGen
         private TrapState _state = TrapState.Ready;
         private float _timer;
         private SpriteRig2D _rig; // art pass (Chris/Claude): animated spikes, if the prefab has the rig
+
+        // Dec 10 (Chris/Claude, sound hookup): announced so Game can play the trap sounds without FloorGen holding
+        // any audio. The position is the trap's. Static, so Game listens once instead of finding every trap.
+        public static event Action<Vector3> AnyTrapArmed;
+        public static event Action<Vector3> AnyTrapStruck;
+
+        // Domain reload is off: forget last Play session's listeners.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            AnyTrapArmed = null;
+            AnyTrapStruck = null;
+        }
 
         // Runs when the component is first added in the Editor: makes the collider a trigger for you
         private void Reset()
@@ -96,6 +110,7 @@ namespace DebtDungeon.FloorGen
             {
                 _state = TrapState.Armed;
                 _timer = _armSeconds;
+                AnyTrapArmed?.Invoke(transform.position);
                 if (_rig != null)
                 {
                     _rig.PlayWindup(_armSeconds); // art pass: spikes rattle up through the warning
@@ -109,6 +124,7 @@ namespace DebtDungeon.FloorGen
             _state = TrapState.Cooling;
             _timer = _cooldownSeconds;
             _sprite.color = _cooldownColor;
+            AnyTrapStruck?.Invoke(transform.position);
             if (_rig != null)
             {
                 _rig.PlayAttack(true); // art pass: spikes shoot up and stay up while cooling down

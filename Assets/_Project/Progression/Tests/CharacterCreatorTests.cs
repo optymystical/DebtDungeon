@@ -44,7 +44,7 @@ namespace DebtDungeon.Progression.Tests
 
             _creator.SelectArchetype(Archetype.Martial);
 
-            Assert.AreEqual(2, _creator.GetEquipmentChoices(EquipmentSlot.Weapon).Count); // Sword, Greatsword
+            Assert.AreEqual(3, _creator.GetEquipmentChoices(EquipmentSlot.Weapon).Count); // Sword, Greatsword, Shortbow (Dec 9)
             Assert.AreEqual(0, _creator.GetEquipmentChoices(EquipmentSlot.Foci).Count);
         }
 

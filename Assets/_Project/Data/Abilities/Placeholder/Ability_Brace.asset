@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: brace
   _displayName: Brace
   _description: "For 1.5 s, every hit you take is reduced by 3 x Power (Constitution)."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: e49fa4272d4c4774b55097d22a4e8893, type: 3}
   _kind: 2
   _cooldown: 8
   _energyCost: 15

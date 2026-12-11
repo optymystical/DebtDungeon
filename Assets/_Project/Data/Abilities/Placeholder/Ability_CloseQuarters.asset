@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: close_quarters
   _displayName: Close Quarters
   _description: "Passive: melee attacks against you have -20% Accuracy while you wield a bladed weapon."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: fd16f0ca0f3b4773acc50654442cbb4d, type: 3}
   _kind: 3
   _cooldown: 0
   _energyCost: 0

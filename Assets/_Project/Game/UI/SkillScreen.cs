@@ -30,8 +30,11 @@ namespace DebtDungeon.Game
         [Tooltip("Leave empty to use the PlayerBootstrap on this object.")]
         [SerializeField] private PlayerBootstrap _bootstrap;
 
-        [Tooltip("Opens and closes the screen while playing.")]
-        [SerializeField] private InputAction _toggleAction = new InputAction("Skills", InputActionType.Button, "<Keyboard>/tab");
+        // Opens and closes the screen while playing. Dec 10: the project-wide "Player/Open Skills" action (Tab by
+        // default), so Options > Controls can rebind it. Found in Awake.
+        private const string ToggleActionPath = "Player/Open Skills";
+        private InputAction _toggleAction;
+        private TextMeshProUGUI _titleText;
 
         private CharacterData _character;
         private ICombatState _combatState;
@@ -77,6 +80,12 @@ namespace DebtDungeon.Game
                 _bootstrap = GetComponent<PlayerBootstrap>();
             }
 
+            _toggleAction = InputSystem.actions != null ? InputSystem.actions.FindAction(ToggleActionPath) : null;
+            if (_toggleAction == null)
+            {
+                Debug.LogWarning("SkillScreen: the input action " + ToggleActionPath + " is missing, so the screen can't open.", this);
+            }
+
             Build();
             _root.SetActive(false);
             _confirmPanel.SetActive(false);
@@ -112,14 +121,14 @@ namespace DebtDungeon.Game
         {
             GameEvents.GameStateChanged += OnGameStateChanged;
             UITooltipTarget.HoverChanged += OnHoverChanged;
-            _toggleAction.Enable();
+            KeyBindings.Changed += MarkDirty;
         }
 
         private void OnDisable()
         {
             GameEvents.GameStateChanged -= OnGameStateChanged;
             UITooltipTarget.HoverChanged -= OnHoverChanged;
-            _toggleAction.Disable();
+            KeyBindings.Changed -= MarkDirty;
         }
 
         private void OnDestroy()
@@ -137,7 +146,7 @@ namespace DebtDungeon.Game
 
         private void Update()
         {
-            if (_toggleAction.WasPressedThisFrame() && GameEvents.CurrentGameState == GameState.Playing)
+            if (_toggleAction != null && _toggleAction.WasPressedThisFrame() && GameEvents.CurrentGameState == GameState.Playing)
             {
                 SetOpen(!_root.activeSelf);
             }
@@ -232,6 +241,7 @@ namespace DebtDungeon.Game
         {
             int points = _character.Progress.UnspentSkillPoints;
             UIKit.SetButtonLabel(_treesTabButton, points > 0 ? $"Skill Trees  ({points})" : "Skill Trees");
+            _titleText.text = $"Character   ({KeyBindings.GetLabel(ToggleActionPath)} to close)";
 
             if (_page == Page.Character)
             {
@@ -271,8 +281,8 @@ namespace DebtDungeon.Game
 
                 // Name the worn gear that scales with this stat, so it's clear which stats matter right now.
                 string usedBy = GetGearUsingStat(stat);
-                string usedByText = usedBy.Length > 0 ? $"   <color=#33BFB3>· {usedBy}</color>" : string.Empty;
-                string growthText = growth > 0 ? $"   <color=#A6A6B3>+{growth}/lvl</color>" : string.Empty;
+                string usedByText = usedBy.Length > 0 ? $"   <color=#1E7A72>· {usedBy}</color>" : string.Empty;
+                string growthText = growth > 0 ? $"   <color=#7A6A52>+{growth}/lvl</color>" : string.Empty;
 
                 TextMeshProUGUI label = UIKit.CreateText(_statsList, $"{stat}  {value}{growthText}{usedByText}", 24f, TextAlignmentOptions.MidlineLeft, UIKit.TextColor);
                 UIKit.SetSize(label, 44f);
@@ -302,7 +312,7 @@ namespace DebtDungeon.Game
             UIKit.CreateText(_resourcesList, "Energy", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
             string energyLine = _energy != null ? $"Max Energy {_energy.MaxEnergy}" : "Max Energy -";
             UIKit.CreateText(_resourcesList, energyLine, 24f, TextAlignmentOptions.Left, UIKit.TextColor);
-            UIKit.CreateText(_resourcesList, "Abilities (keys 1-5 and Q) spend energy. It refills on its own, a little every second, so if an ability won't fire, wait a moment.", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
+            UIKit.CreateText(_resourcesList, $"Abilities ({AbilityKeysText()}) spend energy. It refills on its own, a little every second, so if an ability won't fire, wait a moment.", 20f, TextAlignmentOptions.Left, UIKit.MutedText);
 
             UIKit.CreateText(_resourcesList, "Burden", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
             Loadout loadout = _character.Loadout;
@@ -384,7 +394,7 @@ namespace DebtDungeon.Game
             List<RectTransform> panels = new List<RectTransform>();
             foreach (SkillTreeDefinition tree in _trees)
             {
-                RectTransform panel = UIKit.CreatePanel(_treeRow, tree.DisplayName, UIKit.ButtonColor * 0.8f);
+                RectTransform panel = UIKit.CreatePanel(_treeRow, tree.DisplayName, UIKit.PanelColor);
                 panels.Add(panel);
                 UIKit.AddVerticalLayout(panel, 8f, 16);
 
@@ -534,6 +544,18 @@ namespace DebtDungeon.Game
 
         // ----- Helpers -----
 
+        // "1 2 3 4 5 and Q" from the live bindings, so the explanations follow Options > Controls.
+        private static string AbilityKeysText()
+        {
+            string keys = string.Empty;
+            for (int i = 1; i <= 5; i++)
+            {
+                keys += (i > 1 ? " " : string.Empty) + KeyBindings.GetLabel("Player/Ability " + i);
+            }
+
+            return keys + " and " + KeyBindings.GetLabel("Player/Defensive Ability");
+        }
+
         private static string DescribeAbility(AbilityDefinition ability, string upgradeNote)
         {
             if (ability == null)
@@ -542,8 +564,8 @@ namespace DebtDungeon.Game
             }
 
             string kind = ability.Kind == AbilityKind.Passive ? "Passive"
-                : ability.Kind == AbilityKind.Defensive ? "Q (defensive)"
-                : "Keys 1-5";
+                : ability.Kind == AbilityKind.Defensive ? KeyBindings.GetLabel("Player/Defensive Ability") + " (defensive)"
+                : "Keys " + AbilityKeysText();
             string cost = ability.Kind == AbilityKind.Passive ? string.Empty : $"   Energy {ability.EnergyCost}   Cooldown {ability.Cooldown:0.#} s";
             string upgrade = string.IsNullOrEmpty(upgradeNote) ? string.Empty : upgradeNote + "\n";
             return $"{ability.DisplayName}\n{upgrade}{kind}{cost}\n\n{ability.Description}";
@@ -572,8 +594,8 @@ namespace DebtDungeon.Game
             RectTransform header = UIKit.CreateGroup(backdrop, "Header");
             UIKit.AddHorizontalLayout(header, 16f, 0).childForceExpandWidth = false;
             UIKit.SetSize(header, 64f);
-            TextMeshProUGUI title = UIKit.CreateText(header, "Character   (Tab to close)", 44f, TextAlignmentOptions.MidlineLeft, UIKit.Accent);
-            UIKit.SetSize(title, 64f).flexibleWidth = 1f;
+            _titleText = UIKit.CreateText(header, "Character", 44f, TextAlignmentOptions.MidlineLeft, UIKit.TitleOnDark);
+            UIKit.SetSize(_titleText, 64f).flexibleWidth = 1f;
             _characterTabButton = UIKit.CreateButton(header, "Character", () => ShowPage(Page.Character), 60f);
             UIKit.SetSize(_characterTabButton, 60f, 260f);
             _treesTabButton = UIKit.CreateButton(header, "Skill Trees", () => ShowPage(Page.SkillTrees), 60f);
@@ -598,7 +620,7 @@ namespace DebtDungeon.Game
             UIKit.Stretch(treesPage);
             UIKit.AddVerticalLayout(treesPage, 12f, 0);
             _treesPage = treesPage.gameObject;
-            _treePointsText = UIKit.CreateText(treesPage, string.Empty, 28f, TextAlignmentOptions.Center, UIKit.Accent);
+            _treePointsText = UIKit.CreateText(treesPage, string.Empty, 28f, TextAlignmentOptions.Center, UIKit.TitleOnDark);
             _treeRow = UIKit.CreateGroup(treesPage, "Trees");
             UIKit.SetSize(_treeRow, 580f);
 
@@ -607,7 +629,7 @@ namespace DebtDungeon.Game
             UIKit.AddVerticalLayout(details, 4f, 16);
             _detailsText = UIKit.CreateText(details, string.Empty, 24f, TextAlignmentOptions.TopLeft, UIKit.TextColor);
             UIKit.FitText(_detailsText, 18f); // long ability descriptions shrink to fit, but never below 18
-            _statusText = UIKit.CreateText(backdrop, string.Empty, 24f, TextAlignmentOptions.Center, UIKit.WarningText);
+            _statusText = UIKit.CreateText(backdrop, string.Empty, 24f, TextAlignmentOptions.Center, UIKit.WarningOnDark);
 
             // The unusable-tree confirmation, drawn over everything else on this canvas.
             RectTransform confirm = UIKit.CreatePanel(canvas.transform, "Confirm Unusable Tree", UIKit.Backdrop);

@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Crackle III (Lightning Rod)
   _description: 'Upgrades Crackle II: the first target also takes 5 x Power each
     time a later jump damages someone.'
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 43eaaa7b810748d0a94227ca46eb2d79, type: 3}
   _kind: 2
   _cooldown: 3
   _energyCost: 25
