@@ -19,6 +19,10 @@ namespace DebtDungeon.FloorGen
         private readonly System.Random _random;
         private FloorCell[,] _cells;
 
+        // The factions that claim territory on this floor (2, or 3 on Floor 3) and one hotspot each, same order
+        private readonly List<Faction> _factions = new List<Faction>();
+        private readonly List<Vector2Int> _hotspots = new List<Vector2Int>();
+
         // Salt for the faction-pair roll, so picking factions never shifts the layout's own random sequence
         private const int FactionPairSalt = 0x5F3759DF;
         // Salt for the shape roll, so the outline has its own random sequence, separate from the layout's rolls
@@ -30,32 +34,46 @@ namespace DebtDungeon.FloorGen
             _config = config;
             _random = new System.Random(seed);
             _shapeRandom = new System.Random(unchecked(seed + ShapeSalt));
-            FirstFaction = config.FirstFaction;
-            SecondFaction = config.SecondFaction;
+            _factions.Add(config.FirstFaction);
+            _factions.Add(config.SecondFaction);
 
-            if (config.RandomFactionPair)
+            if (config.EveryFactionInPool)
+            {
+                UseWholePool();
+            }
+            else if (config.RandomFactionPair)
             {
                 PickFactionPair(seed);
             }
         }
 
-        /// <summary>The two factions that hold territory on this floor (QoL pass: rolled from the seed).</summary>
-        public Faction FirstFaction { get; private set; }
-        public Faction SecondFaction { get; private set; }
+        /// <summary>Every faction that holds territory on this floor, in heat-slot order.</summary>
+        public IReadOnlyList<Faction> Factions => _factions;
+        /// <summary>One hotspot per faction, in the same order as Factions.</summary>
+        public IReadOnlyList<Vector2Int> Hotspots => _hotspots;
+
+        // Kept for the two-faction tests and gizmos
+        public Faction FirstFaction => _factions[0];
+        public Faction SecondFaction => _factions[1];
+
+        // Floor 3 (Beta): every enemy faction in the pool claims territory, not just a pair
+        private void UseWholePool()
+        {
+            List<Faction> pool = CleanPool();
+            if (pool.Count < 2)
+            {
+                return; // keep the two fixed slots
+            }
+
+            _factions.Clear();
+            _factions.AddRange(pool);
+        }
 
         // Picks two different enemy factions from the config's pool. Its own Random (seed + salt) keeps the
         // heat map, hotspots and chunks exactly as they were for a seed; only which factions own them changes.
         private void PickFactionPair(int seed)
         {
-            List<Faction> pool = new List<Faction>();
-            foreach (Faction faction in _config.FactionPool)
-            {
-                if (faction != Faction.Neutral && faction != Faction.Player && !pool.Contains(faction))
-                {
-                    pool.Add(faction);
-                }
-            }
-
+            List<Faction> pool = CleanPool();
             if (pool.Count < 2)
             {
                 return; // keep the two fixed slots
@@ -69,14 +87,31 @@ namespace DebtDungeon.FloorGen
                 second++; // skip over the first pick, so the two are always different
             }
 
-            FirstFaction = pool[first];
-            SecondFaction = pool[second];
+            _factions[0] = pool[first];
+            _factions[1] = pool[second];
         }
+
+        // The config's pool without Neutral, Player or repeats
+        private List<Faction> CleanPool()
+        {
+            List<Faction> pool = new List<Faction>();
+            foreach (Faction faction in _config.FactionPool)
+            {
+                if (faction != Faction.Neutral && faction != Faction.Player && !pool.Contains(faction))
+                {
+                    pool.Add(faction);
+                }
+            }
+
+            return pool;
+        }
+
+        public Vector2Int FirstHotspot => _hotspots[0];
+        public Vector2Int SecondHotspot => _hotspots[1];
 
         public FloorCell[,] Cells => _cells;
         public Vector2Int StartCell { get; private set; }
-        public Vector2Int FirstHotspot { get; private set; }
-        public Vector2Int SecondHotspot { get; private set; }
+
         /// <summary>The outline this floor rolled (Full on configs without a shape pool).</summary>
         public FloorShape Shape { get; private set; }
 
@@ -165,90 +200,122 @@ namespace DebtDungeon.FloorGen
             _cells[StartCell.x, StartCell.y].IsStart = true;
         }
 
+        // One hotspot per faction, each at least MinHotspotDistance from the start and from every other hotspot.
+        // A backtracking search: place one, then look for the rest around it; if they don't fit, undo it and try the next.
         private void PlaceHotspots()
         {
-            List<Vector2Int> farFromStart = GetCellsFarFrom(StartCell, _config.MinHotspotDistance);
-            if (farFromStart.Count == 0)
-            {
-                Debug.LogWarning("No cell far enough for the first hotspot; using the farthest one. Check MinHotspotDistance.");
-                farFromStart.Add(FarthestUsedCellFrom(StartCell, StartCell));
-            }
+            List<Vector2Int> options = GetCellsFarFrom(StartCell, _config.MinHotspotDistance);
+            Shuffle(options);
+            _hotspots.Clear();
 
-            // On a cut shape, some first picks leave no room for the second hotspot,
-            // so the first may only be a cell that still has at least one partner far enough away
-            List<Vector2Int> firstOptions = new List<Vector2Int>();
-            foreach (Vector2Int option in farFromStart)
+            if (!TryAddHotspots(options, _factions.Count))
             {
-                if (FilterFarFrom(option, farFromStart).Count > 0)
+                Debug.LogWarning("No room for " + _factions.Count + " hotspots " + _config.MinHotspotDistance
+                                 + " cells apart; using the farthest cells. Check MinHotspotDistance and GridSize.");
+                _hotspots.Clear();
+                while (_hotspots.Count < _factions.Count)
                 {
-                    firstOptions.Add(option);
+                    _hotspots.Add(FarthestFromChosen());
                 }
             }
-
-            if (firstOptions.Count == 0)
-            {
-                firstOptions = farFromStart; // no pair exists at all; the second hotspot's fallback below handles it
-            }
-            FirstHotspot = firstOptions[_random.Next(firstOptions.Count)];
-
-            // The second hotspot must be far from the start AND from the first
-            List<Vector2Int> secondOptions = FilterFarFrom(FirstHotspot, farFromStart);
-            if (secondOptions.Count == 0)
-            {
-                Debug.LogWarning("No cell far enough for the second hotspot; using the one farthest from the first.");
-                secondOptions.Add(FarthestUsedCellFrom(FirstHotspot, StartCell));
-            }
-            SecondHotspot = secondOptions[_random.Next(secondOptions.Count)];
         }
 
-        // The options at least MinHotspotDistance away from origin
-        private List<Vector2Int> FilterFarFrom(Vector2Int origin, List<Vector2Int> options)
+        // Recursive: true once 'count' hotspots are placed. Each level tries every option that is far enough
+        // from the hotspots already placed, and backs out (RemoveAt) when the rest can't fit around it.
+        private bool TryAddHotspots(List<Vector2Int> options, int count)
         {
-            List<Vector2Int> result = new List<Vector2Int>();
+            if (_hotspots.Count == count)
+            {
+                return true;
+            }
+
             foreach (Vector2Int option in options)
             {
-                if (ChebyshevDistance(option, origin) >= _config.MinHotspotDistance)
-                {
-                    result.Add(option);
-                }
-            }
-
-            return result;
-        }
-
-        // The used cell farthest from origin, never the excluded cell (the start), so a hotspot always lands on the floor
-        private Vector2Int FarthestUsedCellFrom(Vector2Int origin, Vector2Int excluded)
-        {
-            Vector2Int best = origin;
-            int bestDistance = -1;
-            foreach (FloorCell cell in _cells)
-            {
-                if (!cell.IsUsed || cell.Coord == excluded || cell.Coord == origin)
+                if (!IsFarFromEveryHotspot(option))
                 {
                     continue;
                 }
 
-                int distance = ChebyshevDistance(cell.Coord, origin);
-                if (distance > bestDistance)
+                _hotspots.Add(option);
+                if (TryAddHotspots(options, count))
+                {
+                    return true;
+                }
+                _hotspots.RemoveAt(_hotspots.Count - 1); // dead end: undo and try the next option
+            }
+
+            return false;
+        }
+
+        private bool IsFarFromEveryHotspot(Vector2Int cell)
+        {
+            foreach (Vector2Int hotspot in _hotspots)
+            {
+                if (ChebyshevDistance(cell, hotspot) < _config.MinHotspotDistance)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // Fallback only: the used cell whose nearest neighbor (the start or a chosen hotspot) is farthest away
+        private Vector2Int FarthestFromChosen()
+        {
+            Vector2Int best = StartCell;
+            int bestDistance = -1;
+            foreach (FloorCell cell in _cells)
+            {
+                if (!cell.IsUsed || cell.IsStart || _hotspots.Contains(cell.Coord))
+                {
+                    continue;
+                }
+
+                int nearest = ChebyshevDistance(cell.Coord, StartCell);
+                foreach (Vector2Int hotspot in _hotspots)
+                {
+                    nearest = Mathf.Min(nearest, ChebyshevDistance(cell.Coord, hotspot));
+                }
+
+                if (nearest > bestDistance)
                 {
                     best = cell.Coord;
-                    bestDistance = distance;
+                    bestDistance = nearest;
                 }
             }
 
             return best;
         }
 
+        // Fisher–Yates shuffle with the layout's Random, so the search tries cells in a seeded random order
+        private void Shuffle(List<Vector2Int> list)
+        {
+            for (int i = list.Count - 1; i > 0; i--)
+            {
+                int j = _random.Next(i + 1);
+                Vector2Int temp = list[i];
+                list[i] = list[j];
+                list[j] = temp;
+            }
+        }
+
         private void BuildHeatMap()
         {
-            // Strength varies per seed, so some floors lean goblin and others spider
-            float goblinStrength = RandomRange(_config.MinHotspotStrength, _config.MaxHotspotStrength);
-            float spiderStrength = RandomRange(_config.MinHotspotStrength, _config.MaxHotspotStrength);
+            // Strength varies per seed, so some floors lean toward one faction
+            float[] strengths = new float[_factions.Count];
+            for (int i = 0; i < strengths.Length; i++)
+            {
+                strengths[i] = RandomRange(_config.MinHotspotStrength, _config.MaxHotspotStrength);
+            }
 
             foreach (FloorCell cell in _cells)
             {
-                cell.FirstHeat = Influence(cell.Coord, FirstHotspot, goblinStrength);
-                cell.SecondHeat = Influence(cell.Coord, SecondHotspot, spiderStrength);
+                cell.Heat = new float[_factions.Count];
+                for (int i = 0; i < _factions.Count; i++)
+                {
+                    cell.Heat[i] = Influence(cell.Coord, _hotspots[i], strengths[i]);
+                }
             }
         }
 
@@ -261,21 +328,37 @@ namespace DebtDungeon.FloorGen
                     continue;
                 }
 
-                float topHeat = Mathf.Max(cell.FirstHeat, cell.SecondHeat);
+                int strongest = StrongestSlot(cell);
+                float topHeat = cell.Heat[strongest];
                 if (topHeat < _config.MinorThreshold)
                 {
                     continue;
                 }
 
-                cell.Owner = cell.FirstHeat >= cell.SecondHeat ? FirstFaction : SecondFaction;
+                cell.Owner = _factions[strongest];
                 cell.Intensity = topHeat >= _config.MajorThreshold ? ChunkIntensity.Major : ChunkIntensity.Minor;
             }
 
             KeepStartAreaSafe();
-            LimitMajorCells(FirstFaction);
-            LimitMajorCells(SecondFaction);
-            LimitMajorCells(Faction.Goblin);
-            LimitMajorCells(Faction.Spider);
+            foreach (Faction faction in _factions)
+            {
+                LimitMajorCells(faction);
+            }
+        }
+
+        // The faction slot with the most heat in this cell (the earlier slot wins a tie, like Alpha's ">=")
+        private static int StrongestSlot(FloorCell cell)
+        {
+            int best = 0;
+            for (int i = 1; i < cell.Heat.Length; i++)
+            {
+                if (cell.Heat[i] > cell.Heat[best])
+                {
+                    best = i;
+                }
+            }
+
+            return best;
         }
 
         // Demotes the weakest Major cells until the faction is at the cap
@@ -362,7 +445,6 @@ namespace DebtDungeon.FloorGen
             }
         }
 
-        // Adds a few extra links so the floor has loops and more than one route
         // Adds a few extra links so the floor has loops and more than one route. Only between two used cells.
         private void AddExtraConnections()
         {
@@ -488,7 +570,8 @@ namespace DebtDungeon.FloorGen
 
         private float HeatFor(FloorCell cell, Faction faction)
         {
-            return faction == FirstFaction ? cell.FirstHeat : cell.SecondHeat;
+            int slot = _factions.IndexOf(faction);
+            return slot >= 0 ? cell.Heat[slot] : 0f;
         }
     }
 }

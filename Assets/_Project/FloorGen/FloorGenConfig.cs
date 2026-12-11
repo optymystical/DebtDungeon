@@ -22,6 +22,8 @@ namespace DebtDungeon.FloorGen
         [Tooltip("QoL pass (Chris/Claude, Dec 6): each floor picks two factions from the pool below, using the floor "
                  + "seed, instead of the two slots above. The third shows up only as a few strays in Neutral chunks.")]
         [SerializeField] private bool _randomFactionPair;
+        [Tooltip("Beta (Floor 3): every faction in the pool below claims territory at once, instead of a pair. Overrides Random Faction Pair.")]
+        [SerializeField] private bool _everyFactionInPool;
         [SerializeField] private List<Faction> _factionPool = new List<Faction> { Faction.Goblin, Faction.Spider, Faction.Undead };
 
         [Header("Shape")]
@@ -76,6 +78,7 @@ namespace DebtDungeon.FloorGen
         public Faction FirstFaction => _firstFaction;
         public Faction SecondFaction => _secondFaction;
         public bool RandomFactionPair => _randomFactionPair;
+        public bool EveryFactionInPool => _everyFactionInPool;
         public IReadOnlyList<Faction> FactionPool => _factionPool;
         public IReadOnlyList<FloorShape> ShapePool => _shapePool;
         public float TrapChance => _trapChance;

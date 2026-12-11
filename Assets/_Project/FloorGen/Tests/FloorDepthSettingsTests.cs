@@ -69,8 +69,39 @@ namespace DebtDungeon.FloorGen.Tests
 
                     Assert.AreEqual(FloorLayoutGenerator.CountUsedCells(cells), CountReachable(cells, layout.StartCell), "Unreachable cells on " + where);
                     // QoL pass: a floor may roll its own faction pair, so ask the layout which two it picked
-                    Assert.IsTrue(HasMajor(cells, layout.FirstFaction), "No " + layout.FirstFaction + " Major on " + where);
-                    Assert.IsTrue(HasMajor(cells, layout.SecondFaction), "No " + layout.SecondFaction + " Major on " + where);
+                    foreach (DebtDungeon.Core.Faction faction in layout.Factions)
+                    {
+                        Assert.IsTrue(HasMajor(cells, faction), "No " + faction + " Major on " + where);
+                    }
+                }
+            }
+        }
+
+        // Acceptance: does every floor 3 contain goblin, spider and undead territory, with hotspots far enough apart?
+        [Test]
+        public void Floor3_HasGoblinSpiderAndUndeadTerritory_Over50Seeds()
+        {
+            FloorDepthSettings floor3 = FindFloor(RunLength);
+            Assert.IsNotNull(floor3, "No settings for floor 3.");
+
+            for (int seed = 0; seed < SeedCount; seed++)
+            {
+                FloorLayoutGenerator layout = new FloorLayoutGenerator(floor3.Layout, seed);
+                FloorCell[,] cells = layout.Generate();
+                string where = "floor 3 seed " + seed;
+
+                Assert.AreEqual(3, layout.Factions.Count, "Not three factions on " + where);
+                Assert.IsTrue(HasMajor(cells, DebtDungeon.Core.Faction.Goblin), "No goblin camp on " + where);
+                Assert.IsTrue(HasMajor(cells, DebtDungeon.Core.Faction.Spider), "No spider nest on " + where);
+                Assert.IsTrue(HasMajor(cells, DebtDungeon.Core.Faction.Undead), "No undead crypt on " + where);
+
+                for (int a = 0; a < layout.Hotspots.Count; a++)
+                {
+                    for (int b = a + 1; b < layout.Hotspots.Count; b++)
+                    {
+                        Assert.GreaterOrEqual(FloorLayoutGenerator.ChebyshevDistance(layout.Hotspots[a], layout.Hotspots[b]),
+                                              floor3.Layout.MinHotspotDistance, "Hotspots too close on " + where);
+                    }
                 }
             }
         }
