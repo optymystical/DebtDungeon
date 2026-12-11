@@ -121,7 +121,7 @@ MonoBehaviour:
   _mimicConfig: {fileID: 11400000, guid: e6344fceed2c4a2439612706a8b75232, type: 2}
   _mimicChestChance: 1
   _maxMimicsPerFloor: 7
-  _mimicStartClearance: 12
+  _mimicStartClearance: 2
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 15
