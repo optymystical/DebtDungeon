@@ -20,7 +20,7 @@ MonoBehaviour:
   _requiredTag: 1
   _nodes:
   - _grantedAbilities:
-    - {fileID: 11400000, guid: e83a6faf259a11e4faa781e8550e2c64, type: 2}
+    - {fileID: 11400000, guid: 2f95a787c401b9240af2d96e1af03790, type: 2}
     _replacedAbility: {fileID: 0}
   - _grantedAbilities:
     - {fileID: 11400000, guid: e83a6faf259a11e4faa781e8550e2c64, type: 2}

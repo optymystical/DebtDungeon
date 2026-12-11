@@ -36,6 +36,7 @@ namespace DebtDungeon.Player
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+        private float _quickLoadMultiplier = 1f;
 
         [Header("Sound Effects")]
         private AudioSource _audioSource;
@@ -605,7 +606,10 @@ namespace DebtDungeon.Player
         {
             PlayerWindingUp?.Invoke(basicAttack.Windup);
             yield return new WaitForSeconds(basicAttack.Windup);
-            _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
+
+            // Set cooldown, possibly altering it if Quick Load is used
+            _readyTime[basicAttack] = Time.time + (basicAttack.Cooldown * _quickLoadMultiplier);
+
             // Power after Strengthened / Weakened (moved into GetModifiedPower so skills share it)
             float power = GetModifiedPower(basicAttack.ScalingStat);
 
@@ -730,6 +734,12 @@ namespace DebtDungeon.Player
             Vector2 randomDirection = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-15f, 15f)) * context.Direction;
             basicAttack.Execute(_player, Faction.Player, randomDirection, Mathf.RoundToInt(basicAttack.BaseDamage * power),
                 ConsumeAttackAccuracy());
+        }
+
+        // Fire rate multiplier from Quick Load ability. 1 = normal. Set by Quick Load's execute.
+        public void SetQuickLoadMultiplier(float multiplier)
+        {
+            _quickLoadMultiplier = Mathf.Max(0f, multiplier);
         }
     }
 }
