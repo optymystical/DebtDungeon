@@ -12,15 +12,14 @@ namespace DebtDungeon.Player
         public override void Execute(SkillContext context)
         {
             PlayerController playerController = context.User.GetComponent<PlayerController>();
-            int burdenSteps = playerController.CurrentBurdenStep;
-            playerController.SetBurdenSteps(0);
-            context.Runner.StartCoroutine(TrudgeTimer(context, burdenSteps));
+            playerController.SetIgnoreBurdenSpeed(true);
+            context.Runner.StartCoroutine(TrudgeTimer(playerController));
         }
 
-        private IEnumerator TrudgeTimer(SkillContext context, int burdenSteps)
+        private IEnumerator TrudgeTimer(PlayerController playerController)
         {
             yield return new WaitForSeconds(_duration);
-            context.User.GetComponent<PlayerController>().SetBurdenSteps(burdenSteps);
+            playerController.SetIgnoreBurdenSpeed(false);
         }
     }
 }

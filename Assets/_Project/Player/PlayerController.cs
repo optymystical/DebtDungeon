@@ -75,6 +75,9 @@ namespace DebtDungeon.Player
         private float _burdenMultiplier = 1f;
         private Archetype _archetype = Archetype.Martial; // set by Game's PlayerBootstrap through SetArchetype
 
+        // Trudge: while on, burden doesn't slow movement (the steps themselves are untouched)
+        private bool _ignoreBurdenSpeed;
+
         // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
         private float _terrainMultiplier = 1f;
         private float _statusSpeedMultiplier = 1f;
@@ -146,13 +149,19 @@ namespace DebtDungeon.Player
             return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting;
         }
 
+        public void SetIgnoreBurdenSpeed(bool ignore)
+        {
+            _ignoreBurdenSpeed = ignore;
+        }
+
         // FixedUpdate is called once per frame
         private void FixedUpdate()
         {
             bool isKnockingBack = _hitFeedback != null && _hitFeedback.IsKnockingBack;
             if (_rb != null && !isKnockingBack && !_isDodgeing)
             {
-                _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier * _burdenMultiplier * _terrainMultiplier
+                _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier *
+                    (_ignoreBurdenSpeed ? 1f : _burdenMultiplier) * _terrainMultiplier
                     * _statusSpeedMultiplier * _dashMultiplier;
 
                 // Rotates sprite to face destination while moving
@@ -359,7 +368,7 @@ namespace DebtDungeon.Player
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
         }
 
-        // Speed multiplier from status effects (Slowed). 1 = normal. Set by StatusEffects
+        // Speed multiplier from Dash ability. 1 = normal. Set by Dash's execute.
         public void SetDashMultiplier(float multiplier)
         {
             _dashMultiplier = Mathf.Max(0f, multiplier);

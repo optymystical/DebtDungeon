@@ -705,5 +705,28 @@ namespace DebtDungeon.Player
                     Faction.Player, result == HitResult.Critical));
             }
         }
+
+        // Called by SpinDown execute. Rapid weapon ability that fires the shortbow twice
+        public void SpinDown(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            StartCoroutine(FireTwice(basicAttack, context));
+        }
+
+        // Timer that allows the bow to fire twice
+        private IEnumerator FireTwice(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            SpinDownFire(basicAttack, context);
+            yield return new WaitForSeconds(0.25f); 
+            SpinDownFire(basicAttack, context);
+        }
+
+        // Fire the bow
+        private void SpinDownFire(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            SoundSettings.PlaySfx(_audioSource, _arrowClip);
+            float power = Mathf.Max(1f, GetPower(basicAttack.ScalingStat));
+            basicAttack.Execute(_player, Faction.Player, context.Direction, Mathf.RoundToInt(basicAttack.BaseDamage * power),
+                ConsumeAttackAccuracy());
+        }
     }
 }

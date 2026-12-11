@@ -19,5 +19,5 @@ MonoBehaviour:
   _statBonuses: []
   _grantedAbilities:
   - {fileID: 11400000, guid: 4761d43a421ac9840b7fa750ec413428, type: 2}
-  _tags: 
+  _tags: 01000000
   _weight: 0
