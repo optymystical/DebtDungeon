@@ -26,9 +26,14 @@ namespace DebtDungeon.Player
         [Tooltip("Burden steps taken off while this is granted (each step is 10% movement speed).")]
         [SerializeField, Min(0)] private int _burdenRelief;
 
+        [Header("Nimble: movement")]
+        [Tooltip("Additional percentage added to dodge roll's distance while this is granted.")]
+        [SerializeField, Min(0)] private float _dodgeDistanceMultiplier;
+
         public int AccuracyBonusAfterHit => _accuracyBonusAfterHit;
         public float BonusWindow => _bonusWindow;
         public int MeleeAccuracyAgainstYou => _meleeAccuracyAgainstYou;
         public int BurdenRelief => _burdenRelief;
+        public float DodgeDistanceMultiplier => _dodgeDistanceMultiplier;
     }
 }

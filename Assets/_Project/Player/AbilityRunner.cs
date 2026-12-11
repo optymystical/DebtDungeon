@@ -2,6 +2,7 @@ using DebtDungeon.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.PackageManager.UI;
 using UnityEngine;
 using static DebtDungeon.Player.SprintSkillDefinition;
 
@@ -467,6 +468,12 @@ namespace DebtDungeon.Player
                 return false;
             }
 
+            // Abort if ability is Quick Step and Sprint isn't on CD
+            if (activeAbility is QuickStepDefinition && _sprintCoroutine != null)
+            {
+                return false;
+            }
+
             // Use energy, canceling if can't
             if (_playerEnergy.UseEnergy(activeAbility.EnergyCost))
             {
@@ -544,6 +551,15 @@ namespace DebtDungeon.Player
                 // As a fraction of the distance it can never go negative, however short the roll is.
                 int burdenStep = GetBurdenStep();
                 float distanceMultiplier = Mathf.Max(0f, 1f - _dodgeDistanceLossPerBurdenStep * burdenStep);
+
+                // Increase distanceMultiplier if Nimble passive is present
+                foreach (AbilityDefinition ability in _abilities)
+                {
+                    if (ability is PassiveDefinition passive && passive.DodgeDistanceMultiplier != 0)
+                    {
+                        distanceMultiplier *= passive.DodgeDistanceMultiplier;
+                    }
+                }
 
                 Vector2 start = _playerController.transform.position;
                 PlayerDodging?.Invoke();

@@ -8,6 +8,7 @@ namespace DebtDungeon.Progression
     {
         Bladed = 0,
         LightArmor = 1,
-        MediumArmor = 2
+        MediumArmor = 2,
+        HeavyArmor = 3,
     }
 }
