@@ -67,6 +67,12 @@ namespace DebtDungeon.FloorGen
 
             foreach (FloorCell cell in cells)
             {
+                // Cells outside the floor's shape get no chunk; the stamper and marker reader already skip null chunks
+                if (!cell.IsUsed)
+                {
+                    continue;
+                }
+
                 chunks[cell.Coord.x, cell.Coord.y] = Pick(cell, random);
             }
 
