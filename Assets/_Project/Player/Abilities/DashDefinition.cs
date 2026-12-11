@@ -6,10 +6,10 @@ namespace DebtDungeon.Player
     [CreateAssetMenu(fileName = "Ability_", menuName = "Debt Dungeon/Abilities/Dash")]
     public class DashDefinition : SkillDefinition
     {
-        [Tooltip("Speed Multiplier: how much Dash speeds up the player.")]
+        [Tooltip("Dash Multiplier: how much Dash speeds up the player.")]
         [SerializeField, Min(1f)] private float _dashMultiplier;
 
-        [Tooltip("Speed Multiplier: how much Dash speeds up the player.")]
+        [Tooltip("Duration: how long Dash lasts.")]
         [SerializeField, Min(1f)] private float _duration;
 
         public override void Execute(SkillContext context)
