@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: scroll_bolt
   _displayName: Scroll Bolt
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3e5f8123081f471faafd607ea71893d9, type: 3}
   _kind: 0
   _cooldown: 2
   _energyCost: 0

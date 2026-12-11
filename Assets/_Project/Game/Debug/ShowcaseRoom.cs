@@ -11,9 +11,11 @@ using UnityEngine.Tilemaps;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// Showcase Level (debug only, remove for release builds): F9 in Main takes the player to a test area off the
-    /// side of the generated floor, F9 again goes back. A small "F9" hint sits in the bottom-right corner whenever
-    /// the game is in the Playing state.
+    /// Showcase Level (debug only): Ctrl+Shift+F9 in Main takes the player to a test area off the side of the
+    /// generated floor, Ctrl+Shift+F9 again goes back. Dec 10 (Beta "Debug tools removal"): it only exists in the
+    /// Editor and in Development Builds (Debug.isDebugBuild); a release build switches it off in Awake, so players
+    /// can't reach it at all. Every cheat key needs Ctrl+Shift held, so it can't be hit by accident while testing,
+    /// and there's no on-screen hint outside the room any more.
     ///
     /// Layout (built in code the first time it's opened, as tilemaps):
     ///   - a safe room at the top, where the player arrives and the station stands. Enemies can't path into it.
@@ -120,6 +122,13 @@ namespace DebtDungeon.Game
                 _gameManager = GetComponent<GameManager>();
             }
 
+            // Release build: no showcase room, no cheat keys, no UI. The component just turns itself off.
+            if (!Debug.isDebugBuild)
+            {
+                enabled = false;
+                return;
+            }
+
             _center = Vector2Int.RoundToInt(_roomCenter);
             _wallLayer = LayerMask.NameToLayer("Walls");
             _wallMask = LayerMask.GetMask("Walls");
@@ -128,6 +137,11 @@ namespace DebtDungeon.Game
 
         private void OnEnable()
         {
+            if (!Debug.isDebugBuild)
+            {
+                return;
+            }
+
             GameEvents.FloorGenerated += HandleFloorGenerated;
         }
 
@@ -150,11 +164,19 @@ namespace DebtDungeon.Game
         private void Update()
         {
             bool playing = GameEvents.CurrentGameState == GameState.Playing;
-            SetActive(_hint, playing);
+            SetActive(_hint, playing && _isInRoom);
             SetActive(_controlsPanel, playing && _isInRoom);
 
             Keyboard keyboard = Keyboard.current;
             if (!playing || keyboard == null || _bootstrap == null || _bootstrap.PlayerObject == null)
+            {
+                return;
+            }
+
+            // Every cheat key needs Ctrl+Shift held
+            bool comboHeld = (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed)
+                             && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
+            if (!comboHeld)
             {
                 return;
             }
@@ -674,7 +696,7 @@ namespace DebtDungeon.Game
         private void UpdateTexts()
         {
             string ghostTag = _isGhost ? "   <color=#8FD0FF>GHOST ON</color>" : string.Empty;
-            _hintText.text = (_isInRoom ? "F9  Back to the floor" : "F9  Showcase room") + ghostTag;
+            _hintText.text = "Ctrl+Shift+F9  Back to the floor" + ghostTag;
             _controlsText.text = BuildControlsText();
         }
 
@@ -695,7 +717,7 @@ namespace DebtDungeon.Game
             }
 
             return
-                "<b>SHOWCASE ROOM</b> (debug)\n" +
+                "<b>SHOWCASE ROOM</b> (debug: hold Ctrl+Shift with every key)\n" +
                 "Goblins: left   Spiders: right   Undead: bottom\n" +
                 "F1  Spawn goblins (Grunt, Slinger, Orc Brute)\n" +
                 "F2  Spawn spiders (Skitter, Web Weaver, Broodguard)\n" +
@@ -708,7 +730,7 @@ namespace DebtDungeon.Game
                 "F7  Heal, refill energy, repair armor\n" +
                 "F8  Ghost mode: " + (_isGhost ? "<color=#8FD0FF>ON</color>" : "off") + " (enemies ignore you)\n" +
                 "F9  Back to the floor\n" +
-                "Safe room: station (E), chests (F), exit to the next floor (bottom-left).\n" +
+                "Safe room: station and chests (F), exit to the next floor (bottom-left).\n" +
                 "Corridor: spike trap (left) and web trap (right) hurt or slow anyone.";
         }
 
@@ -723,7 +745,7 @@ namespace DebtDungeon.Game
             hint.pivot = new Vector2(1f, 0f);
             hint.anchoredPosition = Vector2.zero;
             hint.sizeDelta = new Vector2(420f, 30f);
-            _hintText = UIKit.CreateText(hint, "F9  Showcase room", 18f, TextAlignmentOptions.BottomRight, UIKit.MutedText);
+            _hintText = UIKit.CreateText(hint, string.Empty, 18f, TextAlignmentOptions.BottomRight, UIKit.TextOnDark);
             UIKit.Stretch(_hintText.rectTransform);
             _hint = hint.gameObject;
 
@@ -735,7 +757,7 @@ namespace DebtDungeon.Game
             panel.anchoredPosition = Vector2.zero;
             panel.sizeDelta = new Vector2(560f, 480f);
 
-            _controlsText = UIKit.CreateText(panel, BuildControlsText(), 20f, TextAlignmentOptions.TopLeft, UIKit.TextColor);
+            _controlsText = UIKit.CreateText(panel, BuildControlsText(), 20f, TextAlignmentOptions.TopLeft, UIKit.TextOnDark);
             UIKit.Stretch(_controlsText.rectTransform);
             _controlsText.rectTransform.offsetMin = new Vector2(16f, 12f);
             _controlsText.rectTransform.offsetMax = new Vector2(-16f, -12f);

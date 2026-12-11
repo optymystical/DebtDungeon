@@ -79,6 +79,35 @@ namespace DebtDungeon.Game
             BuildSide("Border Right", new Vector2(max.x, min.y - t), new Vector2(max.x + t, max.y + t));
             BuildSide("Border Bottom", new Vector2(min.x, min.y - t), new Vector2(max.x, min.y));
             BuildSide("Border Top", new Vector2(min.x, max.y), new Vector2(max.x, max.y + t));
+
+            FillEmptyCells(floor, halfCell);
+        }
+
+        // Dec 10, for cave-like floors: a grid cell the floor generator switched off (IFloorQuery.HasChunk is false)
+        // is empty space inside the floor's rectangle. Fill each one with rock too, so nothing can spawn or stand there.
+        // Until FloorGen overrides HasChunk every cell counts as present, so this adds nothing on today's floors.
+        private void FillEmptyCells(IFloorQuery floor, Vector2 halfCell)
+        {
+            BoundsInt bounds = floor.Bounds;
+            Vector2Int firstChunk = floor.TileToChunkCell(new Vector2Int(bounds.xMin, bounds.yMin));
+            Vector2Int lastChunk = floor.TileToChunkCell(new Vector2Int(bounds.xMax - 1, bounds.yMax - 1));
+
+            for (int cy = firstChunk.y; cy <= lastChunk.y; cy++)
+            {
+                for (int cx = firstChunk.x; cx <= lastChunk.x; cx++)
+                {
+                    Vector2Int chunkCell = new Vector2Int(cx, cy);
+                    if (floor.HasChunk(chunkCell))
+                    {
+                        continue;
+                    }
+
+                    BoundsInt cellTiles = floor.GetChunkTileBounds(chunkCell);
+                    Vector2 from = (Vector2)floor.CellToWorld(new Vector2Int(cellTiles.xMin, cellTiles.yMin)) - halfCell;
+                    Vector2 to = (Vector2)floor.CellToWorld(new Vector2Int(cellTiles.xMax - 1, cellTiles.yMax - 1)) + halfCell;
+                    BuildSide($"Border Cell {cx},{cy}", from, to);
+                }
+            }
         }
 
         // Half a tile in world units, measured from the floor itself (one cell over minus this cell), so it stays right

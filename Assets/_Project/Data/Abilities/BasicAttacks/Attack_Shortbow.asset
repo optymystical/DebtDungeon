@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: shortbow
   _displayName: Shortbow
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 9db13bdbfb5444f191aee1e10eb6fd10, type: 3}
   _kind: 0
   _cooldown: 1
   _energyCost: 0

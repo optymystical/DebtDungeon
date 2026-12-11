@@ -8,20 +8,21 @@ using UnityEngine.UI;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The in-game HUD, "Spellbook" style (Chris/Claude, Dec 6; mockup: Magic B on the HUD design canvas).
-    /// - Bottom centre: a long, low spellbook holding the ability slots (Shift, Q, 1–2 on the left page, 3–5 and the
-    ///   potion on the right), with a health orb on its left and an energy orb on its right. The ring round the
-    ///   health orb is the defense: violet Shroud for Magic, steel Armor for Martial. Under the book, a nameplate
-    ///   (name, level, XP); above it, the status badges (Slowed, Poisoned, In combat).
+    /// The in-game HUD.
+    /// - Bottom centre (Dec 10 rework): an action bar in its own dark-slate-and-gold colours, so it stands out from
+    ///   the parchment parts of the HUD. Three groups: basic attack, movement and defensive (RMB, Shift, Q); the five
+    ///   abilities (1-5); the two potions (R, E). Each slot shows the ability's icon, its key in a big gold chip on
+    ///   the top edge, its energy cost in the corner, a clock-style cooldown sweep with the seconds left, and its name
+    ///   underneath (names can be hidden in Options > General). Keys come from KeyBindings, so a rebound key shows
+    ///   its new label straight away. The health orb sits on the bar's left, the energy orb on its right.
+    ///   Under the bar: the nameplate (name, level, XP). Above it: status badges (Slowed, Poisoned, In combat).
     /// - Top left: the minimap (MinimapView), drawn from FogOfWar's explored tiles.
     /// - Top right: floor, gold and debt; under that ObjectiveTracker's objective card.
-    ///   (Dec 9: the "points waiting" tag is gone; the level-up banner from LevelUpFeedback says when a skill point is
-    ///   ready, and stats grow on their own.)
-    /// - Dec 9 (playtest: "the HUD covers incoming enemies"): everything at the bottom sits in one group that is
-    ///   scaled by _bottomHudScale around the bottom-centre of the screen, so it shrinks as a unit.
-    /// Same data as before: health, defense, XP from Progression; energy from PlayerEnergy (orb hides without it);
-    /// abilities from AbilityRunner; potions from HealthPotions; debt from DebtLedger; gold from RunStatsTracker.
-    /// Values are read every frame, but text is only rewritten when something changed.
+    /// Everything at the bottom sits in one group scaled by _bottomHudScale around the bottom-centre of the screen,
+    /// so it shrinks as a unit (playtest: "the HUD covers incoming enemies").
+    /// Data: health, defense, XP from Progression; energy from PlayerEnergy; abilities and cooldowns from AbilityRunner;
+    /// potions from Potions; debt from DebtLedger; gold from RunStatsTracker. Values are read every frame, but text
+    /// and images are only rewritten when something changed.
     /// Put it on the GameManager's object in the Main scene, next to PlayerBootstrap and RunStatsTracker.
     /// </summary>
     [DisallowMultipleComponent]
@@ -33,21 +34,34 @@ namespace DebtDungeon.Game
         private static readonly Color NoEnergyFlashColor = new Color(0.85f, 0.15f, 0.15f, 1f);
         private static readonly Color ReadyFlashColor = Color.white;
 
-        // Spellbook geometry, in the canvas's 1920 x 1080 reference pixels
-        // (Dec 6, second pass: smaller and longer, with the nameplate underneath)
-        private const float SlotSize = 66f;
-        private const float SlotGap = 30f;
-        private const float SpineGap = 96f;      // extra space between the two pages
-        private const float PagePaddingX = 64f;
-        private const float PagePaddingTop = 12f;
-        private const float PagePaddingBottom = 32f;  // room for each ability's name under its slot
-        private const float BookBorder = 5f;
-        private const float BookBottom = 58f;    // leaves room for the nameplate underneath
-        private const float OrbSize = 170f;
-        private const float OrbOverlap = 18f;    // the orbs tuck slightly over the book's edges
+        // Action bar geometry, in the canvas's 1920 x 1080 reference pixels (before _bottomHudScale).
+        private const float SlotSize = 64f;
+        private const float SlotGap = 10f;
+        private const float GroupGap = 28f;
+        private const float BarPaddingX = 22f;
+        private const float BarPaddingTop = 18f;     // room for the key chips that sit on the slots' top edges
+        private const float NameHeight = 18f;        // the ability name under each slot
+        private const float BarPaddingBottom = 8f;
+        private const float BarBorder = 3f;
+        private const float BarBottom = 50f;         // leaves room for the nameplate underneath
+        private const float OrbSize = 156f;
+        private const float OrbOverlap = 20f;        // the orbs tuck slightly over the bar's ends
         private const float OrbBottom = 34f;
-        private const float NameplateBottom = 12f;
+        private const float NameplateBottom = 14f;
         private const float XpBarWidth = 360f;
+
+        // Slot numbers AbilityRunner uses (1-5 actives, 6 defensive, 7 movement), plus 0 for the basic attack.
+        private const int BasicAttackSlot = 0;
+
+        // The bar's layout, left to right: which ability slot each place shows and which input action its key is.
+        private static readonly int[] SlotNumbers = { BasicAttackSlot, 7, 6, 1, 2, 3, 4, 5 };
+        private static readonly string[] SlotActions =
+        {
+            "Player/Attack", "Player/Sprint", "Player/Defensive Ability",
+            "Player/Ability 1", "Player/Ability 2", "Player/Ability 3", "Player/Ability 4", "Player/Ability 5",
+        };
+        private const string HealthPotionAction = "Player/Health Potion";
+        private const string EnergyPotionAction = "Player/Energy Potion";
 
         [Tooltip("Leave empty to use the PlayerBootstrap on this object.")]
         [SerializeField] private PlayerBootstrap _bootstrap;
@@ -55,16 +69,16 @@ namespace DebtDungeon.Game
         [Tooltip("Leave empty to use the RunStatsTracker on this object.")]
         [SerializeField] private RunStatsTracker _stats;
 
-        [Tooltip("Size of the spellbook, orbs, nameplate and badges at the bottom (1 = the Dec 6 size). Playtest: smaller, " +
+        [Tooltip("Size of the action bar, orbs, nameplate and badges at the bottom (1 = full size). Playtest: smaller, " +
                  "so enemies coming from below stay visible.")]
-        [SerializeField, Range(0.5f, 1f)] private float _bottomHudScale = 0.78f;
+        [SerializeField, Range(0.5f, 1f)] private float _bottomHudScale = 0.72f;
 
         private GameObject _root;
 
         // Top left
         private MinimapView _minimap;
 
-        // Nameplate (under the book) and badges (above it)
+        // Nameplate (under the bar) and badges (above it)
         private TextMeshProUGUI _nameText;
         private TextMeshProUGUI _levelText;
         private RectTransform _xpFill;
@@ -85,9 +99,10 @@ namespace DebtDungeon.Game
         private Image _defenseRing;
         private TextMeshProUGUI _healthCaption;
         private TextMeshProUGUI _energyCaption;
-        private GameObject _abilityBar;
+        private GameObject _actionBar;
         private AbilitySlotView[] _abilitySlots;
-        private PotionSlotView _potionSlot;
+        private PotionSlotView _healthPotionSlot;
+        private PotionSlotView _energyPotionSlot;
 
         // Found once on the spawned player (Game may reference Player). Any can be missing on a test prefab.
         private StatusEffects _statusEffects;
@@ -107,6 +122,11 @@ namespace DebtDungeon.Game
         private int _lastEnergyCurrent = -1;
         private int _lastEnergyMax = -1;
 
+        // Potions share one cooldown, and Potions only says whether it's running (not how long is left), so the HUD
+        // notes when it starts and counts down from Potions.Cooldown itself.
+        private bool _potionWasOnCooldown;
+        private float _potionCooldownStart;
+
         private void Awake()
         {
             if (_bootstrap == null)
@@ -120,6 +140,8 @@ namespace DebtDungeon.Game
             }
 
             Build();
+            RefreshKeyLabels();
+            ApplyNameVisibility();
 
             // The level-up banner and burst (Dec 9) live on this object too; added here so the Main scene needs no
             // extra setup. It finds this HUD's canvas through BannerParent.
@@ -135,11 +157,15 @@ namespace DebtDungeon.Game
         private void OnEnable()
         {
             GameEvents.GameStateChanged += OnGameStateChanged;
+            KeyBindings.Changed += RefreshKeyLabels;
+            GameSettings.SettingsChanged += ApplyNameVisibility;
         }
 
         private void OnDisable()
         {
             GameEvents.GameStateChanged -= OnGameStateChanged;
+            KeyBindings.Changed -= RefreshKeyLabels;
+            GameSettings.SettingsChanged -= ApplyNameVisibility;
         }
 
         private void OnDestroy()
@@ -153,7 +179,7 @@ namespace DebtDungeon.Game
             }
         }
 
-        // Matthew's AbilityRunner events (slot 1–5, 6 for Q, 7 for Shift). A short flash on that slot.
+        // Matthew's AbilityRunner events (slot 1-5, 6 for Q, 7 for Shift). A short flash on that slot.
         private void OnAbilityReady(int slotNumber)
         {
             FlashSlot(slotNumber, ReadyFlashColor);
@@ -174,6 +200,30 @@ namespace DebtDungeon.Game
                     return;
                 }
             }
+        }
+
+        // Every key chip reads its label from the live bindings, so Options > Controls changes show at once.
+        private void RefreshKeyLabels()
+        {
+            for (int i = 0; i < _abilitySlots.Length; i++)
+            {
+                _abilitySlots[i].SetKey(KeyBindings.GetLabel(SlotActions[i]));
+            }
+
+            _healthPotionSlot.SetKey(KeyBindings.GetLabel(HealthPotionAction));
+            _energyPotionSlot.SetKey(KeyBindings.GetLabel(EnergyPotionAction));
+        }
+
+        private void ApplyNameVisibility()
+        {
+            bool show = GameSettings.ShowAbilityNames;
+            foreach (AbilitySlotView slot in _abilitySlots)
+            {
+                slot.SetNameVisible(show);
+            }
+
+            _healthPotionSlot.SetNameVisible(show);
+            _energyPotionSlot.SetNameVisible(show);
         }
 
         // Hidden behind the end screens; stays visible (dimmed by the backdrop) while paused.
@@ -199,7 +249,8 @@ namespace DebtDungeon.Game
             UpdateHealthAndDefense();
             UpdateEnergy();
             UpdateStatusBadges();
-            UpdateAbilityBar();
+            UpdateActionBar();
+            UpdatePotions();
 
             if (_bootstrap.PlayerObject != null)
             {
@@ -290,7 +341,6 @@ namespace DebtDungeon.Game
                 _debtText.gameObject.SetActive(showDebt);
                 _debtText.text = showDebt ? DebtLedger.Format(debt) : string.Empty;
             }
-
         }
 
         // Health fills the left orb; Armor or Shroud fills the ring round it (hidden if the player has neither).
@@ -375,12 +425,12 @@ namespace DebtDungeon.Game
             SetActiveIfChanged(_combatBadge, _combatState != null && _combatState.InCombat);
         }
 
-        private void UpdateAbilityBar()
+        private void UpdateActionBar()
         {
             bool hasRunner = _abilityRunner != null;
-            if (_abilityBar.activeSelf != hasRunner)
+            if (_actionBar.activeSelf != hasRunner)
             {
-                _abilityBar.SetActive(hasRunner);
+                _actionBar.SetActive(hasRunner);
             }
 
             if (!hasRunner)
@@ -391,12 +441,35 @@ namespace DebtDungeon.Game
             int energy = _energy != null ? _energy.CurrentEnergy : int.MaxValue;
             foreach (AbilitySlotView slot in _abilitySlots)
             {
-                AbilityDefinition ability = _abilityRunner.GetSlot(slot.SlotNumber);
+                AbilityDefinition ability = slot.SlotNumber == BasicAttackSlot
+                    ? _abilityRunner.CurrentBasicAttack
+                    : _abilityRunner.GetSlot(slot.SlotNumber);
                 slot.Show(ability, _abilityRunner.GetCooldownRemaining(ability), energy);
                 slot.UpdateFlash();
             }
+        }
 
-            _potionSlot.Show(_potions != null ? _potions.QuantityHealth : 0);
+        private void UpdatePotions()
+        {
+            int health = _potions != null ? _potions.QuantityHealth : 0;
+            int energy = _potions != null ? _potions.QuantityEnergy : 0;
+
+            float remaining = 0f;
+            float total = _potions != null ? _potions.Cooldown : 0f;
+            bool onCooldown = _potions != null && _potions.OnCooldown;
+            if (onCooldown && !_potionWasOnCooldown)
+            {
+                _potionCooldownStart = Time.time;
+            }
+
+            _potionWasOnCooldown = onCooldown;
+            if (onCooldown && total > 0f)
+            {
+                remaining = Mathf.Max(0f, total - (Time.time - _potionCooldownStart));
+            }
+
+            _healthPotionSlot.Show(health, remaining, total);
+            _energyPotionSlot.Show(energy, remaining, total);
         }
 
         private static void SetActiveIfChanged(GameObject target, bool visible)
@@ -422,18 +495,18 @@ namespace DebtDungeon.Game
             PlaceBottomCentre(bottom, 0f, 0f, 0f, 0f);
             bottom.localScale = new Vector3(_bottomHudScale, _bottomHudScale, 1f);
 
-            BuildSpellbook(bottom);
+            BuildActionBar(bottom);
             BuildOrbs(bottom);
             BuildNameplate(bottom);
             BuildBadges(bottom);
         }
 
-        // Under the book: name, level tag, then a long XP bar with its numbers, centred as one row. A layout row
+        // Under the bar: name, level tag, then a long XP bar with its numbers, centred as one row. A layout row
         // sizes each piece to its content, so a long name just pushes the rest along.
-        private void BuildNameplate(Transform canvas)
+        private void BuildNameplate(Transform parent)
         {
-            RectTransform plate = UIKit.CreateGroup(canvas, "Nameplate");
-            PlaceBottomCentre(plate, 0f, NameplateBottom, BookWidth(), 30f);
+            RectTransform plate = UIKit.CreateGroup(parent, "Nameplate");
+            PlaceBottomCentre(plate, 0f, NameplateBottom, BarWidth(), 30f);
             HorizontalLayoutGroup row = UIKit.AddHorizontalLayout(plate, 12f, 0);
             row.childAlignment = TextAnchor.MiddleCenter;
             row.childForceExpandWidth = false;
@@ -456,12 +529,11 @@ namespace DebtDungeon.Game
             _xpText.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
-        // Above the book, centred. Hidden badges take no space, so the shown ones stay centred together.
-        private void BuildBadges(Transform canvas)
+        // Above the bar, centred. Hidden badges take no space, so the shown ones stay centred together.
+        private void BuildBadges(Transform parent)
         {
-            float bookHeight = SlotSize + PagePaddingTop + PagePaddingBottom + 2f * BookBorder;
-            RectTransform badges = UIKit.CreateGroup(canvas, "Status Badges");
-            PlaceBottomCentre(badges, 0f, BookBottom + bookHeight + 10f, BookWidth(), 28f);
+            RectTransform badges = UIKit.CreateGroup(parent, "Status Badges");
+            PlaceBottomCentre(badges, 0f, BarBottom + BarHeight() + 10f, BarWidth(), 28f);
             HorizontalLayoutGroup row = UIKit.AddHorizontalLayout(badges, 9f, 0);
             row.childAlignment = TextAnchor.MiddleCenter;
             row.childForceExpandWidth = false;
@@ -497,78 +569,94 @@ namespace DebtDungeon.Game
         /// <summary>The HUD canvas, so LevelUpFeedback can put its banner on it. Null before Awake.</summary>
         public Transform BannerParent => _root != null ? _root.transform : null;
 
-        // The open book: two pages of slots with a spine line between, on a violet shadow
-        private void BuildSpellbook(Transform canvas)
+        // The bar: a dark slate box with a gold trim, holding the slot groups left to right.
+        private void BuildActionBar(Transform parent)
         {
-            int[] slotNumbers = { 7, 6, 1, 2, 3, 4, 5 };
-            string[] keyLabels = { "SHIFT", "Q", "1", "2", "3", "4", "5" };
+            float width = BarWidth();
+            float height = BarHeight();
 
-            float width = BookWidth();
-            float height = SlotSize + PagePaddingTop + PagePaddingBottom + 2f * BookBorder;
+            RectTransform barFill = HudArt.Frame(parent, "Action Bar", HudArt.BarTrim, HudArt.BarBack, BarBorder);
+            RectTransform bar = (RectTransform)barFill.parent;
+            PlaceBottomCentre(bar, 0f, BarBottom, width, height);
+            _actionBar = bar.gameObject;
 
-            RectTransform book = UIKit.CreateGroup(canvas, "Spellbook");
-            PlaceBottomCentre(book, 0f, BookBottom, width, height);
-            _abilityBar = book.gameObject;
+            // A thin dark line just inside the gold, so the trim reads as a bevel rather than a flat outline
+            RectTransform innerLine = UIKit.CreatePanel(barFill, "Inner Line", HudArt.Outline);
+            UIKit.Stretch(innerLine);
+            innerLine.GetComponent<Image>().raycastTarget = false;
+            RectTransform innerFill = UIKit.CreatePanel(innerLine, "Fill", HudArt.BarBack);
+            UIKit.Stretch(innerFill);
+            innerFill.offsetMin = new Vector2(2f, 2f);
+            innerFill.offsetMax = new Vector2(-2f, -2f);
+            innerFill.GetComponent<Image>().raycastTarget = false;
 
-            // Two shadow layers peeking out underneath: a dark edge, then a violet band in front of it
-            RectTransform edge = UIKit.CreatePanel(book, "Shadow Edge", HudArt.Outline);
-            UIKit.Stretch(edge);
-            edge.offsetMin = new Vector2(0f, -11f);
-            edge.offsetMax = new Vector2(0f, -11f);
-            RectTransform band = UIKit.CreatePanel(book, "Shadow Band", HudArt.Violet);
-            UIKit.Stretch(band);
-            band.offsetMin = new Vector2(BookBorder, -7f);
-            band.offsetMax = new Vector2(-BookBorder, -7f);
-
-            RectTransform pages = HudArt.Frame(book, "Pages", HudArt.Outline, HudArt.Vellum, BookBorder);
-            UIKit.Stretch((RectTransform)pages.parent);
-
-            RectTransform spine = UIKit.CreatePanel(pages, "Spine", HudArt.FadedInk);
-            spine.anchorMin = new Vector2(0.5f, 0f);
-            spine.anchorMax = new Vector2(0.5f, 1f);
-            spine.sizeDelta = new Vector2(3f, -12f);
-
-            _abilitySlots = new AbilitySlotView[slotNumbers.Length];
-            for (int i = 0; i < 8; i++)
+            _abilitySlots = new AbilitySlotView[SlotNumbers.Length];
+            float x = BarPaddingX - BarBorder;
+            for (int i = 0; i < SlotNumbers.Length; i++)
             {
-                // Slots 0–3 on the left page; 4–7 on the right, pushed over by the spine gap
-                float x = PagePaddingX + i * (SlotSize + SlotGap) + (i >= 4 ? SpineGap - SlotGap : 0f);
-                RectTransform slot = UIKit.CreateGroup(pages, i < 7 ? "Slot " + keyLabels[i] : "Slot Potion");
-                HudArt.PlaceTopLeft(slot, x, PagePaddingTop, SlotSize, SlotSize);
+                // Group break after the third slot (RMB, Shift, Q)
+                if (i == 3)
+                {
+                    x += GroupGap - SlotGap;
+                    AddDivider(innerFill, x - GroupGap * 0.5f);
+                }
 
-                if (i < 7)
-                {
-                    _abilitySlots[i] = new AbilitySlotView(slot, slotNumbers[i], keyLabels[i]);
-                }
-                else
-                {
-                    _potionSlot = new PotionSlotView(slot);
-                }
+                RectTransform slot = UIKit.CreateGroup(innerFill, "Slot " + SlotActions[i]);
+                HudArt.PlaceTopLeft(slot, x, BarPaddingTop - BarBorder, SlotSize, SlotSize);
+                _abilitySlots[i] = new AbilitySlotView(slot, SlotNumbers[i]);
+                x += SlotSize + SlotGap;
             }
+
+            // Group break before the potions
+            x += GroupGap - SlotGap;
+            AddDivider(innerFill, x - GroupGap * 0.5f);
+
+            RectTransform healthSlot = UIKit.CreateGroup(innerFill, "Slot Health Potion");
+            HudArt.PlaceTopLeft(healthSlot, x, BarPaddingTop - BarBorder, SlotSize, SlotSize);
+            _healthPotionSlot = new PotionSlotView(healthSlot, HudArt.Flask, "Health");
+            x += SlotSize + SlotGap;
+
+            RectTransform energySlot = UIKit.CreateGroup(innerFill, "Slot Energy Potion");
+            HudArt.PlaceTopLeft(energySlot, x, BarPaddingTop - BarBorder, SlotSize, SlotSize);
+            _energyPotionSlot = new PotionSlotView(energySlot, HudArt.EnergyFlask, "Energy");
         }
 
-        private void BuildOrbs(Transform canvas)
+        // A short gold tick between slot groups.
+        private static void AddDivider(Transform parent, float centreX)
         {
-            // Each orb's centre sits just outside the book, tucked OrbOverlap pixels over its edge
-            float orbX = BookWidth() * 0.5f + OrbSize * 0.5f - OrbOverlap;
+            Color trim = HudArt.BarTrim;
+            RectTransform divider = UIKit.CreatePanel(parent, "Divider", new Color(trim.r, trim.g, trim.b, 0.55f));
+            divider.GetComponent<Image>().raycastTarget = false;
+            HudArt.PlaceTopLeft(divider, centreX - 1f, BarPaddingTop - BarBorder + 10f, 2f, SlotSize - 20f);
+        }
 
-            _healthOrb = new OrbView(canvas, "Health Orb", HudArt.Health, new Color(0.11f, 0.04f, 0.07f, 1f), true);
+        private void BuildOrbs(Transform parent)
+        {
+            // Each orb's centre sits just outside the bar, tucked OrbOverlap pixels over its end
+            float orbX = BarWidth() * 0.5f + OrbSize * 0.5f - OrbOverlap;
+
+            _healthOrb = new OrbView(parent, "Health Orb", HudArt.Health, new Color(0.11f, 0.04f, 0.07f, 1f), true);
             PlaceBottomCentre((RectTransform)_healthOrb.Root.transform, -orbX, OrbBottom, OrbSize, OrbSize);
             _defenseRing = _healthOrb.RingFill;
 
-            _energyOrb = new OrbView(canvas, "Energy Orb", HudArt.Energy, new Color(0.03f, 0.08f, 0.11f, 1f), false);
+            _energyOrb = new OrbView(parent, "Energy Orb", HudArt.Energy, new Color(0.03f, 0.08f, 0.11f, 1f), false);
             PlaceBottomCentre((RectTransform)_energyOrb.Root.transform, orbX, OrbBottom, OrbSize, OrbSize);
 
-            _healthCaption = HudArt.Text(canvas, string.Empty, 15f, TextAlignmentOptions.Center, HudArt.LightText, true);
+            _healthCaption = HudArt.Text(parent, string.Empty, 15f, TextAlignmentOptions.Center, HudArt.LightText, true);
             PlaceBottomCentre(_healthCaption.rectTransform, -orbX, 8f, 420f, 24f);
-            _energyCaption = HudArt.Text(canvas, string.Empty, 15f, TextAlignmentOptions.Center, HudArt.LightText, true);
+            _energyCaption = HudArt.Text(parent, string.Empty, 15f, TextAlignmentOptions.Center, HudArt.LightText, true);
             PlaceBottomCentre(_energyCaption.rectTransform, orbX, 8f, 280f, 24f);
         }
 
-        // 8 slots, the gaps between them, the spine gap, the page padding and the book's border
-        private static float BookWidth()
+        // 10 slots (8 abilities + 2 potions), the gaps inside the 3 groups, the 2 group gaps, and the padding.
+        private static float BarWidth()
         {
-            return 8 * SlotSize + 6 * SlotGap + SpineGap + 2f * PagePaddingX + 2f * BookBorder;
+            return 2f * BarPaddingX + 10f * SlotSize + 7f * SlotGap + 2f * GroupGap;
+        }
+
+        private static float BarHeight()
+        {
+            return BarPaddingTop + SlotSize + 4f + NameHeight + BarPaddingBottom;
         }
 
         // A dark tag with a coloured border and text. Starts hidden; UpdateStatusBadges shows it while it applies.
@@ -607,29 +695,89 @@ namespace DebtDungeon.Game
             rect.sizeDelta = new Vector2(width, height);
         }
 
-        /// <summary>
-        /// A small ink tag under a slot holding a name in light text: readable over the vellum page or the dungeon.
-        /// Fixed width (slots are 96 px apart, so neighbouring tags never touch); a long name shrinks to fit.
-        /// Returns the text; tag is the box, for showing and hiding.
-        /// </summary>
-        private static TextMeshProUGUI CreateNameTag(RectTransform slot, out GameObject tag)
+        // "Crackle II (Electrify)" -> "Crackle II": the bar only has room for the short name. The Tab screen shows the rest.
+        private static string ShortName(string displayName)
         {
-            RectTransform fill = HudArt.Frame(slot, "Name Tag", HudArt.Outline, HudArt.Ink, 2f);
-            RectTransform box = (RectTransform)fill.parent;
-            box.anchorMin = new Vector2(0.5f, 0f);
-            box.anchorMax = new Vector2(0.5f, 0f);
-            box.pivot = new Vector2(0.5f, 1f);
-            box.anchoredPosition = new Vector2(0f, -4f);
-            box.sizeDelta = new Vector2(92f, 23f);
-            tag = box.gameObject;
+            if (string.IsNullOrEmpty(displayName))
+            {
+                return string.Empty;
+            }
 
-            TextMeshProUGUI text = HudArt.Text(fill, string.Empty, 15f, TextAlignmentOptions.Center, HudArt.Page, false);
+            int bracket = displayName.IndexOf(" (");
+            return bracket > 0 ? displayName.Substring(0, bracket) : displayName;
+        }
+
+        // ---------- Slot pieces shared by abilities and potions ----------
+
+        /// <summary>
+        /// The key chip: a gold tag sitting across the slot's top edge, dark text, as big as the slot allows.
+        /// Gold on dark is the highest-contrast pair on the HUD, so the key is the first thing the eye finds.
+        /// </summary>
+        private static TextMeshProUGUI CreateKeyChip(RectTransform slot, out Image chipFill)
+        {
+            RectTransform fill = HudArt.Frame(slot, "Key Chip", HudArt.Outline, HudArt.KeyChip, 2f);
+            RectTransform chip = (RectTransform)fill.parent;
+            chip.anchorMin = new Vector2(0.5f, 1f);
+            chip.anchorMax = new Vector2(0.5f, 1f);
+            chip.pivot = new Vector2(0.5f, 0.5f);
+            chip.anchoredPosition = new Vector2(0f, 1f);
+            chip.sizeDelta = new Vector2(46f, 26f);
+            chipFill = fill.GetComponent<Image>();
+
+            TextMeshProUGUI text = HudArt.Text(fill, string.Empty, 20f, TextAlignmentOptions.Center, HudArt.KeyChipText, false);
             UIKit.Stretch(text.rectTransform);
-            text.rectTransform.offsetMin = new Vector2(4f, 0f);
-            text.rectTransform.offsetMax = new Vector2(-4f, 0f);
+            text.rectTransform.offsetMin = new Vector2(2f, 0f);
+            text.rectTransform.offsetMax = new Vector2(-2f, 0f);
             text.textWrappingMode = TextWrappingModes.NoWrap;
             UIKit.FitText(text, 11f);
             return text;
+        }
+
+        // Wider chip for long labels ("SHIFT", "SPACE") so they stay readable; short ones keep a compact chip.
+        private static void SizeKeyChip(TextMeshProUGUI keyText, string label)
+        {
+            RectTransform chip = (RectTransform)keyText.transform.parent.parent;
+            float width = label.Length <= 2 ? 30f : Mathf.Min(SlotSize + 8f, 14f + label.Length * 11f);
+            chip.sizeDelta = new Vector2(width, 26f);
+        }
+
+        // The name under a slot: light text, outlined, shrinks to fit.
+        private static TextMeshProUGUI CreateNameLabel(RectTransform slot)
+        {
+            TextMeshProUGUI text = HudArt.Text(slot, string.Empty, 15f, TextAlignmentOptions.Center, HudArt.LightText, true);
+            RectTransform rect = text.rectTransform;
+            rect.anchorMin = new Vector2(0.5f, 0f);
+            rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.pivot = new Vector2(0.5f, 1f);
+            rect.anchoredPosition = new Vector2(0f, -3f);
+            rect.sizeDelta = new Vector2(SlotSize + SlotGap - 2f, NameHeight);
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            UIKit.FitText(text, 10f);
+            return text;
+        }
+
+        // The clock-style cooldown: a dark square whose covered part shrinks back toward 12 o'clock as it runs out.
+        private static Image CreateCooldownSweep(RectTransform parent)
+        {
+            Image sweep = HudArt.Picture(parent, "Cooldown", HudArt.Square, HudArt.CooldownSweep);
+            UIKit.Stretch(sweep.rectTransform);
+            sweep.type = Image.Type.Filled;
+            sweep.fillMethod = Image.FillMethod.Radial360;
+            sweep.fillOrigin = (int)Image.Origin360.Top;
+            sweep.fillClockwise = false;
+            sweep.fillAmount = 0f;
+            return sweep;
+        }
+
+        // Seconds left: whole seconds above 1, tenths below (so the last second still visibly counts down).
+        private static string FormatSeconds(float seconds)
+        {
+            if (seconds <= 0f)
+            {
+                return string.Empty;
+            }
+
+            return seconds >= 1f ? Mathf.CeilToInt(seconds).ToString() : seconds.ToString("0.0");
         }
 
         /// <summary>
@@ -639,7 +787,7 @@ namespace DebtDungeon.Game
         /// </summary>
         private class OrbView
         {
-            private const float RingThickness = 11f; // the ring sprite's band is 14% of the radius (85 px orb radius)
+            private const float RingThickness = 11f; // the ring sprite's band is 14% of the radius
 
             private readonly Image _liquid;
             private readonly TextMeshProUGUI _value;
@@ -714,87 +862,93 @@ namespace DebtDungeon.Game
         }
 
         /// <summary>
-        /// One ability slot on a page: an inked square with its hotkey big in the middle (or the ability's icon, with
-        /// the key small in the corner), the name in an ink tag underneath, an ink shade that shrinks as the
-        /// cooldown runs out, and the seconds left. Empty slots show only their faded key.
-        /// An empty slot is just a faded outline. Name and icon fade when there isn't enough energy.
-        /// Flash(color) tints the page behind the slot, fading back over FlashDuration (unscaled time).
+        /// One ability slot (MOBA-style): the icon filling a dark square, the key in a gold chip across the top edge,
+        /// the energy cost in a small blue tag in the bottom-right corner (red when you can't afford it, and the icon
+        /// turns blue-grey), a dark clock sweep plus the seconds left while it cools down, and the name underneath.
+        /// An empty slot is a dim square with a grey chip, so the key layout is always visible.
+        /// Flash(color) tints the border (ready = white, not enough energy = red), fading over FlashDuration.
         /// </summary>
         private class AbilitySlotView
         {
-            private static readonly Color CooldownShade = new Color(0.14f, 0.09f, 0.18f, 0.78f);
-            private static readonly Color Clear = new Color(0f, 0f, 0f, 0f);
             private const float FlashDuration = 0.35f;
 
             private readonly Image _border;
-            private readonly Image _page;
             private readonly Image _icon;
-            private readonly TextMeshProUGUI _key;
-            private readonly RectTransform _cooldownShade;
+            private readonly TextMeshProUGUI _fallback;   // the ability's initials when it has no icon yet
+            private readonly Image _sweep;
+            private readonly TextMeshProUGUI _seconds;
+            private readonly TextMeshProUGUI _keyText;
+            private readonly Image _keyFill;
+            private readonly GameObject _costTag;
+            private readonly TextMeshProUGUI _costText;
             private readonly TextMeshProUGUI _nameText;
-            private readonly GameObject _nameTag;
-            private readonly TextMeshProUGUI _bigKey;
-            private readonly TextMeshProUGUI _cooldownText;
-            private Color _pageColor = HudArt.Page;
+            private Color _borderColor = HudArt.SlotBorder;
             private Color _flashColor;
             private float _flashStartTime;
             private bool _isFlashing;
+            private bool _nameVisible = true;
 
             private AbilityDefinition _lastAbility;
             private int _lastTenths = -1;
             private bool _lastAffordable = true;
             private bool _hasShown;
 
-            public AbilitySlotView(RectTransform slot, int slotNumber, string keyLabel)
+            public AbilitySlotView(RectTransform slot, int slotNumber)
             {
                 SlotNumber = slotNumber;
 
-                RectTransform pageRect = HudArt.Frame(slot, "Ink", HudArt.Ink, HudArt.Page, 4f);
-                UIKit.Stretch((RectTransform)pageRect.parent);
-                _border = pageRect.parent.GetComponent<Image>();
-                _page = pageRect.GetComponent<Image>();
+                RectTransform inner = HudArt.Frame(slot, "Slot", HudArt.SlotBorder, HudArt.SlotBack, 3f);
+                UIKit.Stretch((RectTransform)inner.parent);
+                _border = inner.parent.GetComponent<Image>();
 
-                _icon = HudArt.Picture(pageRect, "Icon", null, Color.white);
-                _icon.preserveAspect = true;
-                _icon.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-                _icon.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-                _icon.rectTransform.anchoredPosition = new Vector2(0f, 5f);
-                _icon.rectTransform.sizeDelta = new Vector2(34f, 34f);
+                _icon = HudArt.Picture(inner, "Icon", null, Color.white);
+                UIKit.Stretch(_icon.rectTransform);
+                _icon.enabled = false;
 
-                // The hotkey, big in the middle of the slot (shrinks to fit "SHIFT"). Hidden when there's an icon.
-                _bigKey = HudArt.Text(pageRect, keyLabel, 30f, TextAlignmentOptions.Center, HudArt.Ink, false);
-                UIKit.Stretch(_bigKey.rectTransform);
-                _bigKey.rectTransform.offsetMin = new Vector2(4f, 0f);
-                _bigKey.rectTransform.offsetMax = new Vector2(-4f, 0f);
-                _bigKey.textWrappingMode = TextWrappingModes.NoWrap;
-                UIKit.FitText(_bigKey, 14f);
+                _fallback = HudArt.Text(inner, string.Empty, 22f, TextAlignmentOptions.Center, HudArt.LightText, true);
+                UIKit.Stretch(_fallback.rectTransform);
 
-                // The name, in a small ink tag under the slot (light text on dark, so it reads over anything)
-                _nameText = CreateNameTag(slot, out _nameTag);
+                _sweep = CreateCooldownSweep(inner);
 
-                // Small key in the corner: only used when an icon fills the middle
-                _key = HudArt.Text(pageRect, keyLabel, 13f, TextAlignmentOptions.TopLeft, HudArt.VioletInk, false);
-                UIKit.Stretch(_key.rectTransform);
-                _key.rectTransform.offsetMin = new Vector2(4f, 0f);
-                _key.rectTransform.offsetMax = new Vector2(0f, -1f);
+                _seconds = HudArt.Text(inner, string.Empty, 28f, TextAlignmentOptions.Center, Color.white, true);
+                UIKit.Stretch(_seconds.rectTransform);
 
-                // Anchored to the bottom; its top anchor is the fraction of cooldown left (set in Show)
-                _cooldownShade = UIKit.CreatePanel(pageRect, "Cooldown", CooldownShade);
-                UIKit.Stretch(_cooldownShade);
-                _cooldownShade.anchorMax = new Vector2(1f, 0f);
+                // Energy cost: bottom-right corner, small dark tag with blue numbers (Dota's mana-cost spot)
+                RectTransform costFill = HudArt.Frame(inner, "Cost", HudArt.Outline, HudArt.CostChip, 1f);
+                RectTransform cost = (RectTransform)costFill.parent;
+                cost.anchorMin = new Vector2(1f, 0f);
+                cost.anchorMax = new Vector2(1f, 0f);
+                cost.pivot = new Vector2(1f, 0f);
+                cost.anchoredPosition = Vector2.zero;
+                cost.sizeDelta = new Vector2(24f, 16f);
+                _costTag = cost.gameObject;
+                _costText = HudArt.Text(costFill, string.Empty, 13f, TextAlignmentOptions.Center, HudArt.CostText, false);
+                UIKit.Stretch(_costText.rectTransform);
 
-                _cooldownText = HudArt.Text(pageRect, string.Empty, 22f, TextAlignmentOptions.Center, Color.white, true);
-                UIKit.Stretch(_cooldownText.rectTransform);
+                _keyText = CreateKeyChip(slot, out _keyFill);
+                _nameText = CreateNameLabel(slot);
             }
 
             public int SlotNumber { get; }
+
+            public void SetKey(string label)
+            {
+                _keyText.text = label;
+                SizeKeyChip(_keyText, label);
+            }
+
+            public void SetNameVisible(bool visible)
+            {
+                _nameVisible = visible;
+                _nameText.gameObject.SetActive(visible && _lastAbility != null);
+            }
 
             public void Flash(Color color)
             {
                 _flashColor = color;
                 _flashStartTime = Time.unscaledTime;
                 _isFlashing = true;
-                _page.color = color;
+                _border.color = color;
             }
 
             public void UpdateFlash()
@@ -808,17 +962,17 @@ namespace DebtDungeon.Game
                 float progress = (Time.unscaledTime - _flashStartTime) / FlashDuration;
                 if (progress >= 1f)
                 {
-                    _page.color = _pageColor;
+                    _border.color = _borderColor;
                     _isFlashing = false;
                     return;
                 }
 
-                _page.color = Color.Lerp(_flashColor, _pageColor, progress);
+                _border.color = Color.Lerp(_flashColor, _borderColor, progress);
             }
 
             public void Show(AbilityDefinition ability, float cooldownRemaining, int energy)
             {
-                // Cooldown shown to a tenth of a second; 0 when ready
+                // Cooldown tracked to a tenth of a second; 0 when ready
                 int tenths = ability != null ? Mathf.CeilToInt(cooldownRemaining * 10f) : 0;
                 bool affordable = ability == null || energy >= ability.EnergyCost;
 
@@ -835,82 +989,135 @@ namespace DebtDungeon.Game
 
                 if (abilityChanged)
                 {
-                    bool empty = ability == null;
-
-                    // Empty slot: a faded outline with nothing inside
-                    _border.color = empty ? HudArt.FadedInk : HudArt.Ink;
-                    _pageColor = empty ? Clear : HudArt.Page;
-                    if (!_isFlashing)
-                    {
-                        _page.color = _pageColor;
-                    }
-
-                    _nameText.text = empty ? string.Empty : ability.DisplayName;
-                    _nameTag.SetActive(!empty);
-                    _icon.sprite = empty ? null : ability.Icon;
-                    _icon.enabled = !empty && ability.Icon != null;
-
-                    // Big key in the middle unless an icon is there; then the small corner key instead.
-                    // Empty slots still show their key, faded, so the layout of keys is always visible.
-                    _bigKey.enabled = !_icon.enabled;
-                    _key.enabled = _icon.enabled;
+                    ShowAbility(ability);
                 }
 
-                // Not enough energy: key, name and icon fade like faded ink
-                Color inkNow = ability != null && affordable ? HudArt.Ink : HudArt.FadedInk;
-                _bigKey.color = inkNow;
-                _key.color = ability != null && affordable ? HudArt.VioletInk : HudArt.FadedInk;
-                _nameText.color = affordable ? HudArt.Page : HudArt.FadedInk;
-                _icon.color = affordable ? Color.white : new Color(1f, 1f, 1f, 0.4f);
+                bool hasCost = ability != null && ability.EnergyCost > 0;
+                _costTag.SetActive(hasCost);
+                if (hasCost)
+                {
+                    _costText.text = ability.EnergyCost.ToString();
+                    _costText.color = affordable ? HudArt.CostText : HudArt.NoEnergyText;
+                }
+
+                // Not enough energy: the icon goes blue-grey, like a spell you can't cast yet
+                _icon.color = affordable ? Color.white : HudArt.NoEnergyTint;
+                _fallback.color = affordable ? HudArt.LightText : HudArt.NoEnergyTint;
 
                 float fraction = ability != null && ability.Cooldown > 0f ? Mathf.Clamp01(cooldownRemaining / ability.Cooldown) : 0f;
-                _cooldownShade.anchorMax = new Vector2(1f, fraction);
-                _cooldownText.text = tenths > 0 ? (tenths / 10f).ToString("0.0") : string.Empty;
+                _sweep.fillAmount = fraction;
+                _seconds.text = tenths > 0 ? FormatSeconds(tenths / 10f) : string.Empty;
+            }
+
+            private void ShowAbility(AbilityDefinition ability)
+            {
+                bool empty = ability == null;
+                _borderColor = empty ? HudArt.SlotBorder * 0.7f : HudArt.SlotBorder;
+                if (!_isFlashing)
+                {
+                    _border.color = _borderColor;
+                }
+
+                _icon.sprite = empty ? null : ability.Icon;
+                _icon.enabled = !empty && ability.Icon != null;
+
+                // No icon yet (a new Beta ability): show its initials so the slot still says what it is
+                _fallback.text = !empty && ability.Icon == null ? Initials(ability.DisplayName) : string.Empty;
+
+                _keyFill.color = empty ? HudArt.KeyChipEmpty : HudArt.KeyChip;
+                _nameText.text = empty ? string.Empty : ShortName(ability.DisplayName);
+                _nameText.gameObject.SetActive(_nameVisible && !empty);
+            }
+
+            private static string Initials(string displayName)
+            {
+                if (string.IsNullOrEmpty(displayName))
+                {
+                    return "?";
+                }
+
+                string[] words = displayName.Split(' ');
+                return words.Length > 1 && words[1].Length > 0
+                    ? (words[0].Substring(0, 1) + words[1].Substring(0, 1)).ToUpperInvariant()
+                    : displayName.Substring(0, Mathf.Min(2, displayName.Length)).ToUpperInvariant();
             }
         }
 
-        /// <summary>The last slot on the right page: the potion flask, how many are left, and the E key.</summary>
+        /// <summary>
+        /// A potion slot: the flask, how many you carry in a corner tag, its key chip, the shared potion cooldown
+        /// sweep, and the label underneath. With none left the flask fades and the count turns red.
+        /// </summary>
         private class PotionSlotView
         {
             private readonly Image _flask;
             private readonly TextMeshProUGUI _count;
+            private readonly Image _sweep;
+            private readonly TextMeshProUGUI _seconds;
+            private readonly TextMeshProUGUI _keyText;
+            private readonly TextMeshProUGUI _nameText;
             private int _lastCount = -1;
+            private int _lastTenths = -1;
 
-            public PotionSlotView(RectTransform slot)
+            public PotionSlotView(RectTransform slot, Sprite flask, string label)
             {
-                RectTransform pageRect = HudArt.Frame(slot, "Ink", HudArt.Ink, HudArt.Page, 4f);
-                UIKit.Stretch((RectTransform)pageRect.parent);
+                RectTransform inner = HudArt.Frame(slot, "Slot", HudArt.SlotBorder, HudArt.SlotBack, 3f);
+                UIKit.Stretch((RectTransform)inner.parent);
 
-                _flask = HudArt.Picture(pageRect, "Flask", HudArt.Flask, Color.white);
+                _flask = HudArt.Picture(inner, "Flask", flask, Color.white);
                 _flask.preserveAspect = true;
-                _flask.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-                _flask.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-                _flask.rectTransform.sizeDelta = new Vector2(32f, 41f);
+                UIKit.Stretch(_flask.rectTransform);
+                _flask.rectTransform.offsetMin = new Vector2(10f, 7f);
+                _flask.rectTransform.offsetMax = new Vector2(-10f, -9f);
 
-                TextMeshProUGUI key = HudArt.Text(pageRect, "E", 13f, TextAlignmentOptions.TopLeft, HudArt.VioletInk, false);
-                UIKit.Stretch(key.rectTransform);
-                key.rectTransform.offsetMin = new Vector2(4f, 0f);
-                key.rectTransform.offsetMax = new Vector2(0f, -1f);
+                _sweep = CreateCooldownSweep(inner);
+                _seconds = HudArt.Text(inner, string.Empty, 26f, TextAlignmentOptions.Center, Color.white, true);
+                UIKit.Stretch(_seconds.rectTransform);
 
-                _count = HudArt.Text(pageRect, string.Empty, 17f, TextAlignmentOptions.BottomRight, HudArt.Ink, false);
+                RectTransform countFill = HudArt.Frame(inner, "Count", HudArt.Outline, HudArt.CostChip, 1f);
+                RectTransform count = (RectTransform)countFill.parent;
+                count.anchorMin = new Vector2(1f, 0f);
+                count.anchorMax = new Vector2(1f, 0f);
+                count.pivot = new Vector2(1f, 0f);
+                count.anchoredPosition = Vector2.zero;
+                count.sizeDelta = new Vector2(24f, 18f);
+                _count = HudArt.Text(countFill, string.Empty, 15f, TextAlignmentOptions.Center, Color.white, false);
                 UIKit.Stretch(_count.rectTransform);
-                _count.rectTransform.offsetMax = new Vector2(-4f, 0f);
 
-                // Labelled under the slot like the abilities
-                CreateNameTag(slot, out _).text = "Potion";
+                _keyText = CreateKeyChip(slot, out _);
+                _nameText = CreateNameLabel(slot);
+                _nameText.text = label;
             }
 
-            public void Show(int count)
+            public void SetKey(string label)
             {
-                if (count == _lastCount)
+                _keyText.text = label;
+                SizeKeyChip(_keyText, label);
+            }
+
+            public void SetNameVisible(bool visible)
+            {
+                _nameText.gameObject.SetActive(visible);
+            }
+
+            public void Show(int count, float cooldownRemaining, float cooldownTotal)
+            {
+                if (count != _lastCount)
+                {
+                    _lastCount = count;
+                    _count.text = count.ToString();
+                    _count.color = count > 0 ? Color.white : HudArt.NoEnergyText;
+                    _flask.color = count > 0 ? Color.white : new Color(1f, 1f, 1f, 0.3f);
+                }
+
+                int tenths = Mathf.CeilToInt(cooldownRemaining * 10f);
+                if (tenths == _lastTenths)
                 {
                     return;
                 }
 
-                _lastCount = count;
-                _count.text = $"x{count}";
-                _flask.color = count > 0 ? Color.white : new Color(1f, 1f, 1f, 0.3f);
-                _count.color = count > 0 ? HudArt.Ink : HudArt.FadedInk;
+                _lastTenths = tenths;
+                _sweep.fillAmount = cooldownTotal > 0f ? Mathf.Clamp01(cooldownRemaining / cooldownTotal) : 0f;
+                _seconds.text = FormatSeconds(tenths / 10f);
             }
         }
     }

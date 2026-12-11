@@ -72,7 +72,8 @@ namespace DebtDungeon.Game
 
         private void Update()
         {
-            if (_pauseAction.WasPressedThisFrame())
+            // Esc while choosing a new key (Options > Controls) cancels that instead of pausing (Dec 10)
+            if (_pauseAction.WasPressedThisFrame() && !KeyBindings.IsUsingEscape)
             {
                 TogglePause();
             }

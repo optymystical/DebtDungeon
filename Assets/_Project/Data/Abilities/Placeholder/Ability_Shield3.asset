@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: shield_3
   _displayName: Shield III (Emplace)
   _description: "Upgrades Shield II: Q raises a shield wall toward the mouse instead of a bubble (15 x Power health, 4 s). Enemies cannot walk through it and attack it instead; you and your attacks pass through. Still reflects absorbed damage."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 282bff9bbd3d4e609d87e8b66aae91cc, type: 3}
   _kind: 1
   _cooldown: 8
   _energyCost: 30

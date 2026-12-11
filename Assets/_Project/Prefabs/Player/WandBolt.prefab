@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2075453487625366643}
   - component: {fileID: 5255371588130219473}
   - component: {fileID: 8537543836161227434}
+  - component: {fileID: 7839596180442651345}
   m_Layer: 10
   m_Name: WandBolt
   m_TagString: Untagged
@@ -84,7 +85,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3c9b5e7f1a2d4c8e9b0a6f5e4d3c2b1a, type: 3}
+  m_Sprite: {fileID: 615820407266258583, guid: c801d5e9d8d74c7c9bf82c3759cffb3f, type: 3}
   m_Color: {r: 1, g: 0, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -169,3 +170,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed7b400781f345a4996d0af55f3edf09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &7839596180442651345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3323936701490682110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2dd5040509c0de4995360324d8efce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.SpriteRig2D
+  _source: {fileID: 2607925446956048816}
+  _visual: {fileID: 2607925446956048816}
+  _frames:
+    Idle:
+    - {fileID: 615820407266258583, guid: c801d5e9d8d74c7c9bf82c3759cffb3f, type: 3}
+    - {fileID: 220949006811341562, guid: c801d5e9d8d74c7c9bf82c3759cffb3f, type: 3}
+    - {fileID: 126408406333513891, guid: c801d5e9d8d74c7c9bf82c3759cffb3f, type: 3}
+    - {fileID: 653533881719943372, guid: c801d5e9d8d74c7c9bf82c3759cffb3f, type: 3}
+    Walk: []
+    Windup: []
+    Attack: []
+    Hurt: []
+  _archetypeFrames: []
+  _idleFps: 10
+  _walkFps: 9
+  _attackFps: 14
+  _hurtSeconds: 0.14
+  _walkThreshold: 0.15
+  _rotate: 1
+  _faceMovement: 1
+  _turnSpeed: 5000

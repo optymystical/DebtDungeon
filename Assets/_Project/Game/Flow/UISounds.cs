@@ -3,7 +3,7 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// Plays the menu sounds (move and click) at the SFX volume. Uses one AudioSource on a hidden object kept
+    /// Plays the menu sounds (move and click) at the Interface volume (Dec 10; was the SFX volume). Uses one AudioSource on a hidden object kept
     /// with DontDestroyOnLoad, so a click that loads a scene (Start Run, Retry, Main Menu) isn't cut off when
     /// the old scene unloads. The clips come from the scene's GameAudio component.
     /// </summary>
@@ -65,7 +65,7 @@ namespace DebtDungeon.Game
             }
 
             // PlayOneShot lets quick presses overlap instead of cutting each other off.
-            _source.PlayOneShot(clip, GameSettings.SfxVolume);
+            _source.PlayOneShot(clip, GameSettings.UiVolume);
         }
     }
 }

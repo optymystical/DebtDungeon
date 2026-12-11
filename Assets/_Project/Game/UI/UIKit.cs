@@ -10,17 +10,29 @@ namespace DebtDungeon.Game
     /// <summary>
     /// Small helpers that build uGUI + TextMeshPro screens from code: canvas, panels, text, buttons and layout groups.
     /// Every screen uses these, so they all look the same and none needs hand-made scene UI.
-    /// Placeholder look for Alpha: flat dark panels with the player's teal as the accent.
+    /// Beta look (Dec 10, matching the Spellbook HUD): parchment windows with an ink border and a soft drop shadow,
+    /// ink text in the Pixelify pixel font, parchment buttons that turn violet when selected. Windows are made with
+    /// CreatePanel(parent, name, PanelColor), so every existing screen picked up the new look without changes.
+    /// Text placed straight on a dark backdrop (not inside a window) uses the *OnDark colours instead.
     /// </summary>
     public static class UIKit
     {
-        public static readonly Color Backdrop = new Color(0f, 0f, 0f, 0.75f);
-        public static readonly Color PanelColor = new Color(0.12f, 0.12f, 0.14f, 0.96f);
-        public static readonly Color ButtonColor = new Color(0.22f, 0.22f, 0.26f, 1f);
-        public static readonly Color Accent = new Color(0.2f, 0.75f, 0.7f, 1f);
-        public static readonly Color TextColor = new Color(0.93f, 0.93f, 0.93f, 1f);
-        public static readonly Color MutedText = new Color(0.65f, 0.65f, 0.7f, 1f);
-        public static readonly Color WarningText = new Color(0.95f, 0.55f, 0.4f, 1f);
+        public static readonly Color Backdrop = new Color(0.03f, 0.02f, 0.05f, 0.8f);
+        public static readonly Color PanelColor = new Color(0.957f, 0.925f, 0.855f, 1f);   // HudArt.Page, parchment
+        public static readonly Color ButtonColor = new Color(0.886f, 0.835f, 0.714f, 1f);  // darker parchment
+        public static readonly Color Accent = new Color(0.42f, 0.247f, 0.627f, 1f);        // violet ink (titles)
+        public static readonly Color TextColor = new Color(0.141f, 0.094f, 0.18f, 1f);     // HudArt.Ink
+        public static readonly Color MutedText = new Color(0.43f, 0.37f, 0.28f, 1f);       // faded brown ink
+        public static readonly Color WarningText = new Color(0.66f, 0.2f, 0.24f, 1f);      // red ink
+
+        // For text that sits straight on a dark backdrop rather than inside a parchment window
+        public static readonly Color TitleOnDark = new Color(0.94f, 0.81f, 0.35f, 1f);     // gold
+        public static readonly Color TextOnDark = new Color(0.9f, 0.86f, 0.77f, 1f);       // vellum
+        public static readonly Color WarningOnDark = new Color(1f, 0.55f, 0.5f, 1f);
+
+        private static readonly Color InkBorder = new Color(0.07f, 0.05f, 0.09f, 1f);
+        private static readonly Color SelectedTint = new Color(0.8f, 0.72f, 0.95f, 1f);
+        private static readonly Color HighlightTint = new Color(0.87f, 0.81f, 0.96f, 1f);
 
         /// <summary>A screen-space canvas that scales from a 1920x1080 layout. Higher sortingOrder draws on top.</summary>
         public static Canvas CreateCanvas(Transform parent, string name, int sortingOrder)
@@ -60,7 +72,27 @@ namespace DebtDungeon.Game
             GameObject panelObject = new GameObject(name, typeof(RectTransform), typeof(Image));
             panelObject.transform.SetParent(parent, false);
             panelObject.GetComponent<Image>().color = color;
+
+            // A window (parchment): give it the ink border and a drop shadow. Outline draws the image again offset
+            // in four directions in the border colour, which reads as a 4 px frame; Shadow adds one offset copy below.
+            if (color == PanelColor)
+            {
+                AddFrame(panelObject, 4f);
+                Shadow shadow = panelObject.AddComponent<Shadow>();
+                shadow.effectColor = new Color(0f, 0f, 0f, 0.45f);
+                shadow.effectDistance = new Vector2(10f, -10f);
+            }
+
             return (RectTransform)panelObject.transform;
+        }
+
+        /// <summary>An ink frame round any image (windows get 4 px, buttons 3 px).</summary>
+        public static void AddFrame(GameObject target, float thickness)
+        {
+            Outline outline = target.AddComponent<Outline>();
+            outline.effectColor = InkBorder;
+            outline.effectDistance = new Vector2(thickness, thickness);
+            outline.useGraphicAlpha = true;
         }
 
         /// <summary>An empty rectangle for grouping, with no image.</summary>
@@ -125,6 +157,11 @@ namespace DebtDungeon.Game
             textObject.transform.SetParent(parent, false);
 
             TextMeshProUGUI label = textObject.GetComponent<TextMeshProUGUI>();
+            if (HudArt.Font != null)
+            {
+                label.font = HudArt.Font; // the Pixelify pixel font everywhere, like the HUD
+            }
+
             label.text = text;
             label.fontSize = fontSize;
             label.alignment = alignment;
@@ -146,11 +183,13 @@ namespace DebtDungeon.Game
             button.targetGraphic = image;
             ColorBlock colors = button.colors;
             colors.normalColor = ButtonColor;
-            colors.highlightedColor = Color.Lerp(ButtonColor, Accent, 0.35f);
-            colors.selectedColor = Color.Lerp(ButtonColor, Accent, 0.2f);
-            colors.pressedColor = Accent;
-            colors.disabledColor = new Color(0.16f, 0.16f, 0.18f, 1f);
+            colors.highlightedColor = HighlightTint;
+            colors.selectedColor = SelectedTint;
+            colors.pressedColor = Color.Lerp(SelectedTint, Accent, 0.5f);
+            colors.disabledColor = new Color(0.78f, 0.74f, 0.66f, 0.55f);
+            colors.fadeDuration = 0.06f;
             button.colors = colors;
+            AddFrame(buttonObject, 3f);
             if (onClick != null)
             {
                 button.onClick.AddListener(onClick);

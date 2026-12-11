@@ -5,16 +5,25 @@ namespace DebtDungeon.Game
 {
     /// <summary>
     /// One per scene, on the GameManager's object: loops this scene's music track at the music volume and
-    /// hands the menu sounds to UISounds and the pickup sounds to GameplaySounds. MainMenu gets the menu track;
-    /// Main gets the dungeon track. Every GoldCollected plays the gold sound.
+    /// hands the menu sounds to UISounds and the pickup sounds to GameplaySounds. MainMenu gets the menu track.
+    /// Main (Dec 10) gets a MusicLibrary instead: then a MusicDirector runs the adaptive dungeon music
+    /// (exploration pieces, faction layers, combat, ambience) and _music is ignored, and a SoundLibrary, which
+    /// adds WorldSounds (footsteps, creatures, traps, deaths, positional audio).
+    /// Every GoldCollected plays the gold sound.
     /// Moving between menus inside one scene (title, options, creator) never restarts the music,
     /// because they're all screens in the same scene.
     /// </summary>
     [DisallowMultipleComponent]
     public class GameAudio : MonoBehaviour
     {
-        [Tooltip("Loops while this scene is open. Leave empty for silence.")]
+        [Tooltip("Loops while this scene is open. Leave empty for silence. Ignored when a Music Library is set.")]
         [SerializeField] private AudioClip _music;
+
+        [Tooltip("Main only (Dec 10): the dungeon's adaptive music. Data/Audio/MusicLibrary.asset.")]
+        [SerializeField] private MusicLibrary _musicLibrary;
+
+        [Tooltip("Main only (Dec 10): footsteps, creatures, traps, deaths and positional audio. Data/Audio/SoundLibrary.asset.")]
+        [SerializeField] private SoundLibrary _soundLibrary;
 
         [Tooltip("Plays when the selection moves to another button.")]
         [SerializeField] private AudioClip _uiMove;
@@ -28,7 +37,7 @@ namespace DebtDungeon.Game
         [Tooltip("Plays when a chest's lid opens (the gold sound follows from the gold inside).")]
         [SerializeField] private AudioClip _chestOpen;
 
-        [Tooltip("Plays with the level-up banner (Main only). Audio/SFX/sfx_ui_levelup_placeholder.wav.")]
+        [Tooltip("Plays with the level-up banner (Main only). Audio/SFX/sfx_ui_levelup.wav.")]
         [SerializeField] private AudioClip _levelUp;
 
         private AudioSource _musicSource;
@@ -38,6 +47,19 @@ namespace DebtDungeon.Game
             UISounds.SetClips(_uiMove, _uiClick);
             GameplaySounds.SetClips(_goldPickup, _chestOpen);
             GameplaySounds.SetLevelUpClip(_levelUp);
+
+            if (_soundLibrary != null)
+            {
+                WorldSounds worldSounds = gameObject.AddComponent<WorldSounds>();
+                worldSounds.Init(_soundLibrary);
+            }
+
+            if (_musicLibrary != null)
+            {
+                MusicDirector director = gameObject.AddComponent<MusicDirector>();
+                director.Init(_musicLibrary);
+                return;
+            }
 
             if (_music == null)
             {
