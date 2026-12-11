@@ -20,3 +20,5 @@ MonoBehaviour:
   _cooldown: 5
   _energyCost: 15
   _windup: 0.2
+  _dashMultiplier: 2
+  _duration: 3

@@ -74,6 +74,7 @@ namespace DebtDungeon.Player
         // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
         private float _terrainMultiplier = 1f;
         private float _statusSpeedMultiplier = 1f;
+        private float _dashMultiplier = 1f;
 
         private void Awake()
         {
@@ -148,7 +149,7 @@ namespace DebtDungeon.Player
             if (_rb != null && !isKnockingBack && !_isDodgeing)
             {
                 _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier * _burdenMultiplier * _terrainMultiplier
-                    * _statusSpeedMultiplier;
+                    * _statusSpeedMultiplier * _dashMultiplier;
 
                 // Rotates sprite to face destination while moving
                 if (_moveInput != Vector2.zero)
@@ -333,6 +334,12 @@ namespace DebtDungeon.Player
         public void SetStatusSpeedMultiplier(float multiplier)
         {
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        // Speed multiplier from status effects (Slowed). 1 = normal. Set by StatusEffects
+        public void SetDashMultiplier(float multiplier)
+        {
+            _dashMultiplier = Mathf.Max(0f, multiplier);
         }
 
         /// <summary>Game's FloorIntegration calls this when a floor is ready, so blinks know where the floor is.</summary>
