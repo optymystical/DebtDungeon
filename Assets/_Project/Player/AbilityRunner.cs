@@ -2,7 +2,6 @@ using DebtDungeon.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.PackageManager.UI;
 using UnityEngine;
 using static DebtDungeon.Player.SprintSkillDefinition;
 
@@ -469,7 +468,7 @@ namespace DebtDungeon.Player
             }
 
             // Abort if ability is Quick Step and Sprint isn't on CD
-            if (activeAbility is QuickStepDefinition && _sprintCoroutine != null)
+            if (activeAbility is QuickStepDefinition && _sprintCoroutine == null)
             {
                 return false;
             }
@@ -686,6 +685,14 @@ namespace DebtDungeon.Player
         {
             yield return new WaitForSeconds(cooldown);
             _sprintCoroutine = null;
+            AbilityReady?.Invoke(7);
+        }
+
+        public void ResetDodge(QuickStepDefinition quickStep)
+        {
+            StopCoroutine(_sprintCoroutine);
+            _sprintCoroutine = null;
+            _readyTime[quickStep] = 0;
             AbilityReady?.Invoke(7);
         }
     }
