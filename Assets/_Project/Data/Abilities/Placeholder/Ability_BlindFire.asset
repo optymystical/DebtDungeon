@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a5e17cbe004d684895bd9bcde572c85, type: 3}
-  m_Name: Ability_SpinDown
+  m_Name: Ability_BlindFire
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.SpinDownDefinition
-  _id: spin_down
-  _displayName: Spin Down
+  _id: blind_fire
+  _displayName: Blind Fire
   _description: Fire twice in rapid succession.
   _icon: {fileID: 0}
   _kind: 2

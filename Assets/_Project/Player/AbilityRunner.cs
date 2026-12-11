@@ -706,26 +706,29 @@ namespace DebtDungeon.Player
             }
         }
 
-        // Called by SpinDown execute. Rapid weapon ability that fires the shortbow twice
-        public void SpinDown(BasicAttackDefinition basicAttack, SkillContext context)
+        // Called by BlindFire execute. Rapid weapon ability that fires the shortbow thrice w/ wide spread.
+        public void BlindFire(BasicAttackDefinition basicAttack, SkillContext context)
         {
-            StartCoroutine(FireTwice(basicAttack, context));
+            StartCoroutine(FireThrice(basicAttack, context));
         }
 
-        // Timer that allows the bow to fire twice
-        private IEnumerator FireTwice(BasicAttackDefinition basicAttack, SkillContext context)
+        // Timer that allows the bow to fire thrice
+        private IEnumerator FireThrice(BasicAttackDefinition basicAttack, SkillContext context)
         {
-            SpinDownFire(basicAttack, context);
-            yield return new WaitForSeconds(0.25f); 
-            SpinDownFire(basicAttack, context);
+            BlindFireFire(basicAttack, context);
+            yield return new WaitForSeconds(0.2f);
+            BlindFireFire(basicAttack, context);
+            yield return new WaitForSeconds(0.2f);
+            BlindFireFire(basicAttack, context);
         }
 
         // Fire the bow
-        private void SpinDownFire(BasicAttackDefinition basicAttack, SkillContext context)
+        private void BlindFireFire(BasicAttackDefinition basicAttack, SkillContext context)
         {
             SoundSettings.PlaySfx(_audioSource, _arrowClip);
             float power = Mathf.Max(1f, GetPower(basicAttack.ScalingStat));
-            basicAttack.Execute(_player, Faction.Player, context.Direction, Mathf.RoundToInt(basicAttack.BaseDamage * power),
+            Vector2 randomDirection = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-15f, 15f)) * context.Direction;
+            basicAttack.Execute(_player, Faction.Player, randomDirection, Mathf.RoundToInt(basicAttack.BaseDamage * power),
                 ConsumeAttackAccuracy());
         }
     }
