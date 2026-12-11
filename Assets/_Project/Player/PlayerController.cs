@@ -48,6 +48,10 @@ namespace DebtDungeon.Player
         private bool _isDodgeing;
         private Vector2 _dodgeTarget;
 
+        // For Body Slam ability
+        private bool _isBodySlamming;
+        private int _bodySlamDamage = 0;
+
         // Input
         private InputAction _moveAction;
         private InputAction _attackAction;
@@ -71,9 +75,13 @@ namespace DebtDungeon.Player
         private float _burdenMultiplier = 1f;
         private Archetype _archetype = Archetype.Martial; // set by Game's PlayerBootstrap through SetArchetype
 
+        // Trudge: while on, burden doesn't slow movement (the steps themselves are untouched)
+        private bool _ignoreBurdenSpeed;
+
         // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
         private float _terrainMultiplier = 1f;
         private float _statusSpeedMultiplier = 1f;
+        private float _dashMultiplier = 1f;
 
         private void Awake()
         {
@@ -141,14 +149,20 @@ namespace DebtDungeon.Player
             return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting;
         }
 
+        public void SetIgnoreBurdenSpeed(bool ignore)
+        {
+            _ignoreBurdenSpeed = ignore;
+        }
+
         // FixedUpdate is called once per frame
         private void FixedUpdate()
         {
             bool isKnockingBack = _hitFeedback != null && _hitFeedback.IsKnockingBack;
             if (_rb != null && !isKnockingBack && !_isDodgeing)
             {
-                _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier * _burdenMultiplier * _terrainMultiplier
-                    * _statusSpeedMultiplier;
+                _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier *
+                    (_ignoreBurdenSpeed ? 1f : _burdenMultiplier) * _terrainMultiplier
+                    * _statusSpeedMultiplier * _dashMultiplier;
 
                 // Rotates sprite to face destination while moving
                 if (_moveInput != Vector2.zero)
@@ -178,6 +192,23 @@ namespace DebtDungeon.Player
             _isSprinting = true;
         }
 
+        // Used to detect if damage should be dealt to an enemy the player body slams into
+        public void BeginBodySlam(int damage)
+        {
+            _isBodySlamming = true;
+            _bodySlamDamage = damage;
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision) 
+        {
+            Health target = collision.gameObject.GetComponent<Health>();
+
+            if (target != null && _isBodySlamming)
+            {
+                _abilityRunner.BodySlam(target, _bodySlamDamage);
+            }
+        }
+
         /// <summary>Called by AbilityRunner for a dodge: rolls toward target (in world space) until EndSprint.</summary>
         public void BeginDodge(Vector2 target)
         {
@@ -190,6 +221,8 @@ namespace DebtDungeon.Player
         {
             _isSprinting = false;
             _isDodgeing = false;
+            _isBodySlamming = false;
+            _bodySlamDamage = 0;
         }
 
         // Reacts to keyboard and mouse input
@@ -333,6 +366,12 @@ namespace DebtDungeon.Player
         public void SetStatusSpeedMultiplier(float multiplier)
         {
             _statusSpeedMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        // Speed multiplier from Dash ability. 1 = normal. Set by Dash's execute.
+        public void SetDashMultiplier(float multiplier)
+        {
+            _dashMultiplier = Mathf.Max(0f, multiplier);
         }
 
         /// <summary>Game's FloorIntegration calls this when a floor is ready, so blinks know where the floor is.</summary>

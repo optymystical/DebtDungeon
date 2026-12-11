@@ -7,7 +7,9 @@ namespace DebtDungeon.Progression
     public enum EquipmentTag
     {
         Bladed = 0,
-        LightArmor = 1,
-        MediumArmor = 2
+        Rapid = 1,
+        LightArmor = 2,
+        MediumArmor = 3,
+        HeavyArmor = 4,
     }
 }

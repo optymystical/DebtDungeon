@@ -36,6 +36,7 @@ namespace DebtDungeon.Player
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+        private float _quickLoadMultiplier = 1f;
 
         [Header("Sound Effects")]
         private AudioSource _audioSource;
@@ -467,6 +468,12 @@ namespace DebtDungeon.Player
                 return false;
             }
 
+            // Abort if ability is Quick Step and Sprint isn't on CD
+            if (activeAbility is QuickStepDefinition && _sprintCoroutine == null)
+            {
+                return false;
+            }
+
             // Use energy, canceling if can't
             if (_playerEnergy.UseEnergy(activeAbility.EnergyCost))
             {
@@ -545,6 +552,15 @@ namespace DebtDungeon.Player
                 int burdenStep = GetBurdenStep();
                 float distanceMultiplier = Mathf.Max(0f, 1f - _dodgeDistanceLossPerBurdenStep * burdenStep);
 
+                // Increase distanceMultiplier if Nimble passive is present
+                foreach (AbilityDefinition ability in _abilities)
+                {
+                    if (ability is PassiveDefinition passive && passive.DodgeDistanceMultiplier != 0)
+                    {
+                        distanceMultiplier *= passive.DodgeDistanceMultiplier;
+                    }
+                }
+
                 Vector2 start = _playerController.transform.position;
                 PlayerDodging?.Invoke();
                 SoundSettings.PlaySfx(_audioSource, _dodgeClip);
@@ -590,7 +606,10 @@ namespace DebtDungeon.Player
         {
             PlayerWindingUp?.Invoke(basicAttack.Windup);
             yield return new WaitForSeconds(basicAttack.Windup);
-            _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
+
+            // Set cooldown, possibly altering it if Quick Load is used
+            _readyTime[basicAttack] = Time.time + (basicAttack.Cooldown * _quickLoadMultiplier);
+
             // Power after Strengthened / Weakened (moved into GetModifiedPower so skills share it)
             float power = GetModifiedPower(basicAttack.ScalingStat);
 
@@ -671,6 +690,56 @@ namespace DebtDungeon.Player
             yield return new WaitForSeconds(cooldown);
             _sprintCoroutine = null;
             AbilityReady?.Invoke(7);
+        }
+
+        public void ResetDodge()
+        {
+            StopCoroutine(_sprintCoroutine);
+            _sprintCoroutine = null;
+            _readyTime[_sprintAbility] = 0;
+            AbilityReady?.Invoke(7);
+        }
+
+        public void BodySlam(Health target, int damage)
+        {
+            HitResult result = CombatRules.RollHit(ConsumeAttackAccuracy());
+            if (result != HitResult.Miss)
+            {
+                target.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType.Physical, gameObject,
+                    Faction.Player, result == HitResult.Critical));
+            }
+        }
+
+        // Called by BlindFire execute. Rapid weapon ability that fires the shortbow thrice w/ wide spread.
+        public void BlindFire(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            StartCoroutine(FireThrice(basicAttack, context));
+        }
+
+        // Timer that allows the bow to fire thrice
+        private IEnumerator FireThrice(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            BlindFireFire(basicAttack, context);
+            yield return new WaitForSeconds(0.2f);
+            BlindFireFire(basicAttack, context);
+            yield return new WaitForSeconds(0.2f);
+            BlindFireFire(basicAttack, context);
+        }
+
+        // Fire the bow
+        private void BlindFireFire(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            SoundSettings.PlaySfx(_audioSource, _arrowClip);
+            float power = Mathf.Max(1f, GetPower(basicAttack.ScalingStat));
+            Vector2 randomDirection = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-15f, 15f)) * context.Direction;
+            basicAttack.Execute(_player, Faction.Player, randomDirection, Mathf.RoundToInt(basicAttack.BaseDamage * power),
+                ConsumeAttackAccuracy());
+        }
+
+        // Fire rate multiplier from Quick Load ability. 1 = normal. Set by Quick Load's execute.
+        public void SetQuickLoadMultiplier(float multiplier)
+        {
+            _quickLoadMultiplier = Mathf.Max(0f, multiplier);
         }
     }
 }

@@ -22,13 +22,18 @@ namespace DebtDungeon.Player
         [Tooltip("Accuracy added to enemy melee attacks against you (negative = harder to hit you).")]
         [SerializeField] private int _meleeAccuracyAgainstYou;
 
-        [Header("Careful Steps: movement")]
+        [Header("Careful Steps & Trudge: movement")]
         [Tooltip("Burden steps taken off while this is granted (each step is 10% movement speed).")]
         [SerializeField, Min(0)] private int _burdenRelief;
+
+        [Header("Nimble: movement")]
+        [Tooltip("How much further dodging takes you while this is granted.")]
+        [SerializeField, Min(0)] private float _dodgeDistanceMultiplier;
 
         public int AccuracyBonusAfterHit => _accuracyBonusAfterHit;
         public float BonusWindow => _bonusWindow;
         public int MeleeAccuracyAgainstYou => _meleeAccuracyAgainstYou;
         public int BurdenRelief => _burdenRelief;
+        public float DodgeDistanceMultiplier => _dodgeDistanceMultiplier;
     }
 }
