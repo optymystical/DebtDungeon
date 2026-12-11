@@ -24,6 +24,10 @@ namespace DebtDungeon.FloorGen
         [SerializeField] private bool _randomFactionPair;
         [SerializeField] private List<Faction> _factionPool = new List<Faction> { Faction.Goblin, Faction.Spider, Faction.Undead };
 
+        [Header("Shape")]
+        [Tooltip("Outlines this floor can roll; one is picked per seed. Full = every cell (the Alpha square).")]
+        [SerializeField] private List<FloorShape> _shapePool = new List<FloorShape> { FloorShape.Full };
+
         [Header("Hotspots")]
         [Tooltip("Minimum distance, in chunk cells, from the start to each hotsppot and between the two hotspots")]
         [SerializeField, Min(1)] private int _minHotspotDistance = 2;
@@ -73,6 +77,7 @@ namespace DebtDungeon.FloorGen
         public Faction SecondFaction => _secondFaction;
         public bool RandomFactionPair => _randomFactionPair;
         public IReadOnlyList<Faction> FactionPool => _factionPool;
+        public IReadOnlyList<FloorShape> ShapePool => _shapePool;
         public float TrapChance => _trapChance;
 
         private void OnValidate()

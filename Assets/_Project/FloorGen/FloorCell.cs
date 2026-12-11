@@ -13,6 +13,7 @@ namespace DebtDungeon.FloorGen
             Coord = coord;
             Owner = Faction.Neutral;
             Intensity = ChunkIntensity.Neutral;
+            IsUsed = true;
         }
 
         public Vector2Int Coord { get; }
@@ -21,6 +22,9 @@ namespace DebtDungeon.FloorGen
         public Faction Owner { get; internal set; }
         public ChunkIntensity Intensity { get; internal set; }
         public bool IsStart { get; internal set; }
+
+        /// <summary>False for a cell the floor's shape switched off: no chunk, no doors, nothing built there (Beta).</summary>
+        public bool IsUsed { get; internal set; }
 
         ///<summary>Edges that connect to a neighboring cell. The chunk placed here needs at least these openings.</summary>
         public Direction Openings { get; internal set; }

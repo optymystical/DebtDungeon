@@ -105,7 +105,7 @@ namespace DebtDungeon.FloorGen
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier, depth);
 
             // Log before raising, so the seed and depth are in the Console even if a listener throws
-            Debug.Log("Floor " + depth + " generated. Seed: " + seed, this);
+            Debug.Log("Floor " + depth + " generated (" + _layout.Shape + "). Seed: " + seed, this);
             GameEvents.RaiseFloorGenerated(_floorQuery);
         }
 
@@ -207,6 +207,11 @@ namespace DebtDungeon.FloorGen
             Vector3 cellSize = new Vector3(FloorLayoutGenerator.ChunkSize - 1, FloorLayoutGenerator.ChunkSize - 1, 0.1f);
             foreach (FloorCell cell in _layout.Cells)
             {
+                if (!cell.IsUsed)
+                {
+                    continue;
+                }
+
                 Color color = ColorFor(cell);
                 color.a = _overlayAlpha;
                 Gizmos.color = color;

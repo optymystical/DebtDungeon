@@ -143,7 +143,7 @@ namespace DebtDungeon.FloorGen.Tests
                 FloorLayoutGenerator layout = new FloorLayoutGenerator(_config, seed);
                 FloorCell[,] cells = layout.Generate();
 
-                Assert.AreEqual(cells.Length, CountReachable(cells, layout.StartCell), "Unreachable cells on seed " + seed);
+                Assert.AreEqual(FloorLayoutGenerator.CountUsedCells(cells), CountReachable(cells, layout.StartCell), "Unreachable cells on seed " + seed);
             }
         }
 
