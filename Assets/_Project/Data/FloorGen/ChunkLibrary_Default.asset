@@ -109,6 +109,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1ac167d3b4bf1714fad3eca922ed5299, type: 2}
   - {fileID: 11400000, guid: aa7bde6ccdc82c146b2a99d8e3e9f7f3, type: 2}
   - {fileID: 11400000, guid: c25d431aa6c18c04db94683711682772, type: 2}
+  - {fileID: 11400000, guid: 72fdd94765bc9da4daedc87d945d9c99, type: 2}
+  - {fileID: 11400000, guid: 886aecfb82de0fc40afa763f3cea3911, type: 2}
+  - {fileID: 11400000, guid: b0c8bd2942e6f4748a55da4efcb28ac0, type: 2}
+  - {fileID: 11400000, guid: 472188d578c6f94449bc920700f702fd, type: 2}
+  - {fileID: 11400000, guid: 9e8c0a718be3d9140be9b84575efa5f2, type: 2}
+  - {fileID: 11400000, guid: 1ad53b6f01e0fa04cb9ceb5e4421d9e8, type: 2}
+  - {fileID: 11400000, guid: 2cca6fb443438df4cb9be88ed5e74903, type: 2}
+  - {fileID: 11400000, guid: 10e79547110ac5641bc82a6e37e4ee2a, type: 2}
+  - {fileID: 11400000, guid: 845504d951e37764fbe8d5c259d32bca, type: 2}
+  - {fileID: 11400000, guid: 3fa71d930b877ed4fb66d218d9f092f7, type: 2}
+  - {fileID: 11400000, guid: 0fe6021787e1ec348873eefaaedb13b8, type: 2}
+  - {fileID: 11400000, guid: bfe4fe1756018a44b84c3c4dd2f084c5, type: 2}
   _spawnerMarker: {fileID: 11400000, guid: ea5d48bce1558134e8b6ca57d71dd016, type: 2}
   _stationMarker: {fileID: 11400000, guid: 6d35bacd1fe21df4491b95b8a4c4d730, type: 2}
   _chestMarker: {fileID: 11400000, guid: 3df9271c1f2937a409f1f455a6db34e0, type: 2}
