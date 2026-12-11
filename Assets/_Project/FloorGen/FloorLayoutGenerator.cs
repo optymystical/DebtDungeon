@@ -29,11 +29,19 @@ namespace DebtDungeon.FloorGen
         private const int ShapeSalt = 0x2545F491;
         private readonly System.Random _shapeRandom;
 
+        // Salt for the room rolls, so rooms never shift the door or chunk rolls that follow
+        private const int RoomSalt = 0x1B873593;
+        private readonly System.Random _roomRandom;
+        private readonly List<FloorRoom> _rooms = new List<FloorRoom>();
+
+        private static readonly RoomFootprint[] RoomShapes = { RoomFootprint.Wide, RoomFootprint.Square, RoomFootprint.Corner };
+
         public FloorLayoutGenerator(FloorGenConfig config, int seed)
         {
             _config = config;
             _random = new System.Random(seed);
             _shapeRandom = new System.Random(unchecked(seed + ShapeSalt));
+            _roomRandom = new System.Random(unchecked(seed + RoomSalt));
             _factions.Add(config.FirstFaction);
             _factions.Add(config.SecondFaction);
 
@@ -51,6 +59,9 @@ namespace DebtDungeon.FloorGen
         public IReadOnlyList<Faction> Factions => _factions;
         /// <summary>One hotspot per faction, in the same order as Factions.</summary>
         public IReadOnlyList<Vector2Int> Hotspots => _hotspots;
+
+        /// <summary>Multi-cell rooms on this floor (empty when Multi Cell Room Chance is 0).</summary>
+        public IReadOnlyList<FloorRoom> Rooms => _rooms;
 
         // Kept for the two-faction tests and gizmos
         public Faction FirstFaction => _factions[0];
@@ -124,6 +135,7 @@ namespace DebtDungeon.FloorGen
             PlaceHotspots();
             BuildHeatMap();
             AssignIntensity();
+            PlaceRooms();
             BuildSpanningTree();
             AddExtraConnections();
             return _cells;
@@ -205,7 +217,7 @@ namespace DebtDungeon.FloorGen
         private void PlaceHotspots()
         {
             List<Vector2Int> options = GetCellsFarFrom(StartCell, _config.MinHotspotDistance);
-            Shuffle(options);
+            Shuffle(options, _random);
             _hotspots.Clear();
 
             if (!TryAddHotspots(options, _factions.Count))
@@ -288,13 +300,14 @@ namespace DebtDungeon.FloorGen
             return best;
         }
 
-        // Fisher–Yates shuffle with the layout's Random, so the search tries cells in a seeded random order
-        private void Shuffle(List<Vector2Int> list)
+        // Fisher–Yates shuffle: walks back from the end, swapping each item with a random one at or before it.
+        // Generic (<T>), so it shuffles hotspot cells and room options alike.
+        private static void Shuffle<T>(List<T> list, System.Random random)
         {
             for (int i = list.Count - 1; i > 0; i--)
             {
-                int j = _random.Next(i + 1);
-                Vector2Int temp = list[i];
+                int j = random.Next(i + 1);
+                T temp = list[i];
                 list[i] = list[j];
                 list[j] = temp;
             }
@@ -359,6 +372,118 @@ namespace DebtDungeon.FloorGen
             }
 
             return best;
+        }
+
+        // Groups neighboring Neutral or Minor cells of the same owner into multi-cell rooms (Beta). Runs after territory
+        // is set (a room needs one owner) and before doors, so the spanning tree treats a room's inside edges as open.
+        private void PlaceRooms()
+        {
+            _rooms.Clear();
+            if (_config.MultiCellRoomChance <= 0f)
+            {
+                return;
+            }
+
+            List<Vector2Int> anchors = new List<Vector2Int>();
+            foreach (FloorCell cell in _cells)
+            {
+                if (CanJoinRoom(cell))
+                {
+                    anchors.Add(cell.Coord);
+                }
+            }
+            Shuffle(anchors, _roomRandom);
+
+            foreach (Vector2Int anchor in anchors)
+            {
+                if (_cells[anchor.x, anchor.y].IsInRoom || _roomRandom.NextDouble() >= _config.MultiCellRoomChance)
+                {
+                    continue;
+                }
+
+                TryPlaceRoomAt(anchor);
+            }
+        }
+
+        // Tries every shape and turn in a random order, with the anchor as each of the room's cells in turn,
+        // and places the first one whose cells are all free and match the anchor's owner and intensity
+        private void TryPlaceRoomAt(Vector2Int anchor)
+        {
+            // One number per (shape, turn) pair: option / 4 picks the shape, option % 4 the turn
+            List<int> options = new List<int>();
+            for (int i = 0; i < RoomShapes.Length * RoomFootprints.RotationCount; i++)
+            {
+                options.Add(i);
+            }
+            Shuffle(options, _roomRandom);
+
+            foreach (int option in options)
+            {
+                RoomFootprint footprint = RoomShapes[option / RoomFootprints.RotationCount];
+                int rotation = option % RoomFootprints.RotationCount;
+                List<Vector2Int> shape = RoomFootprints.RotatedCells(footprint, rotation);
+
+                foreach (Vector2Int offset in shape)
+                {
+                    Vector2Int origin = anchor - offset; // puts the anchor at this cell of the room
+                    List<Vector2Int> cells = new List<Vector2Int>();
+                    bool fits = true;
+                    foreach (Vector2Int part in shape)
+                    {
+                        Vector2Int coord = origin + part;
+                        if (!IsUsedCell(coord) || !CanJoinRoomWith(coord, anchor))
+                        {
+                            fits = false;
+                            break;
+                        }
+                        cells.Add(coord);
+                    }
+
+                    if (fits)
+                    {
+                        AddRoom(footprint, rotation, origin, cells);
+                        return;
+                    }
+                }
+            }
+        }
+
+        // Neutral or Minor, on the floor, not the start, and not already in a room. Majors hold a main structure each.
+        private static bool CanJoinRoom(FloorCell cell)
+        {
+            bool rightIntensity = cell.Intensity == ChunkIntensity.Neutral || cell.Intensity == ChunkIntensity.Minor;
+            return cell.IsUsed && !cell.IsStart && !cell.IsInRoom && rightIntensity;
+        }
+
+        private bool CanJoinRoomWith(Vector2Int coord, Vector2Int anchor)
+        {
+            FloorCell cell = _cells[coord.x, coord.y];
+            FloorCell anchorCell = _cells[anchor.x, anchor.y];
+            return CanJoinRoom(cell) && cell.Owner == anchorCell.Owner && cell.Intensity == anchorCell.Intensity;
+        }
+
+        private void AddRoom(RoomFootprint footprint, int rotation, Vector2Int origin, List<Vector2Int> cells)
+        {
+            int index = _rooms.Count;
+            _rooms.Add(new FloorRoom(footprint, rotation, origin, cells));
+
+            foreach (Vector2Int coord in cells)
+            {
+                _cells[coord.x, coord.y].RoomIndex = index;
+            }
+
+            // Open every inside edge, so the room is one space and the spanning tree sees its cells as connected
+            foreach (Vector2Int coord in cells)
+            {
+                foreach (Direction direction in DirectionHelper.Cardinals)
+                {
+                    Vector2Int neighbor = coord + DirectionHelper.ToOffset(direction);
+                    if (cells.Contains(neighbor) && !_cells[coord.x, coord.y].IsOpen(direction))
+                    {
+                        Connect(coord, direction);
+                    }
+                }
+            }
         }
 
         // Demotes the weakest Major cells until the faction is at the cap

@@ -25,13 +25,16 @@ namespace DebtDungeon.FloorGen
         [SerializeField] private TileBase _webTrapMarker;
         private const int MinSignsPerSpawnChunk = 3;
 
+        // Own random sequence for room picks, so adding room chunks never changes which single chunks a seed gets
+        private const int RoomPickSalt = 0x68E31DA4;
+
         /// <summary>Picks a chunk for a cell. Falls back to a neutral 4-way; returns null only if there is none.</summary>
         public ChunkDefinition Pick(FloorCell cell, System.Random random)
         {
             List<ChunkDefinition> options = new List<ChunkDefinition>();
             foreach (ChunkDefinition chunk in _chunks)
             {
-                if (chunk != null && IsSameType(chunk, cell) && DirectionHelper.Covers(chunk.Openings, cell.Openings))
+                if (chunk != null && !chunk.IsMultiCell && IsSameType(chunk, cell) && DirectionHelper.Covers(chunk.Openings, cell.Openings))
                 {
                     options.Add(chunk);
                 }
@@ -43,7 +46,7 @@ namespace DebtDungeon.FloorGen
                                  + ". Using a neutral 4-way instead.", this);
                 foreach (ChunkDefinition chunk in _chunks)
                 {
-                    if (chunk != null && !chunk.IsSpawnChunk && chunk.Owner == Faction.Neutral && IsFourWay(chunk))
+                    if (chunk != null && !chunk.IsMultiCell && !chunk.IsSpawnChunk && chunk.Owner == Faction.Neutral && IsFourWay(chunk))
                     {
                         options.Add(chunk);
                     }
@@ -60,7 +63,17 @@ namespace DebtDungeon.FloorGen
         }
 
         /// <summary>Picks a chunk for every cell. Uses its own random from the seed, so library changes never change the layout.</summary>
+        /// <summary>Picks a chunk for every cell. Uses its own random from the seed, so library changes never change the layout.</summary>
         public ChunkDefinition[,] PickAll(FloorCell[,] cells, int seed)
+        {
+            return PickAll(cells, null, seed);
+        }
+
+        /// <summary>
+        /// Same as above, but skips cells whose room already has a multi-cell chunk (Beta). Rooms without one
+        /// (Chunk == null) get single chunks here like any other cell, and their open inside edges still line up.
+        /// </summary>
+        public ChunkDefinition[,] PickAll(FloorCell[,] cells, IReadOnlyList<FloorRoom> rooms, int seed)
         {
             System.Random random = new System.Random(seed);
             ChunkDefinition[,] chunks = new ChunkDefinition[cells.GetLength(0), cells.GetLength(1)];
@@ -68,7 +81,7 @@ namespace DebtDungeon.FloorGen
             foreach (FloorCell cell in cells)
             {
                 // Cells outside the floor's shape get no chunk; the stamper and marker reader already skip null chunks
-                if (!cell.IsUsed)
+                if (!cell.IsUsed || IsCoveredByRoomChunk(cell, rooms))
                 {
                     continue;
                 }
@@ -77,6 +90,37 @@ namespace DebtDungeon.FloorGen
             }
 
             return chunks;
+        }
+
+        /// <summary>
+        /// Picks a multi-cell chunk for each room (Beta): same footprint, owner and intensity. A room with no match
+        /// keeps Chunk = null, and PickAll then gives its cells single chunks instead.
+        /// </summary>
+        public void PickRooms(IReadOnlyList<FloorRoom> rooms, FloorCell[,] cells, int seed)
+        {
+            System.Random random = new System.Random(unchecked(seed + RoomPickSalt));
+            List<ChunkDefinition> options = new List<ChunkDefinition>();
+
+            foreach (FloorRoom room in rooms)
+            {
+                FloorCell first = cells[room.Cells[0].x, room.Cells[0].y];
+                options.Clear();
+                foreach (ChunkDefinition chunk in _chunks)
+                {
+                    if (chunk != null && chunk.Footprint == room.Footprint && !chunk.IsSpawnChunk
+                        && chunk.Owner == first.Owner && chunk.Intensity == first.Intensity)
+                    {
+                        options.Add(chunk);
+                    }
+                }
+
+                room.Chunk = options.Count > 0 ? options[random.Next(options.Count)] : null;
+            }
+        }
+
+        private static bool IsCoveredByRoomChunk(FloorCell cell, IReadOnlyList<FloorRoom> rooms)
+        {
+            return rooms != null && cell.IsInRoom && rooms[cell.RoomIndex].Chunk != null;
         }
 
         /// <summary>True if this chunk is in the library and can appear on a floor.</summary>
@@ -200,7 +244,7 @@ namespace DebtDungeon.FloorGen
         {
             foreach (ChunkDefinition chunk in _chunks)
             {
-                if (chunk != null && chunk.Owner == owner && chunk.Intensity == intensity
+                if (chunk != null && !chunk.IsMultiCell && chunk.Owner == owner && chunk.Intensity == intensity
                     && chunk.IsSpawnChunk == isSpawn && IsFourWay(chunk))
                 {
                     return;
@@ -225,7 +269,10 @@ namespace DebtDungeon.FloorGen
             Tilemap markers = chunk.Layout.Markers;
             if (markers != null)
             {
-                TileBase[] tiles = markers.GetTilesBlock(ChunkRules.LocalBounds);
+                BoundsInt bounds = chunk.TileBounds;
+                int width = bounds.size.x;
+                List<Vector2Int> roomDoors = chunk.IsMultiCell ? ChunkRules.FootprintDoorTiles(chunk.Footprint) : null;
+                TileBase[] tiles = markers.GetTilesBlock(bounds);
                 for (int i = 0; i < tiles.Length; i++)
                 {
                     if (tiles[i] == null)
@@ -234,7 +281,7 @@ namespace DebtDungeon.FloorGen
                     }
 
                     // GetTilesBlock fills a row at a time: x first, then y
-                    Vector2Int tile = new Vector2Int(i % ChunkRules.Size, i / ChunkRules.Size);
+                    Vector2Int tile = new Vector2Int(i % width, i / width);
                     string where = chunk.name + " " + tile;
 
                     MarkerKind kind;
@@ -249,7 +296,8 @@ namespace DebtDungeon.FloorGen
                         problems.Add(where + ": " + kind + " marker isn't on walkable floor.");
                     }
 
-                    if (ChunkRules.DoorEdgeAt(tile) != Direction.None)
+                    bool inDoorSlot = chunk.IsMultiCell ? roomDoors.Contains(tile) : ChunkRules.DoorEdgeAt(tile) != Direction.None;
+                    if (inDoorSlot)
                     {
                         problems.Add(where + ": " + kind + " marker sits in a door slot, which gets walled off when that door isn't used.");
                     }

@@ -93,11 +93,13 @@ namespace DebtDungeon.FloorGen
 
             _layout = new FloorLayoutGenerator(_config, seed);
             FloorCell[,] cells = _layout.Generate();
-            _placedChunks = _library.PickAll(cells, seed);
+            _library.PickRooms(_layout.Rooms, cells, seed);
+            _placedChunks = _library.PickAll(cells, _layout.Rooms, seed);
             FloorStamper stamper = new FloorStamper(_floorTilemap, _wallTilemap, _plugTile);
             stamper.Stamp(cells, _placedChunks);
+            stamper.StampRooms(_layout.Rooms, cells);
 
-            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _floorTilemap, _wallTilemap, seed);
+            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _layout.Rooms, _floorTilemap, _wallTilemap, seed);
             stamper.PaintWater(markers.WaterTiles, _waterTile);
 
             _markers = markers;
