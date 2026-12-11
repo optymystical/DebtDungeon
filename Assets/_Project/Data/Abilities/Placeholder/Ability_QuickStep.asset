@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48a06549fe0745341bb751f7b6bb5279, type: 3}
   m_Name: Ability_QuickStep
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.QuickStepDefinition
-  _id: 
-  _displayName: 
-  _description: 
+  _id: quick_step
+  _displayName: Quick Step
+  _description: Resets the cooldown on your dodge ability.
   _icon: {fileID: 0}
   _kind: 2
-  _cooldown: 1
-  _energyCost: 0
+  _cooldown: 5
+  _energyCost: 10
   _windup: 0.2

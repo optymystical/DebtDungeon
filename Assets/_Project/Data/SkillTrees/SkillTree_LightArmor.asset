@@ -19,9 +19,11 @@ MonoBehaviour:
   _requiredTag: 1
   _nodes:
   - _grantedAbilities:
+    - {fileID: 11400000, guid: 1bffd75ecd1d70541b560c60399d13ee, type: 2}
+    _replacedAbility: {fileID: 0}
+  - _grantedAbilities:
+    - {fileID: 11400000, guid: 8a60cf70a4758f046a1ced6e2d533c0f, type: 2}
+    _replacedAbility: {fileID: 0}
+  - _grantedAbilities:
     - {fileID: 11400000, guid: 511e353661a602a4ea815c97fe95500b, type: 2}
-    _replacedAbility: {fileID: 0}
-  - _grantedAbilities: []
-    _replacedAbility: {fileID: 0}
-  - _grantedAbilities: []
     _replacedAbility: {fileID: 0}

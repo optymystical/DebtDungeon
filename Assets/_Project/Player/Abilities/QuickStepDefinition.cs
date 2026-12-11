@@ -7,7 +7,7 @@ namespace DebtDungeon.Player
     {
         public override void Execute(SkillContext context)
         {
-            context.Runner.ResetDodge(this);
+            context.Runner.ResetDodge();
         }
     }
 }

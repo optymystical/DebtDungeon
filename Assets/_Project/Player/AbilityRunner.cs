@@ -688,11 +688,11 @@ namespace DebtDungeon.Player
             AbilityReady?.Invoke(7);
         }
 
-        public void ResetDodge(QuickStepDefinition quickStep)
+        public void ResetDodge()
         {
             StopCoroutine(_sprintCoroutine);
             _sprintCoroutine = null;
-            _readyTime[quickStep] = 0;
+            _readyTime[_sprintAbility] = 0;
             AbilityReady?.Invoke(7);
         }
     }

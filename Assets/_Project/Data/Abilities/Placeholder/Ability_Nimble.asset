@@ -23,4 +23,4 @@ MonoBehaviour:
   _bonusWindow: 3
   _meleeAccuracyAgainstYou: 0
   _burdenRelief: 0
-  _dodgeDistanceMultiplier: 1.5
+  _dodgeDistanceMultiplier: 2
