@@ -695,5 +695,15 @@ namespace DebtDungeon.Player
             _readyTime[_sprintAbility] = 0;
             AbilityReady?.Invoke(7);
         }
+
+        public void BodySlam(Health target, int damage)
+        {
+            HitResult result = CombatRules.RollHit(ConsumeAttackAccuracy());
+            if (result != HitResult.Miss)
+            {
+                target.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType.Physical, gameObject,
+                    Faction.Player, result == HitResult.Critical));
+            }
+        }
     }
 }

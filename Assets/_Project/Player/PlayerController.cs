@@ -48,6 +48,10 @@ namespace DebtDungeon.Player
         private bool _isDodgeing;
         private Vector2 _dodgeTarget;
 
+        // For Body Slam ability
+        private bool _isBodySlamming;
+        private int _bodySlamDamage = 0;
+
         // Input
         private InputAction _moveAction;
         private InputAction _attackAction;
@@ -179,6 +183,23 @@ namespace DebtDungeon.Player
             _isSprinting = true;
         }
 
+        // Used to detect if damage should be dealt to an enemy the player body slams into
+        public void BeginBodySlam(int damage)
+        {
+            _isBodySlamming = true;
+            _bodySlamDamage = damage;
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision) 
+        {
+            Health target = collision.gameObject.GetComponent<Health>();
+
+            if (target != null && _isBodySlamming)
+            {
+                _abilityRunner.BodySlam(target, _bodySlamDamage);
+            }
+        }
+
         /// <summary>Called by AbilityRunner for a dodge: rolls toward target (in world space) until EndSprint.</summary>
         public void BeginDodge(Vector2 target)
         {
@@ -191,6 +212,8 @@ namespace DebtDungeon.Player
         {
             _isSprinting = false;
             _isDodgeing = false;
+            _isBodySlamming = false;
+            _bodySlamDamage = 0;
         }
 
         // Reacts to keyboard and mouse input
