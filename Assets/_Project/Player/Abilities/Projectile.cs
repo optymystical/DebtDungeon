@@ -54,7 +54,7 @@ namespace DebtDungeon.Player
         }
 
         // When the projectile collides
-        private void OnTriggerEnter2D(Collider2D collision)
+        protected void OnTriggerEnter2D(Collider2D collision)
         {
             // Walls remove them
             if (collision.gameObject.layer == LayerMask.NameToLayer("Walls"))

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21fc6d409bbdc364eab0a597797a123d, type: 3}
+  m_Name: Ability_Frost
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.FrostDefinition
+  _id: frost
+  _displayName: Frost
+  _description: Launch cold magic which slows enemies.
+  _icon: {fileID: 0}
+  _kind: 2
+  _cooldown: 3
+  _energyCost: 10
+  _windup: 0.2
+  _projectilePrefab: {fileID: 2977885292770882149, guid: b1ff600fc84aa934098b63302054046f, type: 3}
+  _speed: 10
+  _lifetime: 5
+  _baseDamage: 10
+  _scalingStat: 4
+  _slowDuration: 3
+  _slowMultiplier: 0.75
+  _audioSource: {fileID: -6794043397519050732, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
+  _frostCastClip: {fileID: 8300000, guid: b5399d4e73360704a9961ee0324d2b02, type: 3}
+  _frostHitClip: {fileID: 8300000, guid: 5ffbac114c5a10a439f357542966e5b9, type: 3}
