@@ -400,7 +400,8 @@ namespace DebtDungeon.AI
         {
             if (_floor != null)
             {
-                return _floor.IsWalkable(_floor.WorldToCell(pos));
+               Vector2Int cell = _floor.WorldToCell(pos);
+                return _floor.IsOnFloor(cell) && _floor.IsWalkable(cell);
             }
 
             return Physics2D.OverlapCircle(pos, 0.35f, _obstacleMask) == null;
@@ -425,6 +426,10 @@ namespace DebtDungeon.AI
             {
                 Destroy(gameObject);
             }
+        }
+        private static bool IsValidFloorTile(IFloorQuery floor, Vector2Int cell)
+        {
+            return floor != null && floor.IsOnFloor(cell) && floor.IsWalkable(cell);
         }
     }
 }

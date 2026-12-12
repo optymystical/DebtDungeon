@@ -248,6 +248,10 @@ namespace DebtDungeon.AI
 
             TryGetComponent(out _orcBruteAbility);
             TryGetComponent(out _broodguardAbility);
+            if (!TryGetComponent(out StatusEffectReceiver2D _))
+            {
+                gameObject.AddComponent<StatusEffectReceiver2D>();
+            }
         }
 
         private void Start()
