@@ -1,5 +1,4 @@
 using DebtDungeon.Core;
-using System;
 using UnityEngine;
 
 namespace DebtDungeon.Player

@@ -1,6 +1,5 @@
 using DebtDungeon.Core;
 using UnityEngine;
-using static Codice.Client.Common.EventTracking.TrackFeatureUseEvent.Features.DesktopGUI.Filters;
 
 namespace DebtDungeon.Player
 {

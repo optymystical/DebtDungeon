@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 300c115425e9f3e4390976af3995e887, type: 3}
+  m_Name: Ability_Flame
+  m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.FlameDefinition
+  _id: flame
+  _displayName: Flame
+  _description: Launch heat magic which burns enemies.
+  _icon: {fileID: 0}
+  _kind: 2
+  _cooldown: 3
+  _energyCost: 10
+  _windup: 0.2
+  _projectilePrefab: {fileID: 6304364101010127204, guid: e130b9229acaadf4c9b462cd1e38e3aa, type: 3}
+  _speed: 12
+  _lifetime: 5
+  _baseDamage: 10
+  _scalingStat: 3
+  _burnDuration: 3
+  _damagePerTick: 1
+  _flameCastClip: {fileID: 0}
+  _flameHitClip: {fileID: 0}
