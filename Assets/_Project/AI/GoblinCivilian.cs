@@ -1,0 +1,267 @@
+using UnityEngine;
+using DebtDungeon.Core;
+
+namespace DebtDungeon.AI
+{
+    [RequireComponent(typeof(CombatAgent2D), typeof(Health), typeof(Rigidbody2D))]
+    public class GoblinCivilian : MonoBehaviour
+    {
+        public enum CivilianState
+        {
+            Wander,
+            FleeToBarracks,
+            ReportToBarracks
+        }
+
+        [Header("Movement")]
+        [SerializeField] private float _wanderSpeed = 2.1f;
+        [SerializeField] private float _fleeSpeed = 4.2f;
+        [SerializeField] private float _musterSpeed = 3.6f;
+        [SerializeField] private float _wanderRadius = 4.5f;
+
+        [Header("Perception")]
+        [SerializeField] private float _threatDetectRadius = 6.5f;
+        [SerializeField] private LayerMask _threatMask;
+
+        private CombatAgent2D _agent;
+        private Health _health;
+        private Rigidbody2D _rb;
+        private IFloorQuery _floor;
+        private FactionData _factionData;
+        private LayerMask _obstacleMask;
+
+        private Vector3 _homeHutPos;
+        private Vector3 _moveTarget;
+        private GoblinBarracks _assignedBarracks;
+        private CivilianState _state = CivilianState.Wander;
+        private float _wanderWaitTimer;
+        private float _scanTimer;
+
+        public CivilianState State => _state;
+        public bool IsAlive => _health != null && _health.IsAlive;
+        public bool IsAvailableForMuster => IsAlive && _state == CivilianState.Wander;
+
+        private void Awake()
+        {
+            _agent = GetComponent<CombatAgent2D>();
+            _health = GetComponent<Health>();
+            _rb = GetComponent<Rigidbody2D>();           
+        }
+
+        private void OnEnable()
+        {
+            if (_health != null)
+            {
+                _health.Damaged += HandleDamaged;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_health != null)
+            {
+                _health.Damaged -= HandleDamaged;
+            }
+        }
+
+        public void Initialize(IFloorQuery floor, FactionData factionData, LayerMask obstacleMask, Vector3 homeHutPos)
+        {
+            _floor = floor;
+            _factionData = factionData;
+            _obstacleMask = obstacleMask;
+            _homeHutPos = homeHutPos;
+            PickNewWanderPoint();
+        }
+
+        public void SetBarracks(GoblinBarracks barracks)
+        {
+            _assignedBarracks = barracks;
+        }
+
+        public void OrderReportToBarracks(GoblinBarracks barracks)
+        {
+            if (!IsAlive || barracks == null || barracks.IsDestroyed)
+            {
+                return;
+            }
+
+            _assignedBarracks = barracks;
+            _state = CivilianState.ReportToBarracks;
+            AIBarkPopup.Spawn(transform.position + Vector3.up * 0.9f, AIBarkType.Rally);
+        }
+
+        private void HandleDamaged(DamageInfo info, int amount)
+        {
+            if (!IsAlive)
+            {
+                return;
+            }
+
+            TriggerFlee();
+        }
+
+        private void TriggerFlee()
+        {
+            if (_state != CivilianState.FleeToBarracks)
+            {
+                AIBarkPopup.Spawn(transform.position + Vector3.up * 0.9f, AIBarkType.Flee);
+            }
+
+            _state = CivilianState.FleeToBarracks;
+        }
+
+        private void Update()
+        {
+            if (!IsAlive || GameEvents.CurrentGameState != GameState.Playing)
+            {
+                return;
+            }
+
+            _scanTimer -= Time.deltaTime;
+            if (_scanTimer <= 0f)
+            {
+                _scanTimer = 0.25f;
+                CheckForThreats();
+            }
+
+            switch (_state)
+            {
+                case CivilianState.Wander:
+                    UpdateWander();
+                    break;
+
+                case CivilianState.FleeToBarracks:
+                    UpdateMoveToBarracks(_fleeSpeed, recruitOnArrival: true);
+                    break;
+
+                case CivilianState.ReportToBarracks:
+                    UpdateMoveToBarracks(_musterSpeed, recruitOnArrival: true);
+                    break;
+            }
+        }
+
+        private void CheckForThreats()
+        {
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _threatDetectRadius, _threatMask);
+            bool threatNearby = false;
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i] == null)
+                {
+                    continue;
+                }
+
+                Health other = hits[i].GetComponentInParent<Health>();
+                if (other == null || !other.IsAlive || other.Faction == Faction.Goblin)
+                {
+                    continue;
+                }
+
+                bool hostile = other.Faction == Faction.Player
+                    || (_factionData != null && _factionData.IsHostile(Faction.Goblin, other.Faction));
+
+                if (hostile)
+                {
+                    threatNearby = true;
+                    break;
+                }
+            }
+
+            if (threatNearby)
+            {
+                TriggerFlee();
+            }
+            else if (_state == CivilianState.FleeToBarracks)
+            {
+                _state = CivilianState.Wander;
+                PickNewWanderPoint();
+            }
+        }
+
+        private void UpdateWander()
+        {
+            if (_wanderWaitTimer > 0f)
+            {
+                _wanderWaitTimer -= Time.deltaTime;
+                _rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
+            Vector2 toTarget = (Vector2)_moveTarget - (Vector2)transform.position;
+            if (toTarget.magnitude <= 0.35f)
+            {
+                _rb.linearVelocity = Vector2.zero;
+                _wanderWaitTimer = UnityEngine.Random.Range(1.2f, 3.0f);
+                PickNewWanderPoint();
+                return;
+            }
+
+            MoveToward(_moveTarget, _wanderSpeed);
+        }
+
+        private void UpdateMoveToBarracks(float speed, bool recruitOnArrival)
+        {
+            if (_assignedBarracks == null || _assignedBarracks.IsDestroyed)
+            {
+                // No living Barracks left—flee away from home center
+                _state = CivilianState.Wander;
+                PickNewWanderPoint();
+                return;
+            }
+
+            Vector3 barracksPos = _assignedBarracks.transform.position;
+            float dist = Vector2.Distance(transform.position, barracksPos);
+
+            if (dist <= _assignedBarracks.RecruitRadius)
+            {
+                _rb.linearVelocity = Vector2.zero;
+                if (recruitOnArrival && _assignedBarracks.NeedsTroops())
+                {
+                    _assignedBarracks.TryRecruitCivilian(this);
+                }
+                else
+                {
+                    _state = CivilianState.Wander;
+                    PickNewWanderPoint();
+                }
+
+                return;
+            }
+
+            MoveToward(barracksPos, speed);
+        }
+
+        private void MoveToward(Vector3 target, float speed)
+        {
+            Vector2 dir = ((Vector2)target - (Vector2)transform.position).normalized;
+            _rb.linearVelocity = dir * speed;
+            if (Mathf.Abs(dir.x) > 0.05f && TryGetComponent(out SpriteRenderer sr))
+            {
+                sr.flipX = dir.x < 0f;
+            }
+        }
+
+        private void PickNewWanderPoint()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                Vector2 offset = UnityEngine.Random.insideUnitCircle * _wanderRadius;
+                Vector3 candidate = _homeHutPos + (Vector3)offset;
+                Vector2Int cell = _floor != null ? _floor.WorldToCell(candidate) : Vector2Int.zero;
+                if (_floor != null && (!_floor.IsOnFloor(cell) || !_floor.IsWalkable(cell)))
+                {
+                    continue;
+                }
+
+                if (Physics2D.OverlapCircle(candidate, 0.3f, _obstacleMask) == null)
+                {
+                    _moveTarget = candidate;
+                    return;
+                }
+            }
+
+            _moveTarget = _homeHutPos;
+        }
+    }
+}

@@ -81,7 +81,7 @@ MonoBehaviour:
       RarestWeight: 20
   _factionSets:
   - Faction: 2
-    SpawnerPrefab: {fileID: 3260601129962617940, guid: 26eaa0712fbceec4f8f452818a7e9862, type: 3}
+    SpawnerPrefab: {fileID: 3260601129962617940, guid: fba7a821401ca114a9a89082f828259c, type: 3}
     GuardPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
     GuardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
     ResidentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
@@ -122,6 +122,10 @@ MonoBehaviour:
   _mimicChestChance: 1
   _maxMimicsPerFloor: 7
   _mimicStartClearance: 2
+  _goblinCivilianHutPrefab: {fileID: 3260601129962617940, guid: 2c589ae96a078aa458f363cf5aca3d38, type: 3}
+  _maxGoblinCivilianHuts: 2
+  _maxGoblinCivilians: 6
+  _musterCheckInterval: 4
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 15
