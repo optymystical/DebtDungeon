@@ -136,6 +136,12 @@ namespace DebtDungeon.AI
         [SerializeField, Min(0)] private int _maxMimicsPerFloor = 2;        
         [SerializeField, Min(0f)] private float _mimicStartClearance = 12f;
 
+        [Header("Goblin Barracks & Civilians")]
+        [SerializeField] private GameObject _goblinCivilianHutPrefab;
+        [SerializeField, Min(1)] private int _maxGoblinCivilianHuts = 2;
+        [SerializeField, Min(1)] private int _maxGoblinCivilians = 6;
+        [SerializeField, Min(2f)] private float _musterCheckInterval = 4f;
+
         [Header("Per-Faction Raid Scheduler")]
         [SerializeField]
         private List<FactionRaidSettings> _raidSettings = new List<FactionRaidSettings>
@@ -151,9 +157,13 @@ namespace DebtDungeon.AI
         private readonly Dictionary<Faction, List<FactionAI2D>> _unitsByFaction = new Dictionary<Faction, List<FactionAI2D>>();
         private readonly List<FactionSpawner2D> _activeSpawners = new List<FactionSpawner2D>();
         private readonly List<MimicAmbush2D> _activeMimics = new List<MimicAmbush2D>();
+        private readonly List<GoblinBarracks> _activeGoblinBarracks = new List<GoblinBarracks>();
+        private readonly List<GoblinCivilianHut> _activeGoblinCivilianHuts = new List<GoblinCivilianHut>();
+        private readonly List<GoblinCivilian> _activeGoblinCivilians = new List<GoblinCivilian>();
 
         private IFloorQuery _currentFloor;
         private int _generatedFloorCount;
+        private float _musterTimer;
 
         public int ActiveFloorDepth => _debugFloorDepthOverride > 0
             ? _debugFloorDepthOverride
@@ -210,6 +220,7 @@ namespace DebtDungeon.AI
         private void Update()
         {
             RemoveDeadUnits();
+            UpdateGoblinMuster(); 
 
             for (int i = 0; i < _raidSettings.Count; i++)
             {
@@ -304,6 +315,9 @@ namespace DebtDungeon.AI
             _unitsByFaction.Clear();
             _activeSpawners.Clear();
             _activeMimics.Clear();
+            _activeGoblinBarracks.Clear();
+            _activeGoblinCivilianHuts.Clear();
+            _activeGoblinCivilians.Clear();
             EnsureFactionBuckets();
 
             if (_currentFloor == null)
@@ -350,7 +364,31 @@ namespace DebtDungeon.AI
                 }
             }
 
-            SlowWebTile2D[] webs = FindObjectsByType<SlowWebTile2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < _activeGoblinBarracks.Count; i++)
+            {
+                if (_activeGoblinBarracks[i] != null)
+                {
+                    Destroy(_activeGoblinBarracks[i].gameObject);
+                }
+            }
+
+            for (int i = 0; i < _activeGoblinCivilianHuts.Count; i++)
+            {
+                if (_activeGoblinCivilianHuts[i] != null)
+                {
+                    Destroy(_activeGoblinCivilianHuts[i].gameObject);
+                }
+            }
+
+            for (int i = 0; i < _activeGoblinCivilians.Count; i++) 
+            {
+                if (_activeGoblinCivilians[i] != null)
+                {
+                    Destroy(_activeGoblinCivilians[i].gameObject);
+                }
+            }
+
+                SlowWebTile2D[] webs = FindObjectsByType<SlowWebTile2D>(FindObjectsSortMode.None);
             for (int i = 0; i < webs.Length; i++)
             {
                 if (webs[i] != null)
@@ -409,8 +447,11 @@ namespace DebtDungeon.AI
 
                     Vector3 safeSpawnerPos = FindNearestWalkablePosition(sp.Position, 5);
                     GameObject spawnerObj = Instantiate(set.SpawnerPrefab, safeSpawnerPos, Quaternion.identity);
-                    FactionSpawner2D spawner = spawnerObj.GetComponent<FactionSpawner2D>();
-                    if (spawner != null)
+                    if (spawnerObj.TryGetComponent(out GoblinBarracks barracks))
+                    {
+                        _activeGoblinBarracks.Add(barracks);
+                    }                    
+                    else if (spawnerObj.TryGetComponent(out FactionSpawner2D spawner))
                     {
                         _activeSpawners.Add(spawner);
                     }
@@ -430,8 +471,22 @@ namespace DebtDungeon.AI
                         PickWeightedResidentForFaction);
                 }
 
-                // 2. Place standalone enemies on verified walkable tiles (including specialists)
-                for (int i = 0; i < spawnPoints.Count; i++)
+                for (int i = 0; i < _activeGoblinBarracks.Count; i++)
+                {
+                    GoblinBarracks barracks = _activeGoblinBarracks[i];
+                    Vector3 rivalPos = FindRivalTargetPosition(Faction.Goblin, barracks.transform.position);
+                    barracks.ConfigureFromFloor(
+                        floor,
+                        _factionData,
+                        _obstacleMask,
+                        rivalPos,
+                        CanSpawnForFaction,
+                        RegisterSpawnedUnit,
+                        PickWeightedResidentForFaction);
+                }
+
+                    // 2. Place standalone enemies on verified walkable tiles (including specialists)
+                    for (int i = 0; i < spawnPoints.Count; i++)
                 {
                     SpawnPoint sp = spawnPoints[i];
                     if (sp.Type != SpawnPointType.SingleEnemy)
@@ -447,7 +502,7 @@ namespace DebtDungeon.AI
 
                     Vector3 safeSpawnPos = FindNearestWalkablePosition(sp.Position, 5);
                     Vector2Int tileCell = floor.WorldToCell(safeSpawnPos);
-                    if (!floor.IsWalkable(tileCell))
+                    if (!IsValidFloorTile(floor, tileCell))
                     {
                         continue;
                     }
@@ -500,6 +555,7 @@ namespace DebtDungeon.AI
             // 3. Populate extra neutral encounters on walkable neutral chunks
             SpawnNeutralEncounters(floor);
             SpawnMimicEncounters(floor);
+            SpawnGoblinCivilianHuts(floor);
         }
 
         // QoL pass (Chris/Claude, Dec 6): a few strays in the Neutral chunks, mostly from the faction that has no
@@ -571,7 +627,7 @@ namespace DebtDungeon.AI
                 BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
                 Vector3 safePos = FindNearestWalkablePosition(GetWalkableChunkCenter(bounds), 5);
 
-                if (!floor.IsWalkable(floor.WorldToCell(safePos))
+                if (!IsValidFloorTile(floor, floor.WorldToCell(safePos))
                     || Vector3.Distance(safePos, floor.PlayerStart) < _strayStartClearance)
                 {
                     continue;
@@ -695,6 +751,143 @@ namespace DebtDungeon.AI
             }
         }
 
+        private void SpawnGoblinCivilianHuts(IFloorQuery floor)
+        {
+            if (_goblinCivilianHutPrefab == null || _maxGoblinCivilianHuts <= 0)
+            {
+                return;
+            }
+
+            List<Vector2Int> goblinChunks = new List<Vector2Int>();
+            IReadOnlyList<Vector2Int> minor = floor.GetChunkCells(Faction.Goblin, ChunkIntensity.Minor);
+            IReadOnlyList<Vector2Int> major = floor.GetChunkCells(Faction.Goblin, ChunkIntensity.Major);
+            if (minor != null)
+            {
+                goblinChunks.AddRange(minor);
+            }
+            if (major != null)
+            {
+                goblinChunks.AddRange(major);
+            }
+
+            if (goblinChunks.Count == 0)
+            {
+                return;
+            }
+
+            int placed = 0;
+            for (int attempt = 0; attempt < _maxGoblinCivilianHuts * 6 && placed < _maxGoblinCivilianHuts; attempt++)
+            {
+                Vector2Int chunkCell = goblinChunks[UnityEngine.Random.Range(0, goblinChunks.Count)];
+                BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
+                Vector3 candidate = FindNearestWalkablePosition(GetWalkableChunkCenter(bounds), 5);
+                Vector2Int tileCell = floor.WorldToCell(candidate);
+
+                if (!floor.IsOnFloor(tileCell) || !floor.IsWalkable(tileCell))
+                {
+                    continue;
+                }
+
+                if (Physics2D.OverlapCircle(candidate, 0.8f, _obstacleMask) != null)
+                {
+                    continue;
+                }
+
+                bool tooClose = false;
+                for (int h = 0; h < _activeGoblinCivilianHuts.Count; h++)
+                {
+                    if (_activeGoblinCivilianHuts[h] != null && Vector3.Distance(candidate, _activeGoblinCivilianHuts[h].transform.position) < 4.5f)
+                    {
+                        tooClose = true;
+                        break;
+                    }
+                }
+
+                if (tooClose)
+                {
+                    continue;
+                }
+
+                GameObject hutObj = Instantiate(_goblinCivilianHutPrefab, candidate, Quaternion.identity);
+                if (hutObj.TryGetComponent(out GoblinCivilianHut hut))
+                {
+                    hut.Configure(
+                        floor,
+                        _factionData,
+                        _obstacleMask,
+                        () => _activeGoblinCivilians.Count < _maxGoblinCivilians,
+                        RegisterGoblinCivilian);
+                    _activeGoblinCivilianHuts.Add(hut);
+                    placed++;
+                }
+            }
+        }
+
+        private void RegisterGoblinCivilian(GoblinCivilian civilian)
+        {
+            if (civilian == null || _activeGoblinCivilians.Contains(civilian))
+            {
+                return;
+            }
+
+            if (_activeGoblinBarracks.Count > 0 && _activeGoblinBarracks[0] != null)
+            {
+                civilian.SetBarracks(_activeGoblinBarracks[0]);
+            }
+
+            _activeGoblinCivilians.Add(civilian);
+        }
+
+        private void UpdateGoblinMuster()
+        {
+            _activeGoblinBarracks.RemoveAll(b => b == null || b.IsDestroyed);
+            _activeGoblinCivilianHuts.RemoveAll(h => h == null || h.IsDestroyed);
+            _activeGoblinCivilians.RemoveAll(c => c == null || !c.IsAlive);
+
+            if (_activeGoblinBarracks.Count == 0 || _activeGoblinCivilians.Count == 0)
+            {
+                return;
+            }
+
+            _musterTimer -= Time.deltaTime;
+            if (_musterTimer > 0f)
+            {
+                return;
+            }
+
+            _musterTimer = _musterCheckInterval;
+            GoblinBarracks barracks = _activeGoblinBarracks[0];
+            if (!barracks.NeedsTroops())
+            {
+                return;
+            }
+
+            GoblinCivilian closest = null;
+            float bestDistSq = float.MaxValue;
+            Vector3 barracksPos = barracks.transform.position;
+
+            for (int i = 0; i < _activeGoblinCivilians.Count; i++)
+            {
+                GoblinCivilian civ = _activeGoblinCivilians[i];
+                if (!civ.IsAvailableForMuster)
+                {
+                    continue;
+                }
+
+                float dSq = (civ.transform.position - barracksPos).sqrMagnitude;
+                if (dSq < bestDistSq)
+                {
+                    bestDistSq = dSq;
+                    closest = civ;
+                }
+            }
+
+            if (closest != null)
+            {
+                closest.OrderReportToBarracks(barracks);
+            }
+        }
+
         private void SpawnMimicAt(IFloorQuery floor, Vector3 mimicPos)
         {
             GameObject mimicObj = Instantiate(_mimicPrefab, mimicPos, Quaternion.identity, transform);
@@ -730,7 +923,7 @@ namespace DebtDungeon.AI
                 Vector3 candidate = anchorPos + (Vector3)(dir * dist);
                 Vector2Int cell = floor.WorldToCell(candidate);
 
-                if (!floor.IsWalkable(cell))
+                if (!IsValidFloorTile(floor, cell))
                 {
                     continue;
                 }
@@ -771,7 +964,7 @@ namespace DebtDungeon.AI
                     continue;
                 }
 
-                if (floor.IsWalkable(candidate))
+                if (IsValidFloorTile(floor, candidate))
                 {
                     mimicPos = floor.CellToWorld(candidate);
                     return true;
@@ -886,6 +1079,8 @@ namespace DebtDungeon.AI
                 FactionSpawner2D homeSpawner = GetActiveSpawner(cfg.Faction);
                 Vector2 origin = homeSpawner != null
                     ? (Vector2)homeSpawner.transform.position
+                    : (cfg.Faction == Faction.Goblin && _activeGoblinBarracks.Count > 0)
+                    ? (Vector2)_activeGoblinBarracks[0].transform.position
                     : (Vector2)availableResidents[0].transform.position;
 
                 Vector3 targetPos = FindRivalTargetPosition(cfg.Faction, origin);
@@ -1132,7 +1327,17 @@ namespace DebtDungeon.AI
                 }
             }
 
-            if (bestMajorTarget == Vector3.zero && _currentFloor != null)
+            if (sourceFaction != Faction.Goblin && _activeGoblinBarracks.Count > 0 && !_activeGoblinBarracks[0].IsDestroyed)
+            {
+                float dist = Vector3.Distance(originPos, _activeGoblinBarracks[0].transform.position);
+                if(dist < bestMajorDist)
+                {
+                    bestMajorDist = dist;
+                    bestMajorTarget = _activeGoblinBarracks[0].transform.position;
+                }
+            }
+
+                if (bestMajorTarget == Vector3.zero && _currentFloor != null)
             {
                 for (int i = 0; i < _factionSets.Count; i++)
                 {
@@ -1170,7 +1375,7 @@ namespace DebtDungeon.AI
                 Mathf.RoundToInt(chunkBounds.center.x),
                 Mathf.RoundToInt(chunkBounds.center.y));
 
-            if (_currentFloor.IsWalkable(centerTile))
+            if (IsValidFloorTile(_currentFloor, centerTile))
             {
                 return _currentFloor.CellToWorld(centerTile);
             }
@@ -1189,7 +1394,7 @@ namespace DebtDungeon.AI
 
                         Vector2Int candidate = new Vector2Int(centerTile.x + dx, centerTile.y + dy);
                         if (chunkBounds.Contains(new Vector3Int(candidate.x, candidate.y, 0)) &&
-                            _currentFloor.IsWalkable(candidate))
+                            IsValidFloorTile(_currentFloor, candidate))
                         {
                             return _currentFloor.CellToWorld(candidate);
                         }
@@ -1205,7 +1410,7 @@ namespace DebtDungeon.AI
             if (_currentFloor != null)
             {
                 Vector2Int originCell = _currentFloor.WorldToCell(rawPos);
-                if (_currentFloor.IsWalkable(originCell))
+                if (IsValidFloorTile(_currentFloor, originCell))
                 {
                     return _currentFloor.CellToWorld(originCell);
                 }
@@ -1222,7 +1427,7 @@ namespace DebtDungeon.AI
                             }
 
                             Vector2Int candidate = new Vector2Int(originCell.x + dx, originCell.y + dy);
-                            if (_currentFloor.IsWalkable(candidate))
+                            if (IsValidFloorTile(_currentFloor, candidate))
                             {
                                 return _currentFloor.CellToWorld(candidate);
                             }
@@ -1269,7 +1474,6 @@ namespace DebtDungeon.AI
 
             return false;
         }
-
         private FactionSpawnSet GetSpawnSet(Faction faction)
         {
             for (int i = 0; i < _factionSets.Count; i++)
@@ -1281,6 +1485,10 @@ namespace DebtDungeon.AI
             }
 
             return null;
+        }
+        private static bool IsValidFloorTile(IFloorQuery floor, Vector2Int cell)
+        {
+            return floor != null && floor.IsOnFloor(cell) && floor.IsWalkable(cell);
         }
     }
 }
