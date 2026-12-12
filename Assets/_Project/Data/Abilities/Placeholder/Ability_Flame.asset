@@ -26,6 +26,6 @@ MonoBehaviour:
   _baseDamage: 10
   _scalingStat: 3
   _burnDuration: 3
-  _damagePerTick: 1
-  _flameCastClip: {fileID: 0}
-  _flameHitClip: {fileID: 0}
+  _damagePerTick: 2
+  _flameCastClip: {fileID: 8300000, guid: b21e8056b90e6a243aaecc62cf13a161, type: 3}
+  _flameHitClip: {fileID: 8300000, guid: d26ce85551b55b04aa5ef4f24f61afb2, type: 3}
