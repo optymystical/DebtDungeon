@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 7714984694896268979}
   - component: {fileID: 1191207582130600060}
   - component: {fileID: 3309838521824673008}
+  - component: {fileID: 8969789085235530473}
   m_Layer: 8
   m_Name: SpiderQueen
   m_TagString: Untagged
@@ -207,6 +208,26 @@ MonoBehaviour:
   _cornerAvoidanceRadius: 0.5
   _pauseRange: {x: 1.5, y: 3.5}
   _scavengeRadius: 5
+  _patrolPauseSeconds: 5
+  _patrolPauseVariance: 1
+  _ambushPauseSeconds: 15
+  _patrolChunkReach: 1
+  _minPatrolLeg: 3
+  _stuckSeconds: 3
+  _separationRadius: 0.9
+  _separationWeight: 0.8
+  _blockedSeconds: 0.35
+  _sidestepSeconds: 0.5
+  _offPathDistance: 1.5
+  _bodyRadius: 0.35
+  _visibleChaseLeashMultiplier: 2
+  _giveUpIgnoreSeconds: 5
+  _raidSweepSeconds: 20
+  _raidSweepRadius: 6
+  _allyAlertRadius: 7
+  _camouflageDelay: 1.5
+  _ambushTriggerRadius: 2.2
+  _camouflageRevealRadius: 3.5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0
@@ -216,7 +237,6 @@ MonoBehaviour:
   _barkOffset: {x: 0, y: 0.85, z: 0}
   _barkCooldownSeconds: 2.5
   _trajectoryLine: {fileID: 0}
-  _windupWarningCirclePrefab: {fileID: 5038285919432990541, guid: a6e8a9ff5e483a74ca4096ffc23133a9, type: 3}
 --- !u!114 &7192877917674648436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329,7 +349,6 @@ MonoBehaviour:
   _shadowTrackSpeed: 3.2
   _slamRadius: 1.85
   _slamDamage: 28
-  _dropShadowPrefab: {fileID: 7701039992508398026, guid: 6b0e4e9d8f46c1f47a99ccaa25d0d07a, type: 3}
   _slamVfxPrefab: {fileID: 0}
   _flurryCooldown: 5.5
   _flurryTriggerRange: 2.1
@@ -337,6 +356,7 @@ MonoBehaviour:
   _flurryHitInterval: 0.18
   _flurryDamagePerHit: 9
   _flurryHealPerHit: 10
+  _flurryWindupSeconds: 0.4
 --- !u!114 &3309838521824673008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379,6 +399,24 @@ MonoBehaviour:
   _rotate: 1
   _faceMovement: 1
   _turnSpeed: 900
+--- !u!114 &8969789085235530473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2298115806659062241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19be42c32ed966544852b9de8ab65810, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.SpiderBroodSummoner
+  _spiderlingPrefab: {fileID: 2298115806659062241, guid: f0d1eb5ce15535347a3314b63c1c85dd, type: 3}
+  _spiderlingConfig: {fileID: 11400000, guid: 7719d0dab594b4244adaf544b32f12ed, type: 2}
+  _summonCooldown: 14
+  _summonCountMin: 2
+  _summonCountMax: 3
+  _summonRadius: 1.4
 --- !u!1 &8427779592567153519
 GameObject:
   m_ObjectHideFlags: 0
