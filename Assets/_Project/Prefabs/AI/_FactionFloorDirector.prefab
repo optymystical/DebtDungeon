@@ -91,7 +91,7 @@ MonoBehaviour:
     RarestPrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
     RarestConfig: {fileID: 11400000, guid: 83b67503f8e199344ac915d1ec977515, type: 2}
   - Faction: 3
-    SpawnerPrefab: {fileID: 4357668866879366134, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
+    SpawnerPrefab: {fileID: 4357668866879366134, guid: f3b14745d0cfba442b13b49f5759c83d, type: 3}
     GuardPrefab: {fileID: 2298115806659062241, guid: d46ed04a555884c41b2c87ff9c058adb, type: 3}
     GuardConfig: {fileID: 11400000, guid: f65733fe78882114cb76963504ab6f68, type: 2}
     ResidentPrefab: {fileID: 6283056031644735363, guid: d3cafb3a51b124e49b2c51a71debaa8b, type: 3}
@@ -126,6 +126,10 @@ MonoBehaviour:
   _maxGoblinCivilianHuts: 2
   _maxGoblinCivilians: 6
   _musterCheckInterval: 4
+  _spiderBroodSacPrefab: {fileID: 4461469427773504355, guid: 7cc6705dce2f3a34e8d9818e3ae57932, type: 3}
+  _maxBroodSacsPerFloor: 3
+  _undeadGraveyardPrefab: {fileID: 0}
+  _maxUndeadGraveyardsPerFloor: 2
   _raidSettings:
   - Faction: 2
     RaidIntervalSeconds: 15
