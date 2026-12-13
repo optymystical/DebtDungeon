@@ -15,8 +15,9 @@ MonoBehaviour:
   _id: quick_step
   _displayName: Quick Step
   _description: Resets the cooldown on your dodge ability.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c4a4bdabe65c4c19a05a58a57fb31e87, type: 3}
   _kind: 2
   _cooldown: 5
   _energyCost: 10
   _windup: 0.2
+  _castClip: {fileID: 8300000, guid: 35967a32a5394832b27f77b3bac3af66, type: 3}

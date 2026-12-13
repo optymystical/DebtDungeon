@@ -16,7 +16,7 @@ MonoBehaviour:
   _displayName: Ignition
   _description: Passive. Flame's initial damage is higher if the target is already
     Burning.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: b1c2bc7586974c779db9ab5230fb3d85, type: 3}
   _kind: 3
   _cooldown: 0
   _energyCost: 0

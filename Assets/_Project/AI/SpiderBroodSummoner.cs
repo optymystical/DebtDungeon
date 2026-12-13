@@ -114,6 +114,7 @@ namespace DebtDungeon.AI
 
             if (spawned > 0)
             {
+                AISoundCues.Raise(AISoundCue.SpiderSummon, transform.position); // Dec 13: sound hook
                 AIBarkPopup.Spawn(transform.position + Vector3.up * 1.0f, AIBarkType.Rally);
             }
         }

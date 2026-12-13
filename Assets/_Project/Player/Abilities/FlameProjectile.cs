@@ -9,42 +9,56 @@ namespace DebtDungeon.Player
         [SerializeField] private PassiveDefinition _ignitionDefinition;
         [SerializeField] private PassiveDefinition _brandDefinition;
 
-        private new void OnTriggerEnter2D(Collider2D other)
+        // How long this hit's burn lasts: Flame's duration, plus Brand's when it lands on a burning target.
+        private float _burnDuration;
+
+        // Dec 13 (Chris/Claude): moved from OnTriggerEnter2D into Projectile's hooks. Before the roll we check
+        // whether the target is already burning (that decides Ignition and Brand); after a hit we set it burning.
+        // Before, the burn was applied even when the bolt missed, or touched a friendly.
+        protected override void BeforeHit(Health target)
         {
-            Health targetHealth = other.GetComponentInParent<Health>();
-            if (targetHealth != null && targetHealth.IsAlive)
+            _burnDuration = _flameDefinition.BurnDuration;
+            AbilityRunner runner = _user.GetComponent<AbilityRunner>();
+
+            // If Player has Ignition passive (a prereq of Brand passive)
+            if (runner.HasPassive(_ignitionDefinition))
             {
-                IStatusReceiver receiver = targetHealth.GetComponent<IStatusReceiver>();
-                if (receiver != null)
+                BurnTracker burnTracker = _user.GetComponent<BurnTracker>();
+                // If they are currently burning (their burn ends later than now), add ignition damage.
+                // Keyed by the Health's object so a child collider still finds the same mob.
+                if (burnTracker.BurningMobs.TryGetValue(target.gameObject, out float burnEndsAt)
+                    && burnEndsAt > Time.time)
                 {
-                    float burnDuration = _flameDefinition.BurnDuration;
-
-                    // If Player has Ignition passive (a prereq of Brand passive)
-                    if (_user.GetComponent<AbilityRunner>().HasPassive(_ignitionDefinition))
+                    _ignitionDamage = _ignitionDefinition.IgnitionDamage;
+                    // If they also have Brand, lengthen Burning duration
+                    if (runner.HasPassive(_brandDefinition))
                     {
-                        BurnTracker burnTracker = _user.GetComponent<BurnTracker>();
-                        // If they are currently burning, add ignition damage
-                        if (burnTracker.BurningMobs.TryGetValue(other.gameObject, out float readyAt)
-                            && readyAt <= Time.time)
-                        {
-                            _ignitionDamage = _ignitionDefinition.IgnitionDamage;
-                            // If they also have Brand, lengthen Burning duration
-                            if (_user.GetComponent<AbilityRunner>().HasPassive(_brandDefinition))
-                            {
-                                burnDuration += _brandDefinition.BrandDuration;
-                            }
-                        }
-                        // Add mob to tracker
-                        burnTracker.AddToTracker(other.gameObject, _flameDefinition.BurnDuration);
+                        _burnDuration += _brandDefinition.BrandDuration;
                     }
-
-                    // TODO: replace Poisoned w/ Burning status, once added in Core
-                    receiver.ApplyStatus(StatusEffectType.Poisoned, burnDuration,
-                        _flameDefinition.DamagePerTick, _user, Faction.Player, 1);
                 }
             }
-            // To deal damage to the target with possibly added IgnitionDamage
-            base.OnTriggerEnter2D(other);
+        }
+
+        protected override void AfterHit(Health target, HitResult result)
+        {
+            if (result == HitResult.Miss)
+            {
+                return;
+            }
+
+            if (_user.GetComponent<AbilityRunner>().HasPassive(_ignitionDefinition))
+            {
+                // Add mob to tracker with the burn it actually gets (Brand makes it longer)
+                _user.GetComponent<BurnTracker>().AddToTracker(target.gameObject, _burnDuration);
+            }
+
+            IStatusReceiver receiver = target.GetComponent<IStatusReceiver>();
+            if (receiver != null)
+            {
+                // TODO: replace Poisoned w/ Burning status, once added in Core
+                receiver.ApplyStatus(StatusEffectType.Poisoned, _burnDuration,
+                    _flameDefinition.DamagePerTick, _user, Faction.Player, 1);
+            }
         }
     }
 }

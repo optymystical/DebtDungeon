@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: body_slam
   _displayName: Body Slam
   _description: Your body becomes the weapon.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: cb94839b50cd4bf3a497861be13f421b, type: 3}
   _kind: 2
   _cooldown: 5
   _energyCost: 15

@@ -16,7 +16,7 @@ MonoBehaviour:
   _description: Martial defense. Scales with Constitution. Needs Heavy armor to use.
   _archetype: 0
   _requiresEquipment: 1
-  _requiredTag: 3
+  _requiredTag: 4
   _nodes:
   - _grantedAbilities:
     - {fileID: 11400000, guid: 9c526caec2e74d96b06826e7abe2bf3d, type: 2}

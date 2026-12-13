@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.SpinDownDefinition
   _id: blind_fire
   _displayName: Blind Fire
-  _description: Fire twice in rapid succession.
-  _icon: {fileID: 0}
+  _description: Fire three arrows in rapid succession, spread wide.
+  _icon: {fileID: 21300000, guid: 79ec814ffa4841e79a532156a9d8d78b, type: 3}
   _kind: 2
   _cooldown: 6
   _energyCost: 20

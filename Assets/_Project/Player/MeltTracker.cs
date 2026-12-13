@@ -34,6 +34,13 @@ namespace DebtDungeon.Player
 
         private void OnActorDamaged(Health targetHealth, DamageInfo info, int damageTaken)
         {
+            // Damage with no source (some hazards and DoT ticks) can't be a Melted mob attacking,
+            // and a null key would make TryGetValue throw.
+            if (info.Source == null)
+            {
+                return;
+            }
+
             // Only mobs can be melted
             if (info.SourceFaction != Faction.Player)
             {
@@ -42,7 +49,11 @@ namespace DebtDungeon.Player
                 {
                     DamageInfo newInfo = new DamageInfo(_meltDefinition.MeltDamage, DamageType.Magic,
                         _player, Faction.Player);
-                    info.Source.GetComponent<Health>().TakeDamage(newInfo);
+                    Health attackerHealth = info.Source.GetComponent<Health>();
+                    if (attackerHealth != null && attackerHealth.IsAlive)
+                    {
+                        attackerHealth.TakeDamage(newInfo);
+                    }
                 }
             }
         }

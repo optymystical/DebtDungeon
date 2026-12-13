@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DebtDungeon.AI;
 using DebtDungeon.Core;
 using DebtDungeon.FloorGen;
 using DebtDungeon.Player;
@@ -61,6 +62,9 @@ namespace DebtDungeon.Game
         private readonly List<SpriteRig2D> _gone = new List<SpriteRig2D>();
         private float _creatureTimer;
         private float _lastEnemyHurtAt = -99f;
+        // Dec 13: a pit can hatch several spiderlings in one frame; play each AI cue at most this often.
+        private const float AICueCooldown = 0.25f;
+        private readonly float[] _lastAICueAt = { -99f, -99f, -99f };
 
         /// <summary>Called once by GameAudio right after it adds this component.</summary>
         public void Init(SoundLibrary library)
@@ -84,6 +88,7 @@ namespace DebtDungeon.Game
             GameEvents.RaidStarted += OnRaidStarted;
             SpikeTrap.AnyTrapArmed += OnTrapArmed;
             SpikeTrap.AnyTrapStruck += OnTrapStruck;
+            AISoundCues.Played += OnAISoundCue;
         }
 
         private void OnDisable()
@@ -97,6 +102,7 @@ namespace DebtDungeon.Game
             GameEvents.RaidStarted -= OnRaidStarted;
             SpikeTrap.AnyTrapArmed -= OnTrapArmed;
             SpikeTrap.AnyTrapStruck -= OnTrapStruck;
+            AISoundCues.Played -= OnAISoundCue;
             if (_exitSpawner != null)
             {
                 _exitSpawner.ExitOpened -= OnExitOpened;
@@ -401,6 +407,30 @@ namespace DebtDungeon.Game
         private void OnTrapStruck(Vector3 position)
         {
             PlayAt(_library.TrapStrike, position, 1f, 0.05f);
+        }
+
+        // Dec 13: necromancer raise, spider summon and spiderling hatch, announced by AI through AISoundCues.
+        private void OnAISoundCue(AISoundCue cue, Vector3 position)
+        {
+            int index = (int)cue;
+            if (index < 0 || index >= _lastAICueAt.Length || Time.time - _lastAICueAt[index] < AICueCooldown)
+            {
+                return;
+            }
+            _lastAICueAt[index] = Time.time;
+
+            switch (cue)
+            {
+                case AISoundCue.UndeadRaised:
+                    PlayAt(_library.UndeadRaised, position, 0.9f, 0.04f, 0.8f); // carries a bit further
+                    break;
+                case AISoundCue.SpiderSummon:
+                    PlayAt(_library.SpiderSummon, position, 0.9f, 0.05f, 0.8f);
+                    break;
+                case AISoundCue.SpiderHatch:
+                    PlayAt(_library.SpiderHatch, position, 0.7f, 0.12f);
+                    break;
+            }
         }
 
         private void OnExitOpened(Faction faction, LevelExit exit)

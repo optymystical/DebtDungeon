@@ -25,5 +25,6 @@ MonoBehaviour:
   - _grantedAbilities:
     - {fileID: 11400000, guid: e83a6faf259a11e4faa781e8550e2c64, type: 2}
     _replacedAbility: {fileID: 0}
-  - _grantedAbilities: []
+  - _grantedAbilities:
+    - {fileID: 11400000, guid: 11a8081ccced48489b6d19f9272aebb9, type: 2}
     _replacedAbility: {fileID: 0}

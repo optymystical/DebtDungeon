@@ -150,6 +150,13 @@ namespace DebtDungeon.AI
             return path;
         }
 
+        // Dec 13 (Chris/Claude, lag fix): a binary min-heap. The old queue re-sorted its whole list on every
+        // Enqueue and removed from the front of the list on every Dequeue, so a search that ran to the
+        // 10,000-step limit (a target it can't reach) took 200+ ms and froze the game each time a unit
+        // re-pathed. Now each Enqueue/Dequeue is O(log n). Same results: the lowest priority comes out first.
+        //
+        // How it works: _elements is a tree stored in a list. The item at index i has children at 2i+1 and 2i+2,
+        // and every parent's priority is <= its children's, so the smallest is always at index 0.
         private class PriorityQueue<T>
         {
             private readonly List<(T item, float priority)> _elements = new List<(T, float)>();
@@ -157,15 +164,58 @@ namespace DebtDungeon.AI
 
             public void Enqueue(T item, float priority)
             {
+                // Add at the end, then swap it up past any parent with a larger priority.
                 _elements.Add((item, priority));
-                _elements.Sort((a, b) => a.priority.CompareTo(b.priority));
+                int child = _elements.Count - 1;
+                while (child > 0)
+                {
+                    int parent = (child - 1) / 2;
+                    if (_elements[parent].priority <= _elements[child].priority)
+                    {
+                        break;
+                    }
+
+                    Swap(parent, child);
+                    child = parent;
+                }
             }
 
             public T Dequeue()
             {
+                // Take the root, move the last item to the root, then swap it down past any smaller child.
                 T item = _elements[0].item;
-                _elements.RemoveAt(0);
+                int last = _elements.Count - 1;
+                _elements[0] = _elements[last];
+                _elements.RemoveAt(last);
+
+                int parent = 0;
+                while (true)
+                {
+                    int left = parent * 2 + 1;
+                    if (left >= _elements.Count)
+                    {
+                        break;
+                    }
+
+                    int right = left + 1;
+                    int smallest = right < _elements.Count && _elements[right].priority < _elements[left].priority ? right : left;
+                    if (_elements[parent].priority <= _elements[smallest].priority)
+                    {
+                        break;
+                    }
+
+                    Swap(parent, smallest);
+                    parent = smallest;
+                }
+
                 return item;
+            }
+
+            private void Swap(int a, int b)
+            {
+                (T item, float priority) temp = _elements[a];
+                _elements[a] = _elements[b];
+                _elements[b] = temp;
             }
         }
     }

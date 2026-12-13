@@ -59,6 +59,7 @@ namespace DebtDungeon.Game
         {
             _machine.StateChanged += OnStateChanged;
             GameEvents.PlayerDied += OnPlayerDied;
+            AddPauseKeyP();
             _pauseAction.Enable();
         }
 
@@ -77,6 +78,22 @@ namespace DebtDungeon.Game
             {
                 TogglePause();
             }
+        }
+
+        // Dec 13 (Chris/Claude): P pauses too. In the browser (WebGL) the first Esc press leaves fullscreen or
+        // the pointer lock and never reaches the game. P isn't used by any other action. The action is saved in
+        // both scenes with only Esc, so the binding is added here (once) instead of in the Inspector.
+        private void AddPauseKeyP()
+        {
+            const string pKey = "<Keyboard>/p";
+            foreach (InputBinding binding in _pauseAction.bindings)
+            {
+                if (binding.path == pKey)
+                {
+                    return;
+                }
+            }
+            _pauseAction.AddBinding(pKey);
         }
 
         private void OnDisable()

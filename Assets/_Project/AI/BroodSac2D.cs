@@ -180,6 +180,7 @@ namespace DebtDungeon.AI
 
             if (_spiderlingPrefab != null)
             {
+                AISoundCues.Raise(AISoundCue.SpiderHatch, transform.position); // Dec 13: sound hook
                 for (int i = 0; i < _hatchCount; i++)
                 {
                     Vector3 spawnPos = FindValidPoint();
@@ -216,6 +217,7 @@ namespace DebtDungeon.AI
             }
 
             GameObject obj = UnitPoolManager.Spawn(_spiderlingPrefab, pos, Quaternion.identity);
+            AISoundCues.Raise(AISoundCue.SpiderHatch, pos); // Dec 13: sound hook
             if (obj.TryGetComponent(out CombatAgent2D combat) && _spiderlingConfig != null)
             {
                 combat.Initialize(_spiderlingConfig);

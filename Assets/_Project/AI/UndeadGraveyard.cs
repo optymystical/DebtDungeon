@@ -174,6 +174,7 @@ namespace DebtDungeon.AI
 
             if (!IsDestroyed && _necromancerAI != null && _necromancerAI.IsAlive && _pickWeightedUndead != null)
             {
+                AISoundCues.Raise(AISoundCue.UndeadRaised, _necromancerAI.transform.position); // Dec 13: sound hook
                 int count = UnityEngine.Random.Range(_smallRaiseMin, _smallRaiseMax + 1);
                 for (int i = 0; i < count; i++)
                 {

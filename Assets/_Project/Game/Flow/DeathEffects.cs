@@ -294,13 +294,17 @@ namespace DebtDungeon.Game
             return ghost;
         }
 
-        // Turn off every sprite on the dead object, so only the ghost is seen while the object waits to be destroyed
+        // Turn off every sprite on the dead object, so only the ghost is seen while the object waits to be destroyed.
+        // Dec 13: dead units can now be pooled and reused, so the restorer turns the same sprites back on when the
+        // pool reactivates the unit (see DeathSpriteRestorer).
         private static void HideSprites(GameObject victim)
         {
-            foreach (SpriteRenderer sr in victim.GetComponentsInChildren<SpriteRenderer>())
+            if (!victim.TryGetComponent(out DeathSpriteRestorer restorer))
             {
-                sr.enabled = false;
+                restorer = victim.AddComponent<DeathSpriteRestorer>();
             }
+
+            restorer.Hide(victim.GetComponentsInChildren<SpriteRenderer>());
         }
 
         private static Vector2 AwayFromKiller(KillInfo kill, Vector3 victimPosition)

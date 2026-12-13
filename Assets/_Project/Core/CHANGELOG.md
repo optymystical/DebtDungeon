@@ -3,6 +3,13 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.19 — Dec 13, 2026
+
+- `StatusEffectType.Chilled = 4` (magnitude = attack-time multiplier) and `StatusEffectType.Degraded = 5`
+  (magnitude = Accuracy added to attacks against the unit), for the Cold tree's Chill and the Acid tree's Degrade.
+  Added at the end of the enum, so no stored value changes. AI's `StatusEffectReceiver2D` handles both and now
+  implements `IDefenseModifier`; Player's `StatusEffects` ignores them. Additive. *(2, 3)*
+
 ## v1.18 — Dec 10, 2026
 
 - Main and side structures: `SpawnPointType.SideStructure = 4` (goblin hut, spider egg sack, undead graveyard) and

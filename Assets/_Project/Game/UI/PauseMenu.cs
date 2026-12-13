@@ -101,7 +101,7 @@ namespace DebtDungeon.Game
             _howToPlayButton = UIKit.CreateButton(window, "How to Play", () => ShowHowToPlay(true), 64f);
             _optionsButton = UIKit.CreateButton(window, "Options", () => ShowOptions(true), 64f);
             UIKit.CreateButton(window, "Main Menu", _gameManager.QuitToMainMenu, 64f);
-            UIKit.CreateText(window, "Esc to resume", 24f, TextAlignmentOptions.Center, UIKit.MutedText);
+            UIKit.CreateText(window, "Esc or P to resume", 24f, TextAlignmentOptions.Center, UIKit.MutedText);
 
             // The shared How to Play window, inside this canvas so it hides whenever the pause screen does.
             _howToPlay = new HowToPlayPanel(canvas.transform, () => ShowHowToPlay(false));

@@ -71,6 +71,8 @@ namespace DebtDungeon.Progression
             {
                 case EquipmentTag.Bladed:
                     return "Needs a Bladed weapon";
+                case EquipmentTag.Rapid:
+                    return "Needs a Rapid weapon";
                 case EquipmentTag.LightArmor:
                     return "Needs Light armor";
                 case EquipmentTag.MediumArmor:

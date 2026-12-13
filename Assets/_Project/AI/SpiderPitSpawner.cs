@@ -1,7 +1,6 @@
 using DebtDungeon.Core;
 using System;
 using UnityEngine;
-using static UnityEditor.PlayerSettings;
 
 namespace DebtDungeon.AI
 {
@@ -170,6 +169,7 @@ namespace DebtDungeon.AI
             }
 
             GameObject obj = UnitPoolManager.Spawn(_spiderlingPrefab, position, Quaternion.identity);
+            AISoundCues.Raise(AISoundCue.SpiderHatch, position); // Dec 13: sound hook
 
             if (obj.TryGetComponent(out CombatAgent2D combat) && _spiderlingConfig != null)
             {
@@ -226,6 +226,7 @@ namespace DebtDungeon.AI
         private void SpawnQueen()
         {
             Vector3 spawnPos = FindClearPointAround(_bossSpawnOffset);
+            AISoundCues.Raise(AISoundCue.SpiderSummon, spawnPos); // Dec 13: sound hook (the queen bursts out)
             GameObject bossObj = Instantiate(_bossPrefab, spawnPos, Quaternion.identity);
 
             if (bossObj.TryGetComponent(out CombatAgent2D combat) && _bossConfig != null)

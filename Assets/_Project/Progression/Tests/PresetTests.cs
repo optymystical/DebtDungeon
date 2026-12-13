@@ -14,9 +14,10 @@ namespace DebtDungeon.Progression.Tests
 
         // Acceptance test (Trello): does each preset load with the right stats and gear?
         // Progression rework (Dec 9): the focus stat starts at 12, the other two at 11 and 10.
-        [TestCase("Preset_Breaker", Archetype.Martial, 12, 10, 11, "greatsword")]
-        [TestCase("Preset_Bladesworn", Archetype.Martial, 11, 12, 10, "sword")]
-        [TestCase("Preset_Vanguard", Archetype.Martial, 11, 10, 12, "greatsword", "leather_coat")]
+        // Dec 13: each Martial preset starts in one armor weight (Light, Medium, Heavy).
+        [TestCase("Preset_Breaker", Archetype.Martial, 12, 10, 11, "greatsword", "leather_coat")]
+        [TestCase("Preset_Bladesworn", Archetype.Martial, 11, 12, 10, "sword", "leather_jerkin")]
+        [TestCase("Preset_Vanguard", Archetype.Martial, 11, 10, 12, "greatsword", "plate_mail")]
         [TestCase("Preset_Farseer", Archetype.Magic, 12, 10, 11, "scroll", "bastion")]
         [TestCase("Preset_Stormcaller", Archetype.Magic, 11, 12, 10, "wand", "bastion")]
         [TestCase("Preset_Warden", Archetype.Magic, 11, 10, 12, "scroll", "bastion")]

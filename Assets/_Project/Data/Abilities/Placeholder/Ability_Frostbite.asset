@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.PassiveDefinition
   _id: frostbite
   _displayName: Frostbite
-  _description: Passive. The slow effect from Frost stacks.
-  _icon: {fileID: 0}
+  _description: "Passive. Frost's slow stacks. Each Frost hit while an enemy is still slowed adds a stack, up to 3 (25% / 50% / 75% slower)."
+  _icon: {fileID: 21300000, guid: 26389917f5c04a149e154b1112aa3a35, type: 3}
   _kind: 3
   _cooldown: 0
   _energyCost: 0

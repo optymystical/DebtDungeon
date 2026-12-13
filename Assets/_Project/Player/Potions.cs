@@ -88,15 +88,25 @@ namespace DebtDungeon.Player
                 // 50% chance each potion is health or energy
                 PotionPickup potion = _random.NextDouble() < _potionTypeChance ? _healthPotionPrefab : _energyPotionPrefab;
 
-                // Random point around spawnPoint, but not too close to player
-                Vector2 edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
-                Vector2 spawnPoint = spawnerPoint + edgePoint;
-                float minDistance = 1f;
-                while (Vector2.Distance((Vector2)transform.position, spawnPoint) < minDistance
-                    || Physics2D.OverlapAreaAll(spawnPoint + min, spawnPoint + max, LayerMask.NameToLayer("Walls")).Length != 0)
+                // Random point around spawnPoint, but not too close to player.
+                // Dec 13 (Chris/Claude): this used to loop until it found a spot, which froze the game when a mob
+                // died within half a tile of the player (no point on the circle is 1 unit away) or in a tight
+                // corner. Now it tries a fixed number of times and otherwise drops the potion on the mob's spot.
+                // Also GetMask: NameToLayer gives the layer's number, not a mask, so walls were never checked.
+                const float minDistance = 1f;
+                const int maxTries = 16;
+                int wallMask = LayerMask.GetMask("Walls");
+                Vector2 spawnPoint = spawnerPoint;
+                for (int attempt = 0; attempt < maxTries; attempt++)
                 {
-                    edgePoint = UnityEngine.Random.onUnitCircle * _spawnDistance;
-                    spawnPoint = spawnerPoint + edgePoint;
+                    Vector2 candidate = spawnerPoint + UnityEngine.Random.insideUnitCircle.normalized * _spawnDistance;
+                    bool tooClose = Vector2.Distance(transform.position, candidate) < minDistance;
+                    bool inWall = Physics2D.OverlapArea(candidate + min, candidate + max, wallMask) != null;
+                    if (!tooClose && !inWall)
+                    {
+                        spawnPoint = candidate;
+                        break;
+                    }
                 }
 
                 // Instantiate potion near spawnPoint
@@ -145,7 +155,8 @@ namespace DebtDungeon.Player
             PotionPickup[] potions = FindObjectsByType<PotionPickup>(FindObjectsSortMode.None);
             foreach (PotionPickup potion in potions)
             {
-                Destroy(potion);
+                // Dec 13: the whole pickup, not just its script (that left an un-pickable potion on the floor).
+                Destroy(potion.gameObject);
             }
         }
 

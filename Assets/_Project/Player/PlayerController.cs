@@ -72,14 +72,15 @@ namespace DebtDungeon.Player
         // Burden
         private int _currentBurdenStep = 0;
         public int CurrentBurdenStep => _currentBurdenStep;
-        private float _burdenMultiplier = 1f;
         private Archetype _archetype = Archetype.Martial; // set by Game's PlayerBootstrap through SetArchetype
 
         // Trudge: while on, burden doesn't slow movement (the steps themselves are untouched)
         private bool _ignoreBurdenSpeed;
 
-        // Water (from the floor) and status slows (from StatusEffects) are separate, so one never overwrites the other.
-        private float _terrainMultiplier = 1f;
+        // Each burden step takes 10% off movement speed. Standing in water counts as one more step (see GetBurdenSpeedMultiplier).
+        private const float SpeedLostPerBurdenStep = 0.1f;
+
+        // Status slows (from StatusEffects) and Dash are separate multipliers, so one never overwrites the other.
         private float _statusSpeedMultiplier = 1f;
         private float _dashMultiplier = 1f;
 
@@ -137,9 +138,6 @@ namespace DebtDungeon.Player
         {
             _archetype = archetype;
             _archetypeSpeedMultiplier = archetype == Archetype.Magic ? _magicMoveSpeed : _martialMoveSpeed;
-
-            // Burden's effect on speed depends on the archetype, so recompute it in case burden was set first.
-            ApplyBurdenSpeed();
         }
 
         // Blocked only in the frozen states, so sandbox scenes without a GameManager still accept input.
@@ -161,8 +159,7 @@ namespace DebtDungeon.Player
             if (_rb != null && !isKnockingBack && !_isDodgeing)
             {
                 _rb.linearVelocity = _moveInput * _baseMoveSpeed * _archetypeSpeedMultiplier *
-                    (_ignoreBurdenSpeed ? 1f : _burdenMultiplier) * _terrainMultiplier
-                    * _statusSpeedMultiplier * _dashMultiplier;
+                    GetBurdenSpeedMultiplier() * _statusSpeedMultiplier * _dashMultiplier;
 
                 // Rotates sprite to face destination while moving
                 if (_moveInput != Vector2.zero)
@@ -199,12 +196,19 @@ namespace DebtDungeon.Player
             _bodySlamDamage = damage;
         }
 
-        private void OnCollisionEnter2D(Collision2D collision) 
+        // Dec 13 (Chris/Claude): only living enemies (it used to hit anything with Health, including your own
+        // Emplace wall), found from a child collider too, and only once per slam.
+        private void OnCollisionEnter2D(Collision2D collision)
         {
-            Health target = collision.gameObject.GetComponent<Health>();
-
-            if (target != null && _isBodySlamming)
+            if (!_isBodySlamming)
             {
+                return;
+            }
+
+            Health target = collision.collider.GetComponentInParent<Health>();
+            if (target != null && target.IsAlive && target.Faction != Faction.Player)
+            {
+                _isBodySlamming = false;
                 _abilityRunner.BodySlam(target, _bodySlamDamage);
             }
         }
@@ -327,39 +331,40 @@ namespace DebtDungeon.Player
 
         public void SetBurdenSteps(int steps)
         {
-            _currentBurdenStep = Mathf.Clamp(steps, 0, 2);
-            ApplyBurdenSpeed();
+            // 0-3: Light armor 1, Medium 2, Heavy 3 (Progression's Loadout caps burden at 3 since Dec 9).
+            _currentBurdenStep = Mathf.Clamp(steps, 0, 3);
         }
 
         // Burden rework: burden slows Martial movement only. A Magic character keeps full speed, and its burden
         // lengthens the blink cooldown instead (AbilityRunner reads CurrentBurdenStep for that).
-        private void ApplyBurdenSpeed()
+        // Water slows everyone by one more step: a Martial character at 0-3 steps moves at 1-4 steps in water, Magic 0 -> 1.
+        // Trudge ignores both (it switches off the burden slowdown).
+        private float GetBurdenSpeedMultiplier()
         {
-            if (_archetype == Archetype.Magic)
+            if (_ignoreBurdenSpeed)
             {
-                _burdenMultiplier = 1f;
-                return;
+                return 1f;
             }
 
-            // Adjust _burdenMultiplier based on current Burden Step
-            switch (_currentBurdenStep)
+            int steps = _archetype == Archetype.Magic ? 0 : _currentBurdenStep;
+            if (IsInWater())
             {
-                case 0:
-                    _burdenMultiplier = 1f;
-                    break;
-                case 1:
-                    _burdenMultiplier = 0.9f;
-                    break;
-                case 2:
-                    _burdenMultiplier = 0.8f;
-                    break;
+                steps++;
             }
+
+            return 1f - SpeedLostPerBurdenStep * steps;
         }
 
-        // Speed multiplier from the ground under the player (water). 1 = normal
-        public void SetTerrainMultiplier(float multiplier)
+        // Water tiles report a move-speed multiplier below 1 (FloorGen's water marker); every other tile reports 1.
+        // Only the tile under the player's center counts.
+        private bool IsInWater()
         {
-            _terrainMultiplier = Mathf.Max(0f, multiplier);
+            if (_floor == null || _rb == null)
+            {
+                return false;
+            }
+
+            return _floor.GetMoveSpeedMultiplier(_floor.WorldToCell(_rb.position)) < 0.99f;
         }
 
         // Speed multiplier from status effects (Slowed). 1 = normal. Set by StatusEffects

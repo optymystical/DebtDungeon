@@ -186,6 +186,7 @@ namespace DebtDungeon.AI
         private ICombatState _cachedTargetCombatState;
 
         private CombatAgent2D _agent;
+        private StatusEffectReceiver2D _status;   // Dec 13: cached so Chilled can slow attacks without GetComponent per frame
         private AIState _currentState = AIState.Wander;
         private Health _currentTarget;
 
@@ -277,9 +278,9 @@ namespace DebtDungeon.AI
 
             TryGetComponent(out _orcBruteAbility);
             TryGetComponent(out _broodguardAbility);
-            if (!TryGetComponent(out StatusEffectReceiver2D _))
+            if (!TryGetComponent(out _status))
             {
-                gameObject.AddComponent<StatusEffectReceiver2D>();
+                _status = gameObject.AddComponent<StatusEffectReceiver2D>();
             }
         }
 
@@ -1098,6 +1099,12 @@ namespace DebtDungeon.AI
                 windupDuration *= _orcBruteAbility.WindupMultiplier;
             }
             float cooldown = _agent.Stats != null ? _agent.Stats.AttackCooldownSeconds : _attackCooldown;
+
+            // Dec 13 (Chill, Core v1.19): a Chilled unit winds up and recovers more slowly (1 = normal).
+            float attackTimeMultiplier = _status != null ? _status.AttackTimeMultiplier : 1f;
+            windupDuration *= attackTimeMultiplier;
+            cooldown *= attackTimeMultiplier;
+
             bool isRanged = _agent.Stats != null && _agent.Stats.IsRangedKiter && _agent.Stats.ProjectilePrefab != null;
 
             Vector2 toTarget = (Vector2)_currentTarget.transform.position - (Vector2)transform.position;

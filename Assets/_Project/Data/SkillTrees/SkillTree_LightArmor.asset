@@ -16,7 +16,7 @@ MonoBehaviour:
   _description: Martial defense. Scales with Constitution. Needs Light armor to use.
   _archetype: 0
   _requiresEquipment: 1
-  _requiredTag: 1
+  _requiredTag: 2
   _nodes:
   - _grantedAbilities:
     - {fileID: 11400000, guid: 1bffd75ecd1d70541b560c60399d13ee, type: 2}
