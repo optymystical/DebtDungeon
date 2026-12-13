@@ -64,6 +64,9 @@ namespace DebtDungeon.FloorGen
         [Tooltip("Chance each Spike or Web trap marker becomes a trap, rolled once per floor.")]
         [SerializeField, Range(0f, 1f)] private float _trapChance = 0.5f;
 
+        [Tooltip("Beta: chance each Minor cell turns one of its enemy spots into a side structure (hut, egg sack, graveyard).")]
+        [SerializeField, Range(0f, 1f)] private float _sideStructureChance;
+
         [Tooltip("Move speed on water tiles: 1 = normal, 0.5 = half speed.")]
         [SerializeField, Range(0.1f, 1f)] private float _waterSpeedMultiplier = 0.5f;
 
@@ -87,6 +90,7 @@ namespace DebtDungeon.FloorGen
         public IReadOnlyList<FloorShape> ShapePool => _shapePool;
         public float TrapChance => _trapChance;
         public float MultiCellRoomChance => _multiCellRoomChance;
+        public float SideStructureChance => _sideStructureChance;
 
         private void OnValidate()
         {

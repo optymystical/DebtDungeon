@@ -31,4 +31,5 @@ MonoBehaviour:
   _extraConnections: 6
   _singleEnemyChance: 0.6
   _trapChance: 0.5
+  _sideStructureChance: 0.4
   _waterSpeedMultiplier: 0.5
