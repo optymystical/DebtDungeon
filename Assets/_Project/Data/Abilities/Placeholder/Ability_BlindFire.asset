@@ -18,6 +18,6 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _kind: 2
   _cooldown: 6
-  _energyCost: 15
+  _energyCost: 20
   _windup: 0.2
   _basicAttack: {fileID: 11400000, guid: 4761d43a421ac9840b7fa750ec413428, type: 2}

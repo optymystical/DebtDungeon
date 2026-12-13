@@ -9,12 +9,13 @@ namespace DebtDungeon.Player
         private Rigidbody2D _rb;
         private Vector2 _direction;
         private float _lifetime;
-        private GameObject _user;
+        protected GameObject _user;
         private Faction _faction;
         private int _damage;
         private int _accuracy;
         private DamageType _damageType;
         private AudioClip _hitClip;
+        protected int _ignitionDamage = 0;
 
         /// <summary>
         /// Wrap-up addition (Chris/Claude): raised when the projectile reaches a living enemy, with the roll result
@@ -54,7 +55,7 @@ namespace DebtDungeon.Player
         }
 
         // When the projectile collides
-        private void OnTriggerEnter2D(Collider2D collision)
+        protected void OnTriggerEnter2D(Collider2D collision)
         {
             // Walls remove them
             if (collision.gameObject.layer == LayerMask.NameToLayer("Walls"))
@@ -76,8 +77,8 @@ namespace DebtDungeon.Player
                     {
                         SoundSettings.PlaySfx(audioSource, _hitClip);
                     }
-                    targetsHealth.TakeDamage(new DamageInfo(CombatRules.GetDamage(_damage, result), _damageType, _user,
-                        _faction, result == HitResult.Critical));
+                    targetsHealth.TakeDamage(new DamageInfo(CombatRules.GetDamage(_damage + _ignitionDamage, result),
+                        _damageType, _user, _faction, result == HitResult.Critical));
                 }
                 Hit?.Invoke(targetsHealth, result);
                 Destroy(gameObject);

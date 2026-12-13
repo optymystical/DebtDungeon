@@ -741,5 +741,18 @@ namespace DebtDungeon.Player
         {
             _quickLoadMultiplier = Mathf.Max(0f, multiplier);
         }
+
+        // To detect if a passive ability is present on the player
+        public bool HasPassive(PassiveDefinition passiveToCheck)
+        {
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive && passive == passiveToCheck)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }

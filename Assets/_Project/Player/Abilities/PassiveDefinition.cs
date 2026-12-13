@@ -30,10 +30,35 @@ namespace DebtDungeon.Player
         [Tooltip("How much further dodging takes you while this is granted.")]
         [SerializeField, Min(0)] private float _dodgeDistanceMultiplier;
 
+        [Header("Frostbite: defense")]
+        [Tooltip("How many stacks of Frostbite can be applied to the same target.")]
+        [SerializeField, Min(0)] private int _maxFrostbiteStacks;
+
+        [Header("Chill: defense")]
+        [Tooltip("How much Frostbite slows attack speed.")]
+        [SerializeField, Min(0)] private int _chillModifier;
+
+        [Header("Melt: offense")]
+        [Tooltip("How much damage Melt does when a melted enemy attacks.")]
+        [SerializeField, Min(0)] private int _meltDamage;
+
+        [Header("Ignition: offense")]
+        [Tooltip("How much extra damage Flame does on Burning targets.")]
+        [SerializeField, Min(0)] private int _ignitionDamage;
+
+        [Header("Brand: offense")]
+        [Tooltip("How much longer Flame's Burning lasts.")]
+        [SerializeField, Min(0)] private int _brandDuration;
+
         public int AccuracyBonusAfterHit => _accuracyBonusAfterHit;
         public float BonusWindow => _bonusWindow;
         public int MeleeAccuracyAgainstYou => _meleeAccuracyAgainstYou;
         public int BurdenRelief => _burdenRelief;
         public float DodgeDistanceMultiplier => _dodgeDistanceMultiplier;
+        public int MaxFrostbiteStacks => _maxFrostbiteStacks;
+        public float ChillModifier => _chillModifier;
+        public int MeltDamage => _meltDamage;
+        public int IgnitionDamage => _ignitionDamage;
+        public int BrandDuration => _brandDuration;
     }
 }

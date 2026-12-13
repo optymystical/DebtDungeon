@@ -35,7 +35,8 @@ namespace DebtDungeon.AI
         }
 
         /// <summary>Core's IStatusReceiver. Slowed: magnitude = speed multiplier. Poisoned: magnitude = damage per 1 s tick.</summary>
-        public void ApplyStatus(StatusEffectType type, float duration, float magnitude, GameObject source, Faction sourceFaction, int stacks)
+        public void ApplyStatus(StatusEffectType type, float duration, float magnitude, GameObject source,
+            Faction sourceFaction, int stacks)
         {
             switch (type)
             {

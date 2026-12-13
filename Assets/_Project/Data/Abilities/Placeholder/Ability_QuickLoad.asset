@@ -17,8 +17,8 @@ MonoBehaviour:
   _description: Briefly fire off more shots than normal.
   _icon: {fileID: 0}
   _kind: 2
-  _cooldown: 6
-  _energyCost: 10
+  _cooldown: 5
+  _energyCost: 15
   _windup: 0.2
-  _fireRateMultiplier: 0.5
+  _fireRateMultiplier: 0.25
   _duration: 3

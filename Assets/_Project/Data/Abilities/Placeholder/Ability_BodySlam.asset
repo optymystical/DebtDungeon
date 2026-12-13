@@ -18,8 +18,8 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _kind: 2
   _cooldown: 5
-  _energyCost: 10
+  _energyCost: 15
   _windup: 0.2
-  _baseDamage: 15
+  _baseDamage: 20
   _distancePerPower: 2
   _duration: 0.25

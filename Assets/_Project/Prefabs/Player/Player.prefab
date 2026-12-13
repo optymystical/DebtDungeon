@@ -27,6 +27,8 @@ GameObject:
   - component: {fileID: 2018102600356526299}
   - component: {fileID: 4464308820708373429}
   - component: {fileID: -4001713089175409084}
+  - component: {fileID: 7183758949907574047}
+  - component: {fileID: 4523969632983328816}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -643,6 +645,33 @@ MonoBehaviour:
   _uncommonChance: 0.05
   _rareChance: 0.1
   _bossChance: 0.25
+--- !u!114 &7183758949907574047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707825229474092213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbe548002b7220040b618d7cbf951066, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _meltDefinition: {fileID: 11400000, guid: f594a86877d0af2469e6a7bc70aa091d, type: 2}
+  _player: {fileID: 707825229474092213}
+  _runner: {fileID: 7117527635846813071}
+--- !u!114 &4523969632983328816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707825229474092213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7b6ff566084b9c40948eee109e96348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1803789125812227857
 GameObject:
   m_ObjectHideFlags: 0
