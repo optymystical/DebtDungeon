@@ -75,6 +75,12 @@ namespace DebtDungeon.AI
             _registerCivilian = registerCivilian;
         }
 
+        public void SetSpawnIntervalMultiplier(float multiplier)
+        {
+            _spawnInterval *= Mathf.Clamp(multiplier, 0.4f, 3f);
+            _timer = Mathf.Min(_timer, _spawnInterval);
+        }
+
         private void Update()
         {
             if (IsDestroyed || _civilianPrefab == null)

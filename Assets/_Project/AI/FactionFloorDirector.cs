@@ -34,6 +34,16 @@ namespace DebtDungeon.AI
     }
 
     [Serializable]
+    public struct FloorPacingSettings
+    {
+        [Min(1)] public int FloorDepth;        
+        [Min(0.25f)] public float SpawnIntervalMultiplier;
+        [Min(1)] public int MaxResidentsPerFaction;
+        [Min(1)] public int MaxGuardsPerFaction;
+        [Min(1)] public int MaxGoblinCivilians;
+    }
+
+    [Serializable]
     public class FactionFloorWeightTable
     {
         public Faction Faction;
@@ -96,10 +106,17 @@ namespace DebtDungeon.AI
         [SerializeField] private FactionData _factionData;
         [SerializeField] private LayerMask _obstacleMask;
 
-        [Header("Floor Scaling")]        
+        [Header("Floor Scaling")]
         [SerializeField, Min(0)] private int _debugFloorDepthOverride = 0;
-        [SerializeField, Range(0.5f, 1f)] private float _floor1ChaseSpeedMultiplier = 0.75f;        
-        [SerializeField, Range(1f, 2.5f)] private float _floor1SpawnIntervalMultiplier = 1.45f;
+        [Tooltip("Chase speed multiplier on Floor 1 so new players aren't outrun.")]
+        [SerializeField, Range(0.5f, 1f)] private float _floor1ChaseSpeedMultiplier = 0.75f;
+        [SerializeField]
+        private List<FloorPacingSettings> _floorPacing = new List<FloorPacingSettings>
+        {
+            new FloorPacingSettings { FloorDepth = 1, SpawnIntervalMultiplier = 1.45f, MaxResidentsPerFaction = 6, MaxGuardsPerFaction = 2, MaxGoblinCivilians = 6 },
+            new FloorPacingSettings { FloorDepth = 2, SpawnIntervalMultiplier = 1.00f, MaxResidentsPerFaction = 8, MaxGuardsPerFaction = 3, MaxGoblinCivilians = 8 },
+            new FloorPacingSettings { FloorDepth = 3, SpawnIntervalMultiplier = 0.75f, MaxResidentsPerFaction = 10, MaxGuardsPerFaction = 4, MaxGoblinCivilians = 10 }
+        };
         [SerializeField]
         private List<FactionFloorWeightTable> _floorWeightTables = new List<FactionFloorWeightTable>
         {
@@ -111,15 +128,15 @@ namespace DebtDungeon.AI
         [Header("Faction Prefab Sets")]
         [SerializeField] private List<FactionSpawnSet> _factionSets = new List<FactionSpawnSet>();
 
-        [Header("Population Caps")]
+        [Header("Fallback Population Caps (Used If Pacing Table Is Empty)")]
         [SerializeField, Min(1)] private int _maxResidentsPerFaction = 6;
         [SerializeField, Min(1)] private int _maxGuardsPerFaction = 2;
 
-        [Header("Neutral Strays")]        
-        [SerializeField, Min(0)] private int _minNeutralEncounters = 2;        
+        [Header("Neutral Strays")]
+        [SerializeField, Min(0)] private int _minNeutralEncounters = 2;
         [SerializeField, Min(0)] private int _extraNeutralEncounters = 3;
-        [SerializeField, Min(1f)] private float _minNeutralSpacing = 4.5f;        
-        [SerializeField, Range(0f, 1f)] private float _presentFactionStrayWeight = 0.5f;        
+        [SerializeField, Min(1f)] private float _minNeutralSpacing = 4.5f;
+        [SerializeField, Range(0f, 1f)] private float _presentFactionStrayWeight = 0.5f;
         [SerializeField, Min(0f)] private float _strayStartClearance = 14f;
 
         [Header("Mimic Spawns")]
@@ -173,24 +190,41 @@ namespace DebtDungeon.AI
         public int ActiveFloorDepth => _debugFloorDepthOverride > 0
             ? _debugFloorDepthOverride
             : Mathf.Max(1, _generatedFloorCount);
+
+        private FloorPacingSettings GetPacingForCurrentFloor()
+        {
+            int floorDepth = ActiveFloorDepth;
+            if (_floorPacing == null || _floorPacing.Count == 0)
+            {
+                return new FloorPacingSettings
+                {
+                    FloorDepth = floorDepth,
+                    SpawnIntervalMultiplier = floorDepth <= 1 ? 1.45f : (floorDepth == 2 ? 1f : 0.75f),
+                    MaxResidentsPerFaction = _maxResidentsPerFaction + Mathf.Max(0, floorDepth - 1) * 2,
+                    MaxGuardsPerFaction = _maxGuardsPerFaction + Mathf.Max(0, floorDepth - 1),
+                    MaxGoblinCivilians = _maxGoblinCivilians + Mathf.Max(0, floorDepth - 1) * 2
+                };
+            }
+
+            FloorPacingSettings best = _floorPacing[0];
+            int bestDepth = int.MinValue;
+
+            for (int i = 0; i < _floorPacing.Count; i++)
+            {
+                FloorPacingSettings entry = _floorPacing[i];
+                if (entry.FloorDepth <= floorDepth && entry.FloorDepth >= bestDepth)
+                {
+                    best = entry;
+                    bestDepth = entry.FloorDepth;
+                }
+            }
+
+            return best;
+        }
+
         private float GetChaseMultiplierForCurrentFloor()
         {
             return ActiveFloorDepth <= 1 ? _floor1ChaseSpeedMultiplier : 1f;
-        }
-
-        private float GetSpawnIntervalMultiplierForCurrentFloor()
-        {
-            if (ActiveFloorDepth <= 1)
-            {
-                return _floor1SpawnIntervalMultiplier;
-            }
-
-            if (ActiveFloorDepth == 2)
-            {
-                return 1f;
-            }
-
-            return 0.85f;
         }
 
         private void Awake()
@@ -201,7 +235,6 @@ namespace DebtDungeon.AI
 
         private void Start()
         {
-
             if (_currentFloor == null)
             {
                 FactionSpawner2D[] sceneSpawners = FindObjectsByType<FactionSpawner2D>(FindObjectsSortMode.None);
@@ -213,6 +246,7 @@ namespace DebtDungeon.AI
                     }
                 }
 
+                float intervalMult = GetPacingForCurrentFloor().SpawnIntervalMultiplier;
                 for (int i = 0; i < _activeSpawners.Count; i++)
                 {
                     FactionSpawner2D spawner = _activeSpawners[i];
@@ -225,7 +259,7 @@ namespace DebtDungeon.AI
                         CanSpawnForFaction,
                         RegisterSpawnedUnit,
                         PickWeightedResidentForFaction);
-                    spawner.SetSpawnIntervalMultiplier(GetSpawnIntervalMultiplierForCurrentFloor());
+                    spawner.SetSpawnIntervalMultiplier(intervalMult);
                 }
             }
         }
@@ -250,7 +284,6 @@ namespace DebtDungeon.AI
                 UpdateFactionRaid(_raidSettings[i]);
             }
         }
-
 
         public void SetFloorDepth(int floorDepth)
         {
@@ -476,7 +509,7 @@ namespace DebtDungeon.AI
 
         private void ProcessFloorSpawnPoints(IFloorQuery floor)
         {
-            float spawnIntervalMult = GetSpawnIntervalMultiplierForCurrentFloor();
+            float spawnIntervalMult = GetPacingForCurrentFloor().SpawnIntervalMultiplier;
             IReadOnlyList<SpawnPoint> spawnPoints = floor.GetSpawnPoints();
             if (spawnPoints != null)
             {
@@ -556,6 +589,7 @@ namespace DebtDungeon.AI
                         CanSpawnForFaction,
                         RegisterSpawnedUnit,
                         PickWeightedResidentForFaction);
+                    pit.SetSpawnIntervalMultiplier(spawnIntervalMult);
                 }
 
                 // Place standalone enemies on verified walkable tiles
@@ -849,6 +883,9 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            FloorPacingSettings pacing = GetPacingForCurrentFloor();
+            int maxCiviliansForFloor = Mathf.Max(1, pacing.MaxGoblinCivilians);
+
             List<Vector2Int> goblinChunks = new List<Vector2Int>();
             IReadOnlyList<Vector2Int> minor = floor.GetChunkCells(Faction.Goblin, ChunkIntensity.Minor);
             IReadOnlyList<Vector2Int> major = floor.GetChunkCells(Faction.Goblin, ChunkIntensity.Major);
@@ -906,8 +943,9 @@ namespace DebtDungeon.AI
                         floor,
                         _factionData,
                         _obstacleMask,
-                        () => _activeGoblinCivilians.Count < _maxGoblinCivilians,
+                        () => _activeGoblinCivilians.Count < maxCiviliansForFloor,
                         RegisterGoblinCivilian);
+                    hut.SetSpawnIntervalMultiplier(pacing.SpawnIntervalMultiplier);
                     _activeGoblinCivilianHuts.Add(hut);
                     placed++;
                 }
@@ -1049,6 +1087,8 @@ namespace DebtDungeon.AI
 
         private void SpawnUndeadGraveyardsAndCrypts(IFloorQuery floor)
         {
+            float spawnIntervalMult = GetPacingForCurrentFloor().SpawnIntervalMultiplier;
+
             if (_undeadGraveyardPrefab != null && _maxUndeadGraveyardsPerFloor > 0)
             {
                 List<Vector2Int> undeadChunks = new List<Vector2Int>();
@@ -1098,6 +1138,7 @@ namespace DebtDungeon.AI
                             CanSpawnForFaction,
                             RegisterSpawnedUnit,
                             PickWeightedResidentForFaction);
+                        graveyard.SetSpawnIntervalMultiplier(spawnIntervalMult);
                         _activeUndeadGraveyards.Add(graveyard);
                         placed++;
                     }
@@ -1242,7 +1283,10 @@ namespace DebtDungeon.AI
                 }
             }
 
-            int cap = role == UnitRole.Guard ? _maxGuardsPerFaction : _maxResidentsPerFaction;
+            FloorPacingSettings pacing = GetPacingForCurrentFloor();
+            int cap = role == UnitRole.Guard
+                ? Mathf.Max(1, pacing.MaxGuardsPerFaction)
+                : Mathf.Max(1, pacing.MaxResidentsPerFaction);
             return livingCount < cap;
         }
 
