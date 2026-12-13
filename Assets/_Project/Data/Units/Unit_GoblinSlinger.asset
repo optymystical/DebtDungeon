@@ -33,6 +33,7 @@ MonoBehaviour:
   PoisonDurationSeconds: 4
   DisplayName: Goblin Slinger
   Style: 2
+  Rarity: 1
   GoldDropAmount: 5
   XpReward: 10
   SightRadius: 8.5

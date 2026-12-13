@@ -326,6 +326,71 @@ namespace DebtDungeon.FloorGen.Tests
             }
         }
 
+        // Multi-cell rooms (acceptance): with rooms on, every floor of the run is walkable from the start to every spawn
+        // point on the stamped tiles, and room chunks really appear. Runs the full pipeline, rooms included.
+        [Test]
+        public void EveryFloor_WithRooms_IsWalkableToEverySpawnPoint_Over20Seeds()
+        {
+            int roomChunksPlaced = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < SeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout = new FloorLayoutGenerator(depth.Layout, seed);
+                    FloorCell[,] cells = layout.Generate();
+                    depth.Chunks.PickRooms(layout.Rooms, cells, seed);
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, layout.Rooms, seed);
+                    FloorStamper stamper = new FloorStamper(_floor, _walls, _plugTile);
+                    stamper.Stamp(cells, chunks);
+                    stamper.StampRooms(layout.Rooms, cells);
+                    FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, layout.Rooms, _floor, _walls, seed);
+                    FloorQuery floor = new FloorQuery(cells, layout.StartCell, _floor, _walls, markers, depth.Layout.WaterSpeedMultiplier, depth.Depth);
+
+                    foreach (FloorRoom room in layout.Rooms)
+                    {
+                        if (room.Chunk != null)
+                        {
+                            roomChunksPlaced++;
+                        }
+                    }
+
+                    HashSet<Vector2Int> reached = FloodWalkable(floor, floor.WorldToCell(floor.PlayerStart));
+                    foreach (SpawnPoint point in markers.SpawnPoints)
+                    {
+                        Assert.IsTrue(reached.Contains(floor.WorldToCell(point.Position)),
+                                      point.Type + " at " + point.Position + " can't be reached on " + depth.name + " seed " + seed);
+                    }
+                }
+            }
+
+            Assert.Greater(roomChunksPlaced, 0, "No multi-cell chunk was placed; check Multi Cell Room Chance on the floor configs.");
+        }
+
+        // Breadth-first search over walkable tiles (up, down, left, right), the same way a unit can walk
+        private static HashSet<Vector2Int> FloodWalkable(FloorQuery floor, Vector2Int start)
+        {
+            HashSet<Vector2Int> reached = new HashSet<Vector2Int>();
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            reached.Add(start);
+            queue.Enqueue(start);
+
+            while (queue.Count > 0)
+            {
+                Vector2Int current = queue.Dequeue();
+                foreach (Direction direction in DirectionHelper.Cardinals)
+                {
+                    Vector2Int next = current + DirectionHelper.ToOffset(direction);
+                    if (floor.IsWalkable(next) && reached.Add(next))
+                    {
+                        queue.Enqueue(next);
+                    }
+                }
+            }
+
+            return reached;
+        }
+
         // Traps card: traps roll their chance at generation. Chance 0 places none; chance 1 places them
         [Test]
         public void TrapChance_ZeroPlacesNone_OnePlacesTraps()
@@ -389,6 +454,93 @@ namespace DebtDungeon.FloorGen.Tests
             serialized.FindProperty("_trapChance").floatValue = chance;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return config;
+        }
+
+        // Structure markers (acceptance): every faction on every floor has exactly one main structure, over 50 seeds
+        [Test]
+        public void EveryFaction_HasExactlyOneMainStructure_Over50Seeds()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < AcceptanceSeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout;
+                    FloorCell[,] cells;
+                    FloorMarkers markers = BuildFullFloor(depth, seed, out layout, out cells);
+
+                    foreach (Faction faction in layout.Factions)
+                    {
+                        int mains = 0;
+                        foreach (SpawnPoint point in markers.SpawnPoints)
+                        {
+                            if (point.Type == SpawnPointType.Spawner && point.Faction == faction)
+                            {
+                                mains++;
+                            }
+                        }
+
+                        Assert.AreEqual(1, mains, faction + " main structures on " + depth.name + " seed " + seed);
+                    }
+                }
+            }
+        }
+
+        // Structure markers (acceptance): side structures appear in both Major and Minor areas across the run's floors
+        [Test]
+        public void SideStructures_AppearInMajorAndMinorAreas()
+        {
+            int inMajor = 0;
+            int inMinor = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < SeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout;
+                    FloorCell[,] cells;
+                    FloorMarkers markers = BuildFullFloor(depth, seed, out layout, out cells);
+
+                    foreach (SpawnPoint point in markers.SpawnPoints)
+                    {
+                        if (point.Type != SpawnPointType.SideStructure)
+                        {
+                            continue;
+                        }
+
+                        Vector3Int tile = _floor.WorldToCell(point.Position);
+                        FloorCell cell = cells[tile.x / ChunkRules.Size, tile.y / ChunkRules.Size];
+                        Assert.AreNotEqual(Faction.Neutral, point.Faction, "Neutral side structure on " + depth.name + " seed " + seed);
+                        if (cell.Intensity == ChunkIntensity.Major)
+                        {
+                            inMajor++;
+                        }
+                        else if (cell.Intensity == ChunkIntensity.Minor)
+                        {
+                            inMinor++;
+                        }
+                    }
+                }
+            }
+
+            Assert.Greater(inMajor, 0, "No side structure in a Major area.");
+            Assert.Greater(inMinor, 0, "No side structure in a Minor area; check Side Structure Chance on the floor configs.");
+        }
+
+        // The full Beta pipeline on a real floor: rooms, single chunks, stamping, markers and the structure plan
+        private FloorMarkers BuildFullFloor(FloorDepthSettings depth, int seed, out FloorLayoutGenerator layout, out FloorCell[,] cells)
+        {
+            layout = new FloorLayoutGenerator(depth.Layout, seed);
+            cells = layout.Generate();
+            depth.Chunks.PickRooms(layout.Rooms, cells, seed);
+            ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, layout.Rooms, seed);
+            FloorStamper stamper = new FloorStamper(_floor, _walls, _plugTile);
+            stamper.Stamp(cells, chunks);
+            stamper.StampRooms(layout.Rooms, cells);
+            FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, layout.Rooms, _floor, _walls, seed);
+            StructurePlanner.Plan(markers.SpawnPoints, cells, layout.Factions, layout.Hotspots, _floor, _walls,
+                                  depth.Layout.SideStructureChance, seed);
+            return markers;
         }
     }
 }

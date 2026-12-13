@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: shield_2
   _displayName: Shield II (Reflect)
   _description: "Upgrades Shield: damage the shield absorbs is fired back at the attacker."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 7ee9f2e58be743cbbb1702a9ed5be8e4, type: 3}
   _kind: 1
   _cooldown: 6
   _energyCost: 25

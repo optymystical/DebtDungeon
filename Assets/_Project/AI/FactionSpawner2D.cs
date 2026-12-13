@@ -16,7 +16,12 @@ namespace DebtDungeon.AI
     [RequireComponent(typeof(Health))]
     public class FactionSpawner2D : MonoBehaviour, IKillReward
     {
-        private const float DefaultSpawnRadius = 0.8f;
+        //private const float DefaultSpawnRadius = 0.8f;       
+
+        [Header("Spawn Offsets")]
+        [SerializeField, Min(0.5f)] private float _spawnRadius = 1.6f;
+        [SerializeField, Min(0.5f)] private float _bossSpawnOffset = 2.0f;
+
         private const float HitFlashDuration = 0.1f;
 
         [Header("Spawner Identity & Rewards")]
@@ -61,18 +66,19 @@ namespace DebtDungeon.AI
         [Header("Hut Boss")]
         [SerializeField] private GameObject _bossPrefab;
         [SerializeField] private UnitConfig _bossConfig;
-        [SerializeField] private float _bossSpawnOffset = 1.4f;
+        //[SerializeField] private float _bossSpawnOffset = 1.4f;
 
         private bool _bossSpawned;
 
         private Health _health;
         private IFloorQuery _floor;
         private Func<Faction, UnitRole, bool> _canSpawnMapWideQuery;
-        private Action<Faction, FactionAI2D> _onUnitSpawnedCallback;       
+        private Action<Faction, FactionAI2D> _onUnitSpawnedCallback;
         private Func<Faction, (GameObject prefab, UnitConfig config)> _weightedPickQuery;
         private readonly List<FactionAI2D> _localResidents = new List<FactionAI2D>();
         private readonly List<FactionAI2D> _localGuards = new List<FactionAI2D>();
         private float _spawnTimer;
+        private float _spawnIntervalMultiplier = 1f;
 
         // Wrap-up addition (Chris/Claude): red hit flash, same look and length as CombatAgent2D's on units.
         private SpriteRenderer _spriteRenderer;
@@ -83,11 +89,13 @@ namespace DebtDungeon.AI
         public string DisplayName => !string.IsNullOrWhiteSpace(_displayName) ? _displayName : gameObject.name;
         public int XpReward => _xpReward;
         public int GoldReward => _goldReward;
+        [SerializeField] private MobRarity _rarity = MobRarity.Rare;
+        public MobRarity Rarity => _rarity;
 
         public Faction Faction => _health != null ? _health.Faction : Faction.Neutral;
         public bool IsDestroyed => _health == null || !_health.IsAlive;
 
-        
+
         private void Awake()
         {
             _health = GetComponent<Health>();
@@ -115,6 +123,12 @@ namespace DebtDungeon.AI
                 _health.Died -= HandleSpawnerDied;
                 _health.Damaged -= HandleSpawnerDamaged;
             }
+        }
+
+        public void SetSpawnIntervalMultiplier(float multiplier)
+        {
+            _spawnIntervalMultiplier = Mathf.Clamp(multiplier, 0.5f, 3f);
+            _spawnTimer = Mathf.Max(_spawnTimer, _spawnInterval * _spawnIntervalMultiplier);
         }
 
         private void HandleSpawnerDamaged(DamageInfo info, int damageTaken)
@@ -249,7 +263,7 @@ namespace DebtDungeon.AI
             _spawnTimer -= Time.deltaTime;
             if (_spawnTimer <= 0f)
             {
-                _spawnTimer = _spawnInterval;
+                _spawnTimer = _spawnInterval * _spawnIntervalMultiplier;
 
                 // Random.Range with ints excludes the top value, hence the +1
                 int groupSize = UnityEngine.Random.Range(Mathf.Max(1, _unitsPerSpawn.x), Mathf.Max(1, _unitsPerSpawn.y) + 1);
@@ -312,7 +326,7 @@ namespace DebtDungeon.AI
             }
 
             Vector2 spawnPosition = FindWalkableSpawnPoint();
-            GameObject unitObject = Instantiate(selectedPrefab, spawnPosition, Quaternion.identity);
+            GameObject unitObject = UnitPoolManager.Spawn(selectedPrefab, spawnPosition, Quaternion.identity);
 
             if (TryGetComponent(out SpawnerAnimator2D spawnerAnim))
             {
@@ -368,18 +382,19 @@ namespace DebtDungeon.AI
         {
             for (int attempt = 0; attempt < 10; attempt++)
             {
-                Vector2 candidate = (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * DefaultSpawnRadius;
+                Vector2 candidate = (Vector2)transform.position + UnityEngine.Random.insideUnitCircle * _spawnRadius;
                 if (IsPositionWalkable(candidate))
                 {
                     return candidate;
                 }
             }
 
-            // Widen search radius to 1.6 units if immediate perimeter is blocked
+            // Widen search radius if immediate perimeter is blocked
+            float fallbackRadius = _spawnRadius + 0.8f;
             for (int i = 0; i < 12; i++)
             {
                 float angle = i * Mathf.PI * 2f / 12f;
-                Vector2 candidate = (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 1.6f;
+                Vector2 candidate = (Vector2)transform.position + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * fallbackRadius;
                 if (IsPositionWalkable(candidate))
                 {
                     return candidate;
@@ -392,7 +407,8 @@ namespace DebtDungeon.AI
         {
             if (_floor != null)
             {
-                return _floor.IsWalkable(_floor.WorldToCell(pos));
+                Vector2Int cell = _floor.WorldToCell(pos);
+                return _floor.IsOnFloor(cell) && _floor.IsWalkable(cell);
             }
 
             return Physics2D.OverlapCircle(pos, 0.35f, _obstacleMask) == null;
@@ -417,6 +433,10 @@ namespace DebtDungeon.AI
             {
                 Destroy(gameObject);
             }
+        }
+        private static bool IsValidFloorTile(IFloorQuery floor, Vector2Int cell)
+        {
+            return floor != null && floor.IsOnFloor(cell) && floor.IsWalkable(cell);
         }
     }
 }

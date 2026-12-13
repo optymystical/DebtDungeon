@@ -5,7 +5,9 @@ using UnityEngine;
 namespace DebtDungeon.Progression
 {
     /// <summary>
-    /// A ready-made character: archetype, role, the three starting stats and a default loadout.
+    /// A ready-made character: archetype, the three starting stats, how much each stat grows per level, and a
+    /// default loadout. Progression rework (Dec 9): there are no stat points any more. Each preset focuses on one of
+    /// its archetype's 3 stats, and every level-up raises all 3 by the preset's growth (focus +2, the others +1).
     /// The creator builds a character from one of these, then lets the player change the loadout.
     /// Design data only: never change these values at runtime.
     /// </summary>
@@ -19,9 +21,7 @@ namespace DebtDungeon.Progression
 
         [SerializeField] private Archetype _archetype = Archetype.Martial;
 
-        [SerializeField] private PresetRole _role = PresetRole.Offense;
-
-        [Header("Starting Stats (in the archetype's order; presets total 40)")]
+        [Header("Starting Stats (in the archetype's order; focus 12, then 11 and 10)")]
         [Tooltip("Martial: Strength. Magic: Reach.")]
         [SerializeField, Min(0)] private int _firstAttackStat = 10;
 
@@ -29,7 +29,17 @@ namespace DebtDungeon.Progression
         [SerializeField, Min(0)] private int _secondAttackStat = 10;
 
         [Tooltip("Martial: Constitution. Magic: Build. Drives max HP.")]
-        [SerializeField, Min(0)] private int _defensiveStat = 20;
+        [SerializeField, Min(0)] private int _defensiveStat = 10;
+
+        [Header("Growth per Level (same order; the focus stat grows fastest)")]
+        [Tooltip("Martial: Strength. Magic: Reach.")]
+        [SerializeField, Min(0)] private int _firstAttackGrowth = 1;
+
+        [Tooltip("Martial: Dexterity. Magic: Grasp.")]
+        [SerializeField, Min(0)] private int _secondAttackGrowth = 1;
+
+        [Tooltip("Martial: Constitution. Magic: Build.")]
+        [SerializeField, Min(0)] private int _defensiveGrowth = 1;
 
         [Header("Default Loadout")]
         [Tooltip("Weapon, armor, Foci or Shroud the character starts with. Must all be this archetype's gear.")]
@@ -44,8 +54,29 @@ namespace DebtDungeon.Progression
         /// <summary>The preset's archetype.</summary>
         public Archetype Archetype => _archetype;
 
-        /// <summary>Offense or Defense.</summary>
-        public PresetRole Role => _role;
+        /// <summary>
+        /// The stat this preset is built around: the one that grows fastest (the first one if two tie).
+        /// Shown in the creator, e.g. "Breaker (Strength)".
+        /// </summary>
+        public StatType FocusStat
+        {
+            get
+            {
+                int firstStat = (int)_archetype * StatRules.StatsPerArchetype;
+                StatType focus = (StatType)firstStat;
+
+                for (int i = 1; i < StatRules.StatsPerArchetype; i++)
+                {
+                    StatType stat = (StatType)(firstStat + i);
+                    if (GetGrowthPerLevel(stat) > GetGrowthPerLevel(focus))
+                    {
+                        focus = stat;
+                    }
+                }
+
+                return focus;
+            }
+        }
 
         /// <summary>The default gear, in the order it's equipped.</summary>
         public IReadOnlyList<EquipmentDefinition> StartingEquipment => _startingEquipment;
@@ -58,16 +89,32 @@ namespace DebtDungeon.Progression
                 return 0;
             }
 
-            // Position within the archetype's group of 3: 0 and 1 are attack stats, 2 is the defensive stat.
+            return PickBySlot(stat, _firstAttackStat, _secondAttackStat, _defensiveStat);
+        }
+
+        /// <summary>How much one of the archetype's stats rises on every level-up. 0 for other archetypes' stats.</summary>
+        public int GetGrowthPerLevel(StatType stat)
+        {
+            if (!StatRules.BelongsTo(stat, _archetype))
+            {
+                return 0;
+            }
+
+            return PickBySlot(stat, _firstAttackGrowth, _secondAttackGrowth, _defensiveGrowth);
+        }
+
+        // Position within the archetype's group of 3: 0 and 1 are attack stats, 2 is the defensive stat.
+        private static int PickBySlot(StatType stat, int first, int second, int defensive)
+        {
             int slot = (int)stat % StatRules.StatsPerArchetype;
             switch (slot)
             {
                 case 0:
-                    return _firstAttackStat;
+                    return first;
                 case 1:
-                    return _secondAttackStat;
+                    return second;
                 default:
-                    return _defensiveStat;
+                    return defensive;
             }
         }
 

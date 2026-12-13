@@ -93,19 +93,24 @@ namespace DebtDungeon.FloorGen
 
             _layout = new FloorLayoutGenerator(_config, seed);
             FloorCell[,] cells = _layout.Generate();
-            _placedChunks = _library.PickAll(cells, seed);
+            _library.PickRooms(_layout.Rooms, cells, seed);
+            _placedChunks = _library.PickAll(cells, _layout.Rooms, seed);
             FloorStamper stamper = new FloorStamper(_floorTilemap, _wallTilemap, _plugTile);
             stamper.Stamp(cells, _placedChunks);
+            stamper.StampRooms(_layout.Rooms, cells);
 
-            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _floorTilemap, _wallTilemap, seed);
+            FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _layout.Rooms, _floorTilemap, _wallTilemap, seed);
             stamper.PaintWater(markers.WaterTiles, _waterTile);
+
+            StructurePlanner.Plan(markers.SpawnPoints, cells, _layout.Factions, _layout.Hotspots,
+                      _floorTilemap, _wallTilemap, _config.SideStructureChance, seed);
 
             _markers = markers;
 
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier, depth);
 
             // Log before raising, so the seed and depth are in the Console even if a listener throws
-            Debug.Log("Floor " + depth + " generated. Seed: " + seed, this);
+            Debug.Log("Floor " + depth + " generated (" + _layout.Shape + "; " + string.Join(", ", _layout.Factions) + "). Seed: " + seed, this);
             GameEvents.RaiseFloorGenerated(_floorQuery);
         }
 
@@ -207,6 +212,11 @@ namespace DebtDungeon.FloorGen
             Vector3 cellSize = new Vector3(FloorLayoutGenerator.ChunkSize - 1, FloorLayoutGenerator.ChunkSize - 1, 0.1f);
             foreach (FloorCell cell in _layout.Cells)
             {
+                if (!cell.IsUsed)
+                {
+                    continue;
+                }
+
                 Color color = ColorFor(cell);
                 color.a = _overlayAlpha;
                 Gizmos.color = color;
@@ -218,8 +228,10 @@ namespace DebtDungeon.FloorGen
 
             Gizmos.color = Color.yellow;
             Vector3 markerSize = cellSize * 0.6f;
-            Gizmos.DrawWireCube(CellCenter(_layout.FirstHotspot), markerSize);
-            Gizmos.DrawWireCube(CellCenter(_layout.SecondHotspot), markerSize);
+            foreach (Vector2Int hotspot in _layout.Hotspots)
+            {
+                Gizmos.DrawWireCube(CellCenter(hotspot), markerSize);
+            }
 
             if (_floorQuery == null)
             {
@@ -273,6 +285,8 @@ namespace DebtDungeon.FloorGen
                     return Color.cyan;
                 case SpawnPointType.Chest:
                     return Color.yellow;
+                case SpawnPointType.SideStructure:
+                    return Color.magenta;
                 default:
                     return new Color(1f, 0.5f, 0f); // single enemy: orange
             }

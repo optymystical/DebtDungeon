@@ -17,5 +17,17 @@ namespace DebtDungeon.Core
 
         /// <summary>Debuff from Flow State. Stacks up to 3 and fades over time. (Not built yet.)</summary>
         Weakened = 3,
+
+        /// <summary>
+        /// Core v1.19 (Chill). Attacks slower: magnitude is the attack-time multiplier (1.5 = windup and cooldown
+        /// last 1.5x as long). Doesn't stack: reapplying refreshes the timer. AI units use it; the player ignores it.
+        /// </summary>
+        Chilled = 4,
+
+        /// <summary>
+        /// Core v1.19 (Degrade). Easier to hit: magnitude is the Accuracy added to attacks against it (20 = +20).
+        /// Read through IDefenseModifier and CombatRules.RollHitAgainst. Doesn't stack: refreshes. AI units use it.
+        /// </summary>
+        Degraded = 5,
     }
 }

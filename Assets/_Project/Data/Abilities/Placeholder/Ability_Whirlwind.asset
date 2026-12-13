@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: whirlwind
   _displayName: Whirlwind
   _description: "Spin 360 degrees and hit every enemy in your weapon's reach for your basic attack damage."
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: c8cbbea1c60446f49e772278557d6cf3, type: 3}
   _kind: 2
   _cooldown: 6
   _energyCost: 20

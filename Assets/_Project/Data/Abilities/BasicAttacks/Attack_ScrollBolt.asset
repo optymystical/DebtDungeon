@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: scroll_bolt
   _displayName: Scroll Bolt
   _description: 
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 3e5f8123081f471faafd607ea71893d9, type: 3}
   _kind: 0
   _cooldown: 2
   _energyCost: 0
@@ -26,6 +26,6 @@ MonoBehaviour:
   _damageType: 2
   _isHeavy: 1
   _projectilePrefab: {fileID: 3403093708445954116, guid: 4d9de267a39479348ba5e4de45add4af, type: 3}
-  _speed: 9
+  _speed: 10
   _lifetime: 5
   _boltHitClip: {fileID: 8300000, guid: 358aa900e02ed5e43afb50571fc5c3ce, type: 3}

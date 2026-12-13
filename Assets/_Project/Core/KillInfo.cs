@@ -33,6 +33,9 @@ namespace DebtDungeon.Core
         /// <summary>Gold from the victim's IKillReward (0 if it has none).</summary>
         public int GoldReward { get; }
 
+        /// <summary>Rarity tier of the victim. Used for loot generation and other things.</summary>
+        public MobRarity VictimRarity { get; }
+
         /// <summary>Creates the record of a death. Normally only Health calls this.</summary>
         public KillInfo(
             GameObject victim,
@@ -42,7 +45,8 @@ namespace DebtDungeon.Core
             string killerName,
             Vector3 position,
             int xpReward,
-            int goldReward)
+            int goldReward,
+            MobRarity victimRarity = MobRarity.Common)
         {
             Victim = victim;
             VictimFaction = victimFaction;
@@ -52,6 +56,7 @@ namespace DebtDungeon.Core
             Position = position;
             XpReward = xpReward;
             GoldReward = goldReward;
+            VictimRarity = victimRarity;
         }
     }
 }

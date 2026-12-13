@@ -26,6 +26,9 @@ namespace DebtDungeon.AI
         private Coroutine _flashCoroutine;
         private Vector2 _pendingKnockbackImpulse;
 
+        private static UndeadKingBossAbility _cachedUndeadKing;
+        private static float _nextKingSearchTime;
+
         public event Action<GameObject> OnAttackedBy;
 
         public Faction Faction => _health != null ? _health.Faction : Faction.Neutral;
@@ -45,6 +48,7 @@ namespace DebtDungeon.AI
 
         public int XpReward => _stats != null ? _stats.XpReward : 10;
         public int GoldReward => _stats != null ? _stats.GoldDropAmount : 5;
+        public MobRarity Rarity => _stats != null ? _stats.Rarity : MobRarity.Common;
 
         private bool _statsCloned;
 
@@ -140,12 +144,25 @@ namespace DebtDungeon.AI
                 ? unitAnim.DeathAnimDuration
                 : 0f;
 
-            UndeadKingBossAbility undeadKing = FindFirstObjectByType<UndeadKingBossAbility>();
-            if (undeadKing != null)
+            if (_cachedUndeadKing == null && Time.time >= _nextKingSearchTime)
             {
-                undeadKing.NotifyUnitDiedNearby(transform.position);
+                _nextKingSearchTime = Time.time + 2f;
+                _cachedUndeadKing = FindFirstObjectByType<UndeadKingBossAbility>();
             }
-            Destroy(gameObject, destroyDelay);
+
+            if (_cachedUndeadKing != null)
+            {
+                _cachedUndeadKing.NotifyUnitDiedNearby(transform.position);
+            }
+
+            if (TryGetComponent(out PooledUnit _))
+            {
+                UnitPoolManager.DespawnDelayed(this, gameObject, destroyDelay);
+            }
+            else
+            {
+                Destroy(gameObject, destroyDelay);
+            }
         }
 
         private void ConfigureRigidbodyForTopDown()

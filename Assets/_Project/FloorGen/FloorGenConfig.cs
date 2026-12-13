@@ -22,7 +22,17 @@ namespace DebtDungeon.FloorGen
         [Tooltip("QoL pass (Chris/Claude, Dec 6): each floor picks two factions from the pool below, using the floor "
                  + "seed, instead of the two slots above. The third shows up only as a few strays in Neutral chunks.")]
         [SerializeField] private bool _randomFactionPair;
+        [Tooltip("Beta (Floor 3): every faction in the pool below claims territory at once, instead of a pair. Overrides Random Faction Pair.")]
+        [SerializeField] private bool _everyFactionInPool;
         [SerializeField] private List<Faction> _factionPool = new List<Faction> { Faction.Goblin, Faction.Spider, Faction.Undead };
+
+        [Header("Shape")]
+        [Tooltip("Outlines this floor can roll; one is picked per seed. Full = every cell (the Alpha square).")]
+        [SerializeField] private List<FloorShape> _shapePool = new List<FloorShape> { FloorShape.Full };
+
+        [Header("Rooms")]
+        [Tooltip("Beta: chance each eligible Neutral or Minor cell starts a multi-cell room (2x1, 2x2 or L). 0 = single rooms only.")]
+        [SerializeField, Range(0f, 1f)] private float _multiCellRoomChance;
 
         [Header("Hotspots")]
         [Tooltip("Minimum distance, in chunk cells, from the start to each hotsppot and between the two hotspots")]
@@ -54,6 +64,9 @@ namespace DebtDungeon.FloorGen
         [Tooltip("Chance each Spike or Web trap marker becomes a trap, rolled once per floor.")]
         [SerializeField, Range(0f, 1f)] private float _trapChance = 0.5f;
 
+        [Tooltip("Beta: chance each Minor cell turns one of its enemy spots into a side structure (hut, egg sack, graveyard).")]
+        [SerializeField, Range(0f, 1f)] private float _sideStructureChance;
+
         [Tooltip("Move speed on water tiles: 1 = normal, 0.5 = half speed.")]
         [SerializeField, Range(0.1f, 1f)] private float _waterSpeedMultiplier = 0.5f;
 
@@ -72,8 +85,12 @@ namespace DebtDungeon.FloorGen
         public Faction FirstFaction => _firstFaction;
         public Faction SecondFaction => _secondFaction;
         public bool RandomFactionPair => _randomFactionPair;
+        public bool EveryFactionInPool => _everyFactionInPool;
         public IReadOnlyList<Faction> FactionPool => _factionPool;
+        public IReadOnlyList<FloorShape> ShapePool => _shapePool;
         public float TrapChance => _trapChance;
+        public float MultiCellRoomChance => _multiCellRoomChance;
+        public float SideStructureChance => _sideStructureChance;
 
         private void OnValidate()
         {

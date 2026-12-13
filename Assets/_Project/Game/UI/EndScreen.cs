@@ -120,11 +120,12 @@ namespace DebtDungeon.Game
             RunResult result = DebtLedger.LastResult;
             string debtLeft = DebtLedger.Format(result.DebtAfter);
 
+            // Dec 9 (playtest: "what do I do with this gold?"): dying always says plainly that nothing was paid
             if (died)
             {
                 return result.RunGold > 0
-                    ? $"Your {DebtLedger.Format(result.RunGold)} gold is lost. Debt still {debtLeft}"
-                    : $"Debt still {debtLeft}";
+                    ? $"You paid nothing toward your debt: your {DebtLedger.Format(result.RunGold)} gold was lost with you. Debt still {debtLeft}"
+                    : $"You paid nothing toward your debt. Debt still {debtLeft}";
             }
 
             return result.GoldPaid > 0

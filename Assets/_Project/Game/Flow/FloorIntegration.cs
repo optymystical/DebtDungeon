@@ -7,7 +7,8 @@ namespace DebtDungeon.Game
 {
     /// <summary>
     /// The Game side of "the floor is ready". When FloorGen raises GameEvents.FloorGenerated, this moves the
-    /// player to the floor's PlayerStart and puts an equipment station on every Station spawn point.
+    /// player to the floor's PlayerStart and puts an equipment station on every Station spawn point. It also adds
+    /// SceneFadeIn (the run fades in from black) and FloorBorder (solid rock around the map).
     /// (Larry's FactionFloorDirector hears the same event and places the spawners; the exit still comes from
     /// ExitSpawner.) Everything goes through Core's IFloorQuery, so Game never references FloorGen's classes.
     /// Put it on the GameManager's object in Main, next to PlayerBootstrap.
@@ -24,6 +25,9 @@ namespace DebtDungeon.Game
         [Tooltip("The hand-placed station used before the floor existed. Turned off once the floor provides a Station spawn point.")]
         [SerializeField] private GameObject _placeholderStation;
 
+        [Tooltip("Wall art for the solid rock around the floor (FloorBorder). spr_tile_neutral_wall_idle_0.")]
+        [SerializeField] private Sprite _borderWallSprite;
+
         // Stations this component spawned, so a second FloorGenerated (e.g. the debug floor) doesn't stack them.
         private readonly List<GameObject> _spawnedStations = new List<GameObject>();
 
@@ -36,6 +40,19 @@ namespace DebtDungeon.Game
             {
                 _bootstrap = GetComponent<PlayerBootstrap>();
             }
+
+            // The run opens black and fades in once the floor is placed and the camera is on the player.
+            if (GetComponent<SceneFadeIn>() == null)
+            {
+                gameObject.AddComponent<SceneFadeIn>();
+            }
+
+            // Solid rock around the map (Dec 10): nothing can spawn or end up outside it, and the edges aren't a void.
+            if (!TryGetComponent(out FloorBorder border))
+            {
+                border = gameObject.AddComponent<FloorBorder>();
+            }
+            border.SetWallSprite(_borderWallSprite);
         }
 
         private void OnEnable()
@@ -80,6 +97,9 @@ namespace DebtDungeon.Game
             }
 
             player.transform.position = position;
+
+            // Start the run looking at the player, not gliding over from the spawn point (SceneFadeIn hides the cut).
+            _bootstrap.SnapCameraToPlayer();
         }
 
         // The Magic blink needs the floor to tell open ground from walls and the empty space off the map.

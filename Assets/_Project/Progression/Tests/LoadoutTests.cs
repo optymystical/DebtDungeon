@@ -54,16 +54,19 @@ namespace DebtDungeon.Progression.Tests
         public void GoingOverBurdenCap_IsRefused()
         {
             Loadout loadout = new Loadout(new CharacterStats(Archetype.Magic));
-            AffixDefinition[] gems = CreateAffixes(3);
+            AffixDefinition[] gems = CreateAffixes(Loadout.MaxBurdenSteps + 1);
 
-            Assert.IsTrue(loadout.TryAddAffix(gems[0], AffixForm.Offensive, out _));
-            Assert.IsTrue(loadout.TryAddAffix(gems[1], AffixForm.Offensive, out _));
-            bool third = loadout.TryAddAffix(gems[2], AffixForm.Offensive, out string reason);
+            // Every paid Affix costs 1 step, so the cap allows exactly MaxBurdenSteps of them
+            for (int i = 0; i < Loadout.MaxBurdenSteps; i++)
+            {
+                Assert.IsTrue(loadout.TryAddAffix(gems[i], AffixForm.Offensive, out _));
+            }
+            bool overCap = loadout.TryAddAffix(gems[Loadout.MaxBurdenSteps], AffixForm.Offensive, out string reason);
 
-            Assert.IsFalse(third);
+            Assert.IsFalse(overCap);
             Assert.IsNotNull(reason);
-            Assert.AreEqual(2, loadout.BurdenSteps);
-            Assert.AreEqual(2, loadout.Affixes.Count);
+            Assert.AreEqual(Loadout.MaxBurdenSteps, loadout.BurdenSteps);
+            Assert.AreEqual(Loadout.MaxBurdenSteps, loadout.Affixes.Count);
         }
 
         [Test]

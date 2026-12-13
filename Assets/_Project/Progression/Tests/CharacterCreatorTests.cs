@@ -25,15 +25,15 @@ namespace DebtDungeon.Progression.Tests
         }
 
         [Test]
-        public void Catalog_OffersMartialAndMagic_WithTwoPresetsEach()
+        public void Catalog_OffersMartialAndMagic_WithThreePresetsEach()
         {
             List<Archetype> archetypes = _catalog.GetArchetypes();
 
             Assert.AreEqual(2, archetypes.Count);
             Assert.IsTrue(archetypes.Contains(Archetype.Martial));
             Assert.IsTrue(archetypes.Contains(Archetype.Magic));
-            Assert.AreEqual(2, _catalog.GetPresets(Archetype.Martial).Count);
-            Assert.AreEqual(2, _catalog.GetPresets(Archetype.Magic).Count);
+            Assert.AreEqual(3, _catalog.GetPresets(Archetype.Martial).Count);
+            Assert.AreEqual(3, _catalog.GetPresets(Archetype.Magic).Count);
             Assert.IsNotNull(_catalog.LevelCurve);
         }
 
@@ -44,7 +44,7 @@ namespace DebtDungeon.Progression.Tests
 
             _creator.SelectArchetype(Archetype.Martial);
 
-            Assert.AreEqual(2, _creator.GetEquipmentChoices(EquipmentSlot.Weapon).Count); // Sword, Greatsword
+            Assert.AreEqual(3, _creator.GetEquipmentChoices(EquipmentSlot.Weapon).Count); // Sword, Greatsword, Shortbow (Dec 9)
             Assert.AreEqual(0, _creator.GetEquipmentChoices(EquipmentSlot.Foci).Count);
         }
 

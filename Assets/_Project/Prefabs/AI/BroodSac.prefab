@@ -163,7 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e539f12003cc0404a9ed826c105b15a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
-  _faction: 0
+  _faction: 3
   _maxHealth: 100
   _invulnerabilityDuration: 0
 --- !u!114 &4344669281692104285
@@ -178,8 +178,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d969ff65b8561084b9d3ca26d6dbe95b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.BroodSac2D
+  _displayName: Brood Sac
+  _xpReward: 15
+  _goldReward: 15
+  _rarity: 0
   _hatchDelay: 5
   _hatchCount: 3
+  _spiderlingPrefab: {fileID: 2298115806659062241, guid: f0d1eb5ce15535347a3314b63c1c85dd, type: 3}
+  _spiderlingConfig: {fileID: 11400000, guid: 7719d0dab594b4244adaf544b32f12ed, type: 2}
+  _goldDropPrefab: {fileID: 4787719067516737484, guid: a8d57c190e5b9824ca7c024f40473550, type: 3}
+  _burstMin: 2
+  _burstMax: 4
+  _spawnRadius: 1.1
 --- !u!114 &2272328409090509823
 MonoBehaviour:
   m_ObjectHideFlags: 0

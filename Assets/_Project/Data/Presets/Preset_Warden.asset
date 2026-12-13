@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Preset_Warden
   m_EditorClassIdentifier: DebtDungeon.Progression::DebtDungeon.Progression.PresetDefinition
   _displayName: Warden
-  _description: "Magic Defense. A scroll for heavy bolts and a Bastion Shroud built to outlast a long fight."
+  _description: "Magic, Build focus. A scroll for heavy bolts and a Bastion Shroud built to outlast a long fight."
   _archetype: 1
-  _role: 1
-  _firstAttackStat: 15
-  _secondAttackStat: 5
-  _defensiveStat: 20
+  _firstAttackStat: 11
+  _secondAttackStat: 10
+  _defensiveStat: 12
+  _firstAttackGrowth: 1
+  _secondAttackGrowth: 1
+  _defensiveGrowth: 2
   _startingEquipment:
   - {fileID: 11400000, guid: 5d64ef155ffa44f38f15d0b6a1973b09, type: 2}
   - {fileID: 11400000, guid: 6465a23b70b843a58635a83f667d0d7a, type: 2}

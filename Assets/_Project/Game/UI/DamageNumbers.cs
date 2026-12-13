@@ -64,7 +64,8 @@ namespace DebtDungeon.Game
 
         private void HandleActorDamaged(Health target, DamageInfo damage, int damageTaken)
         {
-            if (target == null)
+            // Options > General can turn the numbers off (Dec 10)
+            if (target == null || !GameSettings.ShowDamageNumbers)
             {
                 return;
             }

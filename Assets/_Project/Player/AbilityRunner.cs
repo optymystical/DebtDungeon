@@ -36,14 +36,18 @@ namespace DebtDungeon.Player
         private List<AbilityDefinition> _abilities = new List<AbilityDefinition>();
         private Dictionary<AbilityDefinition, float> _readyTime = new Dictionary<AbilityDefinition, float>();
         private IStatProvider _stats;
+        private float _quickLoadMultiplier = 1f;
 
         [Header("Sound Effects")]
         private AudioSource _audioSource;
         [SerializeField] private AudioClip _errorClip;
         [SerializeField] private AudioClip _boltClip;
+        [SerializeField] private AudioClip _arrowClip;
         [SerializeField] private AudioClip _swordClip;
         [SerializeField] private AudioClip _blinkClip;
         [SerializeField] private AudioClip _dodgeClip; 
+        [Tooltip("Plays when Body Slam connects with something that has Health (Dec 13).")]
+        [SerializeField] private AudioClip _bodySlamHitClip;
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
@@ -166,6 +170,52 @@ namespace DebtDungeon.Player
                 }
             }
             return modifier;
+        }
+
+        // ---- Dec 13 (Chris/Claude): Chill, Degrade and Mark, the third node of the Cold, Acid and Rapid Weapons
+        // trees. Same pattern as Close Quarters above: look through the granted passives and use whichever sets
+        // the value. A passive from an equipment tree is only granted while that gear is worn (AbilityGranter),
+        // so Mark only works with the bow on.
+
+        /// <summary>Chill: how much longer Frost-slowed enemies take to attack (1 = no Chill).</summary>
+        public float GetChillAttackTimeMultiplier()
+        {
+            float multiplier = 1f;
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive && passive.ChillAttackTimeMultiplier > multiplier)
+                {
+                    multiplier = passive.ChillAttackTimeMultiplier;
+                }
+            }
+            return multiplier;
+        }
+
+        /// <summary>Degrade: Accuracy added to attacks against enemies stained by Glob (0 = no Degrade).</summary>
+        public int GetDegradeAccuracy()
+        {
+            int accuracy = 0;
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive)
+                {
+                    accuracy += passive.DegradeAccuracy;
+                }
+            }
+            return accuracy;
+        }
+
+        /// <summary>Mark: the granted Mark passive, or null if the player doesn't have one.</summary>
+        public PassiveDefinition GetMarkPassive()
+        {
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive && passive.MarkMaxStacks > 0)
+                {
+                    return passive;
+                }
+            }
+            return null;
         }
 
         /// <summary>Careful Steps: burden steps taken off by granted passives. Game applies it to movement.</summary>
@@ -425,8 +475,6 @@ namespace DebtDungeon.Player
 
         public bool TryUseBasicAttack(Vector2 direction)
         {
-            _playerCombatState.MarkInCombat();
-
             BasicAttackDefinition basicAttack = null;
 
             // Since player should only have one, find first basic attack
@@ -459,13 +507,17 @@ namespace DebtDungeon.Player
         /// <summary>Uses the ability in a key slot, aimed in direction (player to mouse).</summary>
         public bool TryUseAbility(int num, Vector2 direction)
         {
-            _playerCombatState.MarkInCombat();
-
             // Identify which ability is being used
             AbilityDefinition activeAbility = GetSlot(num);
 
             // Cancel if can't use it now
             if (!activeAbility || !IsReady(activeAbility) || _windingUpCoroutine != null)
+            {
+                return false;
+            }
+
+            // Abort if ability is Quick Step and Sprint isn't on CD
+            if (activeAbility is QuickStepDefinition && _sprintCoroutine == null)
             {
                 return false;
             }
@@ -548,6 +600,15 @@ namespace DebtDungeon.Player
                 int burdenStep = GetBurdenStep();
                 float distanceMultiplier = Mathf.Max(0f, 1f - _dodgeDistanceLossPerBurdenStep * burdenStep);
 
+                // Increase distanceMultiplier if Nimble passive is present
+                foreach (AbilityDefinition ability in _abilities)
+                {
+                    if (ability is PassiveDefinition passive && passive.DodgeDistanceMultiplier != 0)
+                    {
+                        distanceMultiplier *= passive.DodgeDistanceMultiplier;
+                    }
+                }
+
                 Vector2 start = _playerController.transform.position;
                 PlayerDodging?.Invoke();
                 SoundSettings.PlaySfx(_audioSource, _dodgeClip);
@@ -593,7 +654,10 @@ namespace DebtDungeon.Player
         {
             PlayerWindingUp?.Invoke(basicAttack.Windup);
             yield return new WaitForSeconds(basicAttack.Windup);
-            _readyTime[basicAttack] = Time.time + basicAttack.Cooldown;
+
+            // Set cooldown, possibly altering it if Quick Load is used
+            _readyTime[basicAttack] = Time.time + (basicAttack.Cooldown * _quickLoadMultiplier);
+
             // Power after Strengthened / Weakened (moved into GetModifiedPower so skills share it)
             float power = GetModifiedPower(basicAttack.ScalingStat);
 
@@ -601,6 +665,10 @@ namespace DebtDungeon.Player
             if (basicAttack.Id == "wand_bolt" || basicAttack.Id == "scroll_bolt")
             {
                 SoundSettings.PlaySfx(_audioSource, _boltClip);
+            }
+            else if (basicAttack.Id == "shortbow")
+            {
+                SoundSettings.PlaySfx(_audioSource, _arrowClip);
             }
             else // Assumes only other basicAttacks are the two swords
             {
@@ -670,6 +738,78 @@ namespace DebtDungeon.Player
             yield return new WaitForSeconds(cooldown);
             _sprintCoroutine = null;
             AbilityReady?.Invoke(7);
+        }
+
+        public void ResetDodge()
+        {
+            // Dec 13: Quick Step used before the dodge was ever used (or with no dodge granted) threw here.
+            if (_sprintCoroutine != null)
+            {
+                StopCoroutine(_sprintCoroutine);
+            }
+            _sprintCoroutine = null;
+            if (_sprintAbility != null)
+            {
+                _readyTime[_sprintAbility] = 0;
+            }
+            AbilityReady?.Invoke(7);
+        }
+
+        public void BodySlam(Health target, int damage)
+        {
+            SoundSettings.PlaySfx(_audioSource, _bodySlamHitClip);
+            HitResult result = CombatRules.RollHitAgainst(ConsumeAttackAccuracy(), target, true);
+            if (result != HitResult.Miss)
+            {
+                target.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType.Physical, gameObject,
+                    Faction.Player, result == HitResult.Critical));
+            }
+        }
+
+        // Called by BlindFire execute. Rapid weapon ability that fires the shortbow thrice w/ wide spread.
+        public void BlindFire(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            StartCoroutine(FireThrice(basicAttack, context));
+        }
+
+        // Timer that allows the bow to fire thrice
+        private IEnumerator FireThrice(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            BlindFireFire(basicAttack, context);
+            yield return new WaitForSeconds(0.2f);
+            BlindFireFire(basicAttack, context);
+            yield return new WaitForSeconds(0.2f);
+            BlindFireFire(basicAttack, context);
+        }
+
+        // Fire the bow
+        private void BlindFireFire(BasicAttackDefinition basicAttack, SkillContext context)
+        {
+            SoundSettings.PlaySfx(_audioSource, _arrowClip);
+            // Dec 13: GetModifiedPower like every other attack, so Strengthened/Weakened count for Blind Fire too.
+            float power = Mathf.Max(1f, GetModifiedPower(basicAttack.ScalingStat));
+            Vector2 randomDirection = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-15f, 15f)) * context.Direction;
+            basicAttack.Execute(_player, Faction.Player, randomDirection, Mathf.RoundToInt(basicAttack.BaseDamage * power),
+                ConsumeAttackAccuracy());
+        }
+
+        // Fire rate multiplier from Quick Load ability. 1 = normal. Set by Quick Load's execute.
+        public void SetQuickLoadMultiplier(float multiplier)
+        {
+            _quickLoadMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        // To detect if a passive ability is present on the player
+        public bool HasPassive(PassiveDefinition passiveToCheck)
+        {
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive && passive == passiveToCheck)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }

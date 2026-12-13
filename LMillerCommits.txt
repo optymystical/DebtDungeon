@@ -1,0 +1,107 @@
+commit a52b126faff96b652a84801b4d4f3d606c63b77d
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Sat Dec 5 16:28:02 2026 -0500
+
+    Added mimic and updated Raid alert and floor clean up, didnt save before last push
+
+commit c80e68f8071cacff132cbf64ae3003532a85d740
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Sat Dec 5 16:25:01 2026 -0500
+
+    Added mimic and updated Raid alert and floor clean up
+
+commit 460afc4275f21accad1ab9f0645ba27d357f5dc2
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Fri Dec 4 23:39:30 2026 -0500
+
+    saved changelog fix
+
+commit 99edd57c748da9bfbb766b3103ea70d72873f1d8
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Fri Dec 4 06:47:05 2026 -0500
+
+    updated Floor director
+
+commit 16035db8222140104a57ededbd3dd1add52bd5a3
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Fri Dec 4 00:27:25 2026 -0500
+
+    Scene test
+
+commit dd57b8e34e856837fded612f69b058bf667fec9b
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Fri Dec 4 00:21:46 2026 -0500
+
+    Added my notes on boss scripts
+
+commit 197f1d200c2ff8b42ef85033ae584de33582dc50
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Fri Dec 4 00:07:22 2026 -0500
+
+    Hut Bosses added.
+
+commit b80ec23c8fff7626817a983657636d59d11d2c2b
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Thu Dec 3 15:39:08 2026 -0500
+
+    Undead units added.
+
+commit 2b6a7d83de58c3c527e4cc1e2946244f1b5fbf2b
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Wed Dec 2 00:02:40 2026 -0500
+
+    Fixed Orc flashing, added Spider Broodguard
+
+commit 2034c1924844d7f5c3d3b13a2125a93115ff4e8a
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Tue Dec 1 01:51:26 2026 -0500
+
+    OrcBrute added, still some weird flashing happening when taking damage
+
+commit 728af6153cce6028a9abbf9b34830abd1fc3b16b
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Sun Nov 29 20:01:20 2026 -0500
+
+    Floor spawn weight added
+
+commit 1bdb95620a4ab65e4e61d55056b42717b6908ab4
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Sun Nov 29 14:07:43 2026 -0500
+
+    hut and enemy health bars added
+
+commit 30b9285cd91c40eaf70a6d159414d4c83920852b
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Sat Nov 28 14:06:24 2026 -0500
+
+    Slinger projectile update
+
+commit 1f089c7098582e06a43ff460ce9aa62dcce9be26
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Sat Nov 28 11:28:30 2026 -0500
+
+    crash recovery
+
+commit ba39e10d7bef6962e95a4a0e4959b73cd329da10
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Thu Nov 26 02:22:24 2026 -0500
+
+    neutral encounters update
+
+commit d7a53abec83bbaa548b786afe1b56766df8cafd6
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Thu Nov 26 00:40:55 2026 -0500
+
+    Test
+
+commit 738f07ef0953d9551cae6330c67e8242af5badfc
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Wed Nov 25 20:09:12 2026 -0500
+
+    Walkable unit placement update.
+
+commit ce100678ad7a65083f9cd3167f556a324cdba6b9
+Author: Larry Miller <Miller2003@student.fullsail.edu>
+Date:   Mon Nov 23 18:49:58 2026 -0500
+
+    Enemies now display popups to show intent.

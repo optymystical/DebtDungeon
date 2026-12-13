@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace DebtDungeon.FloorGen
 {
@@ -58,6 +59,80 @@ namespace DebtDungeon.FloorGen
             }
 
             return Direction.None;
+        }
+
+        /// <summary>True if a prefab tile lies inside the footprint, unturned. The L's empty quarter is outside (Beta).</summary>
+        public static bool IsInsideFootprint(Vector2Int tile, RoomFootprint footprint)
+        {
+            if (tile.x < 0 || tile.y < 0)
+            {
+                return false;
+            }
+
+            Vector2Int cell = new Vector2Int(tile.x / Size, tile.y / Size);
+            return ContainsCell(RoomFootprints.Cells(footprint), cell);
+        }
+
+        /// <summary>
+        /// The footprint's outer wall line: inside tiles that touch the outside, diagonals included.
+        /// For a single chunk this is exactly IsBorder (the outer ring).
+        /// </summary>
+        public static bool IsFootprintBorder(Vector2Int tile, RoomFootprint footprint)
+        {
+            if (!IsInsideFootprint(tile, footprint))
+            {
+                return false;
+            }
+
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                for (int dy = -1; dy <= 1; dy++)
+                {
+                    if (!IsInsideFootprint(tile + new Vector2Int(dx, dy), footprint))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>Every outer door tile of a footprint, unturned: two per cell edge that faces outside the footprint.</summary>
+        public static List<Vector2Int> FootprintDoorTiles(RoomFootprint footprint)
+        {
+            List<Vector2Int> result = new List<Vector2Int>();
+            IReadOnlyList<Vector2Int> cells = RoomFootprints.Cells(footprint);
+            foreach (Vector2Int cell in cells)
+            {
+                foreach (Direction edge in DirectionHelper.Cardinals)
+                {
+                    if (ContainsCell(cells, cell + DirectionHelper.ToOffset(edge)))
+                    {
+                        continue; // an inside edge: the two cells are one room, so there's no door here
+                    }
+
+                    for (int i = 0; i < DoorWidth; i++)
+                    {
+                        result.Add(cell * Size + DoorTile(edge, i));
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        private static bool ContainsCell(IReadOnlyList<Vector2Int> cells, Vector2Int cell)
+        {
+            foreach (Vector2Int footprintCell in cells)
+            {
+                if (footprintCell == cell)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

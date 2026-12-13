@@ -1,6 +1,7 @@
 using DebtDungeon.Core;
 using DebtDungeon.Player;
 using DebtDungeon.Progression;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace DebtDungeon.Game
@@ -105,6 +106,7 @@ namespace DebtDungeon.Game
             if (_cameraTarget != null)
             {
                 _cameraTarget.SetPlayer(PlayerObject.transform);
+                SnapCameraToPlayer();
             }
             else
             {
@@ -152,6 +154,31 @@ namespace DebtDungeon.Game
             Character.Skills.SkillsChanged += ApplyBurden;
         }
 
+        /// <summary>
+        /// Puts the camera on the player at once, skipping Cinemachine's damping glide. Called when the player spawns
+        /// and again when FloorIntegration moves the player to the floor's start, so a run opens on the player
+        /// instead of sliding across the map from wherever the camera was.
+        /// </summary>
+        public void SnapCameraToPlayer()
+        {
+            if (_cameraTarget == null || PlayerObject == null)
+            {
+                return;
+            }
+
+            // The target (MouseLean) normally catches up in its own Update; move it now so this frame is right too.
+            Vector3 playerPosition = PlayerObject.transform.position;
+            _cameraTarget.transform.position = new Vector3(playerPosition.x, playerPosition.y, _cameraTarget.transform.position.z);
+
+            // PreviousStateIsValid = false tells a Cinemachine camera to forget where it was, so on its next update
+            // it jumps straight to its target with no damping. Looked up only here (spawn and floor start), not per frame.
+            CinemachineCamera[] cameras = FindObjectsByType<CinemachineCamera>(FindObjectsSortMode.None);
+            foreach (CinemachineCamera virtualCamera in cameras)
+            {
+                virtualCamera.PreviousStateIsValid = false;
+            }
+        }
+
         // Every character gets its archetype's movement ability on Shift: Martial dodges, Magic blinks.
         // It isn't on a skill tree or an item, so the AbilityGranter (which only syncs the abilities it granted
         // from trees and gear) never revokes it.
@@ -180,7 +207,7 @@ namespace DebtDungeon.Game
 
         // Play-mode test without attacks: right-click this component's header > this item.
         // Adds exactly enough XP to reach the next level, through the same CharacterProgress.AddXp a kill uses,
-        // so the level-up event, stat/skill points, HUD and run stats all react as they would in play.
+        // so the level-up event, stat growth, skill points, HUD and run stats all react as they would in play.
         [ContextMenu("Debug: Grant XP To Next Level")]
         private void DebugGrantLevel()
         {

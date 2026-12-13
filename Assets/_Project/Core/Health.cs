@@ -235,11 +235,13 @@ namespace DebtDungeon.Core
         {
             int xpReward = 0;
             int goldReward = 0;
+            MobRarity victimRarity = MobRarity.Common;
 
             if (_killReward != null)
             {
                 xpReward = _killReward.XpReward;
                 goldReward = _killReward.GoldReward;
+                victimRarity = _killReward.Rarity;
             }
 
             return new KillInfo(
@@ -250,7 +252,8 @@ namespace DebtDungeon.Core
                 GetDisplayName(killingBlow.Source),
                 transform.position,
                 xpReward,
-                goldReward);
+                goldReward,
+                victimRarity);
         }
 
         /// <summary>Uses the killer's IKillReward name if it has one ("Goblin Brute"), otherwise its GameObject name.</summary>

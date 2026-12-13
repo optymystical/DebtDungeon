@@ -33,6 +33,7 @@ MonoBehaviour:
   PoisonDurationSeconds: 4
   DisplayName: Undead BoneHead
   Style: 2
+  Rarity: 1
   GoldDropAmount: 5
   XpReward: 10
   SightRadius: 8.5

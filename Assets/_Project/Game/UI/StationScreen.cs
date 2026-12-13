@@ -8,9 +8,10 @@ using UnityEngine.UI;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The equipment station's screen. Near a station, a prompt says "E: Use station". Pressing E (out of combat)
+    /// The equipment station's screen. Near a station, a prompt says KeyBindings.GetLabel(UseActionPath) + ": Use station". Pressing E (out of combat)
     /// pauses the game through the GameManager and opens a small window: repair armor, and change gear with the
-    /// same rows the character creator uses. E, Esc or Close shuts it and play resumes.
+    /// same rows the character creator uses. F, Esc or Close shuts it and play resumes. (Dec 10: F, the Interact key,
+    /// replaced E, which the energy potion uses now. The prompt shows whatever key Interact is bound to.)
     /// Put it on the GameManager's object in Main, next to PlayerBootstrap.
     /// </summary>
     [DisallowMultipleComponent]
@@ -24,8 +25,11 @@ namespace DebtDungeon.Game
         [Tooltip("Leave empty to use the PlayerBootstrap on this object.")]
         [SerializeField] private PlayerBootstrap _bootstrap;
 
-        [Tooltip("Opens and closes the station while the player stands at one.")]
-        [SerializeField] private InputAction _useAction = new InputAction("Use Station", InputActionType.Button, "<Keyboard>/e");
+        // Opens and closes the station while the player stands at one. Dec 10: the project-wide "Player/Interact"
+        // action (F, like chests) instead of its own E key, which Matthew's energy potion now uses. Found in Awake,
+        // so Options > Controls can rebind it.
+        private const string UseActionPath = "Player/Interact";
+        private InputAction _useAction;
 
         private CharacterData _character;
         private PlayerDefenses _defenses;
@@ -57,6 +61,7 @@ namespace DebtDungeon.Game
                 _bootstrap = GetComponent<PlayerBootstrap>();
             }
 
+            _useAction = InputSystem.actions != null ? InputSystem.actions.FindAction(UseActionPath) : null;
             Build();
             _window.SetActive(false);
             _promptRoot.SetActive(false);
@@ -86,14 +91,12 @@ namespace DebtDungeon.Game
         {
             EquipmentStation.PlayerRangeChanged += OnPlayerRangeChanged;
             GameEvents.GameStateChanged += OnGameStateChanged;
-            _useAction.Enable();
         }
 
         private void OnDisable()
         {
             EquipmentStation.PlayerRangeChanged -= OnPlayerRangeChanged;
             GameEvents.GameStateChanged -= OnGameStateChanged;
-            _useAction.Disable();
         }
 
         private void OnDestroy()
@@ -106,7 +109,7 @@ namespace DebtDungeon.Game
 
         private void Update()
         {
-            if (_useAction.WasPressedThisFrame())
+            if (_useAction != null && _useAction.WasPressedThisFrame())
             {
                 if (_isOpen)
                 {
@@ -198,7 +201,7 @@ namespace DebtDungeon.Game
             _promptRoot.SetActive(show);
             if (show)
             {
-                _promptText.text = warning ? "You can't use the station while in combat." : "E: Use station";
+                _promptText.text = warning ? "You can't use the station while in combat." : KeyBindings.GetLabel(UseActionPath) + ": Use station";
                 _promptText.color = warning ? UIKit.WarningText : UIKit.TextColor;
             }
         }
@@ -246,7 +249,7 @@ namespace DebtDungeon.Game
             UIKit.AddVerticalLayout(_loadoutList, 8f, 0);
             _burdenText = UIKit.CreateText(window, string.Empty, 26f, TextAlignmentOptions.Left, UIKit.Accent);
             _statusText = UIKit.CreateText(window, string.Empty, 22f, TextAlignmentOptions.Left, UIKit.MutedText);
-            _closeButton = UIKit.CreateButton(window, "Close (E / Esc)", () => _gameManager.CloseStation(), 64f);
+            _closeButton = UIKit.CreateButton(window, "Close", () => _gameManager.CloseStation(), 64f);
         }
     }
 }

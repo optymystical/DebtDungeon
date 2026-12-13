@@ -17,7 +17,8 @@ namespace DebtDungeon.Progression.Tests
             List<EquipmentDefinition> items = LoadAllItems();
             HashSet<string> ids = new HashSet<string>();
 
-            Assert.AreEqual(9, items.Count, "Expected 2 weapons, 1 armor, 2 Foci, 1 Shroud and 3 Affixes.");
+            // Dec 9: Matthew added the Shortbow, Leather Jerkin and Plate Mail
+            Assert.AreEqual(12, items.Count, "Expected 3 weapons, 3 armor, 2 Foci, 1 Shroud and 3 Affixes.");
             foreach (EquipmentDefinition item in items)
             {
                 Assert.IsFalse(string.IsNullOrEmpty(item.Id), $"{item.name} has no id.");

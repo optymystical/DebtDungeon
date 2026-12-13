@@ -3,8 +3,8 @@ using System;
 namespace DebtDungeon.Progression
 {
     /// <summary>
-    /// A character's level, XP and unspent points. Plain C#: it only counts. Spending stat points
-    /// (and the out-of-combat rule) is handled by CharacterData; skill points by the skill tree system.
+    /// A character's level, XP and unspent skill points. Plain C#: it only counts. Skill points are spent by the
+    /// skill tree system. Stats aren't bought any more: CharacterData grows them on LeveledUp (Dec 9 rework).
     /// </summary>
     public class CharacterProgress
     {
@@ -36,9 +36,6 @@ namespace DebtDungeon.Progression
         /// <summary>True once the level cap is reached.</summary>
         public bool IsMaxLevel => Level >= _curve.MaxLevel;
 
-        /// <summary>Stat points waiting to be spent.</summary>
-        public int UnspentStatPoints { get; private set; }
-
         /// <summary>Skill points waiting to be spent.</summary>
         public int UnspentSkillPoints { get; private set; }
 
@@ -60,7 +57,6 @@ namespace DebtDungeon.Progression
             {
                 CurrentXp -= XpToNextLevel;
                 Level++;
-                UnspentStatPoints += _curve.StatPointsPerLevel;
                 UnspentSkillPoints += _curve.SkillPointsPerLevel;
                 levelsGained++;
                 LeveledUp?.Invoke(Level);
@@ -73,19 +69,6 @@ namespace DebtDungeon.Progression
 
             ProgressChanged?.Invoke();
             return levelsGained;
-        }
-
-        /// <summary>Uses one stat point if there is one. CharacterData calls this when the player spends a point.</summary>
-        public bool TryUseStatPoint()
-        {
-            if (UnspentStatPoints <= 0)
-            {
-                return false;
-            }
-
-            UnspentStatPoints--;
-            ProgressChanged?.Invoke();
-            return true;
         }
 
         /// <summary>Uses one skill point if there is one. The skill tree system calls this when a node is unlocked.</summary>

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// Plays world pickup sounds (gold, chests) at the SFX volume, from one shared AudioSource.
+    /// Plays world pickup sounds (gold, chests) and the level-up chime at the SFX volume, from one shared AudioSource.
     /// Same pattern as UISounds: GameAudio hands over the clips, anything in Game calls Play.
     /// Gold doesn't need a caller: GameAudio plays it whenever GameEvents.GoldCollected fires,
     /// so drops, bait coins and chests all sound the same without touching AI's code.
@@ -12,6 +12,7 @@ namespace DebtDungeon.Game
     {
         private static AudioClip _goldClip;
         private static AudioClip _chestOpenClip;
+        private static AudioClip _levelUpClip;
         private static AudioSource _source;
 
         // Domain reload is off, so forget the last Play session's clips and (destroyed) source.
@@ -20,6 +21,7 @@ namespace DebtDungeon.Game
         {
             _goldClip = null;
             _chestOpenClip = null;
+            _levelUpClip = null;
             _source = null;
         }
 
@@ -35,6 +37,21 @@ namespace DebtDungeon.Game
             {
                 _chestOpenClip = chestOpenClip;
             }
+        }
+
+        /// <summary>Called by GameAudio (Dec 9). A null clip keeps the one already set.</summary>
+        public static void SetLevelUpClip(AudioClip levelUpClip)
+        {
+            if (levelUpClip != null)
+            {
+                _levelUpClip = levelUpClip;
+            }
+        }
+
+        /// <summary>The player levelled up (LevelUpFeedback calls this with its banner).</summary>
+        public static void PlayLevelUp()
+        {
+            Play(_levelUpClip);
         }
 
         /// <summary>Gold was picked up (from GameEvents.GoldCollected).</summary>

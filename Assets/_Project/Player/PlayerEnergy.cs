@@ -6,13 +6,13 @@ namespace DebtDungeon.Player
 {
     public class PlayerEnergy : MonoBehaviour
     {
-        [SerializeField] private int _energyMax = 100;
-        [SerializeField] private int _energyCurrent = 100;
+        [SerializeField] private int _maxEnergy = 100;
+        [SerializeField] private int _currentEnergy = 100;
         [SerializeField] private int _rechargeRate = 10; // per second
 
         private float _timer = 0f;
-        public int EnergyMax => _energyMax;
-        public int EnergyCurrent => _energyCurrent;
+        public int MaxEnergy => _maxEnergy;
+        public int CurrentEnergy => _currentEnergy;
 
         // Update is called once per frame
         private void Update()
@@ -28,21 +28,21 @@ namespace DebtDungeon.Player
         // Adds energy to _energyCurrent
         public void RechargeEnergy(int rechargeRate)
         {
-            _energyCurrent += rechargeRate;
-            if (_energyCurrent >= _energyMax)
+            _currentEnergy += rechargeRate;
+            if (_currentEnergy >= _maxEnergy)
             {
-                _energyCurrent = _energyMax;
+                _currentEnergy = _maxEnergy;
             }
         }
 
         // Called by abilities that are trying to use energy
         public bool UseEnergy(int energy)
         {
-            if (_energyCurrent - energy < 0)
+            if (_currentEnergy - energy < 0)
             {
                 return false;
             }
-            _energyCurrent -= energy;
+            _currentEnergy -= energy;
             return true;
         }
     }

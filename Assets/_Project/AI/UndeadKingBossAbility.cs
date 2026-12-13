@@ -279,6 +279,7 @@ namespace DebtDungeon.AI
 
             AIBarkPopup.Spawn(transform.position + Vector3.up * 1.25f, AIBarkType.Alert);
             NoiseEventBus.EmitNoise(transform.position, 11.0f);
+            AISoundCues.Raise(AISoundCue.UndeadRaised, transform.position); // Dec 13: sound hook
 
             for (int i = 0; i < _activeBonePiles.Count; i++)
             {

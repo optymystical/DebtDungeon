@@ -37,14 +37,27 @@ namespace DebtDungeon.Game
         public static readonly Color Xp = Hex(0xF0CF5A);
         public static readonly Color Alarm = Hex(0x9A1F3A);
 
+        // Action bar (Dec 10): dark slate with a gold trim, so the keys you press stand out from the parchment HUD.
+        public static readonly Color BarBack = new Color(0.07f, 0.09f, 0.12f, 0.92f);
+        public static readonly Color BarTrim = Hex(0xC9A24A);
+        public static readonly Color SlotBack = Hex(0x0E1218);
+        public static readonly Color SlotBorder = Hex(0x3A4656);
+        public static readonly Color KeyChip = Hex(0xF0CF5A);
+        public static readonly Color KeyChipText = Hex(0x120D18);
+        public static readonly Color KeyChipEmpty = Hex(0x5A6270);
+        public static readonly Color CostChip = new Color(0.04f, 0.11f, 0.16f, 0.95f);
+        public static readonly Color CostText = Hex(0x7AD4FF);
+        public static readonly Color NoEnergyText = Hex(0xFF6A6A);
+        public static readonly Color NoEnergyTint = new Color(0.38f, 0.46f, 0.85f, 1f);
+        public static readonly Color CooldownSweep = new Color(0f, 0f, 0f, 0.68f);
+
         // Shared layout of the top-right column, in the 1920 x 1080 reference space: the HUD's currency strip,
-        // then ObjectiveTracker's card, then the HUD's points tag. Kept here so the two scripts line up.
+        // then ObjectiveTracker's card. Kept here so the two scripts line up.
         public const float ScreenMargin = 36f;
         public const float CurrencyHeight = 48f;
         public const float ObjectiveTop = ScreenMargin + CurrencyHeight + 12f;
         public const float ObjectiveWidth = 435f;
         public const float ObjectiveHeight = 104f;
-        public const float PointsTop = ObjectiveTop + ObjectiveHeight + 12f;
 
         private const string FontResource = "fnt_pixelify_sans";
 
@@ -53,7 +66,9 @@ namespace DebtDungeon.Game
         private static Sprite _circle;
         private static Sprite _ring;
         private static Sprite _flask;
+        private static Sprite _energyFlask;
         private static Sprite _coin;
+        private static Sprite _square;
 
         /// <summary>
         /// The pixel font (Pixelify Sans, OFL licence) as a TextMeshPro font, built at runtime from the TTF in a
@@ -182,34 +197,83 @@ namespace DebtDungeon.Game
             }
         }
 
+        /// <summary>The health potion: a 12 x 16 red flask ('r' liquid, 'h' highlight, 's' shade, 'g' glass, 'c' cork).</summary>
         public static Sprite Flask
         {
             get
             {
                 if (_flask == null)
                 {
-                    // 11 x 14 pixel potion: '#' outline, 'g' glass, 'r' liquid, 'h' highlight, 'c' cork
-                    _flask = BuildPixelArt(new[]
-                    {
-                        "...#####...",
-                        "...#ccc#...",
-                        "...#####...",
-                        "....#g#....",
-                        "...#ggg#...",
-                        "..#ggggg#..",
-                        ".#ggggggg#.",
-                        "#rrrrrrrrr#",
-                        "#rhhrrrrrr#",
-                        "#rhrrrrrrr#",
-                        "#rrrrrrrrr#",
-                        "#rrrrrrrrr#",
-                        ".#rrrrrrr#.",
-                        "..#######..",
-                    });
+                    _flask = BuildPixelArt(FlaskRows('r', 'h', 's'));
                 }
 
                 return _flask;
             }
+        }
+
+        /// <summary>The energy potion: the same flask in blue (Dec 10, for the second potion slot).</summary>
+        public static Sprite EnergyFlask
+        {
+            get
+            {
+                if (_energyFlask == null)
+                {
+                    _energyFlask = BuildPixelArt(FlaskRows('b', 'l', 'n'));
+                }
+
+                return _energyFlask;
+            }
+        }
+
+        /// <summary>A plain white square, for Image.Type.Filled sweeps (the cooldown clock) that need a sprite.</summary>
+        public static Sprite Square
+        {
+            get
+            {
+                if (_square == null)
+                {
+                    Color32[] pixels = new Color32[16];
+                    for (int i = 0; i < pixels.Length; i++)
+                    {
+                        pixels[i] = new Color32(255, 255, 255, 255);
+                    }
+
+                    _square = MakeSprite(pixels, 4, 4);
+                }
+
+                return _square;
+            }
+        }
+
+        // One flask shape, filled with the given liquid, highlight and shade codes.
+        private static string[] FlaskRows(char liquid, char light, char shade)
+        {
+            string[] rows =
+            {
+                "....####....",
+                "....#cc#....",
+                "...######...",
+                "....#gg#....",
+                "....#gg#....",
+                "...#gggg#...",
+                "..#gggggg#..",
+                ".#LLLLLLLL#.",
+                "#LHHLLLLLLS#",
+                "#LHLLLLLLLS#",
+                "#LLLLLLLLLS#",
+                "#LLLLLLLLLS#",
+                "#LLLLLLLLSS#",
+                ".#SLLLLLSS#.",
+                "..#SSSSSS#..",
+                "...######...",
+            };
+
+            for (int i = 0; i < rows.Length; i++)
+            {
+                rows[i] = rows[i].Replace('L', liquid).Replace('H', light).Replace('S', shade);
+            }
+
+            return rows;
         }
 
         public static Sprite Coin
@@ -299,6 +363,10 @@ namespace DebtDungeon.Game
                 case 'g': return new Color32(0xF4, 0xEC, 0xDA, 255);
                 case 'r': return new Color32(0xD6, 0x3A, 0x5F, 255);
                 case 'h': return new Color32(0xFF, 0xA8, 0xBB, 255);
+                case 's': return new Color32(0x8A, 0x1E, 0x3A, 255);
+                case 'b': return new Color32(0x3A, 0xB7, 0xE0, 255);
+                case 'l': return new Color32(0xB8, 0xEE, 0xFF, 255);
+                case 'n': return new Color32(0x1E, 0x6A, 0x9A, 255);
                 case 'c': return new Color32(0xA0, 0x7A, 0x4E, 255);
                 case 'y': return new Color32(0xF5, 0xC5, 0x42, 255);
                 case 'd': return new Color32(0x8A, 0x62, 0x10, 255);

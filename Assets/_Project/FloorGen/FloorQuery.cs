@@ -55,7 +55,7 @@ namespace DebtDungeon.FloorGen
 
         public bool IsWalkable(Vector2Int tileCell)
         {
-            return IsOnFloor(tileCell) && _walkable[tileCell.x, tileCell.y];
+            return IsInsideBounds(tileCell) && _walkable[tileCell.x, tileCell.y];
         }
 
         public float GetMoveSpeedMultiplier(Vector2Int tileCell)
@@ -103,7 +103,7 @@ namespace DebtDungeon.FloorGen
             List<Vector2Int> result = new List<Vector2Int>();
             foreach (FloorCell cell in _cells)
             {
-                if (cell.Owner == faction && cell.Intensity == intensity)
+                if (cell.IsUsed && cell.Owner == faction && cell.Intensity == intensity)
                 {
                     result.Add(cell.Coord);
                 }
@@ -117,7 +117,21 @@ namespace DebtDungeon.FloorGen
             return new BoundsInt(FloorStamper.ChunkOrigin(chunkCell), new Vector3Int(ChunkRules.Size, ChunkRules.Size, 1));
         }
 
-        private bool IsOnFloor(Vector2Int tileCell)
+        /// <summary>Core v1.18. False for a chunk cell the floor's shape switched off.</summary>
+        public bool HasChunk(Vector2Int chunkCell)
+        {
+            bool inGrid = chunkCell.x >= 0 && chunkCell.y >= 0
+                && chunkCell.x < _cells.GetLength(0) && chunkCell.y < _cells.GetLength(1);
+            return inGrid && _cells[chunkCell.x, chunkCell.y].IsUsed;
+        }
+
+        /// <summary>Core v1.18. True for floor and wall tiles of a used chunk; false for the void around the shape.</summary>
+        public bool IsOnFloor(Vector2Int tileCell)
+        {
+            return IsInsideBounds(tileCell) && HasChunk(TileToChunkCell(tileCell));
+        }
+
+        private bool IsInsideBounds(Vector2Int tileCell)
         {
             return tileCell.x >= 0 && tileCell.y >= 0 && tileCell.x < _floorSize && tileCell.y < _floorSize;
         }
@@ -125,7 +139,7 @@ namespace DebtDungeon.FloorGen
         // The layout cell a tile belongs to, or null for tiles off the floor
         private FloorCell CellAt(Vector2Int tileCell)
         {
-            if (!IsOnFloor(tileCell))
+            if (!IsInsideBounds(tileCell))
             {
                 return null;
             }

@@ -33,6 +33,7 @@ MonoBehaviour:
   PoisonDurationSeconds: 4
   DisplayName: Undead King
   Style: 0
+  Rarity: 3
   GoldDropAmount: 5
   XpReward: 10
   SightRadius: 9.5

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca0c3ae21b6c4c1bb36fa6df1a2e3f22, type: 3}
+  m_Name: MusicLibrary
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.MusicLibrary
+  _bpm: 90
+  _beatsPerBar: 4
+  _explorationTracks:
+  - {fileID: 8300000, guid: f8087e7d561d48f09ef01c43fc35d435, type: 3}
+  - {fileID: 8300000, guid: 6556c90b01b540a590c4cf34e4cfa298, type: 3}
+  - {fileID: 8300000, guid: 79969f812bb74400a48a01113d2612cc, type: 3}
+  _gapSeconds: {x: 12, y: 30}
+  _goblinLayer: {fileID: 8300000, guid: 6a14a07a2fe54bcb904106ad2ddfe3fb, type: 3}
+  _spiderLayer: {fileID: 8300000, guid: 59c8cbad758c4113a26ed9796967e725, type: 3}
+  _undeadLayer: {fileID: 8300000, guid: 460ab018d82049a3ab6a9a0f0b8499b7, type: 3}
+  _layerFadeSeconds: 3
+  _exploreDuck: 0.55
+  _combatLoop: {fileID: 8300000, guid: 025f9ec8e6c042d58c0459f4009787d1, type: 3}
+  _combatFadeInSeconds: 0.75
+  _combatFadeOutSeconds: 3
+  _combatHoldSeconds: 2
+  _combatMinimumSeconds: 8
+  _ambienceLoop: {fileID: 8300000, guid: fe80b9033b4c4c6caf9136141b125d76, type: 3}
+  _ambienceLevel: 1

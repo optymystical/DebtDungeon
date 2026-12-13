@@ -10,6 +10,9 @@ namespace DebtDungeon.Player
         [SerializeField] private AbilityRunner _abilityRunner;
         [SerializeField] private CinemachineImpulseSource impulseSource;
 
+        [Header("Settings")]
+        [SerializeField] private float _impulseForce = 1;
+
         private void OnEnable()
         {
             _abilityRunner.PlayerAttacking += HandlePlayerAttacking;
@@ -28,7 +31,7 @@ namespace DebtDungeon.Player
         {
             if (impulseSource != null)
             {
-                impulseSource.GenerateImpulse();
+                impulseSource.GenerateImpulse(_impulseForce);
             }
         }
 

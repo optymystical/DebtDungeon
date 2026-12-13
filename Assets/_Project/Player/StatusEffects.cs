@@ -92,11 +92,14 @@ namespace DebtDungeon.Player
                     ApplyPoison(duration, Mathf.Max(1, Mathf.RoundToInt(magnitude)), source, sourceFaction);
                     break;
                 case StatusEffectType.Strengthened:
-                    ApplyStrengthened(duration, (int)magnitude);
+                    ApplyStrengthened(duration, stacks);
                     break;
                 case StatusEffectType.Weakened:
-                    ApplyWeakened(duration, (int)magnitude);
+                    ApplyWeakened(duration, stacks);
                     break;
+                default:
+                    // Dec 13: Chilled and Degraded (Core v1.19) only affect AI units; don't list them on the HUD.
+                    return;
             }
 
             _statusEffectTypes.Add(type);

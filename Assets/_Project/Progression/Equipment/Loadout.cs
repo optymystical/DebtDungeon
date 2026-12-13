@@ -6,7 +6,7 @@ namespace DebtDungeon.Progression
 {
     /// <summary>
     /// What a character is wearing, and the rules for changing it: own-archetype gear only, one item per slot,
-    /// no duplicate Affixes, and a burden cap of 2 steps. Applies each item's stat bonuses to the character's stats
+    /// no duplicate Affixes, and a burden cap of 3 steps (raised from 2 on Dec 9 for Heavy armor). Applies each item's stat bonuses to the character's stats
     /// while it's worn. Plain C# (no scene needed); the creator and the station both edit it.
     /// </summary>
     public class Loadout
@@ -15,7 +15,7 @@ namespace DebtDungeon.Progression
         public const float MoveSpeedPenaltyPerBurdenStep = 0.1f;
 
         /// <summary>Changes that would go over this many burden steps are refused.</summary>
-        public const int MaxBurdenSteps = 2;
+        public const int MaxBurdenSteps = 3;
 
         /// <summary>Burden cost of an Affix that doesn't fit in a free slot.</summary>
         public const int PaidAffixBurden = 1;
@@ -43,7 +43,7 @@ namespace DebtDungeon.Progression
         /// <summary>Total burden steps: item burden (armor weight) plus 1 per paid Affix.</summary>
         public int BurdenSteps => CalculateBurdenSteps();
 
-        /// <summary>Movement multiplier from burden: 1.0, 0.9 or 0.8.</summary>
+        /// <summary>Movement multiplier from burden: 1.0, 0.9, 0.8 or 0.7.</summary>
         public float MoveSpeedMultiplier => 1f - MoveSpeedPenaltyPerBurdenStep * BurdenSteps;
 
         /// <summary>The item in a single-item slot (Weapon, Armor, Foci, Shroud), or null if empty.</summary>

@@ -137,7 +137,9 @@ namespace DebtDungeon.Game
                 for (int x = 0; x < width; x++)
                 {
                     Color32 pixel = Unexplored;
-                    if (_fog.IsExplored(x, y))
+                    // Dec 10: tiles outside the floor's shape (an empty cell of a cave-like floor) stay blank, so
+                    // the map shows the floor's real outline instead of a filled rectangle
+                    if (_fog.IsExplored(x, y) && floor.IsOnFloor(new Vector2Int(x, y)))
                     {
                         // The fog only marks tiles it could see, so an explored non-walkable tile is a wall
                         if (!floor.IsWalkable(new Vector2Int(x, y)))
