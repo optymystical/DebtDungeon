@@ -627,7 +627,7 @@ namespace DebtDungeon.AI
             SpawnMimicEncounters(floor);
             SpawnGoblinCivilianHuts(floor);
             SpawnSpiderBroodSacs(floor);
-            //SpawnUndeadGraveyardsAndCrypts(floor);
+            SpawnUndeadGraveyardsAndCrypts(floor);
         }
 
         // QoL pass (Chris/Claude, Dec 6): a few strays in the Neutral chunks, mostly from the faction that has no
@@ -1023,83 +1023,83 @@ namespace DebtDungeon.AI
             }
         }
 
-        //private void SpawnUndeadGraveyardsAndCrypts(IFloorQuery floor)
-        //{
-        //    if (_undeadGraveyardPrefab != null && _maxUndeadGraveyardsPerFloor > 0)
-        //    {
-        //        List<Vector2Int> undeadChunks = new List<Vector2Int>();
-        //        IReadOnlyList<Vector2Int> minor = floor.GetChunkCells(Faction.Undead, ChunkIntensity.Minor);
-        //        IReadOnlyList<Vector2Int> major = floor.GetChunkCells(Faction.Undead, ChunkIntensity.Major);
-        //        if (minor != null)
-        //        {
-        //            undeadChunks.AddRange(minor);
-        //        }
-        //        if (major != null)
-        //        {
-        //            undeadChunks.AddRange(major);
-        //        }
+        private void SpawnUndeadGraveyardsAndCrypts(IFloorQuery floor)
+        {
+            if (_undeadGraveyardPrefab != null && _maxUndeadGraveyardsPerFloor > 0)
+            {
+                List<Vector2Int> undeadChunks = new List<Vector2Int>();
+                IReadOnlyList<Vector2Int> minor = floor.GetChunkCells(Faction.Undead, ChunkIntensity.Minor);
+                IReadOnlyList<Vector2Int> major = floor.GetChunkCells(Faction.Undead, ChunkIntensity.Major);
+                if (minor != null)
+                {
+                    undeadChunks.AddRange(minor);
+                }
+                if (major != null)
+                {
+                    undeadChunks.AddRange(major);
+                }
 
-        //        int placed = 0;
-        //        for (int attempt = 0; attempt < _maxUndeadGraveyardsPerFloor * 6 && placed < _maxUndeadGraveyardsPerFloor; attempt++)
-        //        {
-        //            if (undeadChunks.Count == 0)
-        //            {
-        //                break;
-        //            }
+                int placed = 0;
+                for (int attempt = 0; attempt < _maxUndeadGraveyardsPerFloor * 6 && placed < _maxUndeadGraveyardsPerFloor; attempt++)
+                {
+                    if (undeadChunks.Count == 0)
+                    {
+                        break;
+                    }
 
-        //            Vector2Int chunkCell = undeadChunks[UnityEngine.Random.Range(0, undeadChunks.Count)];
-        //            BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
-        //            Vector3 candidate = FindNearestWalkablePosition(GetWalkableChunkCenter(bounds), 5);
-        //            Vector2Int tileCell = floor.WorldToCell(candidate);
+                    Vector2Int chunkCell = undeadChunks[UnityEngine.Random.Range(0, undeadChunks.Count)];
+                    BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
+                    Vector3 candidate = FindNearestWalkablePosition(GetWalkableChunkCenter(bounds), 5);
+                    Vector2Int tileCell = floor.WorldToCell(candidate);
 
-        //            if (!IsValidFloorTile(floor, tileCell))
-        //            {
-        //                continue;
-        //            }
+                    if (!IsValidFloorTile(floor, tileCell))
+                    {
+                        continue;
+                    }
 
-        //            if (Physics2D.OverlapCircle(candidate, 0.75f, _obstacleMask) != null)
-        //            {
-        //                continue;
-        //            }
+                    if (Physics2D.OverlapCircle(candidate, 0.75f, _obstacleMask) != null)
+                    {
+                        continue;
+                    }
 
-        //            GameObject gyObj = Instantiate(_undeadGraveyardPrefab, candidate, Quaternion.identity);
-        //            if (gyObj.TryGetComponent(out UndeadGraveyard graveyard))
-        //            {
-        //                Vector3 rivalPos = FindRivalTargetPosition(Faction.Undead, candidate);
-        //                graveyard.Configure(
-        //                    floor,
-        //                    _factionData,
-        //                    _obstacleMask,
-        //                    rivalPos,
-        //                    CanSpawnForFaction,
-        //                    RegisterSpawnedUnit,
-        //                    PickWeightedResidentForFaction);
-        //                _activeUndeadGraveyards.Add(graveyard);
-        //                placed++;
-        //            }
-        //        }
-        //    }
+                    GameObject gyObj = Instantiate(_undeadGraveyardPrefab, candidate, Quaternion.identity);
+                    if (gyObj.TryGetComponent(out UndeadGraveyard graveyard))
+                    {
+                        Vector3 rivalPos = FindRivalTargetPosition(Faction.Undead, candidate);
+                        graveyard.Configure(
+                            floor,
+                            _factionData,
+                            _obstacleMask,
+                            rivalPos,
+                            CanSpawnForFaction,
+                            RegisterSpawnedUnit,
+                            PickWeightedResidentForFaction);
+                        _activeUndeadGraveyards.Add(graveyard);
+                        placed++;
+                    }
+                }
+            }
 
-        //    for (int i = 0; i < _activeUndeadCrypts.Count; i++)
-        //    {
-        //        UndeadCrypt crypt = _activeUndeadCrypts[i];
-        //        if (crypt == null)
-        //        {
-        //            continue;
-        //        }
+            for (int i = 0; i < _activeUndeadCrypts.Count; i++)
+            {
+                UndeadCrypt crypt = _activeUndeadCrypts[i];
+                if (crypt == null)
+                {
+                    continue;
+                }
 
-        //        Vector3 rivalPos = FindRivalTargetPosition(Faction.Undead, crypt.transform.position);
-        //        crypt.ConfigureFromFloor(
-        //            floor,
-        //            _factionData,
-        //            _obstacleMask,
-        //            rivalPos,
-        //            CanSpawnForFaction,
-        //            RegisterSpawnedUnit,
-        //            PickWeightedResidentForFaction,
-        //            _activeUndeadGraveyards);
-        //    }
-        //}
+                Vector3 rivalPos = FindRivalTargetPosition(Faction.Undead, crypt.transform.position);
+                crypt.ConfigureFromFloor(
+                    floor,
+                    _factionData,
+                    _obstacleMask,
+                    rivalPos,
+                    CanSpawnForFaction,
+                    RegisterSpawnedUnit,
+                    PickWeightedResidentForFaction,
+                    _activeUndeadGraveyards);
+            }
+        }
 
         private void SpawnMimicAt(IFloorQuery floor, Vector3 mimicPos)
         {
@@ -1258,8 +1258,8 @@ namespace DebtDungeon.AI
             _activeSpawners.RemoveAll(s => s == null || s.IsDestroyed);
             _activeMimics.RemoveAll(m => m == null);
             _activeSpiderPits.RemoveAll(p => p == null || p.IsDestroyed);
-            //_activeUndeadCrypts.RemoveAll(c => c == null || c.IsDestroyed);
-            //_activeUndeadGraveyards.RemoveAll(g => g == null || g.IsDestroyed);
+            _activeUndeadCrypts.RemoveAll(c => c == null || c.IsDestroyed);
+            _activeUndeadGraveyards.RemoveAll(g => g == null || g.IsDestroyed);
 
             foreach (KeyValuePair<Faction, List<FactionAI2D>> pair in _unitsByFaction)
             {
@@ -1408,14 +1408,14 @@ namespace DebtDungeon.AI
                     return pit.transform.position;
                 }
             }
-            //else if (faction == Faction.Undead)
-            //{
-            //    UndeadCrypt crypt = FindNearestUndeadCrypt(fallbackPos);
-            //    if (crypt != null)
-            //    {
-            //        return crypt.transform.position;
-            //    }
-            //}
+            else if (faction == Faction.Undead)
+            {
+                UndeadCrypt crypt = FindNearestUndeadCrypt(fallbackPos);
+                if (crypt != null)
+                {
+                    return crypt.transform.position;
+                }
+            }
 
             return fallbackPos;
         }
@@ -1466,28 +1466,28 @@ namespace DebtDungeon.AI
             return best;
         }
 
-        //private UndeadCrypt FindNearestUndeadCrypt(Vector3 fromPos)
-        //{
-        //    UndeadCrypt best = null;
-        //    float bestDistSq = float.MaxValue;
-        //    for (int i = 0; i < _activeUndeadCrypts.Count; i++)
-        //    {
-        //        UndeadCrypt c = _activeUndeadCrypts[i];
-        //        if (c == null || c.IsDestroyed)
-        //        {
-        //            continue;
-        //        }
+        private UndeadCrypt FindNearestUndeadCrypt(Vector3 fromPos)
+        {
+            UndeadCrypt best = null;
+            float bestDistSq = float.MaxValue;
+            for (int i = 0; i < _activeUndeadCrypts.Count; i++)
+            {
+                UndeadCrypt c = _activeUndeadCrypts[i];
+                if (c == null || c.IsDestroyed)
+                {
+                    continue;
+                }
 
-        //        float dSq = (c.transform.position - fromPos).sqrMagnitude;
-        //        if (dSq < bestDistSq)
-        //        {
-        //            bestDistSq = dSq;
-        //            best = c;
-        //        }
-        //    }
+                float dSq = (c.transform.position - fromPos).sqrMagnitude;
+                if (dSq < bestDistSq)
+                {
+                    bestDistSq = dSq;
+                    best = c;
+                }
+            }
 
-        //    return best;
-        //}
+            return best;
+        }
 
         private void AbortAndReleaseSquad(FactionRaidSettings cfg)
         {
@@ -1669,24 +1669,24 @@ namespace DebtDungeon.AI
                 }
             }
 
-            //if (sourceFaction != Faction.Undead && (_factionData == null || _factionData.IsHostile(sourceFaction, Faction.Undead)))
-            //{
-            //    for (int i = 0; i < _activeUndeadCrypts.Count; i++)
-            //    {
-            //        UndeadCrypt c = _activeUndeadCrypts[i];
-            //        if (c == null || c.IsDestroyed)
-            //        {
-            //            continue;
-            //        }
+            if (sourceFaction != Faction.Undead && (_factionData == null || _factionData.IsHostile(sourceFaction, Faction.Undead)))
+            {
+                for (int i = 0; i < _activeUndeadCrypts.Count; i++)
+                {
+                    UndeadCrypt c = _activeUndeadCrypts[i];
+                    if (c == null || c.IsDestroyed)
+                    {
+                        continue;
+                    }
 
-            //        float dist = Vector3.Distance(originPos, c.transform.position);
-            //        if (dist < bestMajorDist)
-            //        {
-            //            bestMajorDist = dist;
-            //            bestMajorTarget = c.transform.position;
-            //        }
-            //    }
-            //}
+                    float dist = Vector3.Distance(originPos, c.transform.position);
+                    if (dist < bestMajorDist)
+                    {
+                        bestMajorDist = dist;
+                        bestMajorTarget = c.transform.position;
+                    }
+                }
+            }
 
             if (bestMajorTarget == Vector3.zero && _currentFloor != null)
             {
