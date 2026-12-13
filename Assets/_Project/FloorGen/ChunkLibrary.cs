@@ -31,6 +31,15 @@ namespace DebtDungeon.FloorGen
         /// <summary>Picks a chunk for a cell. Falls back to a neutral 4-way; returns null only if there is none.</summary>
         public ChunkDefinition Pick(FloorCell cell, System.Random random)
         {
+            return Pick(cell, random, null);
+        }
+
+        /// <summary>
+        /// Same, but prefers chunks this floor hasn't used yet (Beta: areas feel less repetitive). A chunk repeats only
+        /// once every fitting chunk is already on the floor. Pass null to pick from all fitting chunks.
+        /// </summary>
+        public ChunkDefinition Pick(FloorCell cell, System.Random random, HashSet<ChunkDefinition> usedOnFloor)
+        {
             List<ChunkDefinition> options = new List<ChunkDefinition>();
             foreach (ChunkDefinition chunk in _chunks)
             {
@@ -59,10 +68,38 @@ namespace DebtDungeon.FloorGen
                 return null;
             }
 
+            ChunkDefinition picked = PickFresh(options, random, usedOnFloor);
+            if (usedOnFloor != null)
+            {
+                usedOnFloor.Add(picked);
+            }
+
+            return picked;
+        }
+
+        // Picks from the options this floor hasn't used yet; if every option is used already, picks from all of them
+        private static ChunkDefinition PickFresh(List<ChunkDefinition> options, System.Random random, HashSet<ChunkDefinition> usedOnFloor)
+        {
+            if (usedOnFloor != null)
+            {
+                List<ChunkDefinition> fresh = new List<ChunkDefinition>();
+                foreach (ChunkDefinition option in options)
+                {
+                    if (!usedOnFloor.Contains(option))
+                    {
+                        fresh.Add(option);
+                    }
+                }
+
+                if (fresh.Count > 0)
+                {
+                    return fresh[random.Next(fresh.Count)];
+                }
+            }
+
             return options[random.Next(options.Count)];
         }
 
-        /// <summary>Picks a chunk for every cell. Uses its own random from the seed, so library changes never change the layout.</summary>
         /// <summary>Picks a chunk for every cell. Uses its own random from the seed, so library changes never change the layout.</summary>
         public ChunkDefinition[,] PickAll(FloorCell[,] cells, int seed)
         {
@@ -77,6 +114,7 @@ namespace DebtDungeon.FloorGen
         {
             System.Random random = new System.Random(seed);
             ChunkDefinition[,] chunks = new ChunkDefinition[cells.GetLength(0), cells.GetLength(1)];
+            HashSet<ChunkDefinition> usedOnFloor = new HashSet<ChunkDefinition>();
 
             foreach (FloorCell cell in cells)
             {
@@ -86,7 +124,7 @@ namespace DebtDungeon.FloorGen
                     continue;
                 }
 
-                chunks[cell.Coord.x, cell.Coord.y] = Pick(cell, random);
+                chunks[cell.Coord.x, cell.Coord.y] = Pick(cell, random, usedOnFloor);
             }
 
             return chunks;

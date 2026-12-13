@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using DebtDungeon.Core;
+using System.Collections.Generic;
 
 namespace DebtDungeon.FloorGen.Tests
 {
@@ -70,6 +72,57 @@ namespace DebtDungeon.FloorGen.Tests
                 ChunkDefinition chunk = AssetDatabase.LoadAssetAtPath<ChunkDefinition>(path);
                 Assert.IsTrue(_library.Contains(chunk), path + " isn't in " + _library.name + ".");
             }
+        }
+
+        // More neutral chunk variants (acceptance): a floor repeats a neutral chunk only once every 4-way neutral is used
+        [Test]
+        public void Floors_RarelyRepeatANeutralChunk_Over50Seeds()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                int fourWayNeutrals = CountFourWayNeutralChunks(depth.Chunks);
+
+                for (int seed = 0; seed < SeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout = new FloorLayoutGenerator(depth.Layout, seed);
+                    FloorCell[,] cells = layout.Generate();
+                    depth.Chunks.PickRooms(layout.Rooms, cells, seed);
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, layout.Rooms, seed);
+
+                    int placed = 0;
+                    HashSet<ChunkDefinition> distinct = new HashSet<ChunkDefinition>();
+                    foreach (ChunkDefinition chunk in chunks)
+                    {
+                        if (chunk != null && chunk.Owner == Faction.Neutral && !chunk.IsSpawnChunk)
+                        {
+                            placed++;
+                            distinct.Add(chunk);
+                        }
+                    }
+
+                    // Every 4-way neutral fits any neutral cell, so repeats can only start after all of them are on the floor
+                    int repeats = placed - distinct.Count;
+                    Assert.LessOrEqual(repeats, Mathf.Max(0, placed - fourWayNeutrals),
+                                       repeats + " repeated neutral chunks out of " + placed + " on " + depth.name + " seed " + seed);
+                }
+            }
+        }
+
+        private static int CountFourWayNeutralChunks(ChunkLibrary library)
+        {
+            int count = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:ChunkDefinition"))
+            {
+                ChunkDefinition chunk = AssetDatabase.LoadAssetAtPath<ChunkDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                if (library.Contains(chunk) && chunk.Owner == Faction.Neutral && !chunk.IsSpawnChunk
+                    && !chunk.IsMultiCell && chunk.Openings == Direction.All)
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
     }
 }
