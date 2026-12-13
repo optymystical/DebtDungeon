@@ -326,6 +326,71 @@ namespace DebtDungeon.FloorGen.Tests
             }
         }
 
+        // Multi-cell rooms (acceptance): with rooms on, every floor of the run is walkable from the start to every spawn
+        // point on the stamped tiles, and room chunks really appear. Runs the full pipeline, rooms included.
+        [Test]
+        public void EveryFloor_WithRooms_IsWalkableToEverySpawnPoint_Over20Seeds()
+        {
+            int roomChunksPlaced = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < SeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout = new FloorLayoutGenerator(depth.Layout, seed);
+                    FloorCell[,] cells = layout.Generate();
+                    depth.Chunks.PickRooms(layout.Rooms, cells, seed);
+                    ChunkDefinition[,] chunks = depth.Chunks.PickAll(cells, layout.Rooms, seed);
+                    FloorStamper stamper = new FloorStamper(_floor, _walls, _plugTile);
+                    stamper.Stamp(cells, chunks);
+                    stamper.StampRooms(layout.Rooms, cells);
+                    FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, layout.Rooms, _floor, _walls, seed);
+                    FloorQuery floor = new FloorQuery(cells, layout.StartCell, _floor, _walls, markers, depth.Layout.WaterSpeedMultiplier, depth.Depth);
+
+                    foreach (FloorRoom room in layout.Rooms)
+                    {
+                        if (room.Chunk != null)
+                        {
+                            roomChunksPlaced++;
+                        }
+                    }
+
+                    HashSet<Vector2Int> reached = FloodWalkable(floor, floor.WorldToCell(floor.PlayerStart));
+                    foreach (SpawnPoint point in markers.SpawnPoints)
+                    {
+                        Assert.IsTrue(reached.Contains(floor.WorldToCell(point.Position)),
+                                      point.Type + " at " + point.Position + " can't be reached on " + depth.name + " seed " + seed);
+                    }
+                }
+            }
+
+            Assert.Greater(roomChunksPlaced, 0, "No multi-cell chunk was placed; check Multi Cell Room Chance on the floor configs.");
+        }
+
+        // Breadth-first search over walkable tiles (up, down, left, right), the same way a unit can walk
+        private static HashSet<Vector2Int> FloodWalkable(FloorQuery floor, Vector2Int start)
+        {
+            HashSet<Vector2Int> reached = new HashSet<Vector2Int>();
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            reached.Add(start);
+            queue.Enqueue(start);
+
+            while (queue.Count > 0)
+            {
+                Vector2Int current = queue.Dequeue();
+                foreach (Direction direction in DirectionHelper.Cardinals)
+                {
+                    Vector2Int next = current + DirectionHelper.ToOffset(direction);
+                    if (floor.IsWalkable(next) && reached.Add(next))
+                    {
+                        queue.Enqueue(next);
+                    }
+                }
+            }
+
+            return reached;
+        }
+
         // Traps card: traps roll their chance at generation. Chance 0 places none; chance 1 places them
         [Test]
         public void TrapChance_ZeroPlacesNone_OnePlacesTraps()
