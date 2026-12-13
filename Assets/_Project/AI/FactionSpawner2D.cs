@@ -326,7 +326,7 @@ namespace DebtDungeon.AI
             }
 
             Vector2 spawnPosition = FindWalkableSpawnPoint();
-            GameObject unitObject = Instantiate(selectedPrefab, spawnPosition, Quaternion.identity);
+            GameObject unitObject = UnitPoolManager.Spawn(selectedPrefab, spawnPosition, Quaternion.identity);
 
             if (TryGetComponent(out SpawnerAnimator2D spawnerAnim))
             {

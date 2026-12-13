@@ -98,7 +98,7 @@ namespace DebtDungeon.AI
             }
 
             Vector3 spawnPos = FindValidPointAround(1.25f);
-            GameObject necroObj = Instantiate(_necromancerPrefab, spawnPos, Quaternion.identity);
+            GameObject necroObj = UnitPoolManager.Spawn(_necromancerPrefab, spawnPos, Quaternion.identity);
 
             if (necroObj.TryGetComponent(out CombatAgent2D combat) && _necromancerConfig != null)
             {
@@ -189,7 +189,7 @@ namespace DebtDungeon.AI
                     }
 
                     Vector3 spawnPos = FindValidPointAround(_raiseRadius);
-                    GameObject unitObj = Instantiate(prefab, spawnPos, Quaternion.identity);
+                    GameObject unitObj = UnitPoolManager.Spawn(prefab, spawnPos, Quaternion.identity);
 
                     if (unitObj.TryGetComponent(out CombatAgent2D combat) && config != null)
                     {
@@ -222,6 +222,7 @@ namespace DebtDungeon.AI
             }
 
             _isDestroyed = true;
+            GameEvents.RaiseSideStructureDestroyed(Faction.Undead, transform.position);
             Destroy(gameObject, 0.15f);
         }
 

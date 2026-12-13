@@ -1,6 +1,7 @@
-using UnityEngine;
-using System;
 using DebtDungeon.Core;
+using System;
+using UnityEngine;
+using static UnityEditor.PlayerSettings;
 
 namespace DebtDungeon.AI
 {
@@ -168,7 +169,7 @@ namespace DebtDungeon.AI
                 return null;
             }
 
-            GameObject obj = Instantiate(_spiderlingPrefab, position, Quaternion.identity);
+            GameObject obj = UnitPoolManager.Spawn(_spiderlingPrefab, position, Quaternion.identity);
 
             if (obj.TryGetComponent(out CombatAgent2D combat) && _spiderlingConfig != null)
             {

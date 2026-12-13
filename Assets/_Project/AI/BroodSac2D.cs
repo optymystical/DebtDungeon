@@ -165,6 +165,7 @@ namespace DebtDungeon.AI
                 }
             }
 
+            GameEvents.RaiseSideStructureDestroyed(_faction, transform.position);
             Destroy(gameObject, 0.1f);
         }
 
@@ -214,7 +215,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            GameObject obj = Instantiate(_spiderlingPrefab, pos, Quaternion.identity);
+            GameObject obj = UnitPoolManager.Spawn(_spiderlingPrefab, pos, Quaternion.identity);
             if (obj.TryGetComponent(out CombatAgent2D combat) && _spiderlingConfig != null)
             {
                 combat.Initialize(_spiderlingConfig);
