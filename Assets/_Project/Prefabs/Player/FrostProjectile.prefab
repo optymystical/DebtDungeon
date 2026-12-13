@@ -204,5 +204,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.FrostProjectile
   _frostDefinition: {fileID: 11400000, guid: 2bfc1104dcf15654a967f320f725de42, type: 2}
-  _frostbiteDefinition: {fileID: 0}
+  _frostbiteDefinition: {fileID: 11400000, guid: a96beb47492953b449f2e01bd722630f, type: 2}
   _player: {fileID: 707825229474092213, guid: 3e026a5421e806447a73524dd59fa970, type: 3}

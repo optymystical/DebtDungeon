@@ -38,6 +38,10 @@ namespace DebtDungeon.Player
         [Tooltip("How much damage Melt does when a melted enemy attacks.")]
         [SerializeField, Min(0)] private int _meltDamage;
 
+        [Header("Ignition: offense")]
+        [Tooltip("How much extra damage Flame does on Burning targets.")]
+        [SerializeField, Min(0)] private int _ignitionDamage;
+
         public int AccuracyBonusAfterHit => _accuracyBonusAfterHit;
         public float BonusWindow => _bonusWindow;
         public int MeleeAccuracyAgainstYou => _meleeAccuracyAgainstYou;
@@ -45,5 +49,6 @@ namespace DebtDungeon.Player
         public float DodgeDistanceMultiplier => _dodgeDistanceMultiplier;
         public int MaxFrostbiteStacks => _maxFrostbiteStacks;
         public int MeltDamage => _meltDamage;
+        public int IgnitionDamage => _ignitionDamage;
     }
 }

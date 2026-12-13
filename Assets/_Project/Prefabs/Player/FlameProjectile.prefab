@@ -204,4 +204,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.FlameProjectile
   _flameDefinition: {fileID: 11400000, guid: 2937e3070bb971e49926359d51261de1, type: 2}
-  _player: {fileID: 707825229474092213, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
+  _ignitionDefinition: {fileID: 11400000, guid: 9e9513dcbfab19b418cfe47b91c0e338, type: 2}

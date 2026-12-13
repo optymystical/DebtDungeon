@@ -1,7 +1,6 @@
 using DebtDungeon.Core;
 using System.Collections.Generic;
 using UnityEngine;
-using static PlasticGui.WorkspaceWindow.Merge.MergeInProgress;
 
 namespace DebtDungeon.Player
 {

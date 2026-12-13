@@ -21,7 +21,7 @@ MonoBehaviour:
   _energyCost: 10
   _windup: 0.2
   _projectilePrefab: {fileID: 6304364101010127204, guid: e130b9229acaadf4c9b462cd1e38e3aa, type: 3}
-  _speed: 12
+  _speed: 15
   _lifetime: 5
   _baseDamage: 10
   _scalingStat: 3

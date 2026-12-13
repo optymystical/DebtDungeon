@@ -17,6 +17,7 @@ namespace DebtDungeon.Player
                 IStatusReceiver receiver = targetHealth.GetComponent<IStatusReceiver>();
                 if (receiver != null)
                 {
+                    // TODO: replace Poisoned w/ Stained status, once added in Core
                     receiver.ApplyStatus(StatusEffectType.Poisoned, _globDefinition.StainDuration,
                         _globDefinition.DamagePerTick, _user, Faction.Player, 1);
 
