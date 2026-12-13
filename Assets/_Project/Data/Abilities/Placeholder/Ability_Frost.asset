@@ -18,12 +18,12 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _kind: 2
   _cooldown: 3
-  _energyCost: 10
+  _energyCost: 15
   _windup: 0.2
   _projectilePrefab: {fileID: 2977885292770882149, guid: b1ff600fc84aa934098b63302054046f, type: 3}
   _speed: 10
   _lifetime: 5
-  _baseDamage: 10
+  _baseDamage: 15
   _scalingStat: 4
   _slowDuration: 5
   _slowIncrement: 0.25

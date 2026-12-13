@@ -22,7 +22,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2937e3070bb971e49926359d51261de1, type: 2}
     _replacedAbility: {fileID: 0}
   - _grantedAbilities:
-    - {fileID: 11400000, guid: 3bfff506d03c41149b3050314749b4f4, type: 2}
+    - {fileID: 11400000, guid: 9e9513dcbfab19b418cfe47b91c0e338, type: 2}
     _replacedAbility: {fileID: 0}
   - _grantedAbilities:
     - {fileID: 11400000, guid: 3bfff506d03c41149b3050314749b4f4, type: 2}

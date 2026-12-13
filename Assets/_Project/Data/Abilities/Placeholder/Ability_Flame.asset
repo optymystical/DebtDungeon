@@ -18,14 +18,14 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _kind: 2
   _cooldown: 3
-  _energyCost: 10
+  _energyCost: 15
   _windup: 0.2
   _projectilePrefab: {fileID: 6304364101010127204, guid: e130b9229acaadf4c9b462cd1e38e3aa, type: 3}
   _speed: 15
   _lifetime: 5
-  _baseDamage: 10
+  _baseDamage: 15
   _scalingStat: 3
-  _burnDuration: 6
+  _burnDuration: 5
   _damagePerTick: 2
   _flameCastClip: {fileID: 8300000, guid: b21e8056b90e6a243aaecc62cf13a161, type: 3}
   _flameHitClip: {fileID: 8300000, guid: d26ce85551b55b04aa5ef4f24f61afb2, type: 3}

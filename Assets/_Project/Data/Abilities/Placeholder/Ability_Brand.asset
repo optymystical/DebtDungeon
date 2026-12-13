@@ -28,4 +28,4 @@ MonoBehaviour:
   _chillModifier: 0
   _meltDamage: 0
   _ignitionDamage: 0
-  _brandDuration: 3
+  _brandDuration: 5
