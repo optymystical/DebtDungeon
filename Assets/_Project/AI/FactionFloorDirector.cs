@@ -363,6 +363,7 @@ namespace DebtDungeon.AI
         private void HandleFloorGenerated(IFloorQuery floor)
         {
             _currentFloor = floor;
+            PlayerFlowField.SetFloor(floor);
             ResetAllRaidTimers();
 
             CleanupPreviousFloorEntities();
@@ -401,7 +402,7 @@ namespace DebtDungeon.AI
                 {
                     if (roster[i] != null)
                     {
-                        Destroy(roster[i].gameObject);
+                        UnitPoolManager.Despawn(roster[i].gameObject);
                     }
                 }
             }
@@ -592,6 +593,77 @@ namespace DebtDungeon.AI
                     pit.SetSpawnIntervalMultiplier(spawnIntervalMult);
                 }
 
+                // Core v1.18: place faction side structures at FloorGen SideStructure markers
+                int placedHuts = 0;
+                int placedSacs = 0;
+                int placedGraveyards = 0;
+
+                for (int i = 0; i < spawnPoints.Count; i++)
+                {
+                    SpawnPoint sp = spawnPoints[i];
+                    if (sp.Type != SpawnPointType.SideStructure)
+                    {
+                        continue;
+                    }
+
+                    Vector3 safePos = FindNearestWalkablePosition(sp.Position, 5);
+                    Vector3 rivalPos = FindRivalTargetPosition(sp.Faction, safePos);
+
+                    if (sp.Faction == Faction.Goblin && _goblinCivilianHutPrefab != null && placedHuts < _maxGoblinCivilianHuts)
+                    {
+                        GameObject hutObj = Instantiate(_goblinCivilianHutPrefab, safePos, Quaternion.identity);
+                        if (hutObj.TryGetComponent(out GoblinCivilianHut hut))
+                        {
+                            int maxCivs = Mathf.Max(1, GetPacingForCurrentFloor().MaxGoblinCivilians);
+                            hut.Configure(
+                                floor,
+                                _factionData,
+                                _obstacleMask,
+                                () => _activeGoblinCivilians.Count < maxCivs,
+                                RegisterGoblinCivilian);
+                            hut.SetSpawnIntervalMultiplier(spawnIntervalMult);
+                            _activeGoblinCivilianHuts.Add(hut);
+                            placedHuts++;
+                        }
+                    }
+                    else if (sp.Faction == Faction.Spider && _spiderBroodSacPrefab != null && placedSacs < _maxBroodSacsPerFloor)
+                    {
+                        GameObject sacObj = Instantiate(_spiderBroodSacPrefab, safePos, Quaternion.identity);
+                        if (sacObj.TryGetComponent(out BroodSac2D sac))
+                        {
+                            SpiderPitSpawner nearestPit = FindNearestSpiderPit(safePos);
+                            sac.SetupFromPit(
+                                nearestPit,
+                                floor,
+                                _factionData,
+                                _obstacleMask,
+                                rivalPos,
+                                CanSpawnForFaction,
+                                RegisterSpawnedUnit,
+                                PickWeightedResidentForFaction);
+                            placedSacs++;
+                        }
+                    }
+                    else if (sp.Faction == Faction.Undead && _undeadGraveyardPrefab != null && placedGraveyards < _maxUndeadGraveyardsPerFloor)
+                    {
+                        GameObject gyObj = Instantiate(_undeadGraveyardPrefab, safePos, Quaternion.identity);
+                        if (gyObj.TryGetComponent(out UndeadGraveyard graveyard))
+                        {
+                            graveyard.Configure(
+                                floor,
+                                _factionData,
+                                _obstacleMask,
+                                rivalPos,
+                                CanSpawnForFaction,
+                                RegisterSpawnedUnit,
+                                PickWeightedResidentForFaction);
+                            graveyard.SetSpawnIntervalMultiplier(spawnIntervalMult);
+                            _activeUndeadGraveyards.Add(graveyard);
+                            placedGraveyards++;
+                        }
+                    }
+                }
+
                 // Place standalone enemies on verified walkable tiles
                 for (int i = 0; i < spawnPoints.Count; i++)
                 {
@@ -640,7 +712,7 @@ namespace DebtDungeon.AI
                         continue;
                     }
 
-                    GameObject unitObj = Instantiate(prefab, safeSpawnPos, Quaternion.identity);
+                    GameObject unitObj = UnitPoolManager.Spawn(prefab, safeSpawnPos, Quaternion.identity);
 
                     CombatAgent2D combat = unitObj.GetComponent<CombatAgent2D>();
                     if (combat != null && config != null)
@@ -878,7 +950,7 @@ namespace DebtDungeon.AI
 
         private void SpawnGoblinCivilianHuts(IFloorQuery floor)
         {
-            if (_goblinCivilianHutPrefab == null || _maxGoblinCivilianHuts <= 0)
+            if (_goblinCivilianHutPrefab == null || _activeGoblinCivilianHuts.Count >= _maxGoblinCivilianHuts)
             {
                 return;
             }
@@ -903,8 +975,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            int placed = 0;
-            for (int attempt = 0; attempt < _maxGoblinCivilianHuts * 6 && placed < _maxGoblinCivilianHuts; attempt++)
+            for (int attempt = 0; attempt < _maxGoblinCivilianHuts * 6 && _activeGoblinCivilianHuts.Count < _maxGoblinCivilianHuts; attempt++)
             {
                 Vector2Int chunkCell = goblinChunks[UnityEngine.Random.Range(0, goblinChunks.Count)];
                 BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
@@ -947,7 +1018,6 @@ namespace DebtDungeon.AI
                         RegisterGoblinCivilian);
                     hut.SetSpawnIntervalMultiplier(pacing.SpawnIntervalMultiplier);
                     _activeGoblinCivilianHuts.Add(hut);
-                    placed++;
                 }
             }
         }
@@ -1025,7 +1095,8 @@ namespace DebtDungeon.AI
 
         private void SpawnSpiderBroodSacs(IFloorQuery floor)
         {
-            if (_spiderBroodSacPrefab == null || _maxBroodSacsPerFloor <= 0)
+            int existingSacs = FindObjectsByType<BroodSac2D>(FindObjectsSortMode.None).Length;
+            if (_spiderBroodSacPrefab == null || existingSacs >= _maxBroodSacsPerFloor)
             {
                 return;
             }
@@ -1048,7 +1119,7 @@ namespace DebtDungeon.AI
             }
 
             int placed = 0;
-            for (int attempt = 0; attempt < _maxBroodSacsPerFloor * 6 && placed < _maxBroodSacsPerFloor; attempt++)
+            for (int attempt = 0; attempt < _maxBroodSacsPerFloor * 6 && existingSacs + placed < _maxBroodSacsPerFloor; attempt++)
             {
                 Vector2Int chunkCell = spiderChunks[UnityEngine.Random.Range(0, spiderChunks.Count)];
                 BoundsInt bounds = floor.GetChunkTileBounds(chunkCell);
@@ -1089,7 +1160,7 @@ namespace DebtDungeon.AI
         {
             float spawnIntervalMult = GetPacingForCurrentFloor().SpawnIntervalMultiplier;
 
-            if (_undeadGraveyardPrefab != null && _maxUndeadGraveyardsPerFloor > 0)
+            if (_undeadGraveyardPrefab != null && _activeUndeadGraveyards.Count < _maxUndeadGraveyardsPerFloor)
             {
                 List<Vector2Int> undeadChunks = new List<Vector2Int>();
                 IReadOnlyList<Vector2Int> minor = floor.GetChunkCells(Faction.Undead, ChunkIntensity.Minor);
@@ -1103,8 +1174,7 @@ namespace DebtDungeon.AI
                     undeadChunks.AddRange(major);
                 }
 
-                int placed = 0;
-                for (int attempt = 0; attempt < _maxUndeadGraveyardsPerFloor * 6 && placed < _maxUndeadGraveyardsPerFloor; attempt++)
+                for (int attempt = 0; attempt < _maxUndeadGraveyardsPerFloor * 6 && _activeUndeadGraveyards.Count < _maxUndeadGraveyardsPerFloor; attempt++)
                 {
                     if (undeadChunks.Count == 0)
                     {
@@ -1140,7 +1210,6 @@ namespace DebtDungeon.AI
                             PickWeightedResidentForFaction);
                         graveyard.SetSpawnIntervalMultiplier(spawnIntervalMult);
                         _activeUndeadGraveyards.Add(graveyard);
-                        placed++;
                     }
                 }
             }

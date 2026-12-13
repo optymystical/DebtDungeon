@@ -36,6 +36,7 @@ namespace DebtDungeon.AI
         private CivilianState _state = CivilianState.Wander;
         private float _wanderWaitTimer;
         private float _scanTimer;
+        private float _steerFlip = 1f;
 
         public CivilianState State => _state;
         public bool IsAlive => _health != null && _health.IsAlive;
@@ -45,7 +46,8 @@ namespace DebtDungeon.AI
         {
             _agent = GetComponent<CombatAgent2D>();
             _health = GetComponent<Health>();
-            _rb = GetComponent<Rigidbody2D>();           
+            _rb = GetComponent<Rigidbody2D>();
+            _steerFlip = UnityEngine.Random.value < 0.5f ? 1f : -1f;
         }
 
         private void OnEnable()
@@ -64,12 +66,21 @@ namespace DebtDungeon.AI
             }
         }
 
+        public void ResetForPool()
+        {
+            _state = CivilianState.Wander;
+            _assignedBarracks = null;
+            _wanderWaitTimer = 0f;
+            _scanTimer = 0f;
+        }
+
         public void Initialize(IFloorQuery floor, FactionData factionData, LayerMask obstacleMask, Vector3 homeHutPos)
         {
             _floor = floor;
             _factionData = factionData;
             _obstacleMask = obstacleMask;
             _homeHutPos = homeHutPos;
+            _state = CivilianState.Wander;
             PickNewWanderPoint();
         }
 
@@ -120,7 +131,7 @@ namespace DebtDungeon.AI
             _scanTimer -= Time.deltaTime;
             if (_scanTimer <= 0f)
             {
-                _scanTimer = 0.25f;
+                _scanTimer = 0.35f;
                 CheckForThreats();
             }
 
@@ -197,7 +208,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            MoveToward(_moveTarget, _wanderSpeed);
+            MoveTowardSimple(_moveTarget, _wanderSpeed);
         }
 
         private void UpdateMoveToBarracks(float speed, bool recruitOnArrival)
@@ -229,12 +240,35 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            MoveToward(barracksPos, speed);
+            MoveTowardSimple(barracksPos, speed);
         }
 
-        private void MoveToward(Vector3 target, float speed)
+        // Simple wall-feeler steering (no A* pathfinding)
+        private void MoveTowardSimple(Vector3 target, float speed)
         {
-            Vector2 dir = ((Vector2)target - (Vector2)transform.position).normalized;
+            Vector2 origin = transform.position;
+            Vector2 dir = ((Vector2)target - origin).normalized;
+
+            if (_obstacleMask.value != 0 && Physics2D.CircleCast(origin, 0.28f, dir, 0.9f, _obstacleMask))
+            {
+                Vector2 leftProbe = Quaternion.Euler(0f, 0f, 45f * _steerFlip) * dir;
+                Vector2 rightProbe = Quaternion.Euler(0f, 0f, -45f * _steerFlip) * dir;
+
+                if (!Physics2D.CircleCast(origin, 0.28f, leftProbe, 0.9f, _obstacleMask))
+                {
+                    dir = leftProbe;
+                }
+                else if (!Physics2D.CircleCast(origin, 0.28f, rightProbe, 0.9f, _obstacleMask))
+                {
+                    dir = rightProbe;
+                }
+                else
+                {
+                    _steerFlip = -_steerFlip;
+                    dir = Quaternion.Euler(0f, 0f, 90f * _steerFlip) * dir;
+                }
+            }
+
             _rb.linearVelocity = dir * speed;
             if (Mathf.Abs(dir.x) > 0.05f && TryGetComponent(out SpriteRenderer sr))
             {

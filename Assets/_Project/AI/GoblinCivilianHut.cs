@@ -106,7 +106,7 @@ namespace DebtDungeon.AI
         private void SpawnCivilian()
         {
             Vector3 spawnPos = FindWalkablePointAround(_spawnRadius);
-            GameObject obj = Instantiate(_civilianPrefab, spawnPos, Quaternion.identity);
+            GameObject obj = UnitPoolManager.Spawn(_civilianPrefab, spawnPos, Quaternion.identity);
 
             if (obj.TryGetComponent(out CombatAgent2D combat) && _civilianConfig != null)
             {
@@ -128,6 +128,7 @@ namespace DebtDungeon.AI
             }
 
             _isDestroyed = true;
+            GameEvents.RaiseSideStructureDestroyed(Faction.Goblin, transform.position);
             Destroy(gameObject, 0.15f);
         }
 

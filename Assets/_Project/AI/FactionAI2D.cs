@@ -72,6 +72,14 @@ namespace DebtDungeon.AI
         [Tooltip("How long an enemy searches the player's last seen position after losing line of sight.")]
         [SerializeField, Min(0.5f)] private float _searchDuration = 3.0f;
 
+        [Header("Performance (30 FPS WebGL & Beta Pass)")]
+        [Tooltip("Units beyond this distance from the player update AI less frequently.")]
+        [SerializeField, Min(6f)] private float _nearPlayerActiveRadius = 15f;
+        [Tooltip("AI think interval (seconds) when out of player sight/range.")]
+        [SerializeField, Range(0.1f, 0.5f)] private float _distantTickInterval = 0.25f;
+        [Tooltip("Skip A* pathfinding and use fast wall-feeler steering (auto-enabled on Spiderlings).")]
+        [SerializeField] private bool _useSimpleSteering;
+
         [Header("Pathing")]
         [SerializeField] private float _waypointTolerance = 0.35f;
         [SerializeField] private float _repathThresholdDistance = 2.5f;
@@ -170,6 +178,7 @@ namespace DebtDungeon.AI
         private bool _searchLookedLeft;
         private float _ambushBurstTimer;
         private float _flankSign = 1f;
+        private float _distantAiTimer;
 
         private const float PlayerCombatPingInterval = 1.0f;
         private float _playerCombatPingTimer;
@@ -254,6 +263,11 @@ namespace DebtDungeon.AI
             _agent = GetComponent<CombatAgent2D>();
             EnsureValidObstacleMask();
 
+            if (TryGetComponent(out SpiderlingGrowth _))
+            {
+                _useSimpleSteering = true;
+            }
+
             _targetFilter = new ContactFilter2D
             {
                 useLayerMask = true,
@@ -281,9 +295,30 @@ namespace DebtDungeon.AI
             }
         }
 
+        public void ResetForPool()
+        {
+            _currentState = AIState.Wander;
+            _currentTarget = null;
+            _ignoredTarget = null;
+            _ignoreTargetUntil = 0f;
+            _isRaiding = false;
+            _isRallying = false;
+            _raidArrived = false;
+            _isTelegraphing = false;
+            _telegraphTimer = 0f;
+            _backstepTimer = 0f;
+            _desiredVelocity = Vector2.zero;
+            _waypoints.Clear();
+            _waypointIndex = 0;
+            _lastPathTargetPos = new Vector2(float.MaxValue, float.MaxValue);
+            _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
+            ClearRangedTelegraphs();
+        }
+
         private void Start()
         {
             _cohesionTimer = UnityEngine.Random.Range(0f, 0.25f);
+            _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
             _flankSign = UnityEngine.Random.value < 0.5f ? 1f : -1f;
 
             if (!_hasSpawnAnchor)
@@ -384,6 +419,11 @@ namespace DebtDungeon.AI
             _chaseSpeedMultiplier = Mathf.Clamp(multiplier, 0.4f, 1.5f);
         }
 
+        public void SetSimpleSteering(bool enabled)
+        {
+            _useSimpleSteering = enabled;
+        }
+
         public void SetFloorQuery(IFloorQuery floor)
         {
             _floor = floor;
@@ -479,6 +519,17 @@ namespace DebtDungeon.AI
                    Vector2.Distance(transform.position, _rallyPoint) <= tolerance;
         }
 
+        private bool IsNearPlayer()
+        {
+            if (!PlayerFlowField.HasValidPlayer)
+            {
+                return true;
+            }
+
+            float maxDistSq = _nearPlayerActiveRadius * _nearPlayerActiveRadius;
+            return ((Vector2)transform.position - PlayerFlowField.PlayerPosition).sqrMagnitude <= maxDistSq;
+        }
+
         private void Update()
         {
             if (!IsAlive)
@@ -487,16 +538,32 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            _repathTimer -= Time.deltaTime;
-            _scanTimer -= Time.deltaTime;
+            // Units out of player sight/range update AI decisions at 4 Hz instead of 60 Hz
+            bool nearPlayer = IsNearPlayer() || _currentState == AIState.Attack || _isTelegraphing;
+            float dt = Time.deltaTime;
+
+            if (!nearPlayer)
+            {
+                _distantAiTimer -= dt;
+                if (_distantAiTimer > 0f)
+                {
+                    return;
+                }
+
+                dt = _distantTickInterval;
+                _distantAiTimer = _distantTickInterval;
+            }
+
+            _repathTimer -= dt;
+            _scanTimer -= dt;
 
             EvaluateStateTransitions();
-            NotifyPlayerInCombat();
-            ExecuteStateLogic();
+            NotifyPlayerInCombat(dt);
+            ExecuteStateLogic(dt);
 
             // Stealth clock: counts while the unit stands still on patrol, resets the moment it moves or engages
             bool standingStill = _currentState == AIState.Wander && _desiredVelocity.sqrMagnitude < 0.01f;
-            _stillTimer = standingStill ? _stillTimer + Time.deltaTime : 0f;
+            _stillTimer = standingStill ? _stillTimer + dt : 0f;
         }
 
         private void FixedUpdate()
@@ -701,7 +768,7 @@ namespace DebtDungeon.AI
             }
         }
 
-        private void ExecuteStateLogic()
+        private void ExecuteStateLogic(float dt)
         {
             float moveSpeed = _agent.Stats != null ? _agent.Stats.MoveSpeed : 3.5f;
 
@@ -726,8 +793,7 @@ namespace DebtDungeon.AI
 
                         if (_targetGoldDrop != null)
                         {
-                            UpdatePathfinding(_targetGoldDrop.transform.position);
-                            _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.8f);
+                            _desiredVelocity = SteerToward(_targetGoldDrop.transform.position, dt) * (moveSpeed * 0.8f);
 
                             if (Vector2.Distance(transform.position, _targetGoldDrop.transform.position) <= 0.65f)
                             {
@@ -743,7 +809,7 @@ namespace DebtDungeon.AI
                     // Idle pause at destination
                     if (_pauseTimer > 0f)
                     {
-                        _pauseTimer -= Time.deltaTime;
+                        _pauseTimer -= dt;
                         _desiredVelocity = Vector2.zero;
 
                         if (_campPause && _agent.VisualRenderer != null)
@@ -784,23 +850,21 @@ namespace DebtDungeon.AI
                         break;
                     }
 
-                    if (UsesTerritoryPatrol && IsStuckOnPatrol())
+                    if (UsesTerritoryPatrol && IsStuckOnPatrol(dt))
                     {
                         PickNewWanderDestination(); // caught on a corner or an unreachable stop: try another
                         break;
                     }
 
-                    UpdatePathfinding(_wanderDestination);
                     float wanderScale = _fleeHealthThreshold <= 0f ? 0.55f : 0.65f;
-                    _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * wanderScale);
+                    _desiredVelocity = SteerToward(_wanderDestination, dt) * (moveSpeed * wanderScale);
                     break;
 
                 case AIState.Search:
-                    _searchTimer -= Time.deltaTime;
+                    _searchTimer -= dt;
                     if (Vector2.Distance(transform.position, _lastKnownTargetPos) > 0.75f)
                     {
-                        UpdatePathfinding(_lastKnownTargetPos);
-                        _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * _chaseSpeedMultiplier * 0.9f);
+                        _desiredVelocity = SteerToward(_lastKnownTargetPos, dt) * (moveSpeed * _chaseSpeedMultiplier * 0.9f);
                     }
                     else
                     {
@@ -821,9 +885,8 @@ namespace DebtDungeon.AI
                     break;
 
                 case AIState.Investigate:
-                    _investigateTimer -= Time.deltaTime;
-                    UpdatePathfinding(_investigatePosition);
-                    _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.85f);
+                    _investigateTimer -= dt;
+                    _desiredVelocity = SteerToward(_investigatePosition, dt) * (moveSpeed * 0.85f);
 
                     if (_investigateTimer <= 0f || Vector2.Distance(transform.position, _investigatePosition) <= 0.8f)
                     {
@@ -839,8 +902,7 @@ namespace DebtDungeon.AI
                     }
                     else
                     {
-                        UpdatePathfinding(_rallyPoint);
-                        _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                        _desiredVelocity = SteerToward(_rallyPoint, dt) * moveSpeed;
                     }
                     break;
 
@@ -860,32 +922,29 @@ namespace DebtDungeon.AI
                     // and they come back to the sweep after each fight.
                     if (_raidArrived)
                     {
-                        _raidSweepTimer -= Time.deltaTime;
+                        _raidSweepTimer -= dt;
                         if (_raidSweepTimer <= 0f)
                         {
                             EndRaid();
                             break;
                         }
 
-                        _raidSweepLegTimer += Time.deltaTime;
+                        _raidSweepLegTimer += dt;
                         if (Vector2.Distance(transform.position, _raidSweepPoint) <= 1f || _raidSweepLegTimer > 6f)
                         {
                             _raidSweepPoint = PickRaidSweepPoint(raidDest);
                             _raidSweepLegTimer = 0f;
                         }
 
-                        UpdatePathfinding(_raidSweepPoint);
-                        _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 0.8f);
+                        _desiredVelocity = SteerToward(_raidSweepPoint, dt) * (moveSpeed * 0.8f);
                         break;
                     }
 
-                    UpdatePathfinding(raidDest);
-                    _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                    _desiredVelocity = SteerToward(raidDest, dt) * moveSpeed;
                     break;
 
                 case AIState.Return:
-                    UpdatePathfinding(LeashAnchor);
-                    _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                    _desiredVelocity = SteerToward(LeashAnchor, dt) * moveSpeed;
                     break;
 
                 case AIState.Chase:
@@ -893,7 +952,7 @@ namespace DebtDungeon.AI
                     {
                         if (_ambushBurstTimer > 0f)
                         {
-                            _ambushBurstTimer -= Time.deltaTime;
+                            _ambushBurstTimer -= dt;
                         }
 
                         if (_orcBruteAbility != null && _orcBruteAbility.TryStartBullRush(_currentTarget))
@@ -915,12 +974,11 @@ namespace DebtDungeon.AI
                         {
                             Vector2 retreatDir = ((Vector2)transform.position - (Vector2)_currentTarget.transform.position).normalized;
                             Vector2 kiteTarget = (Vector2)transform.position + retreatDir * 3f;
-                            UpdatePathfinding(kiteTarget);
-                            _desiredVelocity = ComputeSmoothSteering() * effectiveMoveSpeed;
+                            _desiredVelocity = SteerToward(kiteTarget, dt) * effectiveMoveSpeed;
                         }
                         else
                         {
-                            Vector2 heading = ComputeChaseHeading(_currentTarget.transform.position);
+                            Vector2 heading = ComputeChaseHeading(_currentTarget, dt);
 
                             // Spiders circle the flanks of targets slowed by Web Weavers
                             if (_agent.Faction == Faction.Spider &&
@@ -946,15 +1004,14 @@ namespace DebtDungeon.AI
                         {
                             Vector2 retreatDir = ((Vector2)transform.position - (Vector2)_currentTarget.transform.position).normalized;
                             Vector2 kiteTarget = (Vector2)transform.position + retreatDir * 3f;
-                            UpdatePathfinding(kiteTarget);
-                            _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * _chaseSpeedMultiplier);
-                            HandleTelegraphedAttack();
+                            _desiredVelocity = SteerToward(kiteTarget, dt) * (moveSpeed * _chaseSpeedMultiplier);
+                            HandleTelegraphedAttack(dt);
                             break;
                         }
                     }
 
                     _desiredVelocity = Vector2.zero;
-                    HandleTelegraphedAttack();
+                    HandleTelegraphedAttack(dt);
                     break;
 
                 case AIState.Flee:
@@ -970,13 +1027,57 @@ namespace DebtDungeon.AI
                         fleeDest = (Vector2)transform.position + fleeDir * 5f;
                     }
 
-                    UpdatePathfinding(fleeDest);
-                    _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * 1.15f);
+                    _desiredVelocity = SteerToward(fleeDest, dt) * (moveSpeed * 1.15f);
                     break;
             }
         }
 
-        private void HandleTelegraphedAttack()
+        private Vector2 SteerToward(Vector2 destination, float dt)
+        {
+            if (_useSimpleSteering)
+            {
+                return ComputeSimpleSteering(destination, dt);
+            }
+
+            UpdatePathfinding(destination);
+            return ComputeSmoothSteering(dt);
+        }
+
+        // Fast direct steering with wall feelers (used by Spiderlings instead of A*)
+        private Vector2 ComputeSimpleSteering(Vector2 destination, float dt)
+        {
+            Vector2 currentPos = transform.position;
+            Vector2 toDest = destination - currentPos;
+            if (toDest.sqrMagnitude < 0.0025f)
+            {
+                return Vector2.zero;
+            }
+
+            Vector2 dir = toDest.normalized;
+            if (_obstacleMask.value != 0 && Physics2D.CircleCast(currentPos, _bodyRadius, dir, 0.9f, _obstacleMask))
+            {
+                Vector2 leftProbe = Quaternion.Euler(0f, 0f, 45f * _flankSign) * dir;
+                Vector2 rightProbe = Quaternion.Euler(0f, 0f, -45f * _flankSign) * dir;
+
+                if (!Physics2D.CircleCast(currentPos, _bodyRadius, leftProbe, 0.9f, _obstacleMask))
+                {
+                    dir = leftProbe;
+                }
+                else if (!Physics2D.CircleCast(currentPos, _bodyRadius, rightProbe, 0.9f, _obstacleMask))
+                {
+                    dir = rightProbe;
+                }
+                else
+                {
+                    _flankSign = -_flankSign;
+                    dir = Quaternion.Euler(0f, 0f, 90f * _flankSign) * dir;
+                }
+            }
+
+            return ApplyCrowdAvoidance(currentPos, dir, dt);
+        }
+
+        private void HandleTelegraphedAttack(float dt)
         {
             if (_currentTarget == null || !_currentTarget.IsAlive)
             {
@@ -1038,7 +1139,7 @@ namespace DebtDungeon.AI
             }
 
             _agent.Rigidbody.linearVelocity = Vector2.zero;
-            _telegraphTimer -= Time.deltaTime;
+            _telegraphTimer -= dt;
 
             if (_telegraphTimer <= 0f)
             {
@@ -1427,7 +1528,7 @@ namespace DebtDungeon.AI
                    (_agent.Faction == Faction.Spider && otherFaction == Faction.Goblin);
         }
 
-        private void NotifyPlayerInCombat()
+        private void NotifyPlayerInCombat(float dt)
         {
             if ((_currentState != AIState.Chase && _currentState != AIState.Attack) ||
                 _currentTarget == null ||
@@ -1438,7 +1539,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            _playerCombatPingTimer -= Time.deltaTime;
+            _playerCombatPingTimer -= dt;
             if (_playerCombatPingTimer > 0f)
             {
                 return;
@@ -1497,6 +1598,11 @@ namespace DebtDungeon.AI
 
         private void UpdatePathfinding(Vector2 destination)
         {
+            if (_useSimpleSteering)
+            {
+                return;
+            }
+
             float targetDelta = Vector2.Distance(destination, _lastPathTargetPos);
 
             if ((targetDelta >= _repathThresholdDistance || _waypoints == null || _waypointIndex >= _waypoints.Count) && _repathTimer <= 0f)
@@ -1507,13 +1613,18 @@ namespace DebtDungeon.AI
 
         private void ForceRepath(Vector2 destination)
         {
+            if (_useSimpleSteering)
+            {
+                return;
+            }
+
             _repathTimer = _repathCooldown;
             _lastPathTargetPos = destination;
             _waypoints = Pathfinding2D.FindPath(transform.position, destination, _obstacleMask, _floorWalkableQuery);
             _waypointIndex = 0;
         }
 
-        private Vector2 ComputeSmoothSteering()
+        private Vector2 ComputeSmoothSteering(float dt)
         {
             if (_waypoints == null || _waypointIndex >= _waypoints.Count)
             {
@@ -1555,7 +1666,7 @@ namespace DebtDungeon.AI
             }
 
             // QoL pass: keep a little space from other units, and side-step when shoved up against one
-            desiredHeading = ApplyCrowdAvoidance(currentPos, desiredHeading);
+            desiredHeading = ApplyCrowdAvoidance(currentPos, desiredHeading, dt);
 
             Collider2D nearbyWall = Physics2D.OverlapCircle(currentPos, _cornerAvoidanceRadius, _obstacleMask);
             if (nearbyWall != null)
@@ -1577,10 +1688,10 @@ namespace DebtDungeon.AI
         }
 
         // Dec 6 fix: if a body-sized circle can slide straight to the target without touching a wall, go straight at
-        // it. Otherwise follow the A* path. The path only re-plans once the target has moved 2.5 tiles, so following
-        // it in the open meant walking to where the player *used* to be, sometimes away from where they are now.
-        private Vector2 ComputeChaseHeading(Vector2 targetPos)
+        // it. Otherwise use the shared player flow-field (when chasing the player) or A* path.
+        private Vector2 ComputeChaseHeading(Health target, float dt)
         {
+            Vector2 targetPos = target.transform.position;
             Vector2 currentPos = transform.position;
             Vector2 toTarget = targetPos - currentPos;
             float distance = toTarget.magnitude;
@@ -1593,12 +1704,24 @@ namespace DebtDungeon.AI
             bool clearShot = !Physics2D.CircleCast(currentPos, _bodyRadius, direction, distance, _obstacleMask);
             if (!clearShot)
             {
+                if (_useSimpleSteering)
+                {
+                    return ComputeSimpleSteering(targetPos, dt);
+                }
+
+                // One shared path map from the player's tile for all chasing units
+                if (target.Faction == Faction.Player &&
+                    PlayerFlowField.TryGetDirectionToPlayer(currentPos, out Vector2 flowDir))
+                {
+                    return ApplyCrowdAvoidance(currentPos, flowDir, dt);
+                }
+
                 UpdatePathfinding(targetPos);
-                return ComputeSmoothSteering();
+                return ComputeSmoothSteering(dt);
             }
 
             RequestRepath(); // the old path is stale now; plan fresh if the way gets blocked again
-            return ApplyCrowdAvoidance(currentPos, direction);
+            return ApplyCrowdAvoidance(currentPos, direction, dt);
         }
 
         // Tries the hop straight back, then 45 and 90 degrees to either side. A circle the size of the body is swept
@@ -1625,7 +1748,7 @@ namespace DebtDungeon.AI
         // packs fan out instead of stacking on one doorway tile.
         // Blocked check: if the Rigidbody moves much slower than the unit is trying to, something is in the way
         // (usually another unit on the same path), so it steps sideways for a moment and the jam unpicks itself.
-        private Vector2 ApplyCrowdAvoidance(Vector2 currentPos, Vector2 heading)
+        private Vector2 ApplyCrowdAvoidance(Vector2 currentPos, Vector2 heading, float dt)
         {
             Vector2 push = Vector2.zero;
             if (_separationWeight > 0f)
@@ -1658,7 +1781,7 @@ namespace DebtDungeon.AI
             if (_agent.Rigidbody != null && _desiredVelocity.sqrMagnitude > 0.25f)
             {
                 bool barelyMoving = _agent.Rigidbody.linearVelocity.sqrMagnitude < _desiredVelocity.sqrMagnitude * 0.09f;
-                _blockedTimer = barelyMoving ? _blockedTimer + Time.deltaTime : 0f;
+                _blockedTimer = barelyMoving ? _blockedTimer + dt : 0f;
                 if (_blockedTimer >= _blockedSeconds)
                 {
                     _blockedTimer = 0f;
@@ -1670,7 +1793,7 @@ namespace DebtDungeon.AI
 
             if (_sidestepTimer > 0f)
             {
-                _sidestepTimer -= Time.deltaTime;
+                _sidestepTimer -= dt;
                 Vector2 sideways = new Vector2(-heading.y, heading.x) * _flankSign;
                 result += sideways * 1.2f;
             }
@@ -1849,7 +1972,7 @@ namespace DebtDungeon.AI
         }
 
         // True when the unit hasn't got meaningfully closer to its stop for _stuckSeconds.
-        private bool IsStuckOnPatrol()
+        private bool IsStuckOnPatrol(float dt)
         {
             float distance = Vector2.Distance(transform.position, _wanderDestination);
             if (distance < _bestDistanceToStop - 0.25f)
@@ -1859,7 +1982,7 @@ namespace DebtDungeon.AI
                 return false;
             }
 
-            _stuckTimer += Time.deltaTime;
+            _stuckTimer += dt;
             return _stuckTimer >= _stuckSeconds;
         }
 
