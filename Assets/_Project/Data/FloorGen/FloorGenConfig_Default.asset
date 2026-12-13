@@ -16,8 +16,10 @@ MonoBehaviour:
   _firstFaction: 2
   _secondFaction: 3
   _randomFactionPair: 1
+  _everyFactionInPool: 0
   _factionPool: 020000000300000004000000
   _shapePool: 010000000200000003000000
+  _multiCellRoomChance: 0.25
   _minHotspotDistance: 2
   _startSafeRadius: 1
   _minHotspotStrength: 0.8
