@@ -101,7 +101,7 @@ MonoBehaviour:
     RarestPrefab: {fileID: 2298115806659062241, guid: 08f896f58f08b4948845cee217014bde, type: 3}
     RarestConfig: {fileID: 11400000, guid: f30350970fb0df147b7af425b08617e7, type: 2}
   - Faction: 4
-    SpawnerPrefab: {fileID: 3260601129962617940, guid: 16961531f2b9ead438335267e586a995, type: 3}
+    SpawnerPrefab: {fileID: 3260601129962617940, guid: 3cbe486b3d4b6d6429f152caf0ae9dbe, type: 3}
     GuardPrefab: {fileID: 4645621396471598311, guid: e42a65d6a1b06bf49b9bd1d1e808b8d1, type: 3}
     GuardConfig: {fileID: 11400000, guid: ee1ced47fe4bed14887247ae60d04792, type: 2}
     ResidentPrefab: {fileID: 4645621396471598311, guid: 166e67538f77c514eb15cc6deba7a4f6, type: 3}
@@ -128,7 +128,7 @@ MonoBehaviour:
   _musterCheckInterval: 4
   _spiderBroodSacPrefab: {fileID: 4461469427773504355, guid: 7cc6705dce2f3a34e8d9818e3ae57932, type: 3}
   _maxBroodSacsPerFloor: 3
-  _undeadGraveyardPrefab: {fileID: 0}
+  _undeadGraveyardPrefab: {fileID: 3260601129962617940, guid: f32443c103502b841988b7bca6c00569, type: 3}
   _maxUndeadGraveyardsPerFloor: 2
   _raidSettings:
   - Faction: 2
