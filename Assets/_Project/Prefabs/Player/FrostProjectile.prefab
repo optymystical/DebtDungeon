@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.1}
-  m_LocalScale: {x: 0.25, y: 0.25, z: 1}
+  m_LocalScale: {x: 0.35, y: 0.35, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -204,4 +204,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.FrostProjectile
   _frostDefinition: {fileID: 11400000, guid: 2bfc1104dcf15654a967f320f725de42, type: 2}
+  _frostbiteDefinition: {fileID: 0}
   _player: {fileID: 707825229474092213, guid: 3e026a5421e806447a73524dd59fa970, type: 3}

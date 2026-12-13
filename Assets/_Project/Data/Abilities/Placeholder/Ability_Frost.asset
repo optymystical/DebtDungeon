@@ -25,8 +25,7 @@ MonoBehaviour:
   _lifetime: 5
   _baseDamage: 10
   _scalingStat: 4
-  _slowDuration: 3
-  _slowMultiplier: 0.75
-  _audioSource: {fileID: -6794043397519050732, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
+  _slowDuration: 5
+  _slowIncrement: 0.25
   _frostCastClip: {fileID: 8300000, guid: b5399d4e73360704a9961ee0324d2b02, type: 3}
   _frostHitClip: {fileID: 8300000, guid: 5ffbac114c5a10a439f357542966e5b9, type: 3}

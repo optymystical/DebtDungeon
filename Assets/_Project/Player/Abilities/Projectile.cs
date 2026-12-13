@@ -9,7 +9,7 @@ namespace DebtDungeon.Player
         private Rigidbody2D _rb;
         private Vector2 _direction;
         private float _lifetime;
-        private GameObject _user;
+        protected GameObject _user;
         private Faction _faction;
         private int _damage;
         private int _accuracy;

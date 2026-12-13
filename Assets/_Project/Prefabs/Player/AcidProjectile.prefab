@@ -205,3 +205,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.GlobProjectile
   _globDefinition: {fileID: 11400000, guid: a5a536584762e9b4e8c0e8d8de7766a4, type: 2}
   _player: {fileID: 707825229474092213, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
+  _runner: {fileID: 7117527635846813071, guid: 3e026a5421e806447a73524dd59fa970, type: 3}
+  _meltDefinition: {fileID: 11400000, guid: f594a86877d0af2469e6a7bc70aa091d, type: 2}
+  _meltTracker: {fileID: 7183758949907574047, guid: 3e026a5421e806447a73524dd59fa970, type: 3}

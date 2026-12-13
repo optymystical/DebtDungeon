@@ -6,7 +6,7 @@ namespace DebtDungeon.Player
     public class GlobProjectile : Projectile
     {
         [SerializeField] private GlobDefinition _globDefinition;
-        [SerializeField] private GameObject _player;
+        [SerializeField] private PassiveDefinition _meltDefinition;
 
         private new void OnTriggerEnter2D(Collider2D other)
         {
@@ -15,15 +15,16 @@ namespace DebtDungeon.Player
             if (targetHealth != null && targetHealth.IsAlive)
             {
                 IStatusReceiver receiver = targetHealth.GetComponent<IStatusReceiver>();
-                //if (receiver == null && targetHealth.Faction != Faction.Player)
-                //{
-                //    receiver = targetHealth.gameObject.AddComponent<StatusEffectReceiver2D>();
-                //}
-
                 if (receiver != null)
                 {
                     receiver.ApplyStatus(StatusEffectType.Poisoned, _globDefinition.StainDuration,
-                        _globDefinition.DamagePerTick, _player, Faction.Player, 1);
+                        _globDefinition.DamagePerTick, _user, Faction.Player, 1);
+
+                    // If Player has Melt passive, add mob to tracker
+                    if (_user.GetComponent<AbilityRunner>().HasPassive(_meltDefinition))
+                    {
+                        _user.GetComponent<MeltTracker>().AddToTracker(other.gameObject, _globDefinition.StainDuration);
+                    }
                 }
             }
         }

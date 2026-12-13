@@ -30,10 +30,20 @@ namespace DebtDungeon.Player
         [Tooltip("How much further dodging takes you while this is granted.")]
         [SerializeField, Min(0)] private float _dodgeDistanceMultiplier;
 
+        [Header("Frostbite: defense")]
+        [Tooltip("How many stacks of Frostbite can be applied to the same target.")]
+        [SerializeField, Min(0)] private int _maxFrostbiteStacks;
+
+        [Header("Melt: offense")]
+        [Tooltip("How much damage Melt does when a melted enemy attacks.")]
+        [SerializeField, Min(0)] private int _meltDamage;
+
         public int AccuracyBonusAfterHit => _accuracyBonusAfterHit;
         public float BonusWindow => _bonusWindow;
         public int MeleeAccuracyAgainstYou => _meleeAccuracyAgainstYou;
         public int BurdenRelief => _burdenRelief;
         public float DodgeDistanceMultiplier => _dodgeDistanceMultiplier;
+        public int MaxFrostbiteStacks => _maxFrostbiteStacks;
+        public int MeltDamage => _meltDamage;
     }
 }
