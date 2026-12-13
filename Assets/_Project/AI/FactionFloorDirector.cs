@@ -98,6 +98,8 @@ namespace DebtDungeon.AI
 
         [Header("Floor Scaling")]        
         [SerializeField, Min(0)] private int _debugFloorDepthOverride = 0;
+        [SerializeField, Range(0.5f, 1f)] private float _floor1ChaseSpeedMultiplier = 0.75f;        
+        [SerializeField, Range(1f, 2.5f)] private float _floor1SpawnIntervalMultiplier = 1.45f;
         [SerializeField]
         private List<FactionFloorWeightTable> _floorWeightTables = new List<FactionFloorWeightTable>
         {
@@ -171,6 +173,25 @@ namespace DebtDungeon.AI
         public int ActiveFloorDepth => _debugFloorDepthOverride > 0
             ? _debugFloorDepthOverride
             : Mathf.Max(1, _generatedFloorCount);
+        private float GetChaseMultiplierForCurrentFloor()
+        {
+            return ActiveFloorDepth <= 1 ? _floor1ChaseSpeedMultiplier : 1f;
+        }
+
+        private float GetSpawnIntervalMultiplierForCurrentFloor()
+        {
+            if (ActiveFloorDepth <= 1)
+            {
+                return _floor1SpawnIntervalMultiplier;
+            }
+
+            if (ActiveFloorDepth == 2)
+            {
+                return 1f;
+            }
+
+            return 0.85f;
+        }
 
         private void Awake()
         {
@@ -180,7 +201,7 @@ namespace DebtDungeon.AI
 
         private void Start()
         {
-            
+
             if (_currentFloor == null)
             {
                 FactionSpawner2D[] sceneSpawners = FindObjectsByType<FactionSpawner2D>(FindObjectsSortMode.None);
@@ -204,6 +225,7 @@ namespace DebtDungeon.AI
                         CanSpawnForFaction,
                         RegisterSpawnedUnit,
                         PickWeightedResidentForFaction);
+                    spawner.SetSpawnIntervalMultiplier(GetSpawnIntervalMultiplierForCurrentFloor());
                 }
             }
         }
@@ -229,7 +251,7 @@ namespace DebtDungeon.AI
             }
         }
 
-        
+
         public void SetFloorDepth(int floorDepth)
         {
             _generatedFloorCount = Mathf.Max(1, floorDepth);
@@ -454,6 +476,7 @@ namespace DebtDungeon.AI
 
         private void ProcessFloorSpawnPoints(IFloorQuery floor)
         {
+            float spawnIntervalMult = GetSpawnIntervalMultiplierForCurrentFloor();
             IReadOnlyList<SpawnPoint> spawnPoints = floor.GetSpawnPoints();
             if (spawnPoints != null)
             {
@@ -504,6 +527,7 @@ namespace DebtDungeon.AI
                         CanSpawnForFaction,
                         RegisterSpawnedUnit,
                         PickWeightedResidentForFaction);
+                    spawner.SetSpawnIntervalMultiplier(spawnIntervalMult);
                 }
 
                 for (int i = 0; i < _activeGoblinBarracks.Count; i++)
@@ -1114,6 +1138,7 @@ namespace DebtDungeon.AI
             {
                 ai.SetFloorQuery(floor);
                 ai.ConfigureRole(UnitRole.Guard, mimicPos, _obstacleMask, _factionData, Vector2.zero);
+                ai.SetChaseSpeedMultiplier(GetChaseMultiplierForCurrentFloor());
             }
 
             if (mimicObj.TryGetComponent(out MimicAmbush2D mimic))
@@ -1227,6 +1252,8 @@ namespace DebtDungeon.AI
             {
                 return;
             }
+
+            unit.SetChaseSpeedMultiplier(GetChaseMultiplierForCurrentFloor());
 
             if (!_unitsByFaction.TryGetValue(faction, out List<FactionAI2D> roster))
             {
