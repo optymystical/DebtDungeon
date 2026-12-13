@@ -35,6 +35,11 @@ namespace DebtDungeon.Game
         [SerializeField] private AudioClip _raidHorn;
         [SerializeField] private AudioClip _exitAppear;
 
+        [Header("Enemy cues (Dec 13, from AI's AISoundCues)")]
+        [SerializeField] private AudioClip _undeadRaised;
+        [SerializeField] private AudioClip _spiderSummon;
+        [SerializeField] private AudioClip _spiderHatch;
+
         [Header("Positional audio")]
         [Tooltip("Within this many tiles a world sound plays at full volume.")]
         [SerializeField, Min(0.1f)] private float _fullVolumeDistance = 3f;
@@ -57,6 +62,9 @@ namespace DebtDungeon.Game
         public AudioClip StructureDestroyed => _structureDestroyed;
         public AudioClip RaidHorn => _raidHorn;
         public AudioClip ExitAppear => _exitAppear;
+        public AudioClip UndeadRaised => _undeadRaised;
+        public AudioClip SpiderSummon => _spiderSummon;
+        public AudioClip SpiderHatch => _spiderHatch;
         public float FullVolumeDistance => _fullVolumeDistance;
         public float SilentDistance => _silentDistance;
 

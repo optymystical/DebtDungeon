@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: glob
   _displayName: Glob
   _description: Launch acid magic which stains enemies.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 2e50af25cea1470480d020e66d922f17, type: 3}
   _kind: 2
   _cooldown: 3
   _energyCost: 15

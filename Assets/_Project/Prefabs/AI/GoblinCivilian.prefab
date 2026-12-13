@@ -264,23 +264,23 @@ MonoBehaviour:
   _visual: {fileID: 2332955469354990633}
   _frames:
     Idle:
-    - {fileID: 605150228837551133, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 1022448162059843882, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
+    - {fileID: 115436629423951200, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 468393858659263177, guid: ce169242e465464abff2aee89c9cac40, type: 3}
     Walk:
-    - {fileID: 733471967961639860, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 243289856389190769, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 281161385065411997, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 580729521361635071, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
+    - {fileID: 817604912161054236, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 465640392263365669, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 830983747272349246, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 600067988942125735, guid: ce169242e465464abff2aee89c9cac40, type: 3}
     Windup:
-    - {fileID: 410013038967194852, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 2381975330692637, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 1003431962737064030, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
+    - {fileID: 741854126786844160, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 435691503704314121, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 481890028173928626, guid: ce169242e465464abff2aee89c9cac40, type: 3}
     Attack:
-    - {fileID: 849479535646399623, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 356878071951402153, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
-    - {fileID: 685586425777098943, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
+    - {fileID: 819767760518124861, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 592002184785954096, guid: ce169242e465464abff2aee89c9cac40, type: 3}
+    - {fileID: 602269665176277894, guid: ce169242e465464abff2aee89c9cac40, type: 3}
     Hurt:
-    - {fileID: 1099498478251703291, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
+    - {fileID: 210449109740080521, guid: ce169242e465464abff2aee89c9cac40, type: 3}
   _archetypeFrames: []
   _idleFps: 3
   _walkFps: 9
@@ -391,7 +391,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 605150228837551133, guid: ad128afeec3801108fc7cf5d8b405b5e, type: 3}
+  m_Sprite: {fileID: 115436629423951200, guid: ce169242e465464abff2aee89c9cac40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

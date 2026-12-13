@@ -37,7 +37,7 @@ namespace DebtDungeon.Game
                 $"<b>{KeyBindings.GetLabel("Player/Health Potion")} / {KeyBindings.GetLabel("Player/Energy Potion")}</b><pos=35%>Health / energy potion\n" +
                 $"<b>{KeyBindings.GetLabel("Player/Interact")}</b><pos=35%>Open chests, use the station\n" +
                 $"<b>{KeyBindings.GetLabel("Player/Open Skills")}</b><pos=35%>Character and skills\n" +
-                "<b>Esc</b><pos=35%>Pause\n" +
+                "<b>Esc / P</b><pos=35%>Pause\n" +
                 "Change any key in Options > Controls.";
         }
 

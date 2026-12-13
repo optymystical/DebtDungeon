@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using DebtDungeon.Core;
 
 namespace DebtDungeon.AI
@@ -51,6 +52,10 @@ namespace DebtDungeon.AI
                 }
 
                 candidate.transform.SetParent(null);
+                // Dec 13 (Chris/Claude): un-parenting from the DontDestroyOnLoad pool root leaves the unit in the
+                // DontDestroyOnLoad scene, so it would survive a retry or a return to the main menu as a ghost
+                // enemy. Move it back into the scene being played, which unloads it normally.
+                SceneManager.MoveGameObjectToScene(candidate, SceneManager.GetActiveScene());
                 candidate.transform.SetPositionAndRotation(position, rotation);
                 ResetUnitComponents(candidate);
                 candidate.SetActive(true);

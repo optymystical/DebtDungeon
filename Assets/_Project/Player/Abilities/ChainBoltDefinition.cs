@@ -136,7 +136,7 @@ namespace DebtDungeon.Player
                 }
 
                 accuracy -= _accuracyLossPerJump;
-                HitResult result = CombatRules.RollHit(accuracy);
+                HitResult result = CombatRules.RollHitAgainst(accuracy, next, false);
                 Vector2 nextPosition = next.transform.position;
 
                 if (result == HitResult.Miss)

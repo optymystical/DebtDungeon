@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Preset_Vanguard
   m_EditorClassIdentifier: DebtDungeon.Progression::DebtDungeon.Progression.PresetDefinition
   _displayName: Vanguard
-  _description: "Martial, Constitution focus. A greatsword and a leather coat: slow, hard-hitting, and hard to put down."
+  _description: "Martial, Constitution focus. A greatsword and plate mail: slow, hard-hitting, and very hard to put down."
   _archetype: 0
   _firstAttackStat: 11
   _secondAttackStat: 10
@@ -23,4 +23,4 @@ MonoBehaviour:
   _defensiveGrowth: 2
   _startingEquipment:
   - {fileID: 11400000, guid: 8063a497298d44ea93751acdd0266be3, type: 2}
-  - {fileID: 11400000, guid: 778ef5bf1cbf4db2b083a9c292025a48, type: 2}
+  - {fileID: 11400000, guid: 0849e4196ce086d449602d442a55f09f, type: 2}

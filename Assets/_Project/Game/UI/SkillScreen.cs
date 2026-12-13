@@ -390,9 +390,27 @@ namespace DebtDungeon.Game
                 return;
             }
 
+            // Dec 13: trees that need gear (Martial's weapon and armor trees) only show while that gear is worn.
+            // Points already spent in a hidden tree stay spent; the tree comes back when its gear is worn again.
+            List<SkillTreeDefinition> shownTrees = GetShownTrees();
+            int hiddenCount = _trees.Count - shownTrees.Count;
+            if (hiddenCount > 0)
+            {
+                _treePointsText.text += hiddenCount == 1
+                    ? "   ·   1 tree hidden: its gear isn't worn"
+                    : $"   ·   {hiddenCount} trees hidden: their gear isn't worn";
+            }
+
+            if (shownTrees.Count == 0)
+            {
+                TextMeshProUGUI none = UIKit.CreateText(_treeRow, "Wear a weapon or armor to see its skill tree.", 26f, TextAlignmentOptions.Center, UIKit.MutedText);
+                UIKit.Stretch(none.rectTransform);
+                return;
+            }
+
             CharacterSkills skills = _character.Skills;
             List<RectTransform> panels = new List<RectTransform>();
-            foreach (SkillTreeDefinition tree in _trees)
+            foreach (SkillTreeDefinition tree in shownTrees)
             {
                 RectTransform panel = UIKit.CreatePanel(_treeRow, tree.DisplayName, UIKit.PanelColor);
                 panels.Add(panel);
@@ -418,6 +436,22 @@ namespace DebtDungeon.Game
 
             // The trees share their area equally, pinned with anchors so they never move.
             UIKit.PlaceColumns(16f, panels.ToArray());
+        }
+
+        // The archetype's trees minus any whose required gear isn't worn. Trees with no gear requirement (all of
+        // Magic's) always show. Checked on every redraw, so swapping armor at the station updates the list.
+        private List<SkillTreeDefinition> GetShownTrees()
+        {
+            List<SkillTreeDefinition> shown = new List<SkillTreeDefinition>();
+            foreach (SkillTreeDefinition tree in _trees)
+            {
+                if (!tree.RequiresEquipment || tree.IsUsableWith(_character.Loadout))
+                {
+                    shown.Add(tree);
+                }
+            }
+
+            return shown;
         }
 
         private void DrawNode(Transform panel, SkillTreeDefinition tree, int index, CharacterSkills skills)

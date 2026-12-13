@@ -46,6 +46,8 @@ namespace DebtDungeon.Player
         [SerializeField] private AudioClip _swordClip;
         [SerializeField] private AudioClip _blinkClip;
         [SerializeField] private AudioClip _dodgeClip; 
+        [Tooltip("Plays when Body Slam connects with something that has Health (Dec 13).")]
+        [SerializeField] private AudioClip _bodySlamHitClip;
 
         // Ability Slots
         private AbilityDefinition _ability1 = null;
@@ -168,6 +170,52 @@ namespace DebtDungeon.Player
                 }
             }
             return modifier;
+        }
+
+        // ---- Dec 13 (Chris/Claude): Chill, Degrade and Mark, the third node of the Cold, Acid and Rapid Weapons
+        // trees. Same pattern as Close Quarters above: look through the granted passives and use whichever sets
+        // the value. A passive from an equipment tree is only granted while that gear is worn (AbilityGranter),
+        // so Mark only works with the bow on.
+
+        /// <summary>Chill: how much longer Frost-slowed enemies take to attack (1 = no Chill).</summary>
+        public float GetChillAttackTimeMultiplier()
+        {
+            float multiplier = 1f;
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive && passive.ChillAttackTimeMultiplier > multiplier)
+                {
+                    multiplier = passive.ChillAttackTimeMultiplier;
+                }
+            }
+            return multiplier;
+        }
+
+        /// <summary>Degrade: Accuracy added to attacks against enemies stained by Glob (0 = no Degrade).</summary>
+        public int GetDegradeAccuracy()
+        {
+            int accuracy = 0;
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive)
+                {
+                    accuracy += passive.DegradeAccuracy;
+                }
+            }
+            return accuracy;
+        }
+
+        /// <summary>Mark: the granted Mark passive, or null if the player doesn't have one.</summary>
+        public PassiveDefinition GetMarkPassive()
+        {
+            foreach (AbilityDefinition ability in _abilities)
+            {
+                if (ability is PassiveDefinition passive && passive.MarkMaxStacks > 0)
+                {
+                    return passive;
+                }
+            }
+            return null;
         }
 
         /// <summary>Careful Steps: burden steps taken off by granted passives. Game applies it to movement.</summary>
@@ -694,15 +742,23 @@ namespace DebtDungeon.Player
 
         public void ResetDodge()
         {
-            StopCoroutine(_sprintCoroutine);
+            // Dec 13: Quick Step used before the dodge was ever used (or with no dodge granted) threw here.
+            if (_sprintCoroutine != null)
+            {
+                StopCoroutine(_sprintCoroutine);
+            }
             _sprintCoroutine = null;
-            _readyTime[_sprintAbility] = 0;
+            if (_sprintAbility != null)
+            {
+                _readyTime[_sprintAbility] = 0;
+            }
             AbilityReady?.Invoke(7);
         }
 
         public void BodySlam(Health target, int damage)
         {
-            HitResult result = CombatRules.RollHit(ConsumeAttackAccuracy());
+            SoundSettings.PlaySfx(_audioSource, _bodySlamHitClip);
+            HitResult result = CombatRules.RollHitAgainst(ConsumeAttackAccuracy(), target, true);
             if (result != HitResult.Miss)
             {
                 target.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType.Physical, gameObject,
@@ -730,7 +786,8 @@ namespace DebtDungeon.Player
         private void BlindFireFire(BasicAttackDefinition basicAttack, SkillContext context)
         {
             SoundSettings.PlaySfx(_audioSource, _arrowClip);
-            float power = Mathf.Max(1f, GetPower(basicAttack.ScalingStat));
+            // Dec 13: GetModifiedPower like every other attack, so Strengthened/Weakened count for Blind Fire too.
+            float power = Mathf.Max(1f, GetModifiedPower(basicAttack.ScalingStat));
             Vector2 randomDirection = Quaternion.Euler(0, 0, UnityEngine.Random.Range(-15f, 15f)) * context.Direction;
             basicAttack.Execute(_player, Faction.Player, randomDirection, Mathf.RoundToInt(basicAttack.BaseDamage * power),
                 ConsumeAttackAccuracy());

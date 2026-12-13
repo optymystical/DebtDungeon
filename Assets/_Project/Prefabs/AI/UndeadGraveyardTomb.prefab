@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 159750834478865246, guid: e567375d9ad895ac90ac0d650fdd454f, type: 3}
+  m_Sprite: {fileID: 317008658232611751, guid: 589be8c42cf54b72b091ccc332b94af6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -307,15 +307,15 @@ MonoBehaviour:
   _visual: {fileID: 1398160123556884181}
   _frames:
     Idle:
-    - {fileID: 159750834478865246, guid: e567375d9ad895ac90ac0d650fdd454f, type: 3}
-    - {fileID: 428172293961018545, guid: e567375d9ad895ac90ac0d650fdd454f, type: 3}
-    - {fileID: 849842278120071080, guid: e567375d9ad895ac90ac0d650fdd454f, type: 3}
-    - {fileID: 766373290641214989, guid: e567375d9ad895ac90ac0d650fdd454f, type: 3}
+    - {fileID: 317008658232611751, guid: 589be8c42cf54b72b091ccc332b94af6, type: 3}
+    - {fileID: 689078513048518109, guid: 589be8c42cf54b72b091ccc332b94af6, type: 3}
+    - {fileID: 350834104789990326, guid: 589be8c42cf54b72b091ccc332b94af6, type: 3}
+    - {fileID: 393619578457475647, guid: 589be8c42cf54b72b091ccc332b94af6, type: 3}
     Walk: []
     Windup: []
     Attack: []
     Hurt:
-    - {fileID: 516958647507679964, guid: e567375d9ad895ac90ac0d650fdd454f, type: 3}
+    - {fileID: 810144093656902797, guid: 589be8c42cf54b72b091ccc332b94af6, type: 3}
   _archetypeFrames: []
   _idleFps: 5
   _walkFps: 9

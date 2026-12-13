@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: nimble
   _displayName: Nimble
   _description: Passive. Your dodge rolls take you further.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 180c71bfdd8b49a896877c73ec1f3bfb, type: 3}
   _kind: 3
   _cooldown: 0
   _energyCost: 0

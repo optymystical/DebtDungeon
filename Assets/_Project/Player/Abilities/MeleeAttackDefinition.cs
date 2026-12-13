@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DebtDungeon.Core;
 using UnityEngine;
 
@@ -27,14 +28,17 @@ namespace DebtDungeon.Player
 
             // One hit sound per swing, however many enemies it catches (a swarm used to play one per enemy).
             bool hitAnything = false;
+            // Dec 13: an enemy with several colliders (body + hurtbox) used to be hit once per collider.
+            HashSet<Health> alreadyHit = new HashSet<Health>();
             foreach (Collider2D collider in colliders)
             {
                 // Only attack valid colliders
                 Health targetsHealth = collider.GetComponentInParent<Health>();
                 if (targetsHealth != null && collider.gameObject != user && targetsHealth.IsAlive
-                    && targetsHealth.Faction != Faction.Player)
+                    && targetsHealth.Faction != Faction.Player && alreadyHit.Add(targetsHealth))
                 {
-                    HitResult result = CombatRules.RollHit(accuracy);
+                    // Dec 13: RollHitAgainst so Degrade (and any other defender modifier) counts.
+                    HitResult result = CombatRules.RollHitAgainst(accuracy, targetsHealth, true);
                     if (result != HitResult.Miss)
                     {
                         hitAnything = true;

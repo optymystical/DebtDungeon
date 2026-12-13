@@ -7,58 +7,43 @@ namespace DebtDungeon.Player
     {
         [SerializeField] private FrostDefinition _frostDefinition;
         [SerializeField] private PassiveDefinition _frostbiteDefinition;
-        [SerializeField] private GameObject _player;
 
-        private new void OnTriggerEnter2D(Collider2D other)
+        // Dec 13 (Chris/Claude): Frostbite and Chill built, using Projectile's AfterHit hook (only on a hit).
+        protected override void AfterHit(Health target, HitResult result)
         {
-            base.OnTriggerEnter2D(other);
-            Health targetHealth = other.GetComponentInParent<Health>();
-            if (targetHealth != null && targetHealth.IsAlive)
+            if (result == HitResult.Miss)
             {
-                AbilityRunner runner = _user.GetComponent<AbilityRunner>();
-                float slowMultiplier = 1.0f - _frostDefinition.SlowIncrement;
+                return;
+            }
 
-                IStatusReceiver receiver = targetHealth.GetComponent<IStatusReceiver>();
-                if (receiver != null)
-                {
-                    // Check to decrease slowMultiplier if Frostbite passive is present
-                    if (runner.HasPassive(_frostbiteDefinition))
-                    {
-                        // If target is currently Slowed, increase the increment one step unless at max
-                        //if (runner.FrostBitenMobs.TryGetValue(targetHealth, out (float, int) timeStackPair)
-                        //    && Time.time <= timeStackPair.Item1)
-                        //{
-                        //    //_frostbiteDefinition.MaxFrostbiteStacks;
-                        //    // Adjust slowMultiplier based on number of current stacks on mob
-                        //    // 1: lower it another increment (50%), 2+: lower it two increments (25%)
-                        //    int currentStacks = timeStackPair.Item2;
-                        //    switch (currentStacks)
-                        //    {
-                        //        case 1:
-                        //            slowMultiplier -= _frostDefinition.SlowIncrement;
-                        //            timeStackPair.Item2++;
-                        //            break;
-                        //        case 2:
-                        //            slowMultiplier -= _frostDefinition.SlowIncrement * 2;
-                        //            timeStackPair.Item2++;
-                        //            break;
-                        //        case 3:
-                        //            slowMultiplier -= _frostDefinition.SlowIncrement * 2;
-                        //            break;
-                        //    }
-                        //}
-                        //// If not (this is the first hit or their Slow wore off), add it to/update the dictionary
-                        //// Tell AbilityRunner that this target is Slowed until this timestamp
-                        //else
-                        //{
-                        //    runner.FrostBitenMobs[targetHealth] = (Time.time + _frostDefinition.SlowDuration, 1);
-                        //}
-                    }
+            IStatusReceiver receiver = target.GetComponent<IStatusReceiver>();
+            if (receiver == null)
+            {
+                return;
+            }
 
-                    // Tell mob to Slow itself
-                    receiver.ApplyStatus(StatusEffectType.Slowed, _frostDefinition.SlowDuration,
-                        slowMultiplier, _player, Faction.Player, 1);
-                }
+            AbilityRunner runner = _user.GetComponent<AbilityRunner>();
+
+            // Frostbite (node 2): each Frost hit while the slow is still on adds a stack, up to the passive's max.
+            // Each stack is one Slow Increment: 25% / 50% / 75% slower with the default 0.25.
+            int stacks = 1;
+            if (runner.HasPassive(_frostbiteDefinition))
+            {
+                stacks = FrostbiteTracker.For(_user).AddStack(target.gameObject, _frostDefinition.SlowDuration,
+                    _frostbiteDefinition.MaxFrostbiteStacks);
+            }
+            float slowMultiplier = Mathf.Max(0.1f, 1.0f - _frostDefinition.SlowIncrement * stacks);
+
+            // Tell mob to Slow itself. The source is the player who cast it (was the Player prefab asset).
+            receiver.ApplyStatus(StatusEffectType.Slowed, _frostDefinition.SlowDuration,
+                slowMultiplier, _user, Faction.Player, 1);
+
+            // Chill (node 3): while Frost's slow is on, the enemy also attacks slower (Core v1.19 Chilled).
+            float attackTimeMultiplier = runner.GetChillAttackTimeMultiplier();
+            if (attackTimeMultiplier > 1f)
+            {
+                receiver.ApplyStatus(StatusEffectType.Chilled, _frostDefinition.SlowDuration,
+                    attackTimeMultiplier, _user, Faction.Player, 1);
             }
         }
     }

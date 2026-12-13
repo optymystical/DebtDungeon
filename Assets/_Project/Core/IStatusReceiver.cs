@@ -18,6 +18,8 @@ namespace DebtDungeon.Core
         /// Slowed: the move speed multiplier (0.5 = half speed).
         /// Poisoned: damage per tick (ticks every 1 second).
         /// Strengthened / Weakened: ignored; stacks decide the strength.
+        /// Chilled: the attack-time multiplier (1.5 = attacks take 1.5x as long).
+        /// Degraded: Accuracy added to attacks against it.
         /// </param>
         /// <param name="source">What applied it, for kill credit (e.g. the spider). Can be null.</param>
         /// <param name="sourceFaction">The applier's faction. Poison damage uses it, so same-faction poison does nothing.</param>

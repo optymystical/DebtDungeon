@@ -199,6 +199,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            AISoundCues.Raise(AISoundCue.UndeadRaised, transform.position); // Dec 13: sound hook
             int count = UnityEngine.Random.Range(_raiseGroupMin, _raiseGroupMax + 1);
             for (int i = 0; i < count; i++)
             {

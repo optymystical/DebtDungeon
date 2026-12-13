@@ -103,11 +103,15 @@ namespace DebtDungeon.AI
 
             if (adultObj.TryGetComponent(out Health adultHealth))
             {
-                int targetHp = Mathf.Max(1, Mathf.RoundToInt(adultHealth.MaxHealth * hpRatio));
-                int damageToApply = adultHealth.MaxHealth - targetHp;
-                if (damageToApply > 0)
+                int fullHp = adultHealth.MaxHealth;
+                int targetHp = Mathf.Max(1, Mathf.RoundToInt(fullHp * hpRatio));
+                // Dec 13 (Chris/Claude): set the HP directly instead of dealing damage. A damage hit made the new
+                // adult flash, get knocked back, show a damage number, play a hurt sound, and turn to fight the
+                // spiderling that just became it. Clamping max down to targetHp and back up leaves current = targetHp.
+                if (targetHp < fullHp)
                 {
-                    adultHealth.TakeDamage(new DamageInfo(damageToApply, default, gameObject, Faction.Neutral, false));
+                    adultHealth.SetMaxHealth(targetHp, false);
+                    adultHealth.SetMaxHealth(fullHp, false);
                 }
             }
 

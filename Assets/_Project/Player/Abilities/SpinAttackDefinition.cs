@@ -76,7 +76,7 @@ namespace DebtDungeon.Player
                 }
 
                 alreadyHit.Add(target);
-                HitResult result = CombatRules.RollHit(context.Accuracy);
+                HitResult result = CombatRules.RollHitAgainst(context.Accuracy, target, true);
                 if (result != HitResult.Miss)
                 {
                     target.TakeDamage(new DamageInfo(CombatRules.GetDamage(damage, result), DamageType.Physical,
