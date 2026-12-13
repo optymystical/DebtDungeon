@@ -102,6 +102,9 @@ namespace DebtDungeon.FloorGen
             FloorMarkers markers = new MarkerReader(_library, _config).Read(cells, _placedChunks, _layout.Rooms, _floorTilemap, _wallTilemap, seed);
             stamper.PaintWater(markers.WaterTiles, _waterTile);
 
+            StructurePlanner.Plan(markers.SpawnPoints, cells, _layout.Factions, _layout.Hotspots,
+                      _floorTilemap, _wallTilemap, _config.SideStructureChance, seed);
+
             _markers = markers;
 
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier, depth);
@@ -282,6 +285,8 @@ namespace DebtDungeon.FloorGen
                     return Color.cyan;
                 case SpawnPointType.Chest:
                     return Color.yellow;
+                case SpawnPointType.SideStructure:
+                    return Color.magenta;
                 default:
                     return new Color(1f, 0.5f, 0f); // single enemy: orange
             }
