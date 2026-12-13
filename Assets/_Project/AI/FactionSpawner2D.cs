@@ -73,11 +73,12 @@ namespace DebtDungeon.AI
         private Health _health;
         private IFloorQuery _floor;
         private Func<Faction, UnitRole, bool> _canSpawnMapWideQuery;
-        private Action<Faction, FactionAI2D> _onUnitSpawnedCallback;       
+        private Action<Faction, FactionAI2D> _onUnitSpawnedCallback;
         private Func<Faction, (GameObject prefab, UnitConfig config)> _weightedPickQuery;
         private readonly List<FactionAI2D> _localResidents = new List<FactionAI2D>();
         private readonly List<FactionAI2D> _localGuards = new List<FactionAI2D>();
         private float _spawnTimer;
+        private float _spawnIntervalMultiplier = 1f;
 
         // Wrap-up addition (Chris/Claude): red hit flash, same look and length as CombatAgent2D's on units.
         private SpriteRenderer _spriteRenderer;
@@ -94,7 +95,7 @@ namespace DebtDungeon.AI
         public Faction Faction => _health != null ? _health.Faction : Faction.Neutral;
         public bool IsDestroyed => _health == null || !_health.IsAlive;
 
-        
+
         private void Awake()
         {
             _health = GetComponent<Health>();
@@ -122,6 +123,12 @@ namespace DebtDungeon.AI
                 _health.Died -= HandleSpawnerDied;
                 _health.Damaged -= HandleSpawnerDamaged;
             }
+        }
+
+        public void SetSpawnIntervalMultiplier(float multiplier)
+        {
+            _spawnIntervalMultiplier = Mathf.Clamp(multiplier, 0.5f, 3f);
+            _spawnTimer = Mathf.Max(_spawnTimer, _spawnInterval * _spawnIntervalMultiplier);
         }
 
         private void HandleSpawnerDamaged(DamageInfo info, int damageTaken)
@@ -256,7 +263,7 @@ namespace DebtDungeon.AI
             _spawnTimer -= Time.deltaTime;
             if (_spawnTimer <= 0f)
             {
-                _spawnTimer = _spawnInterval;
+                _spawnTimer = _spawnInterval * _spawnIntervalMultiplier;
 
                 // Random.Range with ints excludes the top value, hence the +1
                 int groupSize = UnityEngine.Random.Range(Mathf.Max(1, _unitsPerSpawn.x), Mathf.Max(1, _unitsPerSpawn.y) + 1);
@@ -400,7 +407,7 @@ namespace DebtDungeon.AI
         {
             if (_floor != null)
             {
-               Vector2Int cell = _floor.WorldToCell(pos);
+                Vector2Int cell = _floor.WorldToCell(pos);
                 return _floor.IsOnFloor(cell) && _floor.IsWalkable(cell);
             }
 

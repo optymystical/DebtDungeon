@@ -15,7 +15,8 @@ namespace DebtDungeon.AI
         Return,
         Rally,
         Raid,
-        Investigate
+        Investigate,
+        Search
     }
 
     public enum UnitRole
@@ -48,6 +49,9 @@ namespace DebtDungeon.AI
         private const int MaxScanColliders = 24;
         private const float RaidArrivalDistance = 2f;
 
+        /// <summary>Hook for audio systems (e.g. Chris's alert SFX) when any enemy spots the player.</summary>
+        public static event Action<FactionAI2D, Vector2> OnPlayerSpotted;
+
         private Color _baseSpriteColor = Color.white;
         private float _backstepTimer;
         private Vector2 _backstepVelocity;
@@ -61,6 +65,12 @@ namespace DebtDungeon.AI
         [SerializeField] private UnitRole _role = UnitRole.Resident;
         [SerializeField] private float _residentLeashDistance = 10f;
         [SerializeField] private float _guardLeashDistance = 4.5f;
+
+        [Header("Floor 1 Pacing & Search")]
+        [Tooltip("Multiplier applied to Chase speed (set to 0.75 on Floor 1 by FactionFloorDirector).")]
+        [SerializeField, Range(0.4f, 1.5f)] private float _chaseSpeedMultiplier = 1f;
+        [Tooltip("How long an enemy searches the player's last seen position after losing line of sight.")]
+        [SerializeField, Min(0.5f)] private float _searchDuration = 3.0f;
 
         [Header("Pathing")]
         [SerializeField] private float _waypointTolerance = 0.35f;
@@ -132,7 +142,7 @@ namespace DebtDungeon.AI
 
         [Header("Visuals & Barks")]
         [SerializeField] private Vector3 _barkOffset = new Vector3(0f, 0.85f, 0f);
-        [SerializeField] private float _barkCooldownSeconds = 2.5f;       
+        [SerializeField] private float _barkCooldownSeconds = 2.5f;
         [SerializeField] private LineRenderer _trajectoryLine; // old thin aim line; replaced by AttackTelegraph2D, kept hidden
 
         private float _nextBarkAllowedTime;
@@ -155,6 +165,9 @@ namespace DebtDungeon.AI
         private float _ignoreTargetUntil;
         private Vector2 _investigatePosition;
         private float _investigateTimer;
+        private Vector2 _lastKnownTargetPos;
+        private float _searchTimer;
+        private bool _searchLookedLeft;
         private float _ambushBurstTimer;
         private float _flankSign = 1f;
 
@@ -239,6 +252,8 @@ namespace DebtDungeon.AI
         private void Awake()
         {
             _agent = GetComponent<CombatAgent2D>();
+            EnsureValidObstacleMask();
+
             _targetFilter = new ContactFilter2D
             {
                 useLayerMask = true,
@@ -251,6 +266,18 @@ namespace DebtDungeon.AI
             if (!TryGetComponent(out StatusEffectReceiver2D _))
             {
                 gameObject.AddComponent<StatusEffectReceiver2D>();
+            }
+        }
+
+        private void EnsureValidObstacleMask()
+        {
+            if (_obstacleMask.value == 0)
+            {
+                int mask = LayerMask.GetMask("Wall", "Walls", "Obstacle", "Obstacles", "Default");
+                if (mask != 0)
+                {
+                    _obstacleMask = mask;
+                }
             }
         }
 
@@ -336,7 +363,12 @@ namespace DebtDungeon.AI
             _spawnAnchor = spawnAnchor;
             _engageAnchor = spawnAnchor;
             _hasSpawnAnchor = true;
-            _obstacleMask = obstacleMask;
+
+            if (obstacleMask.value != 0)
+            {
+                _obstacleMask = obstacleMask;
+            }
+            EnsureValidObstacleMask();
 
             if (factionData != null)
             {
@@ -345,6 +377,11 @@ namespace DebtDungeon.AI
 
             _rivalTerritoryOrigin = rivalTerritory;
             PickNewWanderDestination();
+        }
+
+        public void SetChaseSpeedMultiplier(float multiplier)
+        {
+            _chaseSpeedMultiplier = Mathf.Clamp(multiplier, 0.4f, 1.5f);
         }
 
         public void SetFloorQuery(IFloorQuery floor)
@@ -582,7 +619,7 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            // 4. Target acquisition & line-of-sight check
+            // 4. Target acquisition & strict wall line-of-sight check
             if (_currentTarget == null || !_currentTarget.IsAlive)
             {
                 if (_scanTimer <= 0f)
@@ -599,18 +636,37 @@ namespace DebtDungeon.AI
                     }
                 }
             }
-            else if (!HasLineOfSight(_currentTarget.transform))
+            else if (HasLineOfSight(_currentTarget.transform))
             {
-                float sightRadius = _agent.Stats != null ? _agent.Stats.SightRadius : 6f;
-                if (Vector2.Distance(transform.position, _currentTarget.transform.position) > sightRadius * 1.3f)
+                // Keep updating last seen position while target is visible
+                _lastKnownTargetPos = _currentTarget.transform.position;
+            }
+            else
+            {
+                // Lost sight behind a wall or out of range: move to Search state at last seen position
+                Vector2 lostPos = _lastKnownTargetPos != Vector2.zero
+                    ? _lastKnownTargetPos
+                    : (Vector2)_currentTarget.transform.position;
+
+                _currentTarget = null;
+                _isTelegraphing = false;
+                ClearRangedTelegraphs();
+
+                if (!_isRallying && !_isRaiding)
                 {
-                    _currentTarget = null;
+                    _lastKnownTargetPos = lostPos;
+                    _searchTimer = _searchDuration;
+                    _searchLookedLeft = false;
+                    TransitionToState(AIState.Search);
+                    ForceRepath(_lastKnownTargetPos);
+                    return;
                 }
             }
 
-            // 5. Combat vs Rally/Raid/Patrol state routing
+            // 5. Combat vs Search/Rally/Raid/Patrol state routing
             if (_currentTarget != null && _currentTarget.IsAlive)
             {
+                _lastKnownTargetPos = _currentTarget.transform.position;
                 float attackRange = _agent.Stats != null ? _agent.Stats.AttackRange : 1.2f;
                 float distToTarget = GetDistanceToTarget(_currentTarget);
 
@@ -626,7 +682,7 @@ namespace DebtDungeon.AI
                     TransitionToState(AIState.Chase);
                 }
             }
-            else
+            else if (_currentState != AIState.Search)
             {
                 _isTelegraphing = false;
                 ClearRangedTelegraphs();
@@ -739,6 +795,31 @@ namespace DebtDungeon.AI
                     _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * wanderScale);
                     break;
 
+                case AIState.Search:
+                    _searchTimer -= Time.deltaTime;
+                    if (Vector2.Distance(transform.position, _lastKnownTargetPos) > 0.75f)
+                    {
+                        UpdatePathfinding(_lastKnownTargetPos);
+                        _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * _chaseSpeedMultiplier * 0.9f);
+                    }
+                    else
+                    {
+                        // Reached last seen spot: pause and look around briefly before giving up
+                        _desiredVelocity = Vector2.zero;
+                        if (_agent.VisualRenderer != null && !_searchLookedLeft && _searchTimer <= _searchDuration * 0.5f)
+                        {
+                            _searchLookedLeft = true;
+                            _agent.VisualRenderer.flipX = !_agent.VisualRenderer.flipX;
+                        }
+                    }
+
+                    if (_searchTimer <= 0f)
+                    {
+                        TransitionToState(AIState.Return);
+                        ForceRepath(LeashAnchor);
+                    }
+                    break;
+
                 case AIState.Investigate:
                     _investigateTimer -= Time.deltaTime;
                     UpdatePathfinding(_investigatePosition);
@@ -825,9 +906,9 @@ namespace DebtDungeon.AI
                             break;
                         }
 
-                        float effectiveMoveSpeed = _orcBruteAbility != null
+                        float effectiveMoveSpeed = (_orcBruteAbility != null
                             ? moveSpeed * _orcBruteAbility.SpeedMultiplier
-                            : moveSpeed;
+                            : moveSpeed) * _chaseSpeedMultiplier;
 
                         float dist = Vector2.Distance(transform.position, _currentTarget.transform.position);
                         if (_agent.Stats != null && _agent.Stats.IsRangedKiter && dist < _agent.Stats.MinKeepDistance)
@@ -866,7 +947,7 @@ namespace DebtDungeon.AI
                             Vector2 retreatDir = ((Vector2)transform.position - (Vector2)_currentTarget.transform.position).normalized;
                             Vector2 kiteTarget = (Vector2)transform.position + retreatDir * 3f;
                             UpdatePathfinding(kiteTarget);
-                            _desiredVelocity = ComputeSmoothSteering() * moveSpeed;
+                            _desiredVelocity = ComputeSmoothSteering() * (moveSpeed * _chaseSpeedMultiplier);
                             HandleTelegraphedAttack();
                             break;
                         }
@@ -1193,6 +1274,7 @@ namespace DebtDungeon.AI
             if (_currentTarget == null || attackerHealth.Faction == Faction.Player)
             {
                 _currentTarget = attackerHealth;
+                _lastKnownTargetPos = attackerHealth.transform.position;
                 _ignoredTarget = null; // hitting it brings it back, even right after a give-up
                 if (_currentState != AIState.Attack && _currentState != AIState.Flee)
                 {
@@ -1247,6 +1329,7 @@ namespace DebtDungeon.AI
             }
 
             _currentTarget = attacker;
+            _lastKnownTargetPos = attacker.transform.position;
             _ignoredTarget = null;
             TransitionToState(AIState.Chase);
             ForceRepath(attacker.transform.position);
@@ -1263,7 +1346,7 @@ namespace DebtDungeon.AI
 
             Health bestTarget = null;
             float bestScore = float.MinValue;
-            bool isControlWeaver = _agent.Stats != null && _agent.Stats.IsRangedKiter;            
+            bool isControlWeaver = _agent.Stats != null && _agent.Stats.IsRangedKiter;
 
             for (int i = 0; i < hitCount; i++)
             {
@@ -1379,15 +1462,22 @@ namespace DebtDungeon.AI
                 return false;
             }
 
+            EnsureValidObstacleMask();
+
             Vector2 origin = transform.position;
-            Vector2 dir = (Vector2)targetTransform.position - origin;
-            RaycastHit2D hit = Physics2D.Raycast(origin, dir.normalized, dir.magnitude, _obstacleMask);
+            Vector2 targetPos = targetTransform.position;
+
+            bool prevQueriesHitTriggers = Physics2D.queriesHitTriggers;
+            Physics2D.queriesHitTriggers = false;
+            RaycastHit2D hit = Physics2D.Linecast(origin, targetPos, _obstacleMask);
+            Physics2D.queriesHitTriggers = prevQueriesHitTriggers;
+
             if (hit.collider == null)
             {
                 return true;
             }
 
-            return hit.collider.transform.IsChildOf(targetTransform);
+            return hit.collider.transform == targetTransform || hit.collider.transform.IsChildOf(targetTransform);
         }
 
         private float GetDistanceToTarget(Health target)
@@ -1882,9 +1972,15 @@ namespace DebtDungeon.AI
             switch (newState)
             {
                 case AIState.Chase:
-                    if (previousState == AIState.Wander || previousState == AIState.Investigate)
+                    if (previousState == AIState.Wander || previousState == AIState.Investigate || previousState == AIState.Search)
                     {
-                        TryShowBark(AIBarkType.Alert);
+                        // Show "!" over the unit when noticing the player and fire event for Chris's alert sound
+                        bool noticedPlayer = _currentTarget != null && _currentTarget.Faction == Faction.Player;
+                        TryShowBark(AIBarkType.Alert, bypassCooldown: noticedPlayer);
+                        if (noticedPlayer)
+                        {
+                            OnPlayerSpotted?.Invoke(this, transform.position);
+                        }
 
                         if (_agent.Faction == Faction.Goblin)
                         {
@@ -1895,6 +1991,9 @@ namespace DebtDungeon.AI
                             _ambushBurstTimer = _spiderAmbushBurstDuration;
                         }
                     }
+                    break;
+                case AIState.Search:
+                    TryShowBark(AIBarkType.Investigate);
                     break;
                 case AIState.Investigate:
                     TryShowBark(AIBarkType.Investigate);
@@ -1909,7 +2008,7 @@ namespace DebtDungeon.AI
                     }
                     break;
                 case AIState.Return:
-                    if (previousState == AIState.Chase || previousState == AIState.Investigate)
+                    if (previousState == AIState.Chase || previousState == AIState.Investigate || previousState == AIState.Search)
                     {
                         TryShowBark(AIBarkType.Confused);
                     }
