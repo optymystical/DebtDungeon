@@ -102,6 +102,12 @@ namespace DebtDungeon.AI
             _pickWeightedAdult = pickWeightedAdult;
         }
 
+        public void SetSpawnIntervalMultiplier(float multiplier)
+        {
+            _spawnInterval *= Mathf.Clamp(multiplier, 0.4f, 3f);
+            _spawnTimer = Mathf.Min(_spawnTimer, _spawnInterval);
+        }
+
         private void Update()
         {
             if (IsDestroyed || GameEvents.CurrentGameState != GameState.Playing)

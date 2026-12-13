@@ -84,6 +84,11 @@ namespace DebtDungeon.AI
 
             SpawnGraveyardNecromancer();
         }
+        public void SetSpawnIntervalMultiplier(float multiplier)
+        {
+            _necromancerRaiseInterval *= Mathf.Clamp(multiplier, 0.4f, 3f);
+            _raiseTimer = Mathf.Min(_raiseTimer, _necromancerRaiseInterval);
+        }
 
         private void SpawnGraveyardNecromancer()
         {
