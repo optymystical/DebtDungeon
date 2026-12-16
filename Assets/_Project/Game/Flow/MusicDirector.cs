@@ -167,6 +167,7 @@ namespace DebtDungeon.Game
         private void OnFloorGenerated(IFloorQuery floor)
         {
             _floor = floor;
+            TurnCombatMusicOff();
         }
 
         // ---------- exploration sequencing ----------
@@ -307,6 +308,12 @@ namespace DebtDungeon.Game
             {
                 _combatMusicOn = false;
             }
+        }
+
+        private void TurnCombatMusicOff()
+        {
+            _lastInCombatAt = -999f;
+            _combatMusicOn = false;
         }
 
         // ---------- levels and volume ----------

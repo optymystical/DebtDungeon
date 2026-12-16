@@ -15,12 +15,14 @@ namespace DebtDungeon.Player
         {
             _health.Damaged += EnterCombat;
             GameEvents.ActorDamaged += OnActorDamaged;
+            GameEvents.FloorGenerated += ExitCombat;
         }
 
         private void OnDisable()
         {
             _health.Damaged -= EnterCombat;
             GameEvents.ActorDamaged -= OnActorDamaged;
+            GameEvents.FloorGenerated -= ExitCombat;
 
             // Resetting 
             _inCombat = false;
@@ -30,6 +32,18 @@ namespace DebtDungeon.Player
         private void EnterCombat(DamageInfo info, int amount)
         {
             MarkInCombat();
+        }
+
+        // To remove the in combat flag from the player, such as when they enter a new floor
+        private void ExitCombat(IFloorQuery floor)
+        {
+            _inCombat = false;
+
+            // Stop any already running coroutines
+            if (_myCoroutine != null)
+            {
+                StopCoroutine(_myCoroutine);
+            }
         }
 
         // Puts the player in combat if they deal damage
