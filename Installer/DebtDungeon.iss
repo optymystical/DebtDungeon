@@ -13,8 +13,8 @@
 #define AppName "Debt Dungeon"
 #define AppVersion "0.9.0-beta"
 #define AppPublisher "Debt Collectors"
-#define AppExe "DebtDungeon.exe"
-#define BuildDir "..\Builds\Windows"
+#define AppExe "Debt Dungeon.exe"
+#define BuildDir "C:\Unity\Builds\DebtDungeon_Beta"
 
 [Setup]
 ; AppId identifies the game to Windows so updates replace the old install. Never change it after release.
