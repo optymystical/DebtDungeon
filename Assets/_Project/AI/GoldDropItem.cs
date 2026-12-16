@@ -34,7 +34,6 @@ namespace DebtDungeon.AI
             // Enforce trigger collider
             CircleCollider2D col = GetComponent<CircleCollider2D>();
             col.isTrigger = true;
-            col.radius = 0.35f;
         }
 
         private void Update()

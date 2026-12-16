@@ -20,6 +20,6 @@ MonoBehaviour:
   _cooldown: 5
   _energyCost: 15
   _windup: 0.2
-  _baseDamage: 20
+  _baseDamage: 30
   _distancePerPower: 2
   _duration: 0.25
