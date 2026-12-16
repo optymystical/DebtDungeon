@@ -78,8 +78,11 @@ namespace DebtDungeon.AI
         };
 
         private static readonly Color PoisonedTint = new Color(0.55f, 1f, 0.45f);
-        private static readonly Color SlowedTint = new Color(0.82f, 0.84f, 0.9f);
-        private static readonly Color ChilledTint = new Color(0.55f, 0.8f, 1f);
+        // Dec 16 (Matthew's test): Slowed was a pale grey that only darkened the art by ~10%, so nobody could see
+        // that Frost had slowed anything. Now an icy blue; Chilled (which only comes with Frost's slow) is a deeper,
+        // darker blue so the two still read differently.
+        private static readonly Color SlowedTint = new Color(0.35f, 0.65f, 1f);
+        private static readonly Color ChilledTint = new Color(0.3f, 0.4f, 1f);
         private static readonly Color BurningTint = new Color(1f, 0.58f, 0.3f);
         private static readonly Color StainedTint = new Color(0.92f, 1f, 0.3f);
 
@@ -213,7 +216,8 @@ namespace DebtDungeon.AI
                 return;
             }
 
-            float strength = 0.6f + 0.15f * Mathf.Sin(Time.time * 6f);
+            // 0.55-0.85 of the way to the tint colour (was 0.45-0.75): every debuff reads a little stronger.
+            float strength = 0.7f + 0.15f * Mathf.Sin(Time.time * 6f);
             Color tint = Color.Lerp(Color.white, TintFor(TintedEffects[newest]), strength);
             Color current = _tintTarget.color;
             _tintTarget.color = new Color(current.r * tint.r, current.g * tint.g, current.b * tint.b, current.a);
