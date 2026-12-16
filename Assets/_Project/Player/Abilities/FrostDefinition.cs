@@ -12,7 +12,7 @@ namespace DebtDungeon.Player
         [SerializeField] private int _baseDamage;
         [SerializeField] private StatType _scalingStat = StatType.Grasp;
         [SerializeField] private float _slowDuration = 1f;
-        [SerializeField, Range(0.1f, 0.9f)] private float _slowIncrement = 0.25f;
+        [SerializeField, Range(0.1f, 0.9f)] private float _slowMagnitude = 0.25f;
 
         public FrostProjectile ProjectilePrefab => _projectilePrefab;
         public float Speed => _speed;
@@ -20,7 +20,7 @@ namespace DebtDungeon.Player
         public float BaseDamage => _baseDamage;
         public StatType ScalingStat => _scalingStat;
         public float SlowDuration => _slowDuration;
-        public float SlowIncrement => _slowIncrement;
+        public float SlowMagnitude => _slowMagnitude;
 
         [Header("Sound Effects")]
         [SerializeField] private AudioClip _frostCastClip;
