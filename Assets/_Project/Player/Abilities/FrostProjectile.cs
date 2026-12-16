@@ -32,7 +32,13 @@ namespace DebtDungeon.Player
                 stacks = FrostbiteTracker.For(_user).AddStack(target.gameObject, _frostDefinition.SlowDuration,
                     _frostbiteDefinition.MaxFrostbiteStacks);
             }
-            float slowMultiplier = Mathf.Max(0.1f, 1.0f - _frostDefinition.SlowIncrement * stacks);
+            float slowMultiplier = Mathf.Max(0.1f, 1.0f - _frostDefinition.SlowMagnitude);
+
+            // We only care about stacks beyond the first
+            for (int i = 1; i < stacks; i++)
+            {
+                slowMultiplier -= _frostbiteDefinition.SlowIncrement;
+            }                    
 
             // Tell mob to Slow itself. The source is the player who cast it (was the Player prefab asset).
             receiver.ApplyStatus(StatusEffectType.Slowed, _frostDefinition.SlowDuration,
