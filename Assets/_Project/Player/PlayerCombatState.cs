@@ -14,11 +14,13 @@ namespace DebtDungeon.Player
         private void OnEnable()
         {
             _health.Damaged += EnterCombat;
+            GameEvents.ActorDamaged += OnActorDamaged;
         }
 
         private void OnDisable()
         {
             _health.Damaged -= EnterCombat;
+            GameEvents.ActorDamaged -= OnActorDamaged;
 
             // Resetting 
             _inCombat = false;
@@ -28,6 +30,15 @@ namespace DebtDungeon.Player
         private void EnterCombat(DamageInfo info, int amount)
         {
             MarkInCombat();
+        }
+
+        // Puts the player in combat if they deal damage
+        private void OnActorDamaged(Health _health, DamageInfo info, int amount)
+        {
+            if (info.SourceFaction == Faction.Player)
+            {
+                MarkInCombat();
+            }
         }
 
         // Starts or restarts the 5 sec in-combat timer. Call this from attack code when the player attacks
