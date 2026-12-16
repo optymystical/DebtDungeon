@@ -148,11 +148,16 @@ namespace DebtDungeon.Game
         private GameObject BuildVideo(Transform parent)
         {
             RectTransform page = CreatePage(parent, "Video");
+#if !UNITY_WEBGL
+            // A browser decides the canvas size itself, so the web build has no resolution choice. QA sweep (Dec 16,
+            // professor's P1 and card "Pressing ESC twice if in full screen"): no Display (Fullscreen/Windowed) row
+            // there either. The page's own fullscreen button does that job, and the browser takes the page out of
+            // fullscreen on Esc whatever the game says, so the in-game setting only got out of step with it.
             AddChoiceRow(page, "Display", () => GameSettings.Fullscreen ? "Fullscreen" : "Windowed",
                 step => GameSettings.SetFullscreen(!GameSettings.Fullscreen));
-#if !UNITY_WEBGL
-            // A browser decides the canvas size itself, so the web build has no resolution choice.
             AddChoiceRow(page, "Resolution", GameSettings.CurrentResolutionLabel, step => GameSettings.StepResolution(step));
+#else
+            AddNote(page, "Use the page's fullscreen button to play fullscreen. Esc leaves fullscreen and pauses the game.");
 #endif
             AddToggleRow(page, "VSync", () => GameSettings.VSync, () => GameSettings.SetVSync(!GameSettings.VSync));
             AddNote(page, "VSync stops screen tearing and caps the frame rate at your monitor's refresh rate.");

@@ -55,8 +55,9 @@ namespace DebtDungeon.Player
             IStatusReceiver receiver = target.GetComponent<IStatusReceiver>();
             if (receiver != null)
             {
-                // TODO: replace Poisoned w/ Burning status, once added in Core
-                receiver.ApplyStatus(StatusEffectType.Poisoned, _burnDuration,
+                // QA sweep (Dec 16, Core v1.20): its own Burning status now (was Poisoned as a stand-in). It ticks the
+                // same way, and the enemy shows an orange tint while it burns (card "Elemental Debuffs").
+                receiver.ApplyStatus(StatusEffectType.Burning, _burnDuration,
                     _flameDefinition.DamagePerTick, _user, Faction.Player, 1);
             }
         }

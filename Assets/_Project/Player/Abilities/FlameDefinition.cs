@@ -37,7 +37,7 @@ namespace DebtDungeon.Player
             SoundSettings.PlaySfx(audioSource, _flameCastClip);
 
             projectile.Launch(context.Direction * _speed, _lifetime, context.User, context.UserFaction,
-                Mathf.RoundToInt(_baseDamage * power), CombatRules.BaseAccuracy, DamageType.Magic, _flameHitClip);
+                Mathf.RoundToInt(_baseDamage * power), context.Accuracy, DamageType.Magic, _flameHitClip); // QA sweep: was BaseAccuracy (no level Accuracy)
         }
     }
 }

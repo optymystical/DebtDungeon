@@ -37,9 +37,14 @@ namespace DebtDungeon.Game
         [Tooltip("Granted to Magic characters: Data/Abilities/Placeholder/Ability_Blink.")]
         [SerializeField] private AbilityDefinition _blinkAbility;
 
+        [Header("Art")]
+        [Tooltip("QA sweep (Dec 16): Data/Game/PlayerLooks, the player's art for each held + worn gear pair.")]
+        [SerializeField] private PlayerLooks _playerLooks;
+
         private PlayerController _controller;
         private AbilityGranter _abilityGranter;
         private AbilityRunner _abilityRunner;
+        private SpriteRig2D _rig;
 
         /// <summary>The character for this run.</summary>
         public CharacterData Character { get; private set; }
@@ -80,6 +85,8 @@ namespace DebtDungeon.Game
             {
                 Character.Loadout.LoadoutChanged -= ApplyBurden;
                 Character.Skills.SkillsChanged -= ApplyBurden;
+                Character.Progress.LeveledUp -= ApplyLevelAccuracy;
+                Character.Loadout.LoadoutChanged -= ApplyLook;
             }
 
             _abilityGranter?.Dispose();
@@ -122,10 +129,13 @@ namespace DebtDungeon.Game
             }
 
             // Art pass: the player's top-down art depends on the archetype (Martial or Magic).
-            SpriteRig2D rig = PlayerObject.GetComponent<SpriteRig2D>();
-            if (rig != null)
+            // QA sweep (Dec 16): and then on the gear: ApplyLook picks the look for the held + worn items.
+            _rig = PlayerObject.GetComponent<SpriteRig2D>();
+            if (_rig != null)
             {
-                rig.UseArchetype(Character.Archetype);
+                _rig.UseArchetype(Character.Archetype);
+                ApplyLook();
+                Character.Loadout.LoadoutChanged += ApplyLook;
             }
 
             // Abilities: granted only once Player has a component implementing Core's IAbilityUser.
@@ -136,6 +146,10 @@ namespace DebtDungeon.Game
             if (_abilityRunner != null)
             {
                 _abilityRunner.SetStats(Character.Stats);
+
+                // QA sweep (Dec 16): +2 Accuracy per level (Progression's rule), handed to Player now and on level-up
+                ApplyLevelAccuracy(Character.Progress.Level);
+                Character.Progress.LeveledUp += ApplyLevelAccuracy;
             }
             if (abilityUser != null)
             {
@@ -192,6 +206,31 @@ namespace DebtDungeon.Game
             }
 
             abilityUser.GrantAbility(ability);
+        }
+
+        // QA sweep (Dec 16, cards "Bow animation fix" and "Using magic scroll still shows wand"): the player's art
+        // follows the gear. Martial looks by weapon + armor, Magic by focus + shroud (PlayerLooks). With no table
+        // or no match the archetype's default look from UseArchetype stays.
+        private void ApplyLook()
+        {
+            if (_rig == null || _playerLooks == null)
+            {
+                return;
+            }
+
+            bool isMagic = Character.Archetype == Archetype.Magic;
+            EquipmentDefinition held = Character.Loadout.GetEquipped(isMagic ? EquipmentSlot.Foci : EquipmentSlot.Weapon);
+            EquipmentDefinition worn = Character.Loadout.GetEquipped(isMagic ? EquipmentSlot.Shroud : EquipmentSlot.Armor);
+            _rig.UseFrames(_playerLooks.Find(held, worn));
+        }
+
+        // QA sweep (Dec 16): the level's Accuracy (Progression) goes to the AbilityRunner (Player). Game connects them.
+        private void ApplyLevelAccuracy(int newLevel)
+        {
+            if (_abilityRunner != null)
+            {
+                _abilityRunner.SetLevelAccuracyBonus(Character.Progress.AccuracyBonus);
+            }
         }
 
         // Burden lives on the loadout (Progression); movement lives on the controller (Player). Game connects them.

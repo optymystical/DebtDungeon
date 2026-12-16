@@ -48,12 +48,42 @@ namespace DebtDungeon.AI
 
         [Header("Leech")]
         [SerializeField, Range(0.1f, 0.9f)] private float _phase2HealthRatio = 0.50f;
+        [Tooltip("A hostile this close (and in sight) is targeted by the soul leech.")]
         [SerializeField] private float _leechRange = 4.0f;
-        [SerializeField] private float _leechChargeTime = 2.0f;
         [SerializeField] private int _leechDrainPerSecond = 6;
         [SerializeField] private LineRenderer _leechLineRenderer;
 
+        // QA sweep (Dec 16, card "A green line appeared for a larger undead enemy", Chris/Claude): the leech is now
+        // an attack you can see coming and escape. Its tip creeps out from the King toward the target at a steady
+        // speed (measured from the King, so backing away keeps the gap) and only drains once it reaches them. Past
+        // the leash range, or out of sight, the target escapes and the beam pulls back. The old 2 s "charge" that
+        // showed a faint line straight onto the player is gone.
+        [Tooltip("How fast the beam's tip creeps out from the King, in units (tiles) per second.")]
+        [SerializeField, Min(0.1f)] private float _leechReachSpeed = 1.75f;
+
+        [Tooltip("The farthest the beam can stretch. A target past this escapes and the beam pulls back.")]
+        [SerializeField, Min(0.5f)] private float _leechLeashRange = 6.5f;
+
+        [Tooltip("Seconds before the King reaches for anyone again after a target escapes.")]
+        [SerializeField, Min(0f)] private float _leechRetryDelay = 1.5f;
+
+        [Tooltip("The soul wisp at the beam's tip while it reaches (spr_fx_soul_leech_tip, 4 frames).")]
+        [SerializeField] private Sprite[] _leechTipFrames = new Sprite[0];
+
+        [Tooltip("The warning ring around the target (spr_fx_soul_leech_ring, 2 frames). Fades as the target nears the leash range.")]
+        [SerializeField] private Sprite[] _leechRingFrames = new Sprite[0];
+
         private CombatAgent2D _agent;
+
+        // QA sweep (Dec 16, Chris/Claude): Chill reaches special attacks too, at StatusEffectReceiver2D's smaller
+        // share. Attack cooldowns are multiplied by this when they start (summons and the shield aren't attacks, so
+        // they're left alone). 1 when not Chilled.
+        private StatusEffectReceiver2D _status;
+
+        private float ChillTime(float seconds)
+        {
+            return seconds * StatusEffectReceiver2D.SpecialTimeMultiplierFor(_status);
+        }
         private Rigidbody2D _rb;
 
         private int _currentShieldCharges;
@@ -67,17 +97,26 @@ namespace DebtDungeon.AI
 
         private bool _isPhase2;
         private Transform _tetherCandidate;
-        private float _tetherProximityElapsed;
         private bool _isTetherLocked;
         private float _tetherTickAccum;
 
-        // Telegraph pass (Dec 6): the tether is faint while it charges and solid once it drains
-        private static readonly Color TetherChargingColor = new Color(0.55f, 1f, 0.55f, 0.3f);
-        private static readonly Color TetherLockedColor = new Color(0.55f, 1f, 0.55f, 0.95f);
+        // QA sweep (Dec 16): the reaching beam. _leechReach = how far the tip is from the King right now.
+        private float _leechReach;
+        private Vector2 _leechDirection = Vector2.right;
+        private float _leechRetryTimer;
+        private SpriteRenderer _leechTip;
+        private SpriteRenderer _leechRing;
+
+        // Soul purple, matching the King. Thin and see-through while it reaches, bright and pulsing once it drains.
+        private static readonly Color LeechReachingColor = new Color(0.72f, 0.42f, 1f, 0.55f);
+        private static readonly Color LeechDrainingColor = new Color(0.82f, 0.5f, 1f, 0.95f);
+        private static readonly Color LeechEndColor = new Color(0.95f, 0.85f, 1f, 0.95f);
+        private const float LeechFramesPerSecond = 10f;
 
         private void Awake()
         {
             _agent = GetComponent<CombatAgent2D>();
+            _status = GetComponent<StatusEffectReceiver2D>();
             _rb = GetComponent<Rigidbody2D>();
 
             if (_leechLineRenderer != null)
@@ -89,6 +128,35 @@ namespace DebtDungeon.AI
                 // floor, so the tether was invisible. Actors at order 6 puts it over the units it connects.
                 _leechLineRenderer.sortingLayerName = "Actors";
                 _leechLineRenderer.sortingOrder = 6;
+            }
+
+            // QA sweep (Dec 16): the beam's tip and the target's warning ring are made here, so the prefab only
+            // needs the two sprite lists. They aren't children of the King: they must not turn or flip with him.
+            _leechTip = CreateLeechSprite("Soul Leech Tip", 7);
+            _leechRing = CreateLeechSprite("Soul Leech Ring", -1);
+        }
+
+        private SpriteRenderer CreateLeechSprite(string objectName, int sortingOrder)
+        {
+            GameObject spriteObject = new GameObject(objectName);
+            SpriteRenderer spriteRenderer = spriteObject.AddComponent<SpriteRenderer>();
+            spriteRenderer.sortingLayerName = "Actors";
+            spriteRenderer.sortingOrder = sortingOrder;
+            spriteObject.SetActive(false);
+            return spriteRenderer;
+        }
+
+        private void OnDestroy()
+        {
+            // The tip and ring live outside the King, so they go when he does.
+            if (_leechTip != null)
+            {
+                Destroy(_leechTip.gameObject);
+            }
+
+            if (_leechRing != null)
+            {
+                Destroy(_leechRing.gameObject);
             }
         }
 
@@ -119,6 +187,7 @@ namespace DebtDungeon.AI
             }
 
             ClearShieldOrbs();
+            ResetLeech();
         }
 
         private void FixedUpdate()
@@ -151,7 +220,7 @@ namespace DebtDungeon.AI
 
             if (_eruptionTimer <= 0f)
             {
-                _eruptionTimer = _eruptionCooldown;
+                _eruptionTimer = ChillTime(_eruptionCooldown);
                 StartCoroutine(NecroticEruptionRoutine());
             }
 
@@ -412,46 +481,79 @@ namespace DebtDungeon.AI
             }
         }
 
+        // QA sweep (Dec 16): the soul leech as a visible, escapable attack (see the Leech header above).
         private void UpdateSoulTether()
         {
-            Transform nearest = FindNearestHostile(_leechRange);
-            if (nearest == null || !HasLineOfSight(nearest.position))
+            // After a target escapes, the beam pulls back and the King waits a moment before reaching again.
+            if (_leechRetryTimer > 0f)
             {
-                _tetherCandidate = null;
-                _tetherProximityElapsed = 0f;
-                _isTetherLocked = false;
-                DisableTetherVisual();
+                _leechRetryTimer -= Time.deltaTime;
+                RetractBeam();
                 return;
             }
 
-            if (_tetherCandidate != nearest)
+            // Keep the current target while it's alive, in sight and inside the leash. Otherwise it has escaped.
+            if (_tetherCandidate != null && !IsStillLeechable(_tetherCandidate))
             {
-                _tetherCandidate = nearest;
-                _tetherProximityElapsed = 0f;
+                _tetherCandidate = null;
                 _isTetherLocked = false;
+                _leechRetryTimer = _leechRetryDelay;
+                RetractBeam();
+                return;
+            }
+
+            if (_tetherCandidate == null)
+            {
+                Transform nearest = FindNearestHostile(_leechRange);
+                if (nearest == null || !HasLineOfSight(nearest.position))
+                {
+                    RetractBeam();
+                    return;
+                }
+
+                // A new target: the beam starts at the King and creeps out toward it.
+                _tetherCandidate = nearest;
+                _isTetherLocked = false;
+                _leechReach = 0f;
+                _tetherTickAccum = 0f;
+                AIBarkPopup.Spawn(transform.position + Vector3.up * 1.25f, AIBarkType.Alert);
+            }
+
+            Vector2 origin = BeamOrigin();
+            Vector2 toTarget = BeamTargetPoint(_tetherCandidate) - origin;
+            float distance = toTarget.magnitude;
+            if (distance > 0.001f)
+            {
+                _leechDirection = toTarget / distance;
             }
 
             if (!_isTetherLocked)
             {
-                _tetherProximityElapsed += Time.deltaTime;
-                if (_tetherProximityElapsed >= _leechChargeTime)
+                // The tip grows by a fixed amount each second from the King, whatever the target does. Backing
+                // away keeps the gap; standing still lets it arrive.
+                _leechReach += _leechReachSpeed * Time.deltaTime;
+                if (_leechReach >= distance)
                 {
                     _isTetherLocked = true;
                     _tetherTickAccum = 0f;
                     AIBarkPopup.Spawn(transform.position + Vector3.up * 1.25f, AIBarkType.Alert);
                 }
-                else
-                {
-                    // Telegraph pass (Dec 6): show the tether forming (faint) so the player knows to break line of
-                    // sight or get out of range before it locks and starts draining
-                    ShowTetherLine(TetherChargingColor);
-                    return;
-                }
             }
 
-            // Leech HP
-            ShowTetherLine(TetherLockedColor);
+            if (_isTetherLocked)
+            {
+                _leechReach = distance; // latched: the beam stays on the target as they move
+            }
 
+            DrawBeam(origin, Mathf.Min(_leechReach, distance), _isTetherLocked);
+            DrawWarningRing(_tetherCandidate, distance);
+
+            if (!_isTetherLocked)
+            {
+                return;
+            }
+
+            // Leech HP, once a second while latched (unchanged)
             _tetherTickAccum += Time.deltaTime;
             if (_tetherTickAccum >= 1.0f)
             {
@@ -465,6 +567,34 @@ namespace DebtDungeon.AI
             }
         }
 
+        // Alive, active, inside the leash range and in sight.
+        private bool IsStillLeechable(Transform target)
+        {
+            if (target == null || !target.gameObject.activeInHierarchy)
+            {
+                return false;
+            }
+
+            Health health = target.GetComponentInParent<Health>();
+            if (health != null && !health.IsAlive)
+            {
+                return false;
+            }
+
+            float distance = Vector2.Distance(BeamOrigin(), BeamTargetPoint(target));
+            return distance <= _leechLeashRange && HasLineOfSight(target.position);
+        }
+
+        private Vector2 BeamOrigin()
+        {
+            return transform.position + Vector3.up * 0.4f;
+        }
+
+        private static Vector2 BeamTargetPoint(Transform target)
+        {
+            return target.position + Vector3.up * 0.3f;
+        }
+
         private bool HasLineOfSight(Vector3 targetPos)
         {
             Vector2 origin = transform.position;
@@ -472,18 +602,79 @@ namespace DebtDungeon.AI
             return Physics2D.Raycast(origin, dir.normalized, dir.magnitude, _obstacleMask).collider == null;
         }
 
-        private void ShowTetherLine(Color color)
+        // The beam from the King to its tip. Thin and faint while reaching; thick, bright and pulsing while draining.
+        private void DrawBeam(Vector2 origin, float length, bool draining)
         {
-            if (_leechLineRenderer == null || _tetherCandidate == null)
+            Vector2 tip = origin + _leechDirection * length;
+
+            if (_leechLineRenderer != null)
+            {
+                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 14f);
+                _leechLineRenderer.enabled = length > 0.05f;
+                _leechLineRenderer.startColor = draining ? LeechDrainingColor : LeechReachingColor;
+                _leechLineRenderer.endColor = draining ? LeechEndColor : LeechReachingColor;
+                _leechLineRenderer.startWidth = draining ? 0.12f + 0.05f * pulse : 0.07f;
+                _leechLineRenderer.endWidth = draining ? 0.08f + 0.04f * pulse : 0.05f;
+                _leechLineRenderer.SetPosition(0, origin);
+                _leechLineRenderer.SetPosition(1, tip);
+            }
+
+            // The wisp rides the tip while it reaches. Once latched it's on the target, so the ring shows instead.
+            bool showTip = !draining && length > 0.05f;
+            ShowAnimatedSprite(_leechTip, _leechTipFrames, showTip, tip, 1f);
+        }
+
+        // A ring around the target while the beam is after them. It fades as they near the leash range, so the
+        // player can see how far they still have to run.
+        private void DrawWarningRing(Transform target, float distance)
+        {
+            float escape = Mathf.InverseLerp(_leechLeashRange, _leechLeashRange * 0.5f, distance); // 1 near, 0 at the leash
+            float alpha = Mathf.Lerp(0.15f, 1f, escape);
+            ShowAnimatedSprite(_leechRing, _leechRingFrames, true, target.position, alpha);
+        }
+
+        // Pulls the beam back toward the King after a target escapes or is lost, then hides it.
+        private void RetractBeam()
+        {
+            ShowAnimatedSprite(_leechRing, _leechRingFrames, false, Vector2.zero, 0f);
+            if (_leechReach <= 0f)
+            {
+                DisableTetherVisual();
+                return;
+            }
+
+            _leechReach = Mathf.Max(0f, _leechReach - _leechReachSpeed * 4f * Time.deltaTime);
+            DrawBeam(BeamOrigin(), _leechReach, false);
+        }
+
+        private void ShowAnimatedSprite(SpriteRenderer target, Sprite[] frames, bool visible, Vector2 position, float alpha)
+        {
+            if (target == null)
             {
                 return;
             }
 
-            _leechLineRenderer.enabled = true;
-            _leechLineRenderer.startColor = color;
-            _leechLineRenderer.endColor = color;
-            _leechLineRenderer.SetPosition(0, transform.position + Vector3.up * 0.4f);
-            _leechLineRenderer.SetPosition(1, _tetherCandidate.position + Vector3.up * 0.3f);
+            bool hasArt = frames != null && frames.Length > 0;
+            target.gameObject.SetActive(visible && hasArt);
+            if (!visible || !hasArt)
+            {
+                return;
+            }
+
+            int frame = Mathf.FloorToInt(Time.time * LeechFramesPerSecond) % frames.Length;
+            target.sprite = frames[frame];
+            target.transform.position = position;
+            target.color = new Color(1f, 1f, 1f, alpha);
+        }
+
+        // Clears the leech when the King dies or is switched off (the unit pool reuses units).
+        private void ResetLeech()
+        {
+            _tetherCandidate = null;
+            _isTetherLocked = false;
+            _leechReach = 0f;
+            _leechRetryTimer = 0f;
+            DisableTetherVisual();
         }
 
         private void DisableTetherVisual()
@@ -491,6 +682,16 @@ namespace DebtDungeon.AI
             if (_leechLineRenderer != null && _leechLineRenderer.enabled)
             {
                 _leechLineRenderer.enabled = false;
+            }
+
+            if (_leechTip != null)
+            {
+                _leechTip.gameObject.SetActive(false);
+            }
+
+            if (_leechRing != null)
+            {
+                _leechRing.gameObject.SetActive(false);
             }
         }
 

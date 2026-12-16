@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.PassiveDefinition
   _id: chill
   _displayName: Chill
-  _description: "Passive. Enemies slowed by Frost also attack 50% slower: their windup and recovery take 1.5x as long while the slow lasts."
+  _description: "Passive. While Frost's slow lasts, enemies attack 33% less often: their windup and recovery take 1.5x as long. Special attacks (charges, lunges, boss abilities) are slowed by 15%."
   _icon: {fileID: 21300000, guid: b37cd89c3a74495c977ce7d42937d4b6, type: 3}
   _kind: 3
   _cooldown: 0

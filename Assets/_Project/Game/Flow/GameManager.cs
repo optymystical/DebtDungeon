@@ -78,7 +78,29 @@ namespace DebtDungeon.Game
             {
                 TogglePause();
             }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PauseWhenLeavingFullscreen();
+#endif
         }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // QA sweep (Dec 16, professor's P1 and card "Pressing ESC twice if in full screen"): in a browser the first
+        // Esc only takes the page out of fullscreen; the game never hears that key press. So we watch for the
+        // page leaving fullscreen and pause then, and one Esc both leaves fullscreen and pauses.
+        private bool _wasFullscreen;
+
+        private void PauseWhenLeavingFullscreen()
+        {
+            bool isFullscreen = Screen.fullScreen;
+            if (_wasFullscreen && !isFullscreen && _machine.Current == GameState.Playing)
+            {
+                TogglePause();
+            }
+
+            _wasFullscreen = isFullscreen;
+        }
+#endif
 
         // Dec 13 (Chris/Claude): P pauses too. In the browser (WebGL) the first Esc press leaves fullscreen or
         // the pointer lock and never reaches the game. P isn't used by any other action. The action is saved in
@@ -245,9 +267,48 @@ namespace DebtDungeon.Game
             TryChange(GameState.Dead);
         }
 
+        /// <summary>QA sweep (Dec 16): game speed while the Tab screen is open (slow motion instead of a pause).</summary>
+        public const float MenuSlowMotionScale = 0.3f;
+
+        // Set by SkillScreen while it's open. Static because the screen and this manager don't reference each other.
+        private static bool _menuSlowMotion;
+
+        // Physics normally steps every 0.02 s of game time. In slow motion that would be only ~15 steps per real
+        // second and movement would look choppy, so the step shrinks with the time scale. This is the normal value.
+        private static float _defaultFixedDeltaTime = 0.02f;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void CaptureTimeDefaults()
+        {
+            _defaultFixedDeltaTime = Time.fixedDeltaTime;
+            _menuSlowMotion = false;
+        }
+
+        /// <summary>
+        /// QA sweep (Dec 16): SkillScreen calls this when it opens (true) and closes (false). Only applies while
+        /// Playing: pause and the end screens still stop time completely.
+        /// </summary>
+        public static void SetMenuSlowMotion(bool on)
+        {
+            _menuSlowMotion = on;
+            ApplyTimeScale(GameEvents.CurrentGameState);
+        }
+
         private static void ApplyTimeScale(GameState state)
         {
-            Time.timeScale = GameStateMachine.IsTimeFrozen(state) ? 0f : 1f;
+            float scale = 1f;
+            if (GameStateMachine.IsTimeFrozen(state))
+            {
+                scale = 0f;
+            }
+            else if (_menuSlowMotion && state == GameState.Playing)
+            {
+                scale = MenuSlowMotionScale;
+            }
+
+            Time.timeScale = scale;
+            // Time.fixedDeltaTime can't be 0, so a frozen game keeps the normal step (no physics runs anyway).
+            Time.fixedDeltaTime = _defaultFixedDeltaTime * (scale > 0f ? scale : 1f);
         }
     }
 }

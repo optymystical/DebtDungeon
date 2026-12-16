@@ -141,10 +141,13 @@ namespace DebtDungeon.Player
         }
 
         // Blocked only in the frozen states, so sandbox scenes without a GameManager still accept input.
+        // QA sweep (Dec 16, Core v1.20): also blocked while a menu over play is open (Tab screen, station), so a
+        // click on a menu button doesn't swing the weapon in the background.
         private bool IsInputBlocked()
         {
             GameState state = GameEvents.CurrentGameState;
-            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting;
+            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting ||
+                   GameEvents.IsGameplayInputBlocked;
         }
 
         public void SetIgnoreBurdenSpeed(bool ignore)
@@ -240,12 +243,9 @@ namespace DebtDungeon.Player
             _mouseWorldPos.z = 0;
             _mouseDirection = (_mouseWorldPos - transform.position).normalized;
 
-            // Can the player click left and right mouse button at once?
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                // Not used for now
-            }
-            else if (_attackAction.WasPressedThisFrame())
+            // QA sweep (Dec 16): the old "if left mouse was pressed, do nothing" branch is gone. It ran before the
+            // Attack check, so with Attack rebound to left click the press was swallowed and no attack happened.
+            if (_attackAction.WasPressedThisFrame())
             {
                 _abilityRunner.TryUseBasicAttack(_mouseDirection);
             }

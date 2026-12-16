@@ -17,7 +17,8 @@ namespace DebtDungeon.Game
     /// Character page only reads them. All rules live in Progression (CharacterData, CharacterSkills); this class only
     /// draws them and passes clicks along, so refusals (in combat, no points) come back as text from the same rules.
     /// Buying a node in a tree the worn gear can't use asks first, since its abilities stay inactive until that gear
-    /// is worn. It doesn't pause the game. Put it on the GameManager's object in the Main scene, next to PlayerBootstrap.
+    /// is worn. It doesn't pause the game: since the QA sweep (Dec 16) it slows it to GameManager.MenuSlowMotionScale and
+    /// blocks gameplay input while open. Put it on the GameManager's object in the Main scene, next to PlayerBootstrap.
     /// </summary>
     [DisallowMultipleComponent]
     public class SkillScreen : MonoBehaviour
@@ -48,6 +49,9 @@ namespace DebtDungeon.Game
         private bool _wasInCombat;
 
         private GameObject _root;
+
+        // True while this screen has slowed the game and blocked gameplay input (QA sweep, Dec 16).
+        private bool _isSlowingGame;
 
         // Header: one button per page. The open page's button is greyed out (not clickable).
         private Button _characterTabButton;
@@ -129,6 +133,14 @@ namespace DebtDungeon.Game
             GameEvents.GameStateChanged -= OnGameStateChanged;
             UITooltipTarget.HoverChanged -= OnHoverChanged;
             KeyBindings.Changed -= MarkDirty;
+
+            // Leaving the scene with the screen open: don't leave the game slowed or the input blocked.
+            if (_isSlowingGame)
+            {
+                _isSlowingGame = false;
+                GameEvents.SetGameplayInputBlocked(false);
+                GameManager.SetMenuSlowMotion(false);
+            }
         }
 
         private void OnDestroy()
@@ -181,6 +193,16 @@ namespace DebtDungeon.Game
         {
             HideConfirm();
             _root.SetActive(open);
+
+            // QA sweep (Dec 16): while this screen is open the game keeps running, but in slow motion, and the
+            // player's gameplay input is ignored, so clicking a node doesn't swing the weapon (Core v1.20).
+            if (_isSlowingGame != open)
+            {
+                _isSlowingGame = open;
+                GameEvents.SetGameplayInputBlocked(open);
+                GameManager.SetMenuSlowMotion(open);
+            }
+
             if (!open)
             {
                 return;
@@ -271,6 +293,20 @@ namespace DebtDungeon.Game
 
             string xp = progress.IsMaxLevel ? "MAX" : $"{progress.CurrentXp} / {progress.XpToNextLevel}";
             UIKit.CreateText(_statsList, $"Level {progress.Level}   XP {xp}", 24f, TextAlignmentOptions.Left, UIKit.TextColor);
+
+            // QA sweep (Dec 16, card "Barely anything causes critical damage"): Accuracy, its crit chance and growth
+            int accuracy = CombatRules.BaseAccuracy + progress.AccuracyBonus;
+            int critChance = Mathf.Clamp(accuracy - 100, 0, 100);
+            TextMeshProUGUI accuracyLabel = UIKit.CreateText(_statsList,
+                $"Accuracy  {accuracy}%   <color=#1E7A72>· crit {critChance}%</color>   <color=#7A6A52>+{CharacterProgress.AccuracyPerLevel}/lvl</color>",
+                24f, TextAlignmentOptions.MidlineLeft, UIKit.TextColor);
+            UIKit.SetSize(accuracyLabel, 44f);
+            UIKit.FitText(accuracyLabel, 18f);
+            accuracyLabel.raycastTarget = true; // so the tooltip can see the mouse
+            UITooltipTarget.Attach(accuracyLabel,
+                $"Accuracy {accuracy}%. Your chance to hit is your Accuracy (up to 100%), lowered by enemies that dodge.\n\n" +
+                $"Any Accuracy over 100% is your crit chance: {critChance}% right now. A crit deals double damage.\n" +
+                $"Grows by {CharacterProgress.AccuracyPerLevel} every level.");
 
             UIKit.CreateText(_statsList, "Stats", 28f, TextAlignmentOptions.Left, UIKit.TextColor);
             foreach (StatType stat in ArchetypeStats.GetStats(_character.Archetype))

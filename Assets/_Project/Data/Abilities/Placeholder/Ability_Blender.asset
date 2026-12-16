@@ -25,3 +25,4 @@ MonoBehaviour:
   _damageMultiplier: 1
   _fallbackReach: 1.5
   _spinSprite: {fileID: 21300000, guid: 7f3a6c1e9d2b4a8f8e5c0b1a2d3e4f5c, type: 3}
+  _spinClip: {fileID: 8300000, guid: d317c5e22aa640c1b6a081d6f291ad56, type: 3}

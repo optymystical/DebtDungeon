@@ -23,8 +23,9 @@ namespace DebtDungeon.Player
                 return;
             }
 
-            // TODO: replace Poisoned w/ Stained status, once added in Core
-            receiver.ApplyStatus(StatusEffectType.Poisoned, _globDefinition.StainDuration,
+            // QA sweep (Dec 16, Core v1.20): its own Stained status now (was Poisoned as a stand-in). It ticks the same
+            // way, and the enemy shows an acid-yellow tint while stained (card "Elemental Debuffs").
+            receiver.ApplyStatus(StatusEffectType.Stained, _globDefinition.StainDuration,
                 _globDefinition.DamagePerTick, _user, Faction.Player, 1);
 
             AbilityRunner runner = _user.GetComponent<AbilityRunner>();

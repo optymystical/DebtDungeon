@@ -6,17 +6,28 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// Floating damage numbers over anything that takes a hit: white on enemies, yellow with "!" on a critical,
-    /// red on the player, grey "Blocked" when armor or Shroud soaked the whole hit.
+    /// Floating damage numbers over anything that takes a hit, colored by who was hit and by damage type
+    /// (QA sweep, Dec 16, so the player can tell Physical from Magic):
+    ///   on enemies: white = Physical, violet = Magic, green = Poison;
+    ///   on the player: red = Physical, purple = Magic, green = Poison;
+    ///   a critical adds "!" and is yellow on enemies; grey "Blocked" when armor or Shroud soaked the whole hit.
     /// Listens to Core's GameEvents.ActorDamaged (v1.8), so it works for every unit without touching their prefabs.
     /// Put it on the GameManager's object in the Main scene.
     /// </summary>
     [DisallowMultipleComponent]
     public class DamageNumbers : MonoBehaviour
     {
-        private static readonly Color EnemyHitColor = Color.white;
+        // Hits on enemies (light colors, they read on every tileset)
+        private static readonly Color EnemyPhysicalColor = Color.white;
+        private static readonly Color EnemyMagicColor = new Color(0.78f, 0.62f, 1f, 1f);
+        private static readonly Color EnemyPoisonColor = new Color(0.62f, 0.95f, 0.45f, 1f);
         private static readonly Color CriticalColor = new Color(1f, 0.85f, 0.2f, 1f);
-        private static readonly Color PlayerHitColor = new Color(1f, 0.4f, 0.35f, 1f);
+
+        // Hits on the player (stronger colors, so damage taken stands out from damage dealt)
+        private static readonly Color PlayerPhysicalColor = new Color(1f, 0.4f, 0.35f, 1f);
+        private static readonly Color PlayerMagicColor = new Color(0.72f, 0.4f, 1f, 1f);
+        private static readonly Color PlayerPoisonColor = new Color(0.45f, 0.9f, 0.3f, 1f);
+
         private static readonly Color BlockedColor = new Color(0.7f, 0.7f, 0.7f, 1f);
 
         [Tooltip("How long a number stays on screen, in seconds.")]
@@ -79,8 +90,9 @@ namespace DebtDungeon.Game
             }
             else if (target.Faction == Faction.Player)
             {
-                label = damageTaken.ToString();
-                color = PlayerHitColor;
+                // Damage taken keeps its type color even on a crit, so the player always knows what hit them.
+                label = damage.IsCritical ? damageTaken + "!" : damageTaken.ToString();
+                color = ColorFor(damage.Type, true);
             }
             else if (damage.IsCritical)
             {
@@ -90,12 +102,26 @@ namespace DebtDungeon.Game
             else
             {
                 label = damageTaken.ToString();
-                color = EnemyHitColor;
+                color = ColorFor(damage.Type, false);
             }
 
             // A small sideways jitter keeps quick repeat hits from stacking exactly on top of each other.
             Vector3 start = target.transform.position + new Vector3(Random.Range(-0.2f, 0.2f), _startHeight, 0f);
             Show(label, color, start);
+        }
+
+        // QA sweep (Dec 16): one color per damage type, a stronger set for hits on the player.
+        private static Color ColorFor(DamageType type, bool onPlayer)
+        {
+            switch (type)
+            {
+                case DamageType.Magic:
+                    return onPlayer ? PlayerMagicColor : EnemyMagicColor;
+                case DamageType.Poison:
+                    return onPlayer ? PlayerPoisonColor : EnemyPoisonColor;
+                default:
+                    return onPlayer ? PlayerPhysicalColor : EnemyPhysicalColor;
+            }
         }
 
         private void Show(string label, Color color, Vector3 position)

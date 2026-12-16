@@ -213,6 +213,25 @@ namespace DebtDungeon.Core
             }
         }
 
+        /// <summary>
+        /// Core v1.20 (QA sweep, Dec 16): switches to any frame set, e.g. the player's look for the gear they wear
+        /// (Game's PlayerLooks picks it). Ignored if the set is missing or has no idle frames, so a gap in the
+        /// data keeps the current look instead of showing nothing.
+        /// </summary>
+        public void UseFrames(SpriteFrameSet frames)
+        {
+            if (frames == null || frames.Idle == null || frames.Idle.Length == 0)
+            {
+                return;
+            }
+
+            _frames = frames;
+            if (_state == RigState.Locomotion)
+            {
+                ShowFrame(IdleFrames, 0);
+            }
+        }
+
         /// <summary>Face a direction (the player's aim). Ignored for zero vectors and non-rotating rigs.</summary>
         public void SetFacing(Vector2 direction)
         {

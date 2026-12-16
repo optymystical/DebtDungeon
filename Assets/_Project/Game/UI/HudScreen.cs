@@ -118,6 +118,7 @@ namespace DebtDungeon.Game
         private int _lastGold = -1;
         private int _lastDebt = -1;
         private int _lastXp = -1;
+        private int _lastXpLevel = -1;
         private string _lastHealthCaption;
         private int _lastEnergyCurrent = -1;
         private int _lastEnergyMax = -1;
@@ -296,13 +297,17 @@ namespace DebtDungeon.Game
 
         private void UpdateXp(CharacterProgress progress)
         {
+            // QA sweep (Dec 16, card "XP display fails to update"): redraw when the level changes too, not only the
+            // XP. A level-up that leaves CurrentXp the same (e.g. 40 -> level up -> 40) used to look unchanged, so
+            // the bar kept the old level's "XP 40/100" until the next kill.
             int xpKey = progress.IsMaxLevel ? int.MaxValue : progress.CurrentXp;
-            if (xpKey == _lastXp)
+            if (xpKey == _lastXp && progress.Level == _lastXpLevel)
             {
                 return;
             }
 
             _lastXp = xpKey;
+            _lastXpLevel = progress.Level;
             if (progress.IsMaxLevel)
             {
                 _xpFill.anchorMax = Vector2.one;

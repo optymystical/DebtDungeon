@@ -63,6 +63,16 @@ namespace DebtDungeon.AI
         [SerializeField] private float _flurryWindupSeconds = 0.4f;
 
         private CombatAgent2D _agent;
+
+        // QA sweep (Dec 16, Chris/Claude): Chill reaches special attacks too, at StatusEffectReceiver2D's smaller
+        // share. Attack cooldowns and windups are multiplied by this when they start (summons aren't attacks, so
+        // they're left alone). 1 when not Chilled.
+        private StatusEffectReceiver2D _status;
+
+        private float ChillTime(float seconds)
+        {
+            return seconds * StatusEffectReceiver2D.SpecialTimeMultiplierFor(_status);
+        }
         private Rigidbody2D _rb;
         private Collider2D[] _colliders;
 
@@ -77,6 +87,7 @@ namespace DebtDungeon.AI
         private void Awake()
         {
             _agent = GetComponent<CombatAgent2D>();
+            _status = GetComponent<StatusEffectReceiver2D>();
             _rb = GetComponent<Rigidbody2D>();
             _colliders = GetComponentsInChildren<Collider2D>(true);
         }
@@ -111,7 +122,7 @@ namespace DebtDungeon.AI
             // Ceiling Drop Ambush
             if (_ceilingDropTimer <= 0f)
             {
-                _ceilingDropTimer = _ceilingDropCooldown;
+                _ceilingDropTimer = ChillTime(_ceilingDropCooldown);
                 StartCoroutine(CeilingDropRoutine(target));
                 return;
             }
@@ -126,7 +137,7 @@ namespace DebtDungeon.AI
             // Venom Fang 
             if (_flurryTimer <= 0f && distToTarget <= _flurryTriggerRange && IsTargetWebbedOrPoisoned(target))
             {
-                _flurryTimer = _flurryCooldown;
+                _flurryTimer = ChillTime(_flurryCooldown);
                 StartCoroutine(VenomFangFlurryRoutine(target));
                 return;
             }
@@ -134,7 +145,7 @@ namespace DebtDungeon.AI
             // Web Barrage
             if (_silkTimer <= 0f && distToTarget <= _silkLineLength + 2.0f)
             {
-                _silkTimer = _silkBarrageCooldown;
+                _silkTimer = ChillTime(_silkBarrageCooldown);
                 FireSilkLineBarrage(target.position);
             }
         }
@@ -336,8 +347,9 @@ namespace DebtDungeon.AI
 
             // Telegraph pass (Dec 6): the bites used to start instantly. Show their reach (the same distance checked
             // below) around the Queen, then bite.
-            AttackTelegraph2D biteZone = AttackTelegraph2D.Circle(transform.position, _flurryTriggerRange + 0.4f, _flurryWindupSeconds, transform);
-            yield return new WaitForSeconds(_flurryWindupSeconds);
+            float windup = ChillTime(_flurryWindupSeconds);
+            AttackTelegraph2D biteZone = AttackTelegraph2D.Circle(transform.position, _flurryTriggerRange + 0.4f, windup, transform);
+            yield return new WaitForSeconds(windup);
             if (biteZone != null)
             {
                 biteZone.Complete();
