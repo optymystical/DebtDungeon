@@ -40,6 +40,15 @@ namespace DebtDungeon.Progression
         public int UnspentSkillPoints { get; private set; }
 
         /// <summary>
+        /// QA sweep (Dec 16, card "Barely anything causes critical damage"): Accuracy gained per level, counting
+        /// level 1. Accuracy over 100% is crit chance (CombatRules), so a level-1 character starts at 102 (2% crit).
+        /// </summary>
+        public const int AccuracyPerLevel = 2;
+
+        /// <summary>Accuracy this character has from levels: Level x AccuracyPerLevel. Game hands it to Player.</summary>
+        public int AccuracyBonus => Level * AccuracyPerLevel;
+
+        /// <summary>
         /// Adds XP and levels up as many times as it covers; leftover XP carries over. XP past the cap is discarded.
         /// Returns how many levels were gained.
         /// </summary>

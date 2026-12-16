@@ -66,6 +66,16 @@ namespace DebtDungeon.AI
 
         private CombatAgent2D _agent;
         private FactionAI2D _ai;
+
+        // QA sweep (Dec 16, Chris/Claude): Chill reaches special attacks too, at StatusEffectReceiver2D's smaller
+        // share. Attack cooldowns and windups are multiplied by this when they start (summons aren't attacks, so
+        // they're left alone). 1 when not Chilled.
+        private StatusEffectReceiver2D _status;
+
+        private float ChillTime(float seconds)
+        {
+            return seconds * StatusEffectReceiver2D.SpecialTimeMultiplierFor(_status);
+        }
         private Rigidbody2D _rb;
 
         private bool _isPhase2;
@@ -79,6 +89,7 @@ namespace DebtDungeon.AI
         {
             _agent = GetComponent<CombatAgent2D>();
             _ai = GetComponent<FactionAI2D>();
+            _status = GetComponent<StatusEffectReceiver2D>();
             _rb = GetComponent<Rigidbody2D>();
         }
 
@@ -124,7 +135,7 @@ namespace DebtDungeon.AI
             // Coin-Shot
             if (_coinShotTimer <= 0f && distToTarget <= _coinShotRange + 1.5f)
             {
-                _coinShotTimer = _coinShotCooldown;
+                _coinShotTimer = ChillTime(_coinShotCooldown);
                 StartCoroutine(CoinShotRoutine(target.position));
             }
 
@@ -282,16 +293,17 @@ namespace DebtDungeon.AI
                 : null;
             float laneWidth = coinShot != null ? Mathf.Max(0.3f, coinShot.CollisionRadius * 2f) : 0.4f;
             float laneLength = _coinShotRange + 1.5f;
+            float coinWindup = ChillTime(_coinShotWindupSeconds);
 
             float startAngle = -_coinSpreadDegrees * 0.5f;
             float stepAngle = _coinCount > 1 ? _coinSpreadDegrees / (_coinCount - 1) : 0f;
             for (int i = 0; i < _coinCount; i++)
             {
                 Vector2 laneDir = Quaternion.Euler(0f, 0f, startAngle + stepAngle * i) * baseDir;
-                AttackTelegraph2D.Line(transform.position, laneDir, laneLength, laneWidth, _coinShotWindupSeconds, transform);
+                AttackTelegraph2D.Line(transform.position, laneDir, laneLength, laneWidth, coinWindup, transform);
             }
 
-            yield return new WaitForSeconds(_coinShotWindupSeconds);
+            yield return new WaitForSeconds(coinWindup);
 
             if (_agent.IsAlive)
             {
@@ -373,14 +385,15 @@ namespace DebtDungeon.AI
             // Telegraph pass (Dec 6): show the slash circle where the dash ends (speed x time, ignoring walls), filling
             // over the pause and the dash, so it lands exactly when the fill does.
             Vector2 dashEnd = (Vector2)transform.position + dir * (_greedDashSpeed * _greedDashDuration);
-            AttackTelegraph2D slashWarning = AttackTelegraph2D.Circle(dashEnd, _greedSlashRadius, _greedDashWindupSeconds + _greedDashDuration);
+            float dashWindup = ChillTime(_greedDashWindupSeconds);
+            AttackTelegraph2D slashWarning = AttackTelegraph2D.Circle(dashEnd, _greedSlashRadius, dashWindup + _greedDashDuration);
 
             if (_rb != null)
             {
                 _rb.linearVelocity = Vector2.zero;
             }
 
-            yield return new WaitForSeconds(_greedDashWindupSeconds);
+            yield return new WaitForSeconds(dashWindup);
 
             float elapsed = 0f;
 

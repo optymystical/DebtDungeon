@@ -72,11 +72,13 @@ namespace DebtDungeon.Game
             }
         }
 
-        // One row per slot: "< Sword >" cycles through this slot's items plus "(none)".
+        // One row per slot: "< Sword >" cycles through this slot's items. QA sweep (Dec 16): there is no
+        // "(none)" choice any more, so every slot always holds an item. "(empty)" only shows if a loadout
+        // somehow starts without one; the arrows then pick the first item.
         private void AddSlotRow(Loadout loadout, EquipmentSlot slot)
         {
             EquipmentDefinition equipped = loadout.GetEquipped(slot);
-            string itemName = equipped != null ? equipped.DisplayName : "(none)";
+            string itemName = equipped != null ? equipped.DisplayName : "(empty)";
 
             RectTransform row = UIKit.CreateGroup(_list, slot + " Row");
             UIKit.AddHorizontalLayout(row, 8f, 0);
@@ -119,17 +121,57 @@ namespace DebtDungeon.Game
 
         private void CycleSlot(Loadout loadout, EquipmentSlot slot, int direction)
         {
-            // Choices are this slot's items plus null for "(none)"; step through them and wrap around.
-            List<EquipmentDefinition> choices = new List<EquipmentDefinition> { null };
-            choices.AddRange(_getChoices(slot));
+            // QA sweep (Dec 16): the choices are only this slot's items (no null for "(none)"), so a slot can't be
+            // emptied. Unarmed, unarmored and no-focus play is out of scope; "(none)" left Martial with no attack
+            // and Magic with nothing to cast through. Step through the items and wrap around.
+            List<EquipmentDefinition> choices = _getChoices(slot);
+            if (choices.Count == 0)
+            {
+                return;
+            }
 
             int index = choices.IndexOf(loadout.GetEquipped(slot));
-            int nextIndex = (index + direction + choices.Count) % choices.Count;
-            EquipmentDefinition next = choices[nextIndex];
+            int nextIndex;
+            if (index < 0)
+            {
+                // Empty slot (shouldn't happen with the presets): ">" picks the first item, "<" the last.
+                nextIndex = direction > 0 ? 0 : choices.Count - 1;
+            }
+            else
+            {
+                nextIndex = (index + direction + choices.Count) % choices.Count;
+            }
 
-            string reason;
-            bool changed = next == null ? loadout.TryUnequip(slot, out reason) : loadout.TryEquip(next, out reason);
-            _setStatus(changed ? string.Empty : reason, !changed);
+            // If Loadout refuses an item (e.g. burden), keep going in the same direction so a refused item can't
+            // block the ones after it. Stop when one equips or we're back at the current item.
+            EquipmentDefinition current = loadout.GetEquipped(slot);
+            string firstRefusal = null;
+            for (int tries = 0; tries < choices.Count; tries++)
+            {
+                EquipmentDefinition next = choices[nextIndex];
+                if (next == current)
+                {
+                    break;
+                }
+
+                if (loadout.TryEquip(next, out string reason))
+                {
+                    _setStatus(string.Empty, false);
+                    return;
+                }
+
+                if (firstRefusal == null)
+                {
+                    firstRefusal = reason;
+                }
+
+                nextIndex = (nextIndex + direction + choices.Count) % choices.Count;
+            }
+
+            if (firstRefusal != null)
+            {
+                _setStatus(firstRefusal, true);
+            }
         }
 
         private void AttuneAffix(Loadout loadout, AffixDefinition affix, AffixForm form)

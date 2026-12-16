@@ -314,6 +314,14 @@ namespace DebtDungeon.AI
             _lastPathTargetPos = new Vector2(float.MaxValue, float.MaxValue);
             _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
             ClearRangedTelegraphs();
+
+            // QA sweep (Dec 16, Chris/Claude): forget the floor too. A pooled unit lives in the DontDestroyOnLoad
+            // pool between uses, so after a Retry or a new run it still pointed at the last run's FloorQuery, whose
+            // tilemap was destroyed with that scene (MissingReferenceException in FixedUpdate). Spawners call
+            // SetFloorQuery right after Spawn, so the unit gets the current floor; one that doesn't is left with
+            // none, like a newly created unit.
+            _floor = null;
+            _floorWalkableQuery = null;
         }
 
         private void Start()

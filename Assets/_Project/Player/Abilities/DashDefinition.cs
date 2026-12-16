@@ -7,6 +7,9 @@ namespace DebtDungeon.Player
     [CreateAssetMenu(fileName = "Ability_", menuName = "Debt Dungeon/Abilities/Dash")]
     public class DashDefinition : SkillDefinition
     {
+        // QA sweep (Dec 16): a self-buff, not a strike, so no weapon swing (SkillDefinition.PlaysAttackAnimation)
+        public override bool PlaysAttackAnimation => false;
+
         [Tooltip("Dash Multiplier: how much Dash speeds up the player.")]
         [SerializeField, Min(1f)] private float _dashMultiplier;
 

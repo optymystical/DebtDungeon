@@ -732,6 +732,7 @@ MonoBehaviour:
   _cameraTarget: {fileID: 834524533}
   _dodgeAbility: {fileID: 11400000, guid: a4b3e6fa30e495140bc9ff1d75b3f004, type: 2}
   _blinkAbility: {fileID: 11400000, guid: eebd34f4790c29748ae5f1b32edd3d29, type: 2}
+  _playerLooks: {fileID: 11400000, guid: 860050dd8f9041d488d44815cf6815aa, type: 2}
 --- !u!114 &1398917781
 MonoBehaviour:
   m_ObjectHideFlags: 0

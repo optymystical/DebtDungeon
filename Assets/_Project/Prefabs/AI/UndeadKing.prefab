@@ -546,9 +546,19 @@ MonoBehaviour:
   _eruptionFireVfxPrefab: {fileID: 0}
   _phase2HealthRatio: 0.5
   _leechRange: 4
-  _leechChargeTime: 2
   _leechDrainPerSecond: 6
   _leechLineRenderer: {fileID: -1900877877574811160}
+  _leechReachSpeed: 1.75
+  _leechLeashRange: 6.5
+  _leechRetryDelay: 1.5
+  _leechTipFrames:
+  - {fileID: 721686521557856839, guid: b62c4cd84c7b4f8f9c40e62ef4dbba3f, type: 3}
+  - {fileID: 513523810324166566, guid: b62c4cd84c7b4f8f9c40e62ef4dbba3f, type: 3}
+  - {fileID: 155940885884855949, guid: b62c4cd84c7b4f8f9c40e62ef4dbba3f, type: 3}
+  - {fileID: 680519452003087952, guid: b62c4cd84c7b4f8f9c40e62ef4dbba3f, type: 3}
+  _leechRingFrames:
+  - {fileID: 879713259814947916, guid: a8e8edaf13494195a82e29cc12fcb344, type: 3}
+  - {fileID: 513020864035940030, guid: a8e8edaf13494195a82e29cc12fcb344, type: 3}
 --- !u!114 &6708153239290923727
 MonoBehaviour:
   m_ObjectHideFlags: 0

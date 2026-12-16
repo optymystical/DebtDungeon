@@ -93,6 +93,10 @@ namespace DebtDungeon.Game
             }
 
             _debtText.text = DescribeDebt(died);
+            if (_debtText.text.Length > 0)
+            {
+                _debtText.text += "\n<size=80%>" + CarryOverNote + "</size>";
+            }
             _title.text = died ? "You Died" : "You Escaped!";
             _title.color = died ? UIKit.WarningText : UIKit.Accent;
             _subtitle.text = died ? DescribeDeath() : "A camp fell, the way out opened, and you reached it. The collectors will want their cut.";
@@ -133,6 +137,9 @@ namespace DebtDungeon.Game
                 : $"You brought back no gold. Debt still {debtLeft}";
         }
 
+        // QA sweep (Dec 16): what carries over. Shown under the debt line on death and escape (not on Debt Paid).
+        private const string CarryOverNote = "Your debt is saved; this debtor's levels and skills are not. Retry restarts this build at level 1.";
+
         // The ending: this escape paid the last of the debt. Totals cover every run of the save.
         private void ShowEnding(RunResult result)
         {
@@ -170,7 +177,7 @@ namespace DebtDungeon.Game
             UIKit.Stretch(backdrop);
 
             RectTransform window = UIKit.CreatePanel(backdrop, "Window", UIKit.PanelColor);
-            UIKit.Center(window, new Vector2(860f, 620f));
+            UIKit.Center(window, new Vector2(860f, 680f)); // QA sweep: 620 -> 680 for the carry-over note
             UIKit.AddVerticalLayout(window, 18f, 40);
 
             _title = UIKit.CreateText(window, string.Empty, 72f, TextAlignmentOptions.Center, UIKit.TextColor);

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.FrostDefinition
   _id: frost
   _displayName: Frost
-  _description: Launch cold magic which slows enemies.
+  _description: Launch cold magic that slows the enemy it hits by 25% for 5 s.
   _icon: {fileID: 21300000, guid: ab5539e114ec463d9be2f7c46d235b40, type: 3}
   _kind: 2
   _cooldown: 3

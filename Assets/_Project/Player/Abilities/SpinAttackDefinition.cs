@@ -28,6 +28,10 @@ namespace DebtDungeon.Player
         [Tooltip("Ring shown around the player on each hit. 32 px at 16 PPU (2 units across).")]
         [SerializeField] private Sprite _spinSprite;
 
+        [Header("Sound Effects")]
+        [Tooltip("QA sweep (Dec 16): plays on each spin (Blender plays it twice). Whirlwind had no sound at all.")]
+        [SerializeField] private AudioClip _spinClip;
+
         public override void Execute(SkillContext context)
         {
             // Reach: as far as the weapon's basic attack can hit (its circle's far edge).
@@ -63,6 +67,7 @@ namespace DebtDungeon.Player
         {
             Vector2 center = context.User.transform.position;
             SwingEffect.Spawn(_spinSprite, center, Vector2.right, reach);
+            SoundSettings.PlaySfx(context.User.GetComponent<AudioSource>(), _spinClip);
 
             // One enemy can have several colliders, so remember who was already hit by this spin.
             HashSet<Health> alreadyHit = new HashSet<Health>();

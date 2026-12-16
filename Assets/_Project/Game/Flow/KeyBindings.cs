@@ -184,13 +184,16 @@ namespace DebtDungeon.Game
             bool wasEnabled = action.enabled;
             action.Disable();
 
+            // QA sweep (Dec 16): left click is allowed now (it used to be excluded so it stayed menu-only). The button
+            // that starts listening fires on mouse release, so that click can't be captured by mistake, and menus
+            // over play block gameplay input (GameEvents.IsGameplayInputBlocked), so a left-click attack doesn't
+            // swing while you click menu buttons.
             _operation = action.PerformInteractiveRebinding(index)
                 .WithControlsHavingToMatchPath("<Keyboard>")
                 .WithControlsHavingToMatchPath("<Mouse>")
                 .WithControlsExcluding("<Mouse>/position")
                 .WithControlsExcluding("<Mouse>/delta")
                 .WithControlsExcluding("<Mouse>/scroll")
-                .WithControlsExcluding("<Mouse>/leftButton") // left click selects menu buttons; keep it for the UI
                 .WithControlsExcluding("<Keyboard>/enter")   // Enter may still be held from pressing the button
                 .WithControlsExcluding("<Keyboard>/numpadEnter")
                 .WithCancelingThrough("<Keyboard>/escape")

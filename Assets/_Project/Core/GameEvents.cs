@@ -67,6 +67,20 @@ namespace DebtDungeon.Core
         /// </summary>
         public static GameState CurrentGameState { get; private set; } = GameState.MainMenu;
 
+        /// <summary>
+        /// Core v1.20: true while a menu that sits on top of play is open (the Tab character/skills screen, the
+        /// equipment station). The game keeps running underneath, but the player's gameplay input (move, attack,
+        /// abilities, potions) is ignored, so clicking a menu button doesn't also swing the weapon. Only Game sets
+        /// it; Player reads it. The pause menu and end screens don't need it: those states already block input.
+        /// </summary>
+        public static bool IsGameplayInputBlocked { get; private set; }
+
+        /// <summary>Core v1.20: Game calls this when a menu over play opens (true) or closes (false).</summary>
+        public static void SetGameplayInputBlocked(bool blocked)
+        {
+            IsGameplayInputBlocked = blocked;
+        }
+
         /// <summary>Announces that the floor is ready.</summary>
         public static void RaiseFloorGenerated(IFloorQuery floor)
         {
@@ -153,6 +167,7 @@ namespace DebtDungeon.Core
             SpawnPotion = null;
             GameStateChanged = null;
             CurrentGameState = GameState.MainMenu;
+            IsGameplayInputBlocked = false;
         }
     }
 }

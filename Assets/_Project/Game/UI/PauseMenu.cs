@@ -93,7 +93,7 @@ namespace DebtDungeon.Game
             UIKit.Stretch(backdrop);
 
             RectTransform window = UIKit.CreatePanel(backdrop, "Window", UIKit.PanelColor);
-            UIKit.Center(window, new Vector2(560f, 580f));
+            UIKit.Center(window, new Vector2(560f, 660f)); // QA sweep: 580 -> 660 for the Main Menu note
             UIKit.AddVerticalLayout(window, 20f, 40);
 
             UIKit.CreateText(window, "Paused", 64f, TextAlignmentOptions.Center, UIKit.Accent);
@@ -101,6 +101,9 @@ namespace DebtDungeon.Game
             _howToPlayButton = UIKit.CreateButton(window, "How to Play", () => ShowHowToPlay(true), 64f);
             _optionsButton = UIKit.CreateButton(window, "Options", () => ShowOptions(true), 64f);
             UIKit.CreateButton(window, "Main Menu", _gameManager.QuitToMainMenu, 64f);
+            // QA sweep (Dec 16): say what leaving does, since only the debt carries over (RunDebt reports nothing).
+            UIKit.CreateText(window, "Main Menu ends this run: your debt is kept, this run's gold and debtor are not.", 20f,
+                TextAlignmentOptions.Center, UIKit.MutedText);
             UIKit.CreateText(window, "Esc or P to resume", 24f, TextAlignmentOptions.Center, UIKit.MutedText);
 
             // The shared How to Play window, inside this canvas so it hides whenever the pause screen does.

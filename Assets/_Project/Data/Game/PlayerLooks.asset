@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a45f310d6784d649665089e89d3a4ca, type: 3}
+  m_Name: PlayerLooks
+  m_EditorClassIdentifier: DebtDungeon.Game::DebtDungeon.Game.PlayerLooks
+  _looks:
+  - Held: {fileID: 11400000, guid: 21e8f33ce4524fcf9acfd358e363edb8, type: 2}
+    Worn: {fileID: 11400000, guid: 0849e4196ce086d449602d442a55f09f, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 632193391096516856, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 707265004857609733, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      Walk:
+      - {fileID: 640177291977383919, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 832679584519124452, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 345385450468897799, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 224525794141020390, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 205295760930833793, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 333513493605806770, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      Windup:
+      - {fileID: 367309183849880235, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 156346909878267300, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 474793071477894525, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      Attack:
+      - {fileID: 818966841396709518, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 531511409885297989, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      - {fileID: 662183036045530500, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+      Hurt:
+      - {fileID: 320168162082358185, guid: 528b132c41424875ae4657f86a17dd08, type: 3}
+  - Held: {fileID: 11400000, guid: 8063a497298d44ea93751acdd0266be3, type: 2}
+    Worn: {fileID: 11400000, guid: 0849e4196ce086d449602d442a55f09f, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 426051384165208730, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 507743813867818537, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      Walk:
+      - {fileID: 837042601213762515, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 478074485494502252, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 711474821794091981, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 297918597143108257, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 493649002896175511, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 619787255889262823, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      Windup:
+      - {fileID: 112039177555188697, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 632956746696329889, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 526577774292738657, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      Attack:
+      - {fileID: 255577954195584169, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 102086442179025485, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      - {fileID: 255256133382961165, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+      Hurt:
+      - {fileID: 319700238546585116, guid: a85c77e511f14c1dad780d4bc49789a1, type: 3}
+  - Held: {fileID: 11400000, guid: b737d4e9ff428ce4fb17dc145162f464, type: 2}
+    Worn: {fileID: 11400000, guid: 0849e4196ce086d449602d442a55f09f, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 519048476499296128, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 826571840002149440, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      Walk:
+      - {fileID: 592004317338378764, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 683624995604213212, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 384821344978479269, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 327175815386512659, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 863074625058392186, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 720497213858592901, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      Windup:
+      - {fileID: 383782378631973928, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 174075350658850413, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 204609653983304436, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      Attack:
+      - {fileID: 327298685186389550, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 136186458930085278, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      - {fileID: 157935984627578745, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+      Hurt:
+      - {fileID: 376322764442030668, guid: 53e5b1f645644e85bdce606c079491d3, type: 3}
+  - Held: {fileID: 11400000, guid: 21e8f33ce4524fcf9acfd358e363edb8, type: 2}
+    Worn: {fileID: 11400000, guid: 778ef5bf1cbf4db2b083a9c292025a48, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 274959131374149629, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 535224966962572286, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      Walk:
+      - {fileID: 258344265739096017, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 846127851420607148, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 147378956849113520, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 586447045847075996, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 242645251408855553, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 633916545291991662, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      Windup:
+      - {fileID: 144902666435736938, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 201166459289830906, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 700310764293725759, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      Attack:
+      - {fileID: 639242063598265881, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 584326022671914500, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      - {fileID: 421088155156497148, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+      Hurt:
+      - {fileID: 424301580149589931, guid: 3d826363631c4f13b41a452cad2010d0, type: 3}
+  - Held: {fileID: 11400000, guid: 8063a497298d44ea93751acdd0266be3, type: 2}
+    Worn: {fileID: 11400000, guid: 778ef5bf1cbf4db2b083a9c292025a48, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 523086600736752751, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 114264861160480598, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      Walk:
+      - {fileID: 158233641322894263, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 311908301149421986, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 531401232971221054, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 678445206241486114, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 766028618684799754, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 221947651969314853, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      Windup:
+      - {fileID: 892570940983365447, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 377309321456940540, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 455379185095326149, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      Attack:
+      - {fileID: 314402770883085824, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 233881491854308617, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      - {fileID: 237125633097479369, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+      Hurt:
+      - {fileID: 615677021044038663, guid: 82410b8b3d084caea9b62ad1001e7316, type: 3}
+  - Held: {fileID: 11400000, guid: b737d4e9ff428ce4fb17dc145162f464, type: 2}
+    Worn: {fileID: 11400000, guid: 778ef5bf1cbf4db2b083a9c292025a48, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 396135229742817859, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 445201802404475979, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      Walk:
+      - {fileID: 489716756594094023, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 642215645331158989, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 715366680456734388, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 715104028179035785, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 503897507513500383, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 569057209766800495, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      Windup:
+      - {fileID: 804447903716579992, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 784318073016549249, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 848674864270677463, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      Attack:
+      - {fileID: 214372375147677524, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 484374687271035288, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      - {fileID: 736092404521347151, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+      Hurt:
+      - {fileID: 626451930936377126, guid: 87093b9e1eb842ebadf3e06dc3ac4a98, type: 3}
+  - Held: {fileID: 11400000, guid: 21e8f33ce4524fcf9acfd358e363edb8, type: 2}
+    Worn: {fileID: 11400000, guid: 35cc67f573c84164dbef93522e47286b, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 409325870341383517, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 760879659002939147, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      Walk:
+      - {fileID: 299586970048918400, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 867794273079018769, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 497417964294437241, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 666640996593137993, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 223364788634791069, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 129030676072493980, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      Windup:
+      - {fileID: 854054827327160447, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 537297540645728033, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 146733539695038159, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      Attack:
+      - {fileID: 266808492269468476, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 332382867955233864, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      - {fileID: 848009850088796959, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+      Hurt:
+      - {fileID: 291735516650652127, guid: 50a371c868e144a29cf1f54b273712a7, type: 3}
+  - Held: {fileID: 11400000, guid: 8063a497298d44ea93751acdd0266be3, type: 2}
+    Worn: {fileID: 11400000, guid: 35cc67f573c84164dbef93522e47286b, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 764059726809277984, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 264407649892339391, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      Walk:
+      - {fileID: 855660929009439951, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 620966631963274557, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 222410106511739214, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 340496542120494200, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 607747890343048321, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 284865643694003633, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      Windup:
+      - {fileID: 878464621586701831, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 125789130976664652, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 877503280282102994, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      Attack:
+      - {fileID: 728466831597602157, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 539449875135477126, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      - {fileID: 659874270028425292, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+      Hurt:
+      - {fileID: 842629963195056103, guid: c98f7d950e3b4dab81f3d5905c24a690, type: 3}
+  - Held: {fileID: 11400000, guid: b737d4e9ff428ce4fb17dc145162f464, type: 2}
+    Worn: {fileID: 11400000, guid: 35cc67f573c84164dbef93522e47286b, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 583745729926673871, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 179732329059050634, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      Walk:
+      - {fileID: 401601460180510629, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 869134146416848864, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 708427303268283107, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 843601682546069362, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 665503989725139472, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 786948242955177330, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      Windup:
+      - {fileID: 751030634777834385, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 205180091261194697, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 560706289325462097, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      Attack:
+      - {fileID: 881699932258076562, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 256480914119655896, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      - {fileID: 305809779045973618, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+      Hurt:
+      - {fileID: 223509249018707423, guid: 9f48ee9761c4468294db5e3e84e33bfb, type: 3}
+  - Held: {fileID: 11400000, guid: c108f3df298444e8820c46837b7293d0, type: 2}
+    Worn: {fileID: 11400000, guid: 6465a23b70b843a58635a83f667d0d7a, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 584809186389191042, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 243957846820161457, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      Walk:
+      - {fileID: 413873691345649036, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 863650096781913697, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 838031789816909587, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 547511103667808581, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 158870523572003027, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 417206298252783619, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      Windup:
+      - {fileID: 703366510593251767, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 231525205763670609, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 795590402880515030, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      Attack:
+      - {fileID: 326878015690752093, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 178988096174862981, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      - {fileID: 252575157086883786, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+      Hurt:
+      - {fileID: 545189266640438161, guid: 05549c24b19b4ced81017a9143b69f72, type: 3}
+  - Held: {fileID: 11400000, guid: 5d64ef155ffa44f38f15d0b6a1973b09, type: 2}
+    Worn: {fileID: 11400000, guid: 6465a23b70b843a58635a83f667d0d7a, type: 2}
+    Frames:
+      Idle:
+      - {fileID: 429217788296861770, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 583748483430511421, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      Walk:
+      - {fileID: 223612789775872758, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 186710303529469394, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 839900330351399824, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 481982339027960485, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 314290253427692358, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 529795952058558898, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      Windup:
+      - {fileID: 417326635858168280, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 430243442334409024, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 479557636477359801, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      Attack:
+      - {fileID: 553591618572335819, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 115863953211235704, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      - {fileID: 394219981155591033, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}
+      Hurt:
+      - {fileID: 196166962570158737, guid: 0eb3716ca154491896eb6b2e885cc610, type: 3}

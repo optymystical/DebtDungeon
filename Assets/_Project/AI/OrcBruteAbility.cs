@@ -36,6 +36,16 @@ namespace DebtDungeon.AI
 
         private CombatAgent2D _agent;
         private FactionAI2D _ai;
+
+        // QA sweep (Dec 16, Chris/Claude): Chill reaches special attacks too, at StatusEffectReceiver2D's smaller
+        // share. Cooldowns and windups are multiplied by this when they start, so a Chilled unit uses its specials
+        // less often. 1 when not Chilled.
+        private StatusEffectReceiver2D _status;
+
+        private float ChillTime(float seconds)
+        {
+            return seconds * StatusEffectReceiver2D.SpecialTimeMultiplierFor(_status);
+        }
         private bool _isEnraged;
         private bool _isRushing;
         private float _stunTimer;
@@ -57,7 +67,8 @@ namespace DebtDungeon.AI
 
         private void Awake()
         {
-            _agent = GetComponent<CombatAgent2D>();            
+            _agent = GetComponent<CombatAgent2D>();
+            _status = GetComponent<StatusEffectReceiver2D>();
 
             if (_obstacleMask.value == 0)
             {
@@ -198,13 +209,13 @@ namespace DebtDungeon.AI
                 return false;
             }
 
-            _nextRushTime = Time.time + _rushCooldown;
+            _nextRushTime = Time.time + ChillTime(_rushCooldown);
             _rushDirection = dir;
             _rushDistanceRemaining = dist + 0.75f;
 
             // Telegraph pass (Dec 6): the charge used to start instantly. Now the direction is locked here and shown
             // as a strip; the brute charges when it fills, so the player can sidestep out of the lane.
-            _rushWindupTimer = _rushWindupSeconds * WindupMultiplier;
+            _rushWindupTimer = ChillTime(_rushWindupSeconds * WindupMultiplier);
             _rushTelegraph = AttackTelegraph2D.Line(transform.position, dir, _rushDistanceRemaining, _rushWidth, _rushWindupTimer, transform);
             AIBarkPopup.Spawn(transform.position + Vector3.up * 0.95f, AIBarkType.Alert);
             return true;

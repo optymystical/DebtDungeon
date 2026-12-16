@@ -140,10 +140,26 @@ namespace DebtDungeon.Player
             }
         }
 
-        /// <summary>Accuracy for the attack starting now: 100 plus Limber's bonus if it's waiting (then it's used up).</summary>
+        // QA sweep (Dec 16): Accuracy from levels (+2 per level). Progression owns the rule; Game's PlayerBootstrap
+        // hands the number over at spawn and on every level-up.
+        private int _levelAccuracyBonus;
+
+        /// <summary>The character's Accuracy before one-off bonuses like Limber: 100 plus the level bonus.</summary>
+        public int AttackAccuracy => CombatRules.BaseAccuracy + _levelAccuracyBonus;
+
+        /// <summary>QA sweep (Dec 16): set by Game whenever the level changes (0 or more).</summary>
+        public void SetLevelAccuracyBonus(int bonus)
+        {
+            _levelAccuracyBonus = Mathf.Max(0, bonus);
+        }
+
+        /// <summary>
+        /// Accuracy for the attack starting now: 100 plus the level bonus, plus Limber's bonus if it's waiting (then
+        /// it's used up).
+        /// </summary>
         private int ConsumeAttackAccuracy()
         {
-            int accuracy = CombatRules.BaseAccuracy;
+            int accuracy = AttackAccuracy;
             if (_pendingAccuracyBonus != 0 && Time.time <= _pendingBonusUntil)
             {
                 accuracy += _pendingAccuracyBonus;
@@ -683,10 +699,23 @@ namespace DebtDungeon.Player
 
         private IEnumerator SkillWindup(SkillDefinition skill, Vector2 direction)
         {
-            PlayerWindingUp?.Invoke(skill.Windup);
+            // QA sweep (Dec 16, card "Dash animation"): a skill that doesn't strike (Dash, Quick Step, Trudge;
+            // see SkillDefinition.PlaysAttackAnimation) doesn't raise the windup/release events.
+            // PlayerAnimationController turns those into the weapon's attack frames, so Dash looked like a sword
+            // swing that did no damage.
+            bool skipsAttackFrames = !skill.PlaysAttackAnimation;
+            if (!skipsAttackFrames)
+            {
+                PlayerWindingUp?.Invoke(skill.Windup);
+            }
+
             yield return new WaitForSeconds(skill.Windup);
             skill.Execute(new SkillContext(_player, Faction.Player, direction, ConsumeAttackAccuracy(), this));
-            PlayerSkillReleased?.Invoke();
+            if (!skipsAttackFrames)
+            {
+                PlayerSkillReleased?.Invoke();
+            }
+
             _windingUpCoroutine = null;
         }
 
