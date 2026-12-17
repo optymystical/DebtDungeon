@@ -155,22 +155,9 @@ namespace DebtDungeon.Game
             _prompt.alpha = 0f;
         }
 
-        // The key shown in the prompt comes from the Interact action's keyboard binding, so a rebind updates it.
         private string GetInteractKeyName()
         {
-            if (_interactAction != null)
-            {
-                foreach (InputBinding binding in _interactAction.bindings)
-                {
-                    if (binding.effectivePath.StartsWith("<Keyboard>"))
-                    {
-                        return InputControlPath.ToHumanReadableString(binding.effectivePath,
-                            InputControlPath.HumanReadableStringOptions.OmitDevice);
-                    }
-                }
-            }
-
-            return "F";
+            return InteractKey.NameOf(_interactAction);
         }
 
         // Fades the prompt in while the player is in range, out when they leave. Unscaled, like TutorialSign.
