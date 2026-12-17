@@ -100,7 +100,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7421434317301486737}
-  - component: {fileID: 4364144537603858319}
   - component: {fileID: 2875078934921924607}
   - component: {fileID: 1946372110465054226}
   - component: {fileID: 4710787936106058159}
@@ -132,46 +131,6 @@ Transform:
   - {fileID: 678865562700980568}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4364144537603858319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3260601129962617940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3dff9cc0c09b62f4890084ce78a55a8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.FactionSpawner2D
-  _spawnRadius: 2
-  _bossSpawnOffset: 2.4
-  _displayName: Goblin Camp
-  _xpReward: 50
-  _goldReward: 25
-  _factionData: {fileID: 11400000, guid: 66f39528ab4c78248af3525dd1cdb016, type: 2}
-  _residentPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
-  _guardPrefab: {fileID: 4645621396471598311, guid: bcf18a1ea511f1d47ba973c0d89ecc6f, type: 3}
-  _residentConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
-  _guardConfig: {fileID: 11400000, guid: 0f06e530e2ca480419760b6b96962d23, type: 2}
-  _rivalTerritoryTarget: {fileID: 8282751325776492793, guid: bf5c103690596f34699fc8971bf68cb7, type: 3}
-  _obstacleMask:
-    serializedVersion: 2
-    m_Bits: 128
-  _fallbackMaxResidents: 6
-  _fallbackMaxGuards: 2
-  _spawnInterval: 40
-  _unitsPerSpawn: {x: 2, y: 3}
-  _rarePrefab: {fileID: 4645621396471598311, guid: 7fd1e2313685d904cb83401057bed224, type: 3}
-  _rareConfig: {fileID: 11400000, guid: d43e63da6d6252e43b05b343038b5e2a, type: 2}
-  _rarestPrefab: {fileID: 4645621396471598311, guid: f709bccd5f11cc744bbf037800f7bea2, type: 3}
-  _rarestConfig: {fileID: 11400000, guid: 83b67503f8e199344ac915d1ec977515, type: 2}
-  _fallbackCommonWeight: 80
-  _fallbackRareWeight: 20
-  _fallbackRarestWeight: 0
-  _bossPrefab: {fileID: 4645621396471598311, guid: 566366a09a6e01d419688551df7a3517, type: 3}
-  _bossConfig: {fileID: 11400000, guid: 1a503bafa0826e34991ba3a1b5e0359a, type: 2}
-  _rarity: 2
 --- !u!61 &2875078934921924607
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -420,5 +379,5 @@ MonoBehaviour:
   _rarity: 0
   _civilianPrefab: {fileID: 4645621396471598311, guid: 898fbfda5c731fc40ab7bd5d8e09d178, type: 3}
   _civilianConfig: {fileID: 11400000, guid: f535ba28ed1391b44895d4bd5be095fb, type: 2}
-  _spawnInterval: 18
+  _spawnInterval: 25
   _spawnRadius: 1.25

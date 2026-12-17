@@ -1,5 +1,7 @@
 using UnityEngine;
 using DebtDungeon.Core;
+using System;
+using System.Collections.Generic;
 
 namespace DebtDungeon.AI
 {
@@ -23,6 +25,9 @@ namespace DebtDungeon.AI
         [SerializeField] private float _threatDetectRadius = 6.5f;
         [SerializeField] private LayerMask _threatMask;
 
+        private const float WaypointTolerance = 0.35f;
+        private const float RepathCooldown = 0.75f;
+
         private CombatAgent2D _agent;
         private Health _health;
         private Rigidbody2D _rb;
@@ -37,6 +42,10 @@ namespace DebtDungeon.AI
         private float _wanderWaitTimer;
         private float _scanTimer;
         private float _steerFlip = 1f;
+
+        private List<Vector2> _barracksPath;
+        private int _barracksWaypointIndex;
+        private float _repathTimer;
 
         public CivilianState State => _state;
         public bool IsAlive => _health != null && _health.IsAlive;
@@ -72,6 +81,7 @@ namespace DebtDungeon.AI
             _assignedBarracks = null;
             _wanderWaitTimer = 0f;
             _scanTimer = 0f;
+            ClearBarracksPath();
         }
 
         public void Initialize(IFloorQuery floor, FactionData factionData, LayerMask obstacleMask, Vector3 homeHutPos)
@@ -81,6 +91,7 @@ namespace DebtDungeon.AI
             _obstacleMask = obstacleMask;
             _homeHutPos = homeHutPos;
             _state = CivilianState.Wander;
+            ClearBarracksPath();
             PickNewWanderPoint();
         }
 
@@ -98,6 +109,7 @@ namespace DebtDungeon.AI
 
             _assignedBarracks = barracks;
             _state = CivilianState.ReportToBarracks;
+            ClearBarracksPath();
             AIBarkPopup.Spawn(transform.position + Vector3.up * 0.9f, AIBarkType.Rally);
         }
 
@@ -116,6 +128,7 @@ namespace DebtDungeon.AI
             if (_state != CivilianState.FleeToBarracks)
             {
                 AIBarkPopup.Spawn(transform.position + Vector3.up * 0.9f, AIBarkType.Flee);
+                ClearBarracksPath();
             }
 
             _state = CivilianState.FleeToBarracks;
@@ -186,6 +199,7 @@ namespace DebtDungeon.AI
             else if (_state == CivilianState.FleeToBarracks)
             {
                 _state = CivilianState.Wander;
+                ClearBarracksPath();
                 PickNewWanderPoint();
             }
         }
@@ -215,8 +229,9 @@ namespace DebtDungeon.AI
         {
             if (_assignedBarracks == null || _assignedBarracks.IsDestroyed)
             {
-                // No living Barracks left—flee away from home center
+                // No living Barracks left—return to Wander around home
                 _state = CivilianState.Wander;
+                ClearBarracksPath();
                 PickNewWanderPoint();
                 return;
             }
@@ -227,6 +242,7 @@ namespace DebtDungeon.AI
             if (dist <= _assignedBarracks.RecruitRadius)
             {
                 _rb.linearVelocity = Vector2.zero;
+                ClearBarracksPath();
                 if (recruitOnArrival && _assignedBarracks.NeedsTroops())
                 {
                     _assignedBarracks.TryRecruitCivilian(this);
@@ -240,7 +256,46 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            MoveTowardBarracksWithPath(barracksPos, speed);
+        }
+
+        private void MoveTowardBarracksWithPath(Vector3 barracksPos, float speed)
+        {
+            _repathTimer -= Time.deltaTime;
+
+            bool needsPath = _barracksPath == null || _barracksWaypointIndex >= _barracksPath.Count;
+            if (needsPath && _repathTimer <= 0f)
+            {
+                _repathTimer = RepathCooldown;
+                Func<Vector2Int, bool> walkable = _floor != null ? _floor.IsWalkable : null;
+                _barracksPath = Pathfinding2D.FindPath(transform.position, barracksPos, _obstacleMask, walkable);
+                _barracksWaypointIndex = 0;
+            }
+
+            if (_barracksPath != null && _barracksWaypointIndex < _barracksPath.Count)
+            {
+                Vector2 nextPoint = _barracksPath[_barracksWaypointIndex];
+                if (Vector2.Distance(transform.position, nextPoint) <= WaypointTolerance)
+                {
+                    _barracksWaypointIndex++;
+                    if (_barracksWaypointIndex < _barracksPath.Count)
+                    {
+                        nextPoint = _barracksPath[_barracksWaypointIndex];
+                    }
+                }
+
+                MoveTowardSimple(nextPoint, speed);
+                return;
+            }
+
             MoveTowardSimple(barracksPos, speed);
+        }
+
+        private void ClearBarracksPath()
+        {
+            _barracksPath?.Clear();
+            _barracksWaypointIndex = 0;
+            _repathTimer = 0f;
         }
 
         // Simple wall-feeler steering (no A* pathfinding)
