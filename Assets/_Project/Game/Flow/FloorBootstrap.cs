@@ -1,5 +1,7 @@
 using DebtDungeon.FloorGen;
 using UnityEngine;
+using DebtDungeon.AI;
+using DebtDungeon.Core;
 
 namespace DebtDungeon.Game
 {
@@ -56,6 +58,7 @@ namespace DebtDungeon.Game
                 return false;
             }
 
+            ClearLeftoverEnemies();
             BuildCurrentFloor();
             return true;
         }
@@ -64,6 +67,26 @@ namespace DebtDungeon.Game
         {
             Debug.Log("Run seed " + RunSession.Seed + ": building floor " + RunSession.Depth + " of " + RunSession.FloorsPerRun + ".", this);
             _floorGenerator.Generate(RunSession.FloorSeed, RunSession.Depth);
+        }
+
+        // QA fix (card "Went to next floor, surrounded by monsters"): the AI director clears the units it tracks,
+        // but some spawners never register theirs (boss summons, raised dead, civilians), so those units survived
+        // the floor change and were waiting at the new start. Before the next floor is built, every enemy still in
+        // the scene goes back to the pool. It runs before FloorGenerated, so the new floor's units are never touched.
+        private static void ClearLeftoverEnemies()
+        {
+            FactionAI2D[] units = FindObjectsByType<FactionAI2D>(FindObjectsSortMode.None);
+            for (int i = 0; i < units.Length; i++)
+            {
+                Health health = units[i].GetComponent<Health>();
+                if (health != null && health.Faction == Faction.Player)
+                {
+                    continue; // never touch anything on the player's side
+                }
+
+                // Pooled units go back to their pool; anything else is destroyed (UnitPoolManager handles both)
+                UnitPoolManager.Despawn(units[i].gameObject);
+            }
         }
 
         // Play-mode test without destroying a spawner: right-click this component's header > this item
