@@ -61,16 +61,6 @@ namespace DebtDungeon.Player
 
             Collider2D[] allColliders = Physics2D.OverlapCircleAll(pos, radius, enemyMask);
 
-            //Collider2D[] goblinColliders = Physics2D.OverlapCircleAll(pos, radius, 1 << enemyMask);
-            //Collider2D[] spiderColliders = Physics2D.OverlapCircleAll(pos, radius, 1 << enemyMask);
-            //Collider2D[] undeadColliders = Physics2D.OverlapCircleAll(pos, radius, 1 << enemyMask);
-
-            //int total = goblinColliders.Length + spiderColliders.Length + undeadColliders.Length;
-            //Collider2D[] allColliders = new Collider2D[total];
-            //goblinColliders.CopyTo(allColliders, 0);
-            //spiderColliders.CopyTo(allColliders, goblinColliders.Length);
-            //undeadColliders.CopyTo(allColliders, goblinColliders.Length + spiderColliders.Length);
-
             foreach (Collider2D collider in allColliders)
             {
                 IStatusReceiver receiver = collider.GetComponentInParent<IStatusReceiver>();
