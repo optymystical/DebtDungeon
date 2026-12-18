@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 5199746825899443842}
   - component: {fileID: 4980879097774588084}
   - component: {fileID: 6296234732679471283}
+  - component: {fileID: -7889670224100413250}
   m_Layer: 7
   m_Name: GoblinCivilianHut
   m_TagString: Untagged
@@ -381,3 +382,16 @@ MonoBehaviour:
   _civilianConfig: {fileID: 11400000, guid: f535ba28ed1391b44895d4bd5be095fb, type: 2}
   _spawnInterval: 25
   _spawnRadius: 1.25
+--- !u!114 &-7889670224100413250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3260601129962617940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c9c8ebf7d4c6743a06b263edaf4db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.StatusEffectReceiver2D
+  _chillSpecialShare: 0.35

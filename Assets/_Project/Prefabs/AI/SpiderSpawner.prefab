@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 4184363257564738494}
   - component: {fileID: 1376131169413144971}
   - component: {fileID: 1827308563474839338}
+  - component: {fileID: -747972491582582006}
   m_Layer: 8
   m_Name: SpiderSpawner
   m_TagString: Untagged
@@ -401,3 +402,16 @@ MonoBehaviour:
   _rotate: 0
   _faceMovement: 0
   _turnSpeed: 900
+--- !u!114 &-747972491582582006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4357668866879366134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c9c8ebf7d4c6743a06b263edaf4db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.StatusEffectReceiver2D
+  _chillSpecialShare: 0.35
