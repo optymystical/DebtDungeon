@@ -22,7 +22,7 @@ MonoBehaviour:
   _windup: 0.2
   _projectilePrefab: {fileID: -799987447546132281, guid: b3a9dfd1cbb9492468c292cdcf3ec9f0, type: 3}
   _speed: 10
-  _lifetime: 5
+  _lifetime: 0.75
   _baseDamage: 15
   _scalingStat: 5
   _stainDuration: 10
