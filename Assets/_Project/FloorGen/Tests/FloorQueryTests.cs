@@ -569,6 +569,31 @@ namespace DebtDungeon.FloorGen.Tests
             }
         }
 
+        // QA fix: every start room has doorways to seal, and each one is an open tile of the start chunk
+        [Test]
+        public void StartRoomDoorways_AreOpenTilesOfTheStartChunk()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < SeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout;
+                    FloorCell[,] cells;
+                    FloorMarkers markers = BuildFullFloor(depth, seed, out layout, out cells);
+                    FloorQuery query = new FloorQuery(cells, layout.StartCell, _floor, _walls, markers, 1f, 1);
+
+                    List<Vector2Int> doorways = StartRoomDoorways.Find(query);
+                    Assert.Greater(doorways.Count, 0, "Start room has no doorways on " + depth.name + " seed " + seed);
+                    foreach (Vector2Int tile in doorways)
+                    {
+                        Assert.IsTrue(query.IsWalkable(tile), "Doorway on a wall on " + depth.name + " seed " + seed);
+                        Assert.AreEqual(layout.StartCell, query.TileToChunkCell(tile), "Doorway outside the start chunk on " + depth.name + " seed " + seed);
+                    }
+                }
+            }
+        }
+
         // The full Beta pipeline on a real floor: rooms, single chunks, stamping, markers and the structure plan
         private FloorMarkers BuildFullFloor(FloorDepthSettings depth, int seed, out FloorLayoutGenerator layout, out FloorCell[,] cells)
         {
