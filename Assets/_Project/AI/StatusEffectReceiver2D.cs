@@ -171,6 +171,16 @@ namespace DebtDungeon.AI
         // Starts (or extends) the tint for an effect and makes it the newest one.
         private void MarkTint(StatusEffectType type, float duration)
         {
+            // Ignore certain types if target is building
+            if (_health.IsBuilding)
+            {
+                if (type == StatusEffectType.Slowed || type == StatusEffectType.Poisoned || type == StatusEffectType.Chilled
+                    || type == StatusEffectType.Strengthened || type == StatusEffectType.Weakened)
+                {
+                    return;
+                }
+            }
+
             int index = System.Array.IndexOf(TintedEffects, type);
             if (index < 0 || duration <= 0f)
             {
@@ -225,6 +235,12 @@ namespace DebtDungeon.AI
 
         public void ApplySlow(float multiplier, float duration)
         {
+            // Abort if target is building
+            if (_health.IsBuilding)
+            {
+                return;
+            }
+
             if (duration <= 0f)
             {
                 return;
@@ -245,6 +261,12 @@ namespace DebtDungeon.AI
         /// <summary>Chilled: attacks take `multiplier` times as long (at least 1). Refreshes like Slowed.</summary>
         public void ApplyChill(float multiplier, float duration)
         {
+            // Abort if target is building
+            if (_health.IsBuilding)
+            {
+                return;
+            }
+
             if (duration <= 0f)
             {
                 return;
@@ -272,6 +294,12 @@ namespace DebtDungeon.AI
 
         public void ApplyPoison(int tickDamage, float tickInterval, float duration, GameObject source, Faction sourceFaction)
         {
+            // Abort if target is building
+            if (_health.IsBuilding)
+            {
+                return;
+            }
+
             if (duration <= 0f || tickDamage <= 0)
             {
                 return;
