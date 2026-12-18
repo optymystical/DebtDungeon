@@ -20,11 +20,19 @@ namespace DebtDungeon.FloorGen
         // Own random sequence, so planning never changes the rolls that placed the points
         private const int StructureSalt = 0x3C6EF372;
 
+        // Structures closer than this many tiles crowd each other: sprites and health bars overlap
+        public const int MinStructureSpacing = 6;
+
+        // A structure won't sit on, or right beside, a water tile
+        private const int WaterReach = 1;
+
         public static void Plan(List<SpawnPoint> points, FloorCell[,] cells, IReadOnlyList<Faction> factions,
-            IReadOnlyList<Vector2Int> hotspots, Tilemap floor, Tilemap walls, float sideStructureChance, int seed)
+    IReadOnlyList<Vector2Int> hotspots, Tilemap floor, Tilemap walls, HashSet<Vector2Int> waterTiles,
+    float sideStructureChance, int seed)
         {
             KeepOneMainPerFaction(points, factions, hotspots, floor);
-            AddMinorSideStructures(points, cells, floor, walls, sideStructureChance, seed);
+            SpaceOutSideStructures(points, floor, waterTiles);
+            AddMinorSideStructures(points, cells, floor, walls, waterTiles, sideStructureChance, seed);
         }
 
         private static void KeepOneMainPerFaction(List<SpawnPoint> points, IReadOnlyList<Faction> factions,
@@ -62,8 +70,28 @@ namespace DebtDungeon.FloorGen
             }
         }
 
+        // A faction's leftover Spawner points become side structures and can sit right next to each other,
+        // so each one keeps its spot only if it's clear; otherwise it goes back to being a normal enemy
+        private static void SpaceOutSideStructures(List<SpawnPoint> points, Tilemap floor, HashSet<Vector2Int> water)
+        {
+            for (int i = 0; i < points.Count; i++)
+            {
+                if (points[i].Type != SpawnPointType.SideStructure)
+                {
+                    continue;
+                }
+
+                // Demote first so the point doesn't count against itself
+                points[i] = new SpawnPoint(points[i].Position, points[i].Faction, SpawnPointType.SingleEnemy);
+                if (IsClearForStructure(points[i].Position, points, floor, water))
+                {
+                    points[i] = new SpawnPoint(points[i].Position, points[i].Faction, SpawnPointType.SideStructure);
+                }
+            }
+        }
+
         private static void AddMinorSideStructures(List<SpawnPoint> points, FloorCell[,] cells, Tilemap floor, Tilemap walls,
-            float chance, int seed)
+                            HashSet<Vector2Int> water, float chance, int seed)
         {
             if (chance <= 0f)
             {
@@ -100,6 +128,11 @@ namespace DebtDungeon.FloorGen
                         bestClearance = clearance;
                         best = i;
                     }
+
+                    if (!IsClearForStructure(points[i].Position, points, floor, water))
+                    {
+                        continue; // too close to another structure, or wet
+                    }
                 }
 
                 if (best < 0)
@@ -113,6 +146,41 @@ namespace DebtDungeon.FloorGen
                     roomsWithStructure.Add(cell.RoomIndex);
                 }
             }
+        }
+
+        // True if no structure is within MinStructureSpacing tiles and no water is under or beside the spot
+        private static bool IsClearForStructure(Vector3 position, List<SpawnPoint> points, Tilemap floor, HashSet<Vector2Int> water)
+        {
+            Vector3Int tile = floor.WorldToCell(position);
+            for (int dx = -WaterReach; dx <= WaterReach; dx++)
+            {
+                for (int dy = -WaterReach; dy <= WaterReach; dy++)
+                {
+                    if (water.Contains(new Vector2Int(tile.x + dx, tile.y + dy)))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            int minSquared = MinStructureSpacing * MinStructureSpacing;
+            for (int i = 0; i < points.Count; i++)
+            {
+                if (points[i].Type != SpawnPointType.Spawner && points[i].Type != SpawnPointType.SideStructure)
+                {
+                    continue;
+                }
+
+                Vector3Int other = floor.WorldToCell(points[i].Position);
+                int x = other.x - tile.x;
+                int y = other.y - tile.y;
+                if (x * x + y * y < minSquared)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         // Walkable tiles in the square around a tile: more open floor means a bigger structure fits

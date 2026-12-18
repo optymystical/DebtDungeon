@@ -527,6 +527,48 @@ namespace DebtDungeon.FloorGen.Tests
             Assert.Greater(inMinor, 0, "No side structure in a Minor area; check Side Structure Chance on the floor configs.");
         }
 
+        // QA fix: side structures don't overlap other structures or sit in water
+        [Test]
+        public void SideStructures_AreSpacedOutAndDry()
+        {
+            int minSquared = StructurePlanner.MinStructureSpacing * StructurePlanner.MinStructureSpacing;
+            foreach (string guid in AssetDatabase.FindAssets("t:FloorDepthSettings"))
+            {
+                FloorDepthSettings depth = AssetDatabase.LoadAssetAtPath<FloorDepthSettings>(AssetDatabase.GUIDToAssetPath(guid));
+                for (int seed = 0; seed < SeedCount; seed++)
+                {
+                    FloorLayoutGenerator layout;
+                    FloorCell[,] cells;
+                    FloorMarkers markers = BuildFullFloor(depth, seed, out layout, out cells);
+                    List<SpawnPoint> points = markers.SpawnPoints;
+
+                    for (int a = 0; a < points.Count; a++)
+                    {
+                        if (points[a].Type != SpawnPointType.SideStructure)
+                        {
+                            continue;
+                        }
+
+                        Vector3Int tile = _floor.WorldToCell(points[a].Position);
+                        Assert.IsFalse(markers.WaterTiles.Contains(new Vector2Int(tile.x, tile.y)),
+                            "Side structure in water on " + depth.name + " seed " + seed);
+
+                        for (int b = 0; b < points.Count; b++)
+                        {
+                            if (b == a || (points[b].Type != SpawnPointType.Spawner && points[b].Type != SpawnPointType.SideStructure))
+                            {
+                                continue;
+                            }
+
+                            Vector3Int gap = _floor.WorldToCell(points[b].Position) - tile;
+                            Assert.GreaterOrEqual(gap.x * gap.x + gap.y * gap.y, minSquared,
+                                "Structures overlap on " + depth.name + " seed " + seed);
+                        }
+                    }
+                }
+            }
+        }
+
         // The full Beta pipeline on a real floor: rooms, single chunks, stamping, markers and the structure plan
         private FloorMarkers BuildFullFloor(FloorDepthSettings depth, int seed, out FloorLayoutGenerator layout, out FloorCell[,] cells)
         {
@@ -539,7 +581,7 @@ namespace DebtDungeon.FloorGen.Tests
             stamper.StampRooms(layout.Rooms, cells);
             FloorMarkers markers = new MarkerReader(depth.Chunks, depth.Layout).Read(cells, chunks, layout.Rooms, _floor, _walls, seed);
             StructurePlanner.Plan(markers.SpawnPoints, cells, layout.Factions, layout.Hotspots, _floor, _walls,
-                                  depth.Layout.SideStructureChance, seed);
+                      markers.WaterTiles, depth.Layout.SideStructureChance, seed);
             return markers;
         }
     }
