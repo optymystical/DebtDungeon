@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 0a7dddf491d5f31478dbe8f5028d4f11
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4578759875561035643
+    second: bloater_explosion_sheet_0
+  - first:
+      213: -5319285795878232434
+    second: bloater_explosion_sheet_1
+  - first:
+      213: 7878312513927546254
+    second: bloater_explosion_sheet_2
+  - first:
+      213: 3763661085609848056
+    second: bloater_explosion_sheet_3
+  - first:
+      213: 889003404175167793
+    second: bloater_explosion_sheet_4
+  - first:
+      213: -7224377619668994477
+    second: bloater_explosion_sheet_5
+  - first:
+      213: 2463489035374070867
+    second: bloater_explosion_sheet_6
+  - first:
+      213: -2098855887692278527
+    second: bloater_explosion_sheet_7
+  - first:
+      213: -3109685058497105108
+    second: bloater_explosion_sheet_8
+  - first:
+      213: -3520660623144250942
+    second: bloater_explosion_sheet_9
+  - first:
+      213: 5348136888247918153
+    second: bloater_explosion_sheet_10
+  - first:
+      213: -7062768951510197840
+    second: bloater_explosion_sheet_11
+  - first:
+      213: 2626381435210630085
+    second: bloater_explosion_sheet_12
+  - first:
+      213: 6657096093584431494
+    second: bloater_explosion_sheet_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 12
+        width: 46
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5886f59072af470c0800000000000000
+      internalID: -4578759875561035643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 6
+        width: 55
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e95ed50c91e26b0800000000000000
+      internalID: -5319285795878232434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 1
+        width: 62
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e858a268d73655d60800000000000000
+      internalID: 7878312513927546254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 4
+        width: 51
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fc6cbe01d53b3430800000000000000
+      internalID: 3763661085609848056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 6
+        width: 72
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13159fdc2ef565c00800000000000000
+      internalID: 889003404175167793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 6
+        width: 58
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356f850d4daddbb90800000000000000
+      internalID: -7224377619668994477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 6
+        width: 123
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c8a8db932103220800000000000000
+      internalID: 2463489035374070867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 55
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1055d5bb0bd5fd2e0800000000000000
+      internalID: -2098855887692278527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 16
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23b0f44aed28d4d0800000000000000
+      internalID: -3109685058497105108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 19
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c118c601d9142fc0800000000000000
+      internalID: -3520660623144250942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 24
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e1e2a0a26683a40800000000000000
+      internalID: 5348136888247918153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 27
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9939a0f010cfd90800000000000000
+      internalID: -7062768951510197840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 27
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3096a0008c27420800000000000000
+      internalID: 2626381435210630085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bloater_explosion_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 27
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6899db550a1c26c50800000000000000
+      internalID: 6657096093584431494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bloater_explosion_sheet_0: -4578759875561035643
+      bloater_explosion_sheet_1: -5319285795878232434
+      bloater_explosion_sheet_10: 5348136888247918153
+      bloater_explosion_sheet_11: -7062768951510197840
+      bloater_explosion_sheet_12: 2626381435210630085
+      bloater_explosion_sheet_13: 6657096093584431494
+      bloater_explosion_sheet_2: 7878312513927546254
+      bloater_explosion_sheet_3: 3763661085609848056
+      bloater_explosion_sheet_4: 889003404175167793
+      bloater_explosion_sheet_5: -7224377619668994477
+      bloater_explosion_sheet_6: 2463489035374070867
+      bloater_explosion_sheet_7: -2098855887692278527
+      bloater_explosion_sheet_8: -3109685058497105108
+      bloater_explosion_sheet_9: -3520660623144250942
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

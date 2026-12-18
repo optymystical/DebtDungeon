@@ -174,10 +174,30 @@ namespace DebtDungeon.AI
 
             NoiseEventBus.EmitNoise(transform.position, 10.0f);
 
+            // 1. Trigger normal death first so XP, gold, and kill events still fire
             if (_agent.Health != null && _agent.Health.IsAlive)
             {
                 _agent.Health.TakeDamage(new DamageInfo(9999, DamageType.Poison, gameObject, _agent.Faction, false));
             }
+
+            // 2. Hide visuals & collider immediately so the body is gone during the explosion flash
+            if (TryGetComponent(out Collider2D col))
+            {
+                col.enabled = false;
+            }
+
+            if (_agent.VisualRenderer != null)
+            {
+                _agent.VisualRenderer.enabled = false;
+            }
+
+            if (TryGetComponent(out SpriteRig2D rig) && rig.VisualTransform != null)
+            {
+                rig.VisualTransform.gameObject.SetActive(false);
+            }
+
+            // 3. Remove the Bloater from the scene (swap for gameObject.SetActive(false) if pooled)
+            Destroy(gameObject);
         }
     }
 }

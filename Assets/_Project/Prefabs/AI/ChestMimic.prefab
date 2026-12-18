@@ -93,7 +93,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 239209592162152921, guid: dfafc542999771ce03339ff2e6c44983, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.8784314, g: 0.6901961, b: 0.2509804, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -211,6 +211,11 @@ MonoBehaviour:
   _role: 1
   _residentLeashDistance: 10
   _guardLeashDistance: 4.5
+  _chaseSpeedMultiplier: 1
+  _searchDuration: 3
+  _nearPlayerActiveRadius: 15
+  _distantTickInterval: 0.25
+  _useSimpleSteering: 0
   _waypointTolerance: 0.35
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
@@ -240,6 +245,7 @@ MonoBehaviour:
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0
+  _fleeDuration: 3.2
   _spiderAmbushBurstSpeedMultiplier: 1.35
   _spiderAmbushBurstDuration: 1.5
   _spiderFlankWeight: 0.55
@@ -259,6 +265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 0
+  _isBuilding: 0
   _maxHealth: 95
   _invulnerabilityDuration: 0
 --- !u!95 &8964808833559840502
@@ -328,11 +335,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f51ca92b40fb5d640beff9f6788291da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.MimicAmbush2D
+  _promptOffset: {x: 0, y: 0.85}
+  _promptFontSize: 3
+  _promptFadeSeconds: 0.15
+  _promptRange: 1.5
   _closedChestSprite: {fileID: 511718247395799733, guid: 1f457fc36b55cd498a2ebf894d6cbaaf, type: 3}
   _interactRadius: 1.15
   _playerMask:
     serializedVersion: 2
     m_Bits: 64
+  _pulseAmount: 0.08
+  _pulseSpeed: 3
   _revealDelay: 0.25
   _lungeSpeed: 11.5
   _lungeDuration: 0.22

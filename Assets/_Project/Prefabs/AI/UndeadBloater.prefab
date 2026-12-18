@@ -201,22 +201,47 @@ MonoBehaviour:
   _role: 0
   _residentLeashDistance: 10
   _guardLeashDistance: 4.5
+  _chaseSpeedMultiplier: 1
+  _searchDuration: 3
+  _nearPlayerActiveRadius: 15
+  _distantTickInterval: 0.25
+  _useSimpleSteering: 0
   _waypointTolerance: 0.35
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
   _cornerAvoidanceRadius: 0.5
   _pauseRange: {x: 1.5, y: 3.5}
   _scavengeRadius: 5
+  _patrolPauseSeconds: 5
+  _patrolPauseVariance: 1
+  _ambushPauseSeconds: 15
+  _patrolChunkReach: 1
+  _minPatrolLeg: 3
+  _stuckSeconds: 3
+  _separationRadius: 0.9
+  _separationWeight: 0.8
+  _blockedSeconds: 0.35
+  _sidestepSeconds: 0.5
+  _offPathDistance: 1.5
+  _bodyRadius: 0.35
+  _visibleChaseLeashMultiplier: 2
+  _giveUpIgnoreSeconds: 5
+  _raidSweepSeconds: 20
+  _raidSweepRadius: 6
+  _allyAlertRadius: 7
+  _camouflageDelay: 1.5
+  _ambushTriggerRadius: 2.2
+  _camouflageRevealRadius: 3.5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.5
   _fleeHealthThreshold: 0
+  _fleeDuration: 3.2
   _spiderAmbushBurstSpeedMultiplier: 1.35
   _spiderAmbushBurstDuration: 1.5
   _spiderFlankWeight: 0.55
   _barkOffset: {x: 0, y: 0.85, z: 0}
   _barkCooldownSeconds: 2.5
   _trajectoryLine: {fileID: 0}
-  _windupWarningCirclePrefab: {fileID: 5038285919432990541, guid: a6e8a9ff5e483a74ca4096ffc23133a9, type: 3}
 --- !u!114 &7938495285181322973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,6 +255,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 4
+  _isBuilding: 0
   _maxHealth: 65
   _invulnerabilityDuration: 0
 --- !u!95 &8964808833559840502
@@ -309,7 +335,7 @@ MonoBehaviour:
   _allActorsMask:
     serializedVersion: 2
     m_Bits: 2496
-  _explosionVfxPrefab: {fileID: 0}
+  _explosionVfxPrefab: {fileID: 6574488445856966965, guid: 5f2d15a8b87a5af498b203f77e006d56, type: 3}
 --- !u!114 &440561189929188292
 MonoBehaviour:
   m_ObjectHideFlags: 0
