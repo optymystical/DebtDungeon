@@ -23,8 +23,8 @@ MonoBehaviour:
   ProjectilePrefab: {fileID: 513091986193614285, guid: 650cc90219ab2f1479fcad9924f10457, type: 3}
   ProjectileSpeed: 8.5
   AoERadius: 1.35
-  ShowTrajectoryTelegraph: 0
-  ShowGroundWarningCircle: 0
+  ShowTrajectoryTelegraph: 1
+  ShowGroundWarningCircle: 1
   SlowMultiplier: 0.45
   SlowDurationSeconds: 3
   ApplyPoison: 0
