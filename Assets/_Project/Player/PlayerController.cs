@@ -8,6 +8,7 @@ namespace DebtDungeon.Player
     {
         [Header("References")]
         [SerializeField] private Rigidbody2D _rb;
+        [SerializeField] private CircleCollider2D _collider;
         [SerializeField] private HitFeedback _hitFeedback;
         [SerializeField] private AbilityRunner _abilityRunner;
         [SerializeField] private Potions _potions;
@@ -385,13 +386,20 @@ namespace DebtDungeon.Player
             _floor = floor;
         }
 
-        // Teleports the player up to distance in direction. Walls in between don't matter (it's a teleport), but the
-        // landing spot has to have room: if the full distance ends in a wall or off the floor, it steps back toward
+        // Teleports the player up to distance in direction. Walls in between block it (have to see where you are going),
+        // but the landing spot has to have room: if the full distance ends in a wall or off the floor, it steps back toward
         // the player until a spot fits. If nothing in range fits, the player stays put.
         public void Blink(Vector2 direction, float distance)
         {
             Vector2 start = transform.position;
             Vector2 landing = start;
+
+            // Clamp distance so we never pass through a wall
+            RaycastHit2D hit = Physics2D.Raycast(start, direction, distance, LayerMask.GetMask("Walls"));
+            if (hit.collider != null)
+            {
+                distance = hit.distance - _collider.bounds.extents.x;
+            }
 
             for (float step = distance; step > 0f; step -= _blinkSearchStep)
             {

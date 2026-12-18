@@ -306,6 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _rb: {fileID: 1030241875207564683}
+  _collider: {fileID: 5148722464881902685}
   _hitFeedback: {fileID: 2383624863722295484}
   _abilityRunner: {fileID: 7117527635846813071}
   _potions: {fileID: -4001713089175409084}
@@ -333,6 +334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 1
+  _isBuilding: 0
   _maxHealth: 100
   _invulnerabilityDuration: 0.5
 --- !u!114 &3858413593578034013
