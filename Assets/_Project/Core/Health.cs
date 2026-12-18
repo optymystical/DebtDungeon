@@ -18,6 +18,8 @@ namespace DebtDungeon.Core
         [Header("Identity")]
         [Tooltip("Who this belongs to. Hits from the same faction are ignored.")]
         [SerializeField] private Faction _faction = Faction.Neutral;
+        [Tooltip("Whether of not this is a building, rather than a unit.")]
+        [SerializeField] private bool _isBuilding = false;
 
         [Header("Health")]
         [Tooltip("Hit points at full health. Progression overrides this for the player with SetMaxHealth.")]
@@ -35,6 +37,9 @@ namespace DebtDungeon.Core
 
         /// <summary>Who this belongs to.</summary>
         public Faction Faction => _faction;
+
+        // Whether this is a building, rather than a unit
+        public bool IsBuilding => _isBuilding;
 
         /// <summary>Core v1.9. True while SetInvulnerable(true) is on: every hit is ignored.</summary>
         public bool IsInvulnerable => _isInvulnerable;

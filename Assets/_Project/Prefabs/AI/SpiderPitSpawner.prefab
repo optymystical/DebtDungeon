@@ -227,6 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 3
+  _isBuilding: 1
   _maxHealth: 2500
   _invulnerabilityDuration: 0
 --- !u!95 &3588899924476854840
