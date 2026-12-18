@@ -13,6 +13,7 @@ namespace DebtDungeon.Player
         [SerializeField] private StatType _scalingStat = StatType.Build;
         [SerializeField, Min(1f)] private float _stainDuration;
         [SerializeField, Min(1)] private int _damagePerTick;
+        [SerializeField, Min(0.1f)] private float _explosionRadius;
 
         public GlobProjectile ProjectilePrefab => _projectilePrefab;
         public float Speed => _speed;
@@ -21,6 +22,7 @@ namespace DebtDungeon.Player
         public StatType ScalingStat => _scalingStat;
         public float StainDuration => _stainDuration;
         public float DamagePerTick => _damagePerTick;
+        public float ExplosionRadius => _explosionRadius;
 
         [Header("Sound Effects")]
         [SerializeField] private AudioClip _globCastClip;
