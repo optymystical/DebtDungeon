@@ -103,7 +103,7 @@ namespace DebtDungeon.FloorGen
             stamper.PaintWater(markers.WaterTiles, _waterTile);
 
             StructurePlanner.Plan(markers.SpawnPoints, cells, _layout.Factions, _layout.Hotspots,
-                      _floorTilemap, _wallTilemap, _config.SideStructureChance, seed);
+          _floorTilemap, _wallTilemap, markers.WaterTiles, _config.SideStructureChance, seed);
 
             _markers = markers;
 
