@@ -37,6 +37,20 @@ namespace DebtDungeon.AI
         private GameObject _poisonSource;
         private Faction _poisonFaction;
 
+        private float _burnTimer;
+        private float _burnTickTimer;
+        private int _burnTickDamage;
+        private float _burnTickInterval = 1f;
+        private GameObject _burnSource;
+        private Faction _burnFaction;
+
+        private float _stainTimer;
+        private float _stainTickTimer;
+        private int _stainTickDamage;
+        private float _stainTickInterval = 1f;
+        private GameObject _stainSource;
+        private Faction _stainFaction;
+
         private float _chillTimer;
         private float _chillMultiplier = 1f;
 
@@ -90,15 +104,6 @@ namespace DebtDungeon.AI
         private readonly float[] _tintAppliedAt = new float[TintedEffects.Length];
         private SpriteRenderer _tintTarget; // the rig's Visual renderer: what you actually see
 
-        private float _burnTimer;
-        private float _stainTimer;
-
-        /// <summary>Core v1.20: on fire (Flame). Ticks through the same damage-over-time as Poisoned.</summary>
-        public bool IsBurning => _burnTimer > 0f;
-
-        /// <summary>Core v1.20: covered in acid (Glob). Ticks through the same damage-over-time as Poisoned.</summary>
-        public bool IsStained => _stainTimer > 0f;
-
         private void Awake()
         {
             _health = GetComponent<Health>();
@@ -123,12 +128,14 @@ namespace DebtDungeon.AI
             _slowMultiplier = 1f;
             _poisonTimer = 0f;
             _poisonSource = null;
+            _burnTimer = 0f;
+            _burnSource = null;
+            _stainTimer = 0f;
+            _stainSource = null;
             _chillTimer = 0f;
             _chillMultiplier = 1f;
             _degradeTimer = 0f;
             _degradeAccuracy = 0;
-            _burnTimer = 0f;
-            _stainTimer = 0f;
             for (int i = 0; i < _tintTimers.Length; i++)
             {
                 _tintTimers[i] = 0f;
@@ -155,11 +162,11 @@ namespace DebtDungeon.AI
                     break;
                 case StatusEffectType.Burning:
                     // Core v1.20: same damage-over-time as Poisoned (as before), tracked separately for the tint
-                    ApplyPoison(Mathf.Max(1, Mathf.RoundToInt(magnitude)), 1f, duration, source, sourceFaction);
+                    ApplyBurning(Mathf.Max(1, Mathf.RoundToInt(magnitude)), 1f, duration, source, sourceFaction);
                     _burnTimer = Mathf.Max(_burnTimer, duration);
                     break;
                 case StatusEffectType.Stained:
-                    ApplyPoison(Mathf.Max(1, Mathf.RoundToInt(magnitude)), 1f, duration, source, sourceFaction);
+                    ApplyStained(Mathf.Max(1, Mathf.RoundToInt(magnitude)), 1f, duration, source, sourceFaction);
                     _stainTimer = Mathf.Max(_stainTimer, duration);
                     break;
                 // Strengthened and Weakened aren't built yet.
@@ -171,6 +178,16 @@ namespace DebtDungeon.AI
         // Starts (or extends) the tint for an effect and makes it the newest one.
         private void MarkTint(StatusEffectType type, float duration)
         {
+            // Ignore certain types if target is building
+            if (_health.IsBuilding)
+            {
+                if (type == StatusEffectType.Slowed || type == StatusEffectType.Poisoned || type == StatusEffectType.Chilled
+                    || type == StatusEffectType.Strengthened || type == StatusEffectType.Weakened)
+                {
+                    return;
+                }
+            }
+
             int index = System.Array.IndexOf(TintedEffects, type);
             if (index < 0 || duration <= 0f)
             {
@@ -225,6 +242,12 @@ namespace DebtDungeon.AI
 
         public void ApplySlow(float multiplier, float duration)
         {
+            // Abort if target is building
+            if (_health.IsBuilding)
+            {
+                return;
+            }
+
             if (duration <= 0f)
             {
                 return;
@@ -245,6 +268,12 @@ namespace DebtDungeon.AI
         /// <summary>Chilled: attacks take `multiplier` times as long (at least 1). Refreshes like Slowed.</summary>
         public void ApplyChill(float multiplier, float duration)
         {
+            // Abort if target is building
+            if (_health.IsBuilding)
+            {
+                return;
+            }
+
             if (duration <= 0f)
             {
                 return;
@@ -272,6 +301,12 @@ namespace DebtDungeon.AI
 
         public void ApplyPoison(int tickDamage, float tickInterval, float duration, GameObject source, Faction sourceFaction)
         {
+            // Abort if target is building
+            if (_health.IsBuilding)
+            {
+                return;
+            }
+
             if (duration <= 0f || tickDamage <= 0)
             {
                 return;
@@ -282,6 +317,34 @@ namespace DebtDungeon.AI
             _poisonTickTimer = _poisonTickInterval;
             _poisonSource = source;
             _poisonFaction = sourceFaction;
+        }
+
+        public void ApplyBurning(int tickDamage, float tickInterval, float duration, GameObject source, Faction sourceFaction)
+        {
+            if (duration <= 0f || tickDamage <= 0)
+            {
+                return;
+            }
+            _burnTickDamage = tickDamage;
+            _burnTickInterval = Mathf.Max(0.2f, tickInterval);
+            _burnTimer = Mathf.Max(_burnTimer, duration);
+            _burnTickTimer = _burnTickInterval;
+            _burnSource = source;
+            _burnFaction = sourceFaction;
+        }
+
+        public void ApplyStained(int tickDamage, float tickInterval, float duration, GameObject source, Faction sourceFaction)
+        {
+            if (duration <= 0f || tickDamage <= 0)
+            {
+                return;
+            }
+            _stainTickDamage = tickDamage;
+            _stainTickInterval = Mathf.Max(0.2f, tickInterval);
+            _stainTimer = Mathf.Max(_stainTimer, duration);
+            _stainTickTimer = _stainTickInterval;
+            _stainSource = source;
+            _stainFaction = sourceFaction;
         }
 
         private void Update()
@@ -303,14 +366,6 @@ namespace DebtDungeon.AI
             {
                 _degradeTimer -= Time.deltaTime;
             }
-            if (_burnTimer > 0f)
-            {
-                _burnTimer -= Time.deltaTime;
-            }
-            if (_stainTimer > 0f)
-            {
-                _stainTimer -= Time.deltaTime;
-            }
             for (int i = 0; i < _tintTimers.Length; i++)
             {
                 if (_tintTimers[i] > 0f)
@@ -328,6 +383,32 @@ namespace DebtDungeon.AI
                 {
                     _poisonTickTimer = _poisonTickInterval;
                     DamageInfo dot = new DamageInfo(_poisonTickDamage, DamageType.Poison, _poisonSource, _poisonFaction, false);
+                    _health.TakeDamage(dot);
+                }
+            }
+
+            if (_burnTimer > 0f && _health != null && _health.IsAlive)
+            {
+                _burnTimer -= Time.deltaTime;
+                _burnTickTimer -= Time.deltaTime;
+
+                if (_burnTickTimer <= 0f)
+                {
+                    _burnTickTimer = _burnTickInterval;
+                    DamageInfo dot = new DamageInfo(_burnTickDamage, DamageType.Magic, _burnSource, _burnFaction, false);
+                    _health.TakeDamage(dot);
+                }
+            }
+
+            if (_stainTimer > 0f && _health != null && _health.IsAlive)
+            {
+                _stainTimer -= Time.deltaTime;
+                _stainTickTimer -= Time.deltaTime;
+
+                if (_stainTickTimer <= 0f)
+                {
+                    _stainTickTimer = _stainTickInterval;
+                    DamageInfo dot = new DamageInfo(_stainTickDamage, DamageType.Magic, _stainSource, _stainFaction, false);
                     _health.TakeDamage(dot);
                 }
             }

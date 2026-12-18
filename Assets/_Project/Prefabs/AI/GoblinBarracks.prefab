@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 5199746825899443842}
   - component: {fileID: 4980879097774588084}
   - component: {fileID: -5668714449795587500}
+  - component: {fileID: -4433827093774291648}
   m_Layer: 7
   m_Name: GoblinBarracks
   m_TagString: Untagged
@@ -226,6 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 2
+  _isBuilding: 1
   _maxHealth: 2500
   _invulnerabilityDuration: 0
 --- !u!95 &7997746938560221747
@@ -382,3 +384,16 @@ MonoBehaviour:
   _bossPrefab: {fileID: 4645621396471598311, guid: 566366a09a6e01d419688551df7a3517, type: 3}
   _bossConfig: {fileID: 11400000, guid: 1a503bafa0826e34991ba3a1b5e0359a, type: 2}
   _bossSpawnOffset: 2
+--- !u!114 &-4433827093774291648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3260601129962617940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c9c8ebf7d4c6743a06b263edaf4db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.StatusEffectReceiver2D
+  _chillSpecialShare: 0.35

@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 7621678581023815921}
   - component: {fileID: -7427219309822636100}
   - component: {fileID: -5772554298283116148}
+  - component: {fileID: 5645790764250305102}
   m_Layer: 11
   m_Name: UndeadGraveyardTomb
   m_TagString: Untagged
@@ -190,6 +191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 4
+  _isBuilding: 1
   _maxHealth: 750
   _invulnerabilityDuration: 0
 --- !u!95 &7997746938560221747
@@ -370,3 +372,16 @@ MonoBehaviour:
   _smallRaiseMin: 1
   _smallRaiseMax: 2
   _raiseRadius: 1.6
+--- !u!114 &5645790764250305102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3260601129962617940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c9c8ebf7d4c6743a06b263edaf4db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.StatusEffectReceiver2D
+  _chillSpecialShare: 0.35

@@ -277,8 +277,8 @@ namespace DebtDungeon.Player
             }
             else if (_sprintAction.WasPressedThisFrame())
             {
-                // Dodge and blink go the way the player is moving; standing still, they go toward the mouse.
-                Vector2 sprintDirection = _moveInput.sqrMagnitude > 0.01f ? _moveInput.normalized : _mouseDirection;
+                // Dodge and blink go the way the player is looking, ie toward the mouse.
+                Vector2 sprintDirection = _mouseDirection;
                 _abilityRunner.TryUseAbility(7, sprintDirection);
             }
             else if (_interactAction.WasPressedThisFrame())
