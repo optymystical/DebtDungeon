@@ -139,6 +139,9 @@ namespace DebtDungeon.AI
         [SerializeField, Range(0f, 1f)] private float _presentFactionStrayWeight = 0.5f;
         [SerializeField, Min(0f)] private float _strayStartClearance = 14f;
 
+        [Tooltip("QA fix: extra huts, sacs and graveyards keep at least this far from every other structure.")]
+        [SerializeField] private float _minStructureSpacing = 6f;
+
         [Header("Mimic Spawns")]
         [SerializeField] private GameObject _mimicPrefab;
         [SerializeField] private UnitConfig _mimicConfig;
@@ -992,17 +995,7 @@ namespace DebtDungeon.AI
                     continue;
                 }
 
-                bool tooClose = false;
-                for (int h = 0; h < _activeGoblinCivilianHuts.Count; h++)
-                {
-                    if (_activeGoblinCivilianHuts[h] != null && Vector3.Distance(candidate, _activeGoblinCivilianHuts[h].transform.position) < 4.5f)
-                    {
-                        tooClose = true;
-                        break;
-                    }
-                }
-
-                if (tooClose)
+                if (IsTooCloseToStructure(candidate))
                 {
                     continue;
                 }
@@ -1021,7 +1014,7 @@ namespace DebtDungeon.AI
                 }
             }
         }
-
+        
         private void RegisterGoblinCivilian(GoblinCivilian civilian)
         {
             if (civilian == null || _activeGoblinCivilians.Contains(civilian))
@@ -1136,6 +1129,11 @@ namespace DebtDungeon.AI
                     continue;
                 }
 
+                if (IsTooCloseToStructure(candidate))
+                {
+                    continue;
+                }
+
                 GameObject sacObj = Instantiate(_spiderBroodSacPrefab, candidate, Quaternion.identity);
                 if (sacObj.TryGetComponent(out BroodSac2D sac))
                 {
@@ -1192,6 +1190,11 @@ namespace DebtDungeon.AI
                     }
 
                     if (Physics2D.OverlapCircle(candidate, 0.75f, _obstacleMask) != null)
+                    {
+                        continue;
+                    }
+
+                    if (IsTooCloseToStructure(candidate))
                     {
                         continue;
                     }
@@ -1981,6 +1984,33 @@ namespace DebtDungeon.AI
         private static bool IsValidFloorTile(IFloorQuery floor, Vector2Int cell)
         {
             return floor != null && floor.IsOnFloor(cell) && floor.IsWalkable(cell);
+        }
+
+        // QA fix (card "Camp's Spawn On Top of Each Other"): top-up huts, sacs and graveyards were placed at chunk
+        // centers, often right on the barracks, pit or crypt there
+        private bool IsTooCloseToStructure(Vector3 candidate)
+        {
+            float minSquared = _minStructureSpacing * _minStructureSpacing;
+            return AnyWithin(_activeGoblinBarracks, candidate, minSquared)
+                || AnyWithin(_activeSpiderPits, candidate, minSquared)
+                || AnyWithin(_activeUndeadCrypts, candidate, minSquared)
+                || AnyWithin(_activeSpawners, candidate, minSquared)
+                || AnyWithin(_activeGoblinCivilianHuts, candidate, minSquared)
+                || AnyWithin(_activeUndeadGraveyards, candidate, minSquared)
+                || AnyWithin(new List<BroodSac2D>(FindObjectsByType<BroodSac2D>(FindObjectsSortMode.None)), candidate, minSquared);
+        }
+
+        private static bool AnyWithin<T>(List<T> structures, Vector3 candidate, float minSquared) where T : Component
+        {
+            for (int i = 0; i < structures.Count; i++)
+            {
+                if (structures[i] != null && (structures[i].transform.position - candidate).sqrMagnitude < minSquared)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }
