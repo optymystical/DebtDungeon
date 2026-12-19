@@ -301,6 +301,11 @@ namespace DebtDungeon.FloorGen
                 return; // ChunkDefinition.Validate already reports a missing layout
             }
 
+            // QA fix (card "Placeholder spider web"): marker tiles painted on Floor or Walls get stamped into the
+            // level as coloured squares and never spawn anything
+            CheckNoMarkersOn(chunk.Layout.Floor, "Floor", chunk, problems);
+            CheckNoMarkersOn(chunk.Layout.Walls, "Walls", chunk, problems);
+
             int stations = 0;
             int spawners = 0;
             int signs = 0;
@@ -388,6 +393,28 @@ namespace DebtDungeon.FloorGen
             if (chunk.IsSpawnChunk && signs < MinSignsPerSpawnChunk)
             {
                 problems.Add(chunk.name + ": spawn chunks need at least " + MinSignsPerSpawnChunk + " Sign markers (found " + signs + ").");
+            }
+        }
+
+        private void CheckNoMarkersOn(Tilemap tilemap, string tilemapName, ChunkDefinition chunk, List<string> problems)
+        {
+            if (tilemap == null)
+            {
+                return;
+            }
+
+            BoundsInt bounds = chunk.TileBounds;
+            int width = bounds.size.x;
+            TileBase[] tiles = tilemap.GetTilesBlock(bounds);
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                MarkerKind kind;
+                if (tiles[i] != null && TryGetMarkerKind(tiles[i], out kind))
+                {
+                    // GetTilesBlock fills a row at a time: x first, then y
+                    Vector2Int tile = new Vector2Int(i % width, i / width);
+                    problems.Add(chunk.name + " " + tile + ": " + kind + " marker painted on the " + tilemapName + " tilemap.");
+                }
             }
         }
 
