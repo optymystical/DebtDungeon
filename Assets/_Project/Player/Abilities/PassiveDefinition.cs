@@ -31,6 +31,9 @@ namespace DebtDungeon.Player
         [SerializeField, Min(0)] private float _dodgeDistanceMultiplier;
 
         [Header("Frostbite: defense")]
+        [Tooltip("How much more Frostbite slows the target per increment.")]
+        [SerializeField, Min(0f)] private float _slowIncrement;
+
         [Tooltip("How many stacks of Frostbite can be applied to the same target.")]
         [SerializeField, Min(0)] private int _maxFrostbiteStacks;
 
@@ -71,6 +74,7 @@ namespace DebtDungeon.Player
         public int MeleeAccuracyAgainstYou => _meleeAccuracyAgainstYou;
         public int BurdenRelief => _burdenRelief;
         public float DodgeDistanceMultiplier => _dodgeDistanceMultiplier;
+        public float SlowIncrement => _slowIncrement;
         public int MaxFrostbiteStacks => _maxFrostbiteStacks;
         public float ChillAttackTimeMultiplier => _chillAttackTimeMultiplier;
         public int DegradeAccuracy => _degradeAccuracy;

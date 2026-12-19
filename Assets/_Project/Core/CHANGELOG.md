@@ -3,6 +3,19 @@
 Every Core change gets a version bump and an entry here. "Affects" lists module numbers:
 1 FloorGen, 2 AI, 3 Player & Combat, 4 Progression, UI = HUD/menus.
 
+## v1.20 — Dec 16, 2026 (QA sweep)
+
+- `GameEvents.IsGameplayInputBlocked` and `SetGameplayInputBlocked(bool)`: true while a menu over play is open (the
+  Tab screen). Game sets it; Player's `PlayerController` ignores gameplay input while it's true, so clicking a menu
+  button no longer swings the weapon. Cleared with the other statics when Play starts. Additive. *(3, UI)*
+- `SpriteRig2D.UseFrames(SpriteFrameSet)`: switch to any frame set at runtime. Game uses it for the player's look per
+  held + worn gear (`PlayerLooks`). A missing or empty set is ignored, so the current look stays. Additive. *(3, UI)*
+- `StatusEffectType.Burning = 6` and `StatusEffectType.Stained = 7` (magnitude = damage per tick), for the Fire tree's
+  Flame and the Acid tree's Glob, which used `Poisoned` as a stand-in. AI's `StatusEffectReceiver2D` ticks them through
+  its poison damage-over-time as before and tints the unit (Poisoned green, Slowed grey, Chilled blue, Burning orange,
+  Stained yellow; the newest shows). Player's `StatusEffects` ignores them. Added at the end of the enum, so no stored
+  value changes. Additive. *(2, 3)*
+
 ## v1.19 — Dec 13, 2026
 
 - `StatusEffectType.Chilled = 4` (magnitude = attack-time multiplier) and `StatusEffectType.Degraded = 5`

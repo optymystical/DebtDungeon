@@ -29,5 +29,19 @@ namespace DebtDungeon.Core
         /// Read through IDefenseModifier and CombatRules.RollHitAgainst. Doesn't stack: refreshes. AI units use it.
         /// </summary>
         Degraded = 5,
+
+        /// <summary>
+        /// Core v1.20 (QA sweep). On fire, from the Fire tree's Flame: magnitude is damage per tick, ticking like
+        /// Poisoned (it used Poisoned as a stand-in before). Its own type so it can be shown (orange tint). AI units
+        /// use it; the player ignores it.
+        /// </summary>
+        Burning = 6,
+
+        /// <summary>
+        /// Core v1.20 (QA sweep). Covered in acid, from the Acid tree's Glob: magnitude is damage per tick, ticking
+        /// like Poisoned (it used Poisoned as a stand-in before). Its own type so it can be shown (yellow tint). AI
+        /// units use it; the player ignores it.
+        /// </summary>
+        Stained = 7,
     }
 }

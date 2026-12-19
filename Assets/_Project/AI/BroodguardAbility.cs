@@ -33,6 +33,16 @@ namespace DebtDungeon.AI
         [SerializeField, Range(0, 3)] private int _spiderlingsOnDeath = 2;
 
         private CombatAgent2D _agent;
+
+        // QA sweep (Dec 16, Chris/Claude): Chill reaches special attacks too, at StatusEffectReceiver2D's smaller
+        // share. Cooldowns and windups are multiplied by this when they start, so a Chilled unit uses its specials
+        // less often. 1 when not Chilled.
+        private StatusEffectReceiver2D _status;
+
+        private float ChillTime(float seconds)
+        {
+            return seconds * StatusEffectReceiver2D.SpecialTimeMultiplierFor(_status);
+        }
         private float _nextLungeTime;
         private float _nextAcidTime;
         private bool _isLunging;
@@ -50,6 +60,7 @@ namespace DebtDungeon.AI
         private void Awake()
         {
             _agent = GetComponent<CombatAgent2D>();
+            _status = GetComponent<StatusEffectReceiver2D>();
         }
 
         private void OnEnable()
@@ -135,7 +146,7 @@ namespace DebtDungeon.AI
             // Acid
             if (_acidPuddlePrefab != null && dist <= 2.2f && Time.time >= _nextAcidTime)
             {
-                _nextAcidTime = Time.time + _acidSlamCooldown;
+                _nextAcidTime = Time.time + ChillTime(_acidSlamCooldown);
                 StartCoroutine(AcidSlamRoutine(target.transform.position));
                 return false; // Does not lock movement
             }
@@ -143,15 +154,15 @@ namespace DebtDungeon.AI
             // Lunge Bite
             if (dist >= 1.5f && dist <= _lungeRange && Time.time >= _nextLungeTime)
             {
-                _nextLungeTime = Time.time + _lungeCooldown;
+                _nextLungeTime = Time.time + ChillTime(_lungeCooldown);
                 _lungeTarget = target;
                 _lungeDir = ((Vector2)target.transform.position - (Vector2)transform.position).normalized;
 
                 // Telegraph pass (Dec 6): the leap used to start instantly. Direction is locked now; the strip covers
                 // the leap (speed x time) plus the bite reach on every side, so standing outside it is safe.
-                _lungeWindupTimer = _lungeWindupSeconds;
+                _lungeWindupTimer = ChillTime(_lungeWindupSeconds);
                 float laneLength = _lungeSpeed * LungeSeconds + _biteReach;
-                _lungeTelegraph = AttackTelegraph2D.Line(transform.position, _lungeDir, laneLength, _biteReach * 2f, _lungeWindupSeconds, transform);
+                _lungeTelegraph = AttackTelegraph2D.Line(transform.position, _lungeDir, laneLength, _biteReach * 2f, _lungeWindupTimer, transform);
                 return true;
             }
 

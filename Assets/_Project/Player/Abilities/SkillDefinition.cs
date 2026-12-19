@@ -17,6 +17,13 @@ namespace DebtDungeon.Player
 
         public float Windup => _windup;
 
+        /// <summary>
+        /// QA sweep (Dec 16, card "Dash animation"): false for skills that don't strike anything (Dash, Quick Step,
+        /// Trudge). AbilityRunner then skips the windup/release events, which PlayerAnimationController
+        /// turns into the weapon's attack frames, so those skills no longer look like a swing that does nothing.
+        /// </summary>
+        public virtual bool PlaysAttackAnimation => true;
+
         /// <summary>Runs the ability once its windup ends. Energy and cooldown are already handled.</summary>
         public abstract void Execute(SkillContext context);
     }

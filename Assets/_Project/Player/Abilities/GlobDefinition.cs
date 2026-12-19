@@ -13,6 +13,7 @@ namespace DebtDungeon.Player
         [SerializeField] private StatType _scalingStat = StatType.Build;
         [SerializeField, Min(1f)] private float _stainDuration;
         [SerializeField, Min(1)] private int _damagePerTick;
+        [SerializeField, Min(0.1f)] private float _explosionRadius;
 
         public GlobProjectile ProjectilePrefab => _projectilePrefab;
         public float Speed => _speed;
@@ -21,6 +22,7 @@ namespace DebtDungeon.Player
         public StatType ScalingStat => _scalingStat;
         public float StainDuration => _stainDuration;
         public float DamagePerTick => _damagePerTick;
+        public float ExplosionRadius => _explosionRadius;
 
         [Header("Sound Effects")]
         [SerializeField] private AudioClip _globCastClip;
@@ -37,7 +39,7 @@ namespace DebtDungeon.Player
             SoundSettings.PlaySfx(audioSource, _globCastClip);
 
             projectile.Launch(context.Direction * _speed, _lifetime, context.User, context.UserFaction,
-                Mathf.RoundToInt(_baseDamage * power), CombatRules.BaseAccuracy, DamageType.Magic, _globHitClip);
+                Mathf.RoundToInt(_baseDamage * power), context.Accuracy, DamageType.Magic, _globHitClip); // QA sweep: was BaseAccuracy (no level Accuracy)
         }
     }
 }

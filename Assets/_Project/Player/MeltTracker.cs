@@ -13,10 +13,6 @@ namespace DebtDungeon.Player
         // Tracker of mob and the timestamp when the melt debuff wears off
         private Dictionary<GameObject, float> _meltedMobs = new Dictionary<GameObject, float>();
 
-        // Debuff Tracker
-        //private Dictionary<Health, (float, int)> _frostBitenMobs = new Dictionary<Health, (float, int)>();
-        //public Dictionary<Health, (float, int)> FrostBitenMobs => _frostBitenMobs;
-
         private void OnEnable()
         {
             GameEvents.ActorDamaged += OnActorDamaged;

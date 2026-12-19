@@ -17,7 +17,7 @@ namespace DebtDungeon.Player
         // Update is called once per frame
         private void Update()
         {
-            _timer += Time.deltaTime;
+            _timer += Time.unscaledDeltaTime;
             if (_timer >= 1f)
             {
                 RechargeEnergy(_rechargeRate);

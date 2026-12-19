@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: DebtDungeon.Player::DebtDungeon.Player.PassiveDefinition
   _id: frostbite
   _displayName: Frostbite
-  _description: "Passive. Frost's slow stacks. Each Frost hit while an enemy is still slowed adds a stack, up to 3 (25% / 50% / 75% slower)."
+  _description: Passive. Frost's slow stacks. Each Frost hit while an enemy is still
+    slowed adds a stack, up to 3 (25% / 50% / 75% slower).
   _icon: {fileID: 21300000, guid: 26389917f5c04a149e154b1112aa3a35, type: 3}
   _kind: 3
   _cooldown: 0
@@ -24,4 +25,13 @@ MonoBehaviour:
   _meleeAccuracyAgainstYou: 0
   _burdenRelief: 0
   _dodgeDistanceMultiplier: 0
+  _slowIncrement: 0.2
   _maxFrostbiteStacks: 3
+  _chillAttackTimeMultiplier: 0
+  _degradeAccuracy: 0
+  _markDamagePerStack: 0
+  _markMaxStacks: 0
+  _markDuration: 5
+  _meltDamage: 0
+  _ignitionDamage: 0
+  _brandDuration: 0

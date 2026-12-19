@@ -7,6 +7,9 @@ namespace DebtDungeon.Player
     [CreateAssetMenu(fileName = "Ability_", menuName = "Debt Dungeon/Abilities/Trudge")]
     public class TrudgeDefinition : SkillDefinition
     {
+        // QA sweep (Dec 16): a self-buff, not a strike, so no weapon swing (SkillDefinition.PlaysAttackAnimation)
+        public override bool PlaysAttackAnimation => false;
+
         [Tooltip("Duration: how long Trudge lasts.")]
         [SerializeField, Min(1f)] private float _duration;
 

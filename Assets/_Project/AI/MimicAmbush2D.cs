@@ -1,5 +1,6 @@
 using DebtDungeon.Core;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,11 +14,23 @@ namespace DebtDungeon.AI
     {
         private const string InteractActionName = "Player/Interact";
 
+        [Header("Chest Disguise Prompt")]
+        [SerializeField] private Vector2 _promptOffset = new Vector2(0f, 0.85f);
+        [SerializeField, Min(0.5f)] private float _promptFontSize = 3f;
+        [SerializeField, Min(0.01f)] private float _promptFadeSeconds = 0.15f;
+        [SerializeField] private float _promptRange = 1.5f; // Matches Chest's BoxCollider2D (1.5 x 1.5)
+
         [Header("Disguise")]
         [SerializeField] private Sprite _closedChestSprite;
         [SerializeField] private float _interactRadius = 1.15f;
-       // [SerializeField] private KeyCode _interactKey = KeyCode.F;
         [SerializeField] private LayerMask _playerMask;
+
+        [Header("Chest Disguise Pulse")]
+        [SerializeField, Min(0f)] private float _pulseAmount = 0.08f;
+        [SerializeField, Min(0f)] private float _pulseSpeed = 3f;
+
+        private Transform _visual;
+        private Vector3 _visualScale;
 
         [Header("Ambush")]
         [SerializeField] private float _revealDelay = 0.25f;
@@ -37,6 +50,7 @@ namespace DebtDungeon.AI
         private Health _health;
         private Rigidbody2D _rb;
         private InputAction _interactAction;
+        private TextMeshPro _prompt;
         private bool _isAwakened;
 
         public bool IsAwakened => _isAwakened;
@@ -58,6 +72,22 @@ namespace DebtDungeon.AI
                 _interactAction = InputSystem.actions.FindAction(InteractActionName);
             }
 
+            SpriteRig2D rig = GetComponent<SpriteRig2D>();
+            if (rig != null && rig.VisualTransform != null)
+            {
+                _visual = rig.VisualTransform;
+            }
+            else if (_agent.VisualRenderer != null)
+            {
+                _visual = _agent.VisualRenderer.transform;
+            }
+
+            if (_visual != null)
+            {
+                _visualScale = _visual.localScale;
+            }
+
+            SetupDisguisePrompt();
             SetDisguisedState();
         }
 
@@ -75,6 +105,33 @@ namespace DebtDungeon.AI
             {
                 _health.Damaged -= HandleDamagedWhileDisguised;
             }
+        }
+
+        private void SetupDisguisePrompt()
+        {
+            GameObject promptObject = new GameObject("Interact Prompt");
+            promptObject.transform.SetParent(transform, false);
+            promptObject.transform.localPosition = _promptOffset;
+
+            _prompt = promptObject.AddComponent<TextMeshPro>();
+            _prompt.text = "[F] Open";
+            _prompt.fontSize = _promptFontSize;
+            _prompt.alignment = TextAlignmentOptions.Center;
+            _prompt.fontStyle = FontStyles.Bold;
+            _prompt.textWrappingMode = TextWrappingModes.NoWrap;
+            _prompt.rectTransform.sizeDelta = new Vector2(4f, 1f);
+
+            SpriteRenderer sr = _agent != null && _agent.VisualRenderer != null
+                ? _agent.VisualRenderer
+                : GetComponent<SpriteRenderer>();
+
+            if (sr != null)
+            {
+                _prompt.sortingLayerID = sr.sortingLayerID;
+                _prompt.sortingOrder = sr.sortingOrder + 20;
+            }
+
+            _prompt.alpha = 0f;
         }
 
         private void SetDisguisedState()
@@ -113,6 +170,11 @@ namespace DebtDungeon.AI
             {
                 _worldHealthBarRoot.SetActive(false);
             }
+
+            if (_prompt != null)
+            {
+                _prompt.alpha = 0f;
+            }
         }
 
         private void Update()
@@ -120,6 +182,20 @@ namespace DebtDungeon.AI
             if (_isAwakened || !_agent.IsAlive || GameEvents.CurrentGameState != GameState.Playing)
             {
                 return;
+            }
+
+            if (_visual != null)
+            {
+                float scale = 1f + Mathf.Sin(Time.time * _pulseSpeed) * _pulseAmount;
+                _visual.localScale = _visualScale * scale;
+            }
+
+            // Match Chest's prompt fade distance (1.5x1.5 box ≈ 0.75–1.5 radius)
+            bool playerNearPrompt = Physics2D.OverlapCircle(transform.position, _promptRange, _playerMask) != null;
+            if (_prompt != null)
+            {
+                float target = playerNearPrompt ? 1f : 0f;
+                _prompt.alpha = Mathf.MoveTowards(_prompt.alpha, target, Time.unscaledDeltaTime / _promptFadeSeconds);
             }
 
             bool interactPressed = _interactAction != null && _interactAction.WasPressedThisFrame();
@@ -135,7 +211,7 @@ namespace DebtDungeon.AI
                 TriggerAmbush(playerCol.transform);
             }
         }
-        
+
         public void Interact(Transform interactor)
         {
             if (!_isAwakened && _agent.IsAlive)
@@ -163,6 +239,17 @@ namespace DebtDungeon.AI
             }
 
             _isAwakened = true;
+
+            if (_visual != null)
+            {
+                _visual.localScale = _visualScale;
+            }
+
+            if (_prompt != null)
+            {
+                _prompt.alpha = 0f;
+            }
+
             StartCoroutine(AmbushSequenceRoutine(target));
         }
 

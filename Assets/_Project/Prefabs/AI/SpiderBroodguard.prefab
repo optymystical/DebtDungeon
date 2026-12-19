@@ -293,6 +293,11 @@ MonoBehaviour:
   _role: 0
   _residentLeashDistance: 10
   _guardLeashDistance: 4.5
+  _chaseSpeedMultiplier: 1
+  _searchDuration: 3
+  _nearPlayerActiveRadius: 15
+  _distantTickInterval: 0.25
+  _useSimpleSteering: 0
   _waypointTolerance: 0.35
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
@@ -322,8 +327,9 @@ MonoBehaviour:
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0.2
-  _spiderAmbushBurstSpeedMultiplier: 1.35
-  _spiderAmbushBurstDuration: 1.5
+  _fleeDuration: 3.2
+  _spiderAmbushBurstSpeedMultiplier: 1.15
+  _spiderAmbushBurstDuration: 0.75
   _spiderFlankWeight: 0.55
   _barkOffset: {x: 0, y: 0.85, z: 0}
   _barkCooldownSeconds: 2.5
@@ -341,6 +347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 3
+  _isBuilding: 0
   _maxHealth: 135
   _invulnerabilityDuration: 0
 --- !u!95 &6505486765359569911

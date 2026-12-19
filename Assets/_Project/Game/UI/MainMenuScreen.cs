@@ -5,7 +5,7 @@ using UnityEngine;
 namespace DebtDungeon.Game
 {
     /// <summary>
-    /// The title screen: Continue and New Game (both go to character creation), How to Play, Options (the shared
+    /// The title screen: Continue Debt (grayed out until there is a debt) and New Game (both go to character creation), How to Play, Options (the shared
     /// OptionsPanel: General, Audio, Video, Controls), Credits and Quit. Shows the saved debt; Continue only appears while a
     /// debt is in progress, and New Game asks before replacing one.
     /// Shown while the game is in MainMenu. Put it on the GameManager's object in the MainMenu scene.
@@ -28,6 +28,8 @@ namespace DebtDungeon.Game
         private UnityEngine.UI.Button _newGameButton;
         private UnityEngine.UI.Button _confirmCancelButton;
         private TextMeshProUGUI _debtText;
+        private TextMeshProUGUI _continueHint;
+        private TextMeshProUGUI _continueLabel;
         private TextMeshProUGUI _confirmText;
         private UnityEngine.UI.Button _howToPlayButton;
         private UnityEngine.UI.Button _optionsButton;
@@ -78,14 +80,22 @@ namespace DebtDungeon.Game
 
         // The debt line and which start buttons show. Run each time the menu appears, since a run may have
         // changed the debt (or paid it off) since the last time.
+        // QA sweep (Dec 16, card "Continue did not work as intended"): Continue always shows but is grayed out
+        // until there's a debt, and the line under the buttons says plainly that only the debt carries over.
         private void RefreshDebt()
         {
             bool hasSave = DebtLedger.HasSave;
-            _continueButton.gameObject.SetActive(hasSave);
+            _continueButton.interactable = hasSave;
+            _continueLabel.alpha = hasSave ? 1f : 0.45f;
             _debtText.gameObject.SetActive(hasSave);
             if (hasSave)
             {
                 _debtText.text = $"You owe {DebtLedger.Format(DebtLedger.Debt)} gold";
+                _continueHint.text = "Continue Debt keeps what you owe, not your character: every run starts with a new debtor.";
+            }
+            else
+            {
+                _continueHint.text = "No debt yet. New Game takes one on.";
             }
         }
 
@@ -95,7 +105,8 @@ namespace DebtDungeon.Game
             UIKit.Select(DebtLedger.HasSave ? _continueButton : _newGameButton);
         }
 
-        // Continue keeps the saved debt. Only the debt is saved, so a run always starts with a new character.
+        // Continue keeps the saved debt. Only the debt is saved, so a run always starts with a new character
+        // (the character creator says so too).
         private void Continue()
         {
             _gameManager.OpenCharacterCreation();
@@ -126,7 +137,8 @@ namespace DebtDungeon.Game
             {
                 string owed = DebtLedger.Format(DebtLedger.Debt);
                 string fresh = DebtLedger.Format(DebtSettings.GetStartingDebt(_debtSettings));
-                _confirmText.text = $"You owe {owed} gold. A new game replaces that with a fresh debt of {fresh} gold.";
+                _confirmText.text = $"You owe {owed} gold. A new game replaces that with a fresh debt of {fresh} gold. " +
+                                    "(Characters never carry over either way: every run starts with a new debtor.)";
 
                 // Cancel is selected first, so pressing Enter by accident doesn't wipe the save.
                 UIKit.Select(_confirmCancelButton);
@@ -206,7 +218,8 @@ namespace DebtDungeon.Game
             // The buttons sit in their own group, padded in from the sides so they stay 560 px wide.
             RectTransform buttons = UIKit.CreateGroup(column, "Buttons");
             UIKit.AddVerticalLayout(buttons, 22f, 0).padding = new RectOffset(200, 200, 0, 0);
-            _continueButton = UIKit.CreateButton(buttons, "Continue", Continue, 72f);
+            _continueButton = UIKit.CreateButton(buttons, "Continue Debt", Continue, 72f);
+            _continueLabel = _continueButton.GetComponentInChildren<TextMeshProUGUI>();
             _newGameButton = UIKit.CreateButton(buttons, "New Game", NewGame, 72f);
             _howToPlayButton = UIKit.CreateButton(buttons, "How to Play", () => ShowHowToPlay(true), 72f);
             _optionsButton = UIKit.CreateButton(buttons, "Options", () => ShowOptions(true), 72f);
@@ -215,6 +228,8 @@ namespace DebtDungeon.Game
             // A web page can't close itself, so the browser build has no Quit button.
             UIKit.CreateButton(buttons, "Quit", Quit, 72f);
 #endif
+            // QA sweep (Dec 16): under the buttons, what Continue keeps (set in RefreshDebt)
+            _continueHint = UIKit.CreateText(column, string.Empty, 24f, TextAlignmentOptions.Center, UIKit.TextOnDark);
 
             // Credits: a window over the menu
             RectTransform credits = UIKit.CreatePanel(background, "Credits", UIKit.Backdrop);

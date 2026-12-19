@@ -36,6 +36,7 @@ namespace DebtDungeon.Game
         private RectTransform _loadoutList;
         private TextMeshProUGUI _burdenText;
         private TextMeshProUGUI _statusText;
+        private TextMeshProUGUI _debtLine;
         private TMP_InputField _nameBox;
         private Button _startButton;
 
@@ -86,6 +87,7 @@ namespace DebtDungeon.Game
             if (visible)
             {
                 SetStatus(string.Empty, false);
+                RefreshDebtLine();
                 RefreshAll();
             }
         }
@@ -117,6 +119,14 @@ namespace DebtDungeon.Game
         }
 
         // ----- Drawing -----
+
+        // QA sweep (Dec 16): a debt carries over between runs, a character never does. Say so where it matters.
+        private void RefreshDebtLine()
+        {
+            _debtLine.text = DebtLedger.HasSave
+                ? $"You owe {DebtLedger.Format(DebtLedger.Debt)} gold. Only the debt carries over: every run starts with a new debtor."
+                : "Every run starts with a new debtor. Only the debt carries over.";
+        }
 
         private void RefreshAll()
         {
@@ -240,10 +250,12 @@ namespace DebtDungeon.Game
             UIKit.AddVerticalLayout(background, 20f, 48);
 
             UIKit.CreateText(background, "Create Your Debtor", 64f, TextAlignmentOptions.Center, UIKit.TitleOnDark);
+            _debtLine = UIKit.CreateText(background, string.Empty, 26f, TextAlignmentOptions.Center, UIKit.TextOnDark);
 
             // No layout group here: the three columns are pinned with anchors below (UIKit.PlaceColumns).
+            // QA sweep: 820 -> 780 to make room for the debt line above.
             RectTransform columns = UIKit.CreateGroup(background, "Columns");
-            UIKit.SetSize(columns, 820f);
+            UIKit.SetSize(columns, 780f);
 
             RectTransform left = CreateColumn(columns, "1. Archetype");
             _archetypeList = CreateList(left, "Archetypes");

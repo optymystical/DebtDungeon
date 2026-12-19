@@ -42,6 +42,7 @@ namespace DebtDungeon.AI
         private float _repositionTimer;
         private Vector3 _currentAnchorPos;
         private bool _isChanneling;
+        private SpriteRig2D _rig;
 
         public bool IsChanneling => _isChanneling;
 
@@ -50,6 +51,7 @@ namespace DebtDungeon.AI
             _ai = GetComponent<FactionAI2D>();
             _health = GetComponent<Health>();
             _rb = GetComponent<Rigidbody2D>();
+            TryGetComponent(out _rig);
             _cooldownTimer = 6f;
         }
 
@@ -99,7 +101,7 @@ namespace DebtDungeon.AI
             }
 
             // Do not start a new channel while actively swinging in melee
-            if (_ai.CurrentState == AIState.Attack)
+            if (_ai.CurrentState == AIState.Attack || _ai.CurrentState == AIState.Chase)
             {
                 return;
             }
@@ -121,6 +123,10 @@ namespace DebtDungeon.AI
             {
                 Vector2 dir = ((Vector2)_currentAnchorPos - (Vector2)transform.position).normalized;
                 _rb.linearVelocity = dir * 3.2f;
+                if (_rig != null && dir.sqrMagnitude > 0.001f)
+                {
+                    _rig.SetFacing(dir);
+                }
                 return;
             }
 

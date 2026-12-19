@@ -143,6 +143,12 @@ namespace DebtDungeon.AI
         [SerializeField] private float _attackCooldown = 1.2f;
         [SerializeField, Range(0f, 0.5f)] private float _fleeHealthThreshold = 0.2f;
 
+        [Header("Flee Recovery")]
+        [SerializeField, Min(1f)] private float _fleeDuration = 3.2f;
+        private float _fleeTimer;
+        private Vector2 _fleeDestination;
+        private bool _hasFleeDestination;
+
         [Header("Spider Tuning")]
         [SerializeField] private float _spiderAmbushBurstSpeedMultiplier = 1.35f;
         [SerializeField] private float _spiderAmbushBurstDuration = 1.5f;
@@ -179,6 +185,7 @@ namespace DebtDungeon.AI
         private float _ambushBurstTimer;
         private float _flankSign = 1f;
         private float _distantAiTimer;
+        private float _wallFlipCooldown;
 
         private const float PlayerCombatPingInterval = 1.0f;
         private float _playerCombatPingTimer;
@@ -230,6 +237,7 @@ namespace DebtDungeon.AI
         private float _stillTimer;               // how long the unit has stood still on patrol (spider stealth)
         private float _blockedTimer;             // how long the unit has been pushing without moving
         private float _sidestepTimer;            // > 0 while side-stepping around a blocker
+        private float _spawnGraceTimer;
 
         public AIState CurrentState => _currentState;
         public UnitRole Role => _role;
@@ -313,11 +321,34 @@ namespace DebtDungeon.AI
             _waypointIndex = 0;
             _lastPathTargetPos = new Vector2(float.MaxValue, float.MaxValue);
             _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
+            _fleeTimer = 0f;
+            _hasFleeDestination = false;
+
+            _blockedTimer = 0f;
+            _sidestepTimer = 0f;
+            _stuckTimer = 0f;
+            _repathTimer = 0f;
+            _stillTimer = 0f;
+            _pauseTimer = 0f;
+            _wallFlipCooldown = 0f;
+            _spawnGraceTimer = 0.5f;
+
+
+
             ClearRangedTelegraphs();
+
+            // QA sweep (Dec 16, Chris/Claude): forget the floor too. A pooled unit lives in the DontDestroyOnLoad
+            // pool between uses, so after a Retry or a new run it still pointed at the last run's FloorQuery, whose
+            // tilemap was destroyed with that scene (MissingReferenceException in FixedUpdate). Spawners call
+            // SetFloorQuery right after Spawn, so the unit gets the current floor; one that doesn't is left with
+            // none, like a newly created unit.
+            _floor = null;
+            _floorWalkableQuery = null;
         }
 
         private void Start()
         {
+            _spawnGraceTimer = 0.5f;
             _cohesionTimer = UnityEngine.Random.Range(0f, 0.25f);
             _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
             _flankSign = UnityEngine.Random.value < 0.5f ? 1f : -1f;
@@ -424,6 +455,9 @@ namespace DebtDungeon.AI
         {
             _useSimpleSteering = enabled;
         }
+
+        /// <summary>The floor this unit was given, or null. Lets abilities check tiles before spawning.</summary>
+        public IFloorQuery Floor => _floor;
 
         public void SetFloorQuery(IFloorQuery floor)
         {
@@ -569,6 +603,7 @@ namespace DebtDungeon.AI
 
         private void FixedUpdate()
         {
+
             if (!IsAlive || _agent.Rigidbody == null)
             {
                 return;
@@ -605,6 +640,15 @@ namespace DebtDungeon.AI
             }
 
             _agent.Rigidbody.linearVelocity = _desiredVelocity * tileSpeedMultiplier;
+            
+        }
+
+        private void LateUpdate()
+        {
+            if (gameObject.name.Contains("GoblinKing"))
+            {
+                Debug.Log($"[GK-Late] vel={_agent.Rigidbody.linearVelocity}");
+            }
         }
 
         private void EvaluateStateTransitions()
@@ -624,15 +668,17 @@ namespace DebtDungeon.AI
             // 1b. While fleeing, skip the other rules until the threat is gone, then head home.
             if (_currentState == AIState.Flee)
             {
+                _fleeTimer -= Time.deltaTime;
                 float fleeSightRadius = _agent.Stats != null ? _agent.Stats.SightRadius : 6f;
                 bool threatGone = !hasLiveTarget ||
                     Vector2.Distance(transform.position, _currentTarget.transform.position) > fleeSightRadius * 1.3f;
 
-                if (threatGone)
+                if (threatGone || _fleeTimer <= 0f)
                 {
                     _currentTarget = null;
-                    TransitionToState(AIState.Return);
-                    ForceRepath(LeashAnchor);
+                    _hasFleeDestination = false;
+                    TransitionToState(AIState.Wander);
+                    PickNewWanderDestination();
                 }
 
                 return;
@@ -1016,26 +1062,29 @@ namespace DebtDungeon.AI
                     break;
 
                 case AIState.Flee:
-                    Vector2 fleeDest;
-                    if (_agent.Faction == Faction.Goblin && TryFindNearestAlliedGuardOrBase(out Vector2 rallyBackupPos))
+                    if (!_hasFleeDestination || Vector2.Distance(transform.position, _fleeDestination) <= 0.6f)
                     {
-                        fleeDest = rallyBackupPos;
-                    }
-                    else
-                    {
-                        Vector2 threatPos = _currentTarget != null ? (Vector2)_currentTarget.transform.position : _rivalTerritoryOrigin;
-                        Vector2 fleeDir = ((Vector2)transform.position - threatPos).normalized;
-                        fleeDest = (Vector2)transform.position + fleeDir * 5f;
+                        if (_agent.Faction == Faction.Goblin && TryFindNearestAlliedGuardOrBase(out Vector2 rallyBackupPos))
+                        {
+                            _fleeDestination = rallyBackupPos;
+                        }
+                        else
+                        {
+                            Vector2 threatPos = _currentTarget != null ? (Vector2)_currentTarget.transform.position : _rivalTerritoryOrigin;
+                            _fleeDestination = PickWalkableFleePoint(threatPos);
+                        }
+
+                        _hasFleeDestination = true;
                     }
 
-                    _desiredVelocity = SteerToward(fleeDest, dt) * (moveSpeed * 1.15f);
+                    _desiredVelocity = SteerToward(_fleeDestination, dt) * (moveSpeed * 1.15f);
                     break;
             }
         }
 
         private Vector2 SteerToward(Vector2 destination, float dt)
         {
-            if (_useSimpleSteering)
+            if (_useSimpleSteering && _currentState != AIState.Flee)
             {
                 return ComputeSimpleSteering(destination, dt);
             }
@@ -1047,6 +1096,11 @@ namespace DebtDungeon.AI
         // Fast direct steering with wall feelers (used by Spiderlings instead of A*)
         private Vector2 ComputeSimpleSteering(Vector2 destination, float dt)
         {
+            if (_wallFlipCooldown > 0f)
+            {
+                _wallFlipCooldown -= dt;
+            }
+
             Vector2 currentPos = transform.position;
             Vector2 toDest = destination - currentPos;
             if (toDest.sqrMagnitude < 0.0025f)
@@ -1070,7 +1124,12 @@ namespace DebtDungeon.AI
                 }
                 else
                 {
-                    _flankSign = -_flankSign;
+                    if (_wallFlipCooldown <= 0f)
+                    {
+                        _flankSign = -_flankSign;
+                        _wallFlipCooldown = 0.45f;
+                    }
+
                     dir = Quaternion.Euler(0f, 0f, 90f * _flankSign) * dir;
                 }
             }
@@ -1680,7 +1739,7 @@ namespace DebtDungeon.AI
             {
                 Vector2 closestWallPoint = nearbyWall.ClosestPoint(currentPos);
                 Vector2 pushAway = (currentPos - closestWallPoint).normalized;
-                desiredHeading = (desiredHeading + pushAway * 0.45f).normalized;
+                desiredHeading = (desiredHeading + pushAway * 0.85f).normalized;
             }
 
             return desiredHeading;
@@ -1711,17 +1770,18 @@ namespace DebtDungeon.AI
             bool clearShot = !Physics2D.CircleCast(currentPos, _bodyRadius, direction, distance, _obstacleMask);
             if (!clearShot)
             {
-                if (_useSimpleSteering)
-                {
-                    return ComputeSimpleSteering(targetPos, dt);
-                }
-
                 // One shared path map from the player's tile for all chasing units
                 if (target.Faction == Faction.Player &&
                     PlayerFlowField.TryGetDirectionToPlayer(currentPos, out Vector2 flowDir))
                 {
                     return ApplyCrowdAvoidance(currentPos, flowDir, dt);
                 }
+
+                if (_useSimpleSteering)
+                {
+                    return ComputeSimpleSteering(targetPos, dt);
+                }
+
 
                 UpdatePathfinding(targetPos);
                 return ComputeSmoothSteering(dt);
@@ -1784,6 +1844,14 @@ namespace DebtDungeon.AI
             }
 
             Vector2 result = heading + push * (_separationWeight * 0.25f);
+
+            if (_spawnGraceTimer > 0f)
+            {
+                _spawnGraceTimer -= dt;
+                _blockedTimer = 0f;
+                _sidestepTimer = 0f;
+                return result.sqrMagnitude > 0.0001f ? result.normalized : heading;
+            }
 
             if (_agent.Rigidbody != null && _desiredVelocity.sqrMagnitude > 0.25f)
             {
@@ -2078,6 +2146,45 @@ namespace DebtDungeon.AI
             ForceRepath(LeashAnchor);
         }
 
+        private Vector2 PickWalkableFleePoint(Vector2 threatPos)
+        {
+            Vector2 awayDir = (Vector2)transform.position - threatPos;
+            awayDir = awayDir.sqrMagnitude > 0.01f ? awayDir.normalized : UnityEngine.Random.insideUnitCircle.normalized;
+
+            Vector2 bestPoint = LeashAnchor;
+            float bestScore = float.MinValue;
+
+            for (int i = 0; i < 12; i++)
+            {
+                float angle = UnityEngine.Random.Range(-110f, 110f);
+                Vector2 candidate = (Vector2)transform.position + (Vector2)(Quaternion.Euler(0f, 0f, angle) * awayDir) * UnityEngine.Random.Range(4f, 8f);
+
+                if (_floor != null)
+                {
+                    Vector2Int cell = _floor.WorldToCell(candidate);
+                    if (!_floor.IsOnFloor(cell) || !_floor.IsWalkable(cell))
+                    {
+                        continue;
+                    }
+                    candidate = _floor.CellToWorld(cell);
+                }
+
+                if (_obstacleMask.value != 0 && Physics2D.OverlapCircle(candidate, _bodyRadius, _obstacleMask) != null)
+                {
+                    continue;
+                }
+
+                float score = Vector2.Distance(candidate, threatPos) - Vector2.Distance(candidate, LeashAnchor) * 0.35f;
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestPoint = candidate;
+                }
+            }
+
+            return bestPoint;
+        }
+
         private void TransitionToState(AIState newState)
         {
             if (_currentState == newState)
@@ -2129,6 +2236,8 @@ namespace DebtDungeon.AI
                     TryShowBark(AIBarkType.Investigate);
                     break;
                 case AIState.Flee:
+                    _fleeTimer = _fleeDuration;
+                    _hasFleeDestination = false;
                     TryShowBark(AIBarkType.Flee, bypassCooldown: true);
                     break;
                 case AIState.Rally:

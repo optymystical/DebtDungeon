@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1701405207282662299}
   - component: {fileID: 4344669281692104285}
   - component: {fileID: 2272328409090509823}
+  - component: {fileID: -1506870650474232869}
   m_Layer: 8
   m_Name: BroodSac
   m_TagString: Untagged
@@ -83,8 +84,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 525232168
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1020477496724207700, guid: 902e76cdb2bd6e10387620cda929f80f, type: 3}
@@ -164,6 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 3
+  _isBuilding: 1
   _maxHealth: 100
   _invulnerabilityDuration: 0
 --- !u!114 &4344669281692104285
@@ -224,6 +226,19 @@ MonoBehaviour:
   _rotate: 0
   _faceMovement: 0
   _turnSpeed: 900
+--- !u!114 &-1506870650474232869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4461469427773504355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c9c8ebf7d4c6743a06b263edaf4db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.StatusEffectReceiver2D
+  _chillSpecialShare: 0.35
 --- !u!1 &5572392079980722093
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,8 +316,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 525232168
+  m_SortingLayer: 4
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1020477496724207700, guid: 902e76cdb2bd6e10387620cda929f80f, type: 3}

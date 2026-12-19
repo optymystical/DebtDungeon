@@ -41,7 +41,11 @@ namespace DebtDungeon.Game
                 "Change any key in Options > Controls.";
         }
 
-        private const string ControlsNote = "Spending points and using the station only work out of combat.";
+        // QA sweep (Dec 16): the damage-number colors and the Tab slow motion are explained here too.
+        private const string ControlsNote = "Spending points and using the station only work out of combat. " +
+                                            "The game slows down while the character screen is open.\n" +
+                                            "Damage numbers: white/red = physical, violet = magic, green = poison, " +
+                                            "\"!\" = critical hit.";
 
         private readonly GameObject _root;
         private readonly TMPro.TextMeshProUGUI _controlsText;
@@ -58,7 +62,7 @@ namespace DebtDungeon.Game
             _root = backdrop.gameObject;
 
             RectTransform window = UIKit.CreatePanel(backdrop, "Window", UIKit.PanelColor);
-            UIKit.Center(window, new Vector2(1000f, 960f));
+            UIKit.Center(window, new Vector2(1000f, 1010f)); // QA sweep: 960 -> 1010 for the two new note lines
             UIKit.AddVerticalLayout(window, 14f, 40);
 
             UIKit.CreateText(window, "How to Play", 56f, TextAlignmentOptions.Center, UIKit.Accent);

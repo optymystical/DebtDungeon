@@ -7,6 +7,10 @@ namespace DebtDungeon.Player
     [CreateAssetMenu(fileName = "Ability_", menuName = "Debt Dungeon/Abilities/Sprint")]
     public class SprintSkillDefinition : SkillDefinition
     {
+        // QA sweep (Dec 16, card "Dash animation": Shift played the sword swing): dodge and blink move the player,
+        // they don't strike, so no attack frames (SkillDefinition.PlaysAttackAnimation).
+        public override bool PlaysAttackAnimation => false;
+
         public enum SprintType
         {
             Blink = 0,

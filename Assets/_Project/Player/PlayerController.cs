@@ -8,6 +8,7 @@ namespace DebtDungeon.Player
     {
         [Header("References")]
         [SerializeField] private Rigidbody2D _rb;
+        [SerializeField] private CircleCollider2D _collider;
         [SerializeField] private HitFeedback _hitFeedback;
         [SerializeField] private AbilityRunner _abilityRunner;
         [SerializeField] private Potions _potions;
@@ -141,10 +142,13 @@ namespace DebtDungeon.Player
         }
 
         // Blocked only in the frozen states, so sandbox scenes without a GameManager still accept input.
+        // QA sweep (Dec 16, Core v1.20): also blocked while a menu over play is open (Tab screen, station), so a
+        // click on a menu button doesn't swing the weapon in the background.
         private bool IsInputBlocked()
         {
             GameState state = GameEvents.CurrentGameState;
-            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting;
+            return state == GameState.Paused || state == GameState.Dead || state == GameState.Won || _isSprinting ||
+                   GameEvents.IsGameplayInputBlocked;
         }
 
         public void SetIgnoreBurdenSpeed(bool ignore)
@@ -240,12 +244,9 @@ namespace DebtDungeon.Player
             _mouseWorldPos.z = 0;
             _mouseDirection = (_mouseWorldPos - transform.position).normalized;
 
-            // Can the player click left and right mouse button at once?
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                // Not used for now
-            }
-            else if (_attackAction.WasPressedThisFrame())
+            // QA sweep (Dec 16): the old "if left mouse was pressed, do nothing" branch is gone. It ran before the
+            // Attack check, so with Attack rebound to left click the press was swallowed and no attack happened.
+            if (_attackAction.WasPressedThisFrame())
             {
                 _abilityRunner.TryUseBasicAttack(_mouseDirection);
             }
@@ -277,8 +278,8 @@ namespace DebtDungeon.Player
             }
             else if (_sprintAction.WasPressedThisFrame())
             {
-                // Dodge and blink go the way the player is moving; standing still, they go toward the mouse.
-                Vector2 sprintDirection = _moveInput.sqrMagnitude > 0.01f ? _moveInput.normalized : _mouseDirection;
+                // Dodge and blink go the way the player is looking, ie toward the mouse.
+                Vector2 sprintDirection = _mouseDirection;
                 _abilityRunner.TryUseAbility(7, sprintDirection);
             }
             else if (_interactAction.WasPressedThisFrame())
@@ -385,13 +386,20 @@ namespace DebtDungeon.Player
             _floor = floor;
         }
 
-        // Teleports the player up to distance in direction. Walls in between don't matter (it's a teleport), but the
-        // landing spot has to have room: if the full distance ends in a wall or off the floor, it steps back toward
+        // Teleports the player up to distance in direction. Walls in between block it (have to see where you are going),
+        // but the landing spot has to have room: if the full distance ends in a wall or off the floor, it steps back toward
         // the player until a spot fits. If nothing in range fits, the player stays put.
         public void Blink(Vector2 direction, float distance)
         {
             Vector2 start = transform.position;
             Vector2 landing = start;
+
+            // Clamp distance so we never pass through a wall
+            RaycastHit2D hit = Physics2D.Raycast(start, direction, distance, LayerMask.GetMask("Walls"));
+            if (hit.collider != null)
+            {
+                distance = hit.distance - _collider.bounds.extents.x;
+            }
 
             for (float step = distance; step > 0f; step -= _blinkSearchStep)
             {

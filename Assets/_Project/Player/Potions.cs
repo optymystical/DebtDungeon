@@ -109,6 +109,12 @@ namespace DebtDungeon.Player
                     }
                 }
 
+                // Failsafe if all 16 checks fail due to mob dying in tight space: skip this potion
+                if (Physics2D.OverlapArea(spawnPoint + min, spawnPoint + max, wallMask) != null)
+                {
+                    continue;
+                }
+
                 // Instantiate potion near spawnPoint
                 Instantiate(potion, spawnPoint, Quaternion.identity);
             }

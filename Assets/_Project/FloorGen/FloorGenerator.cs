@@ -103,15 +103,36 @@ namespace DebtDungeon.FloorGen
             stamper.PaintWater(markers.WaterTiles, _waterTile);
 
             StructurePlanner.Plan(markers.SpawnPoints, cells, _layout.Factions, _layout.Hotspots,
-                      _floorTilemap, _wallTilemap, _config.SideStructureChance, seed);
+            _floorTilemap, _wallTilemap, markers.WaterTiles, _config.SideStructureChance, seed);
 
             _markers = markers;
 
+            RebuildWallColliders();
             _floorQuery = new FloorQuery(cells, _layout.StartCell, _floorTilemap, _wallTilemap, markers, _config.WaterSpeedMultiplier, depth);
 
             // Log before raising, so the seed and depth are in the Console even if a listener throws
             Debug.Log("Floor " + depth + " generated (" + _layout.Shape + "; " + string.Join(", ", _layout.Factions) + "). Seed: " + seed, this);
             GameEvents.RaiseFloorGenerated(_floorQuery);
+        }
+
+        // QA fix (card "Mimics can spawn slightly into walls"): Unity rebuilds a Tilemap's collider later in the frame,
+        // but listeners place things with physics checks the moment FloorGenerated is raised. Rebuilding here means
+        // those checks see this floor's walls instead of none (floor 1) or the last floor's.
+        private void RebuildWallColliders()
+        {
+            TilemapCollider2D wallCollider = _wallTilemap.GetComponent<TilemapCollider2D>();
+            if (wallCollider == null)
+            {
+                return;
+            }
+
+            wallCollider.ProcessTilemapChanges();
+
+            CompositeCollider2D composite = _wallTilemap.GetComponent<CompositeCollider2D>();
+            if (composite != null)
+            {
+                composite.GenerateGeometry();
+            }
         }
 
         // The settings for this depth, or the deepest one below it, so floor 4 reuses floor 3's settings

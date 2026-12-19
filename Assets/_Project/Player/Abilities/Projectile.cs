@@ -89,6 +89,11 @@ namespace DebtDungeon.Player
             // Walls remove them
             if (collision.gameObject.layer == LayerMask.NameToLayer("Walls"))
             {
+                AudioSource audioSource = _user != null ? _user.GetComponent<AudioSource>() : null;
+                if (audioSource != null)
+                {
+                    SoundSettings.PlaySfx(audioSource, _hitClip);
+                }
                 Destroy(gameObject);
                 return;
             }

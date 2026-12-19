@@ -243,7 +243,7 @@ namespace DebtDungeon.AI
 
             if (bossObj.TryGetComponent(out SpiderBroodSummoner summoner))
             {
-                summoner.Configure(this, _canSpawnCheck);
+                summoner.Configure(this, _canSpawnCheck, _floor, _obstacleMask);
             }
         }
 
