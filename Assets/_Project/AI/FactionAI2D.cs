@@ -441,6 +441,9 @@ namespace DebtDungeon.AI
             _useSimpleSteering = enabled;
         }
 
+        /// <summary>The floor this unit was given, or null. Lets abilities check tiles before spawning.</summary>
+        public IFloorQuery Floor => _floor;
+
         public void SetFloorQuery(IFloorQuery floor)
         {
             _floor = floor;
