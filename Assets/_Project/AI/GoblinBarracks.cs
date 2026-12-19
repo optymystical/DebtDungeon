@@ -204,7 +204,7 @@ namespace DebtDungeon.AI
                 }
             }
 
-            return transform.position + Vector3.down * radius;
+            return transform.position; // the barracks itself sits on a walkable tile
         }
     }
 }
