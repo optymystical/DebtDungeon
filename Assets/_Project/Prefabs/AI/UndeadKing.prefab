@@ -294,6 +294,11 @@ MonoBehaviour:
   _role: 1
   _residentLeashDistance: 10
   _guardLeashDistance: 4.5
+  _chaseSpeedMultiplier: 1
+  _searchDuration: 3
+  _nearPlayerActiveRadius: 15
+  _distantTickInterval: 0.25
+  _useSimpleSteering: 0
   _waypointTolerance: 0.35
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
@@ -323,6 +328,7 @@ MonoBehaviour:
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0
+  _fleeDuration: 3.2
   _spiderAmbushBurstSpeedMultiplier: 1.35
   _spiderAmbushBurstDuration: 1.5
   _spiderFlankWeight: 0.55
@@ -342,6 +348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 4
+  _isBuilding: 0
   _maxHealth: 300
   _invulnerabilityDuration: 0
 --- !u!95 &8964808833559840502
@@ -543,7 +550,7 @@ MonoBehaviour:
   _tileSize: 1
   _gridRadiusTiles: 3
   _eruptionDamage: 24
-  _eruptionFireVfxPrefab: {fileID: 0}
+  _eruptionFireVfxPrefab: {fileID: 1601486772197702663, guid: 8286ae7b15d08294fa47b7e58a687731, type: 3}
   _phase2HealthRatio: 0.5
   _leechRange: 4
   _leechDrainPerSecond: 6
@@ -559,6 +566,8 @@ MonoBehaviour:
   _leechRingFrames:
   - {fileID: 879713259814947916, guid: a8e8edaf13494195a82e29cc12fcb344, type: 3}
   - {fileID: 513020864035940030, guid: a8e8edaf13494195a82e29cc12fcb344, type: 3}
+  _regenDelaySeconds: 10
+  _regenPercentPerSecond: 0.08
 --- !u!114 &6708153239290923727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620,7 +629,7 @@ MonoBehaviour:
   _raiseGroupMax: 4
   _raiseRadius: 2
   _structureAnchorRadius: 2.4
-  _channelGroundVfxPrefab: {fileID: 3505075823536023936, guid: 50c59339ede88f14998dff9c5390ea93, type: 3}
+  _channelGroundVfxPrefab: {fileID: 4721375455613690845, guid: 388715965a4a34843aa99918274fe5ba, type: 3}
   _channelAuraVfxPrefab: {fileID: 7035747355597467914, guid: 06ec3c35f9952ca468a9913c7fa54567, type: 3}
   _summonPulseVfxPrefab: {fileID: 8667699899034313499, guid: afaf77472ce5b3747bef70ae67aed768, type: 3}
-  _raiseBurstVfxPrefab: {fileID: 230147713556432723, guid: 23aab1d36c3052c47b0cea39c20272ab, type: 3}
+  _raiseBurstVfxPrefab: {fileID: 4793957253404711435, guid: 101cbff0675d99e429dba0a1d3970382, type: 3}

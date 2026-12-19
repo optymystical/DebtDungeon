@@ -38,11 +38,14 @@ namespace DebtDungeon.AI
             _cooldownTimer = 3f;
         }
 
-        public void Configure(SpiderPitSpawner pit, Func<Faction, UnitRole, bool> canSpawnCheck)
+        public void Configure(SpiderPitSpawner pit, Func<Faction, UnitRole, bool> canSpawnCheck,
+            IFloorQuery floor = null, LayerMask obstacleMask = default)
         {
             _pit = pit;
             _canSpawnCheck = canSpawnCheck;
-        }
+            _floor = floor;
+            _obstacleMask = obstacleMask;
+        }      
 
         public void ConfigureDirect(
             IFloorQuery floor,
