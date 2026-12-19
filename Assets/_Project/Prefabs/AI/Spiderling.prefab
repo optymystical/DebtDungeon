@@ -325,7 +325,7 @@ MonoBehaviour:
   _camouflageRevealRadius: 3.5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
-  _fleeHealthThreshold: 0.2
+  _fleeHealthThreshold: 0
   _fleeDuration: 3.2
   _spiderAmbushBurstSpeedMultiplier: 1.15
   _spiderAmbushBurstDuration: 0.75
