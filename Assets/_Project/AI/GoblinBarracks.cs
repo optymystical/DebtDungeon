@@ -157,7 +157,7 @@ namespace DebtDungeon.AI
 
         private void SpawnBoss()
         {
-            Vector3 spawnPos = FindClearPointAround(_bossSpawnOffset);
+            Vector3 spawnPos = FindClearPointAround(_bossSpawnOffset, 0.6f);
             GameObject bossObj = Instantiate(_bossPrefab, spawnPos, Quaternion.identity);
 
             if (bossObj.TryGetComponent(out CombatAgent2D combat) && _bossConfig != null)
@@ -185,26 +185,33 @@ namespace DebtDungeon.AI
             Destroy(gameObject, 0.15f);
         }
 
-        private Vector3 FindClearPointAround(float radius)
+        private Vector3 FindClearPointAround(float radius, float clearanceRadius = 0.35f)
         {
-            for (int i = 0; i < 12; i++)
+            // First try the requested ring, then fall back to a tighter ring if the Barracks is near a wall
+            float[] radii = { radius, radius * 0.65f };
+
+            foreach (float r in radii)
             {
-                float angle = (i / 12f) * Mathf.PI * 2f;
-                Vector3 candidate = transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius;
-                Vector2Int cell = _floor != null ? _floor.WorldToCell(candidate) : Vector2Int.zero;
-
-                if (_floor != null && !_floor.IsWalkable(cell))
+                for (int i = 0; i < 12; i++)
                 {
-                    continue;
-                }
+                    float angle = (i / 12f) * Mathf.PI * 2f;
+                    Vector3 candidate = transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * r;
+                    Vector2Int cell = _floor != null ? _floor.WorldToCell(candidate) : Vector2Int.zero;
 
-                if (Physics2D.OverlapCircle(candidate, 0.35f, _obstacleMask) == null)
-                {
-                    return candidate;
+                    if (_floor != null && (!_floor.IsOnFloor(cell) || !_floor.IsWalkable(cell)))
+                    {
+                        continue;
+                    }
+
+                    if (Physics2D.OverlapCircle(candidate, clearanceRadius, _obstacleMask) == null)
+                    {
+                        return candidate;
+                    }
                 }
             }
 
-            return transform.position + Vector3.down * radius;
+            // Last resort: spawn on the Barracks tile center itself rather than blindly 2 units south into a wall
+            return transform.position;
         }
     }
 }

@@ -566,6 +566,8 @@ MonoBehaviour:
   _leechRingFrames:
   - {fileID: 879713259814947916, guid: a8e8edaf13494195a82e29cc12fcb344, type: 3}
   - {fileID: 513020864035940030, guid: a8e8edaf13494195a82e29cc12fcb344, type: 3}
+  _regenDelaySeconds: 10
+  _regenPercentPerSecond: 0.08
 --- !u!114 &6708153239290923727
 MonoBehaviour:
   m_ObjectHideFlags: 0

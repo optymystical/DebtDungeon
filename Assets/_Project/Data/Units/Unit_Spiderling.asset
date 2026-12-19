@@ -38,7 +38,7 @@ MonoBehaviour:
   XpReward: 4
   SightRadius: 8
   HearingRadius: 10
-  MoveSpeed: 4.2
+  MoveSpeed: 3.6
   AttackDamage: 5
   DamageType: 0
   AttackRange: 0.85

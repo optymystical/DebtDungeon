@@ -175,7 +175,7 @@ MonoBehaviour:
   scorchVariants:
   - {fileID: 21300000, guid: 74b37e07ea79b3844b8117ecceeb0394, type: 3}
   - {fileID: 21300000, guid: 7306c02478a991241b74928caca5a820, type: 3}
-  telegraphSeconds: 1.2
+  telegraphSeconds: 0
   autoErupt: 1
   damageStartFrame: 3
   damageEndFrame: 5

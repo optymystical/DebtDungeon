@@ -202,22 +202,47 @@ MonoBehaviour:
   _role: 1
   _residentLeashDistance: 10
   _guardLeashDistance: 4.5
+  _chaseSpeedMultiplier: 1
+  _searchDuration: 3
+  _nearPlayerActiveRadius: 15
+  _distantTickInterval: 0.25
+  _useSimpleSteering: 0
   _waypointTolerance: 0.35
   _repathThresholdDistance: 2.5
   _repathCooldown: 0.4
   _cornerAvoidanceRadius: 0.5
   _pauseRange: {x: 1.5, y: 3.5}
   _scavengeRadius: 5
+  _patrolPauseSeconds: 5
+  _patrolPauseVariance: 1
+  _ambushPauseSeconds: 15
+  _patrolChunkReach: 1
+  _minPatrolLeg: 3
+  _stuckSeconds: 3
+  _separationRadius: 0.9
+  _separationWeight: 0.8
+  _blockedSeconds: 0.35
+  _sidestepSeconds: 0.5
+  _offPathDistance: 1.5
+  _bodyRadius: 0.35
+  _visibleChaseLeashMultiplier: 2
+  _giveUpIgnoreSeconds: 5
+  _raidSweepSeconds: 20
+  _raidSweepRadius: 6
+  _allyAlertRadius: 7
+  _camouflageDelay: 1.5
+  _ambushTriggerRadius: 2.2
+  _camouflageRevealRadius: 3.5
   _attackTelegraphDuration: 0.65
   _attackCooldown: 1.2
   _fleeHealthThreshold: 0
+  _fleeDuration: 3.2
   _spiderAmbushBurstSpeedMultiplier: 1.35
   _spiderAmbushBurstDuration: 1.5
   _spiderFlankWeight: 0.55
   _barkOffset: {x: 0, y: 0.85, z: 0}
   _barkCooldownSeconds: 2.5
   _trajectoryLine: {fileID: 0}
-  _windupWarningCirclePrefab: {fileID: 5038285919432990541, guid: a6e8a9ff5e483a74ca4096ffc23133a9, type: 3}
 --- !u!114 &7938495285181322973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,6 +256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 2
+  _isBuilding: 0
   _maxHealth: 240
   _invulnerabilityDuration: 0
 --- !u!95 &8964808833559840502
@@ -310,6 +336,8 @@ MonoBehaviour:
   _rushCooldown: 7.5
   _rushImpactDamage: 14
   _wallStunDuration: 0.7
+  _rushWindupSeconds: 0.6
+  _rushWidth: 0.84
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
@@ -340,7 +368,7 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 512
-  _smokeVfxPrefab: {fileID: 0}
+  _smokeVfxPrefab: {fileID: 6096457987790778155, guid: cefb99abaa342844e89546c175e54e37, type: 3}
   _phase2HealthRatio: 0.4
   _kiteTriggerDistance: 2.4
   _backHopForce: 9
@@ -361,6 +389,7 @@ MonoBehaviour:
   _coinCount: 5
   _coinSpreadDegrees: 36
   _coinSpeed: 9
+  _coinShotWindupSeconds: 0.5
   _coinDamage: 9
   _coinProjectilePrefab: {fileID: 513091986193614285, guid: 37098f46c8dc58646a08e7ffbd171d06, type: 3}
   _floorCoinBaitPrefab: {fileID: 7546850305701219474, guid: cba70cf04fb5e0544bf0b1e5b706db9b, type: 3}
@@ -368,6 +397,7 @@ MonoBehaviour:
   _greedDashDuration: 0.28
   _greedSlashDamage: 18
   _greedSlashRadius: 1.35
+  _greedDashWindupSeconds: 0.35
   _swapTriggerDistance: 2
   _swapSearchRadius: 9.5
 --- !u!114 &1571905571285132472

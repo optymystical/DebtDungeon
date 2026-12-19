@@ -33,11 +33,12 @@ MonoBehaviour:
   PoisonDurationSeconds: 4
   DisplayName: Skitter
   Style: 1
+  Rarity: 0
   GoldDropAmount: 12
   XpReward: 25
   SightRadius: 6.5
   HearingRadius: 9
-  MoveSpeed: 5.2
+  MoveSpeed: 4.2
   AttackDamage: 14
   DamageType: 0
   AttackRange: 1.2

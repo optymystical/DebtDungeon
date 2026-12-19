@@ -185,6 +185,7 @@ namespace DebtDungeon.AI
         private float _ambushBurstTimer;
         private float _flankSign = 1f;
         private float _distantAiTimer;
+        private float _wallFlipCooldown;
 
         private const float PlayerCombatPingInterval = 1.0f;
         private float _playerCombatPingTimer;
@@ -236,6 +237,7 @@ namespace DebtDungeon.AI
         private float _stillTimer;               // how long the unit has stood still on patrol (spider stealth)
         private float _blockedTimer;             // how long the unit has been pushing without moving
         private float _sidestepTimer;            // > 0 while side-stepping around a blocker
+        private float _spawnGraceTimer;
 
         public AIState CurrentState => _currentState;
         public UnitRole Role => _role;
@@ -321,6 +323,18 @@ namespace DebtDungeon.AI
             _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
             _fleeTimer = 0f;
             _hasFleeDestination = false;
+
+            _blockedTimer = 0f;
+            _sidestepTimer = 0f;
+            _stuckTimer = 0f;
+            _repathTimer = 0f;
+            _stillTimer = 0f;
+            _pauseTimer = 0f;
+            _wallFlipCooldown = 0f;
+            _spawnGraceTimer = 0.5f;
+
+
+
             ClearRangedTelegraphs();
 
             // QA sweep (Dec 16, Chris/Claude): forget the floor too. A pooled unit lives in the DontDestroyOnLoad
@@ -334,6 +348,7 @@ namespace DebtDungeon.AI
 
         private void Start()
         {
+            _spawnGraceTimer = 0.5f;
             _cohesionTimer = UnityEngine.Random.Range(0f, 0.25f);
             _distantAiTimer = UnityEngine.Random.Range(0f, _distantTickInterval);
             _flankSign = UnityEngine.Random.value < 0.5f ? 1f : -1f;
@@ -585,6 +600,7 @@ namespace DebtDungeon.AI
 
         private void FixedUpdate()
         {
+
             if (!IsAlive || _agent.Rigidbody == null)
             {
                 return;
@@ -621,6 +637,15 @@ namespace DebtDungeon.AI
             }
 
             _agent.Rigidbody.linearVelocity = _desiredVelocity * tileSpeedMultiplier;
+            
+        }
+
+        private void LateUpdate()
+        {
+            if (gameObject.name.Contains("GoblinKing"))
+            {
+                Debug.Log($"[GK-Late] vel={_agent.Rigidbody.linearVelocity}");
+            }
         }
 
         private void EvaluateStateTransitions()
@@ -1056,7 +1081,7 @@ namespace DebtDungeon.AI
 
         private Vector2 SteerToward(Vector2 destination, float dt)
         {
-            if (_useSimpleSteering)
+            if (_useSimpleSteering && _currentState != AIState.Flee)
             {
                 return ComputeSimpleSteering(destination, dt);
             }
@@ -1068,6 +1093,11 @@ namespace DebtDungeon.AI
         // Fast direct steering with wall feelers (used by Spiderlings instead of A*)
         private Vector2 ComputeSimpleSteering(Vector2 destination, float dt)
         {
+            if (_wallFlipCooldown > 0f)
+            {
+                _wallFlipCooldown -= dt;
+            }
+
             Vector2 currentPos = transform.position;
             Vector2 toDest = destination - currentPos;
             if (toDest.sqrMagnitude < 0.0025f)
@@ -1091,7 +1121,12 @@ namespace DebtDungeon.AI
                 }
                 else
                 {
-                    _flankSign = -_flankSign;
+                    if (_wallFlipCooldown <= 0f)
+                    {
+                        _flankSign = -_flankSign;
+                        _wallFlipCooldown = 0.45f;
+                    }
+
                     dir = Quaternion.Euler(0f, 0f, 90f * _flankSign) * dir;
                 }
             }
@@ -1806,6 +1841,14 @@ namespace DebtDungeon.AI
             }
 
             Vector2 result = heading + push * (_separationWeight * 0.25f);
+
+            if (_spawnGraceTimer > 0f)
+            {
+                _spawnGraceTimer -= dt;
+                _blockedTimer = 0f;
+                _sidestepTimer = 0f;
+                return result.sqrMagnitude > 0.0001f ? result.normalized : heading;
+            }
 
             if (_agent.Rigidbody != null && _desiredVelocity.sqrMagnitude > 0.25f)
             {

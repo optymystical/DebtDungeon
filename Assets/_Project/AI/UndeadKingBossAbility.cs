@@ -112,9 +112,11 @@ namespace DebtDungeon.AI
         private static readonly Color LeechDrainingColor = new Color(0.82f, 0.5f, 1f, 0.95f);
         private static readonly Color LeechEndColor = new Color(0.95f, 0.85f, 1f, 0.95f);
         private const float LeechFramesPerSecond = 10f;
+        private FactionAI2D _ai;
 
         private void Awake()
         {
+            _ai = GetComponent<FactionAI2D>();
             _agent = GetComponent<CombatAgent2D>();
             _status = GetComponent<StatusEffectReceiver2D>();
             _rb = GetComponent<Rigidbody2D>();
@@ -171,8 +173,17 @@ namespace DebtDungeon.AI
             RestoreBoneShield();
         }
 
+        [Header("Out-of-Combat Regen")]
+        [SerializeField] private float _regenDelaySeconds = 10f;
+        [SerializeField] private float _regenPercentPerSecond = 0.08f; // 8% max HP/sec
+
+        private float _lastDamagedTime;
+        private float _regenAccumulator;
+
         private void OnEnable()
         {
+            _lastDamagedTime = Time.time;
+
             if (_agent.Health != null)
             {
                 _agent.Health.Damaged += HandleSelfDamaged;
@@ -208,6 +219,7 @@ namespace DebtDungeon.AI
             }
 
             UpdateShieldOrbitAndRegen();
+            UpdateOutOfCombatRegen();
 
             _raiseTimer -= Time.deltaTime;
             _eruptionTimer -= Time.deltaTime;
@@ -240,6 +252,11 @@ namespace DebtDungeon.AI
 
         private void HandleSelfDamaged(DamageInfo info, int damageTaken)
         {
+            if (damageTaken > 0)
+            {
+                _lastDamagedTime = Time.time;
+            }
+
             if (_currentShieldCharges <= 0 || damageTaken <= 0 || !_agent.IsAlive)
             {
                 return;
@@ -261,6 +278,48 @@ namespace DebtDungeon.AI
             if (_currentShieldCharges == 0)
             {
                 _shieldRegenTimer = _shieldRegenCooldown;
+            }
+        }
+
+        private void UpdateOutOfCombatRegen()
+        {
+            if (_agent == null || _agent.Health == null || !_agent.IsAlive)
+            {
+                return;
+            }
+
+            if (_ai != null && (_ai.CurrentState == AIState.Attack || _ai.CurrentState == AIState.Chase || _ai.CurrentState == AIState.Search))
+            {
+                _lastDamagedTime = Time.time;
+                _regenAccumulator = 0f;
+                return;
+            }
+
+            if (_isTetherLocked)
+            {
+                _lastDamagedTime = Time.time;
+                _regenAccumulator = 0f;
+                return;
+            }
+
+            if (_agent.Health.CurrentHealth >= _agent.Health.MaxHealth)
+            {
+                _regenAccumulator = 0f;
+                return;
+            }
+
+            if (Time.time - _lastDamagedTime < _regenDelaySeconds)
+            {
+                _regenAccumulator = 0f;
+                return;
+            }
+
+            _regenAccumulator += _agent.Health.MaxHealth * _regenPercentPerSecond * Time.deltaTime;
+            int healAmount = Mathf.FloorToInt(_regenAccumulator);
+            if (healAmount > 0)
+            {
+                _regenAccumulator -= healAmount;
+                _agent.Health.Heal(healAmount);
             }
         }
 
@@ -425,8 +484,7 @@ namespace DebtDungeon.AI
 
                     targetTiles.Add(tilePos);
 
-                    // The old TileTelegraph prefab was on the Default sorting layer (under the floor), so it never
-                    // showed. Each square now fills over the telegraph time and flashes as it erupts.
+                    // Red squares: warning telegraph only (no damage during this phase)
                     telegraphs.Add(AttackTelegraph2D.Box(tilePos, hitSize, _eruptionTelegraphDuration));
                 }
             }
@@ -456,28 +514,43 @@ namespace DebtDungeon.AI
                 }
             }
 
+            // Spawn the green soulfire VFX on every warned tile
             for (int i = 0; i < targetTiles.Count; i++)
             {
-                Vector2 pos = targetTiles[i];
                 if (_eruptionFireVfxPrefab != null)
                 {
-                    Instantiate(_eruptionFireVfxPrefab, pos, Quaternion.identity);
+                    Instantiate(_eruptionFireVfxPrefab, targetTiles[i], Quaternion.identity);
                 }
+            }
 
-                Collider2D[] hits = Physics2D.OverlapBoxAll(pos, hitSize, 0f, _hostileMask);
-                for (int h = 0; h < hits.Length; h++)
+            // Green soulfire deals damage while it lingers on the floor
+            float burnDuration = 1.5f;   // Match the visible lifetime of your soulfire VFX prefab
+            float tickInterval = 0.5f;   // Damage tick rate while standing in the green fire
+            float elapsed = 0f;
+            int tickDamage = Mathf.Max(1, _eruptionDamage / 3); // Splits total damage across 3 ticks
+
+            while (elapsed < burnDuration && _agent.IsAlive)
+            {
+                for (int i = 0; i < targetTiles.Count; i++)
                 {
-                    if (hits[h] == null)
+                    Collider2D[] hits = Physics2D.OverlapBoxAll(targetTiles[i], hitSize, 0f, _hostileMask);
+                    for (int h = 0; h < hits.Length; h++)
                     {
-                        continue;
-                    }
+                        if (hits[h] == null)
+                        {
+                            continue;
+                        }
 
-                    Health victim = hits[h].GetComponentInParent<Health>();
-                    if (victim != null && victim.IsAlive && victim.Faction != _agent.Faction)
-                    {
-                        victim.TakeDamage(new DamageInfo(_eruptionDamage, DamageType.Poison, gameObject, _agent.Faction, false));
+                        Health victim = hits[h].GetComponentInParent<Health>();
+                        if (victim != null && victim.IsAlive && victim.Faction != _agent.Faction)
+                        {
+                            victim.TakeDamage(new DamageInfo(tickDamage, DamageType.Poison, gameObject, _agent.Faction, false));
+                        }
                     }
                 }
+
+                yield return new WaitForSeconds(tickInterval);
+                elapsed += tickInterval;
             }
         }
 
@@ -561,7 +634,7 @@ namespace DebtDungeon.AI
                 Health victim = _tetherCandidate.GetComponentInParent<Health>();
                 if (victim != null && victim.IsAlive)
                 {
-                    victim.TakeDamage(new DamageInfo(_leechDrainPerSecond, DamageType.Poison, gameObject, _agent.Faction, false));
+                    victim.TakeDamage(new DamageInfo(_leechDrainPerSecond, DamageType.Magic, gameObject, _agent.Faction, false));
                     _agent.Health.Heal(_leechDrainPerSecond);
                 }
             }

@@ -177,8 +177,8 @@ MonoBehaviour:
   releaseFadeSeconds: 0.12
   auraOpacity: 1
   lockRotation: 1
-  beginOnEnable: 0
-  destroyWhenDone: 0
+  beginOnEnable: 1
+  destroyWhenDone: 1
   onBegin:
     m_PersistentCalls:
       m_Calls: []
