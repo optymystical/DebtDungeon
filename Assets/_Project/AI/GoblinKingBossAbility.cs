@@ -247,6 +247,9 @@ namespace DebtDungeon.AI
                 return;
             }
 
+            // QA fix (card "Goblins are outside of the dungeon"): the void past the outer wall has no collider,
+            // so the wall check alone let reinforcements spawn out there. The spot must also be a walkable floor tile.
+            IFloorQuery floor = _ai != null ? _ai.Floor : null;
             Vector2 spawnPos = (Vector2)transform.position;
             for (int attempt = 0; attempt < 10; attempt++)
             {
@@ -257,6 +260,11 @@ namespace DebtDungeon.AI
                 }
 
                 Vector2 candidate = (Vector2)transform.position + dir * _summonSpawnRadius;
+                if (floor != null && !floor.IsWalkable(floor.WorldToCell(candidate)))
+                {
+                    continue;
+                }
+
                 if (Physics2D.OverlapCircle(candidate, 0.35f, _obstacleMask) == null)
                 {
                     spawnPos = candidate;
@@ -272,6 +280,7 @@ namespace DebtDungeon.AI
 
             if (unit.TryGetComponent(out FactionAI2D unitAi))
             {
+                unitAi.SetFloorQuery(floor);
                 unitAi.ConfigureRole(UnitRole.Resident, transform.position, _obstacleMask, null, spawnPos);
             }
         }
