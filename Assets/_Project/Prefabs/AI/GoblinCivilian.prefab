@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 5122612900300256972}
   - component: {fileID: 1474510760010686410}
   - component: {fileID: 8505791047450393319}
+  - component: {fileID: -1860692160754314714}
   m_Layer: 7
   m_Name: GoblinCivilian
   m_TagString: Untagged
@@ -191,6 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DebtDungeon.Core::DebtDungeon.Core.Health
   _faction: 2
+  _isBuilding: 0
   _maxHealth: 35
   _invulnerabilityDuration: 0
 --- !u!95 &8964808833559840502
@@ -310,6 +312,19 @@ MonoBehaviour:
   _threatMask:
     serializedVersion: 2
     m_Bits: 2368
+--- !u!114 &-1860692160754314714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4645621396471598311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c9c8ebf7d4c6743a06b263edaf4db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DebtDungeon.AI::DebtDungeon.AI.StatusEffectReceiver2D
+  _chillSpecialShare: 0.35
 --- !u!1 &5773691299095430354
 GameObject:
   m_ObjectHideFlags: 0
